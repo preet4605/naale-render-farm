@@ -1,0 +1,48 @@
+{
+  "shot": 105,
+  "sets": [
+    "ep02/assets/kitchen/hillroad.sculta"
+  ],
+  "lights": [
+    "ep02/assets/kitchen/kitchen_light.sculta"
+  ],
+  "props": [
+    {
+      "file": "ep02/assets/props/van.sculta",
+      "at": [-6.0, 62.0, -11.3],
+      "rot_z": 7.85,
+      "scale": 1.0,
+      "keys": [
+        {"f": 343, "at": [6.2, 76.662, -12.775], "rot_z": -28.05, "ease": "linear"},
+        {"f": 356, "at": [3.292, 72.814, -12.333], "rot_z": -44.12, "ease": "linear"},
+        {"f": 369, "at": [-0.334, 69.581, -11.934], "rot_z": -48.96, "ease": "linear"},
+        {"f": 382, "at": [-3.851, 66.239, -11.499], "rot_z": -43.55, "ease": "linear"},
+        {"f": 395, "at": [-6.0, 62.0, -10.90], "rot_z": 7.85, "ease": "linear"},
+        {"f": 408, "at": [-4.15, 57.623, -10.295], "rot_z": 39.35, "ease": "linear"},
+        {"f": 421, "at": [-0.901, 54.033, -9.76], "rot_z": 44.68, "ease": "linear"},
+        {"f": 434, "at": [2.477, 50.56, -9.224], "rot_z": 43.39, "ease": "linear"},
+        {"f": 445, "at": [4.856, 47.252, -8.694], "rot_z": 24.68, "ease": "linear"}
+      ]
+    }
+  ],
+  "extra": "scene_extra.sculta",
+  "camera": [
+    {"f": 343, "eye": [1.5, 63.5, -4.5], "target": [6.2, 76.662, -11.8], "fov": 42, "roll": 0, "ease": "smooth"},
+    {"f": 395, "eye": [0.2, 54.5, -8.8], "target": [-6.0, 62.0, -10.0], "fov": 42, "roll": 0, "ease": "smooth"},
+    {"f": 445, "eye": [10.8, 40.5, -6.8], "target": [4.856, 47.252, -7.9], "fov": 42, "roll": 0, "ease": "smooth"}
+  ],
+  "shake": {"amp": 0.0, "freq": 7.0},
+  "focus": [{"f": 343, "dist": 12.0, "blur": 0.0}, {"f": 395, "dist": 7.2, "blur": 0.0}],
+  "layers": [
+    {"fx": "crimson_sky", "params": "sky.txt", "place": "back"},
+    {"fx": "white_dissolve", "params": "dissolve.txt", "place": "back"},
+    {"sculta": "main"}
+  ],
+  "grade": {
+    "exposure": 1.05,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [1.0, 1.0, 1.0],
+    "bloom": 0.22,
+    "vignette": 0.16
+  }
+}

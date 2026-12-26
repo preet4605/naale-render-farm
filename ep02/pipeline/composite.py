@@ -2,6 +2,7 @@
 """Linear-light compositor matching sculta-ep02/hybrid/comp.py with shot.json grade."""
 from __future__ import annotations
 
+import math
 from pathlib import Path
 from typing import Any
 
@@ -92,6 +93,7 @@ def composite_frame(
     front_layers: list[tuple[np.ndarray, np.ndarray, bool, np.ndarray | None]],
     grade: dict[str, Any] | None = None,
     bg_blur_px: float = 0.0,
+    roll: float = 0.0,
 ) -> np.ndarray:
     """Composite one frame in linear light and return sRGB uint8 RGB array (H,W,3).
 
@@ -103,9 +105,10 @@ def composite_frame(
       5. bloom
       6. subtle chromatic aberration
       7. grade (exposure, lift, tint + gentle shadow/highlight balance)
-      8. vignette
-      9. linear -> sRGB
-     10. film grain seeded by absolute frame
+      8. camera roll rotation in linear light (if roll != 0)
+      9. vignette
+     10. linear -> sRGB
+     11. film grain seeded by absolute frame
     """
     g = dict(DEFAULT_GRADE)
     if grade:
@@ -177,13 +180,27 @@ def composite_frame(
     col = col + deep_sh * np.array([-0.004, -0.001, 0.012], dtype=np.float32)
     col = col + hi * np.array([0.014, 0.006, -0.006], dtype=np.float32)
 
-    # 8. Vignette
+    # 8. Camera roll in linear light (matches shotlib.cam_basis sign: +roll = CCW image rotation)
+    roll_deg = float(roll)
+    if roll_deg != 0.0:
+        r = math.radians(abs(roll_deg))
+        zoom = math.cos(r) + (max(w, h) / float(min(w, h))) * math.sin(r)
+        M = cv2.getRotationMatrix2D(((w - 1) * 0.5, (h - 1) * 0.5), roll_deg, zoom)
+        col = cv2.warpAffine(
+            col,
+            M,
+            (w, h),
+            flags=cv2.INTER_CUBIC,
+            borderMode=cv2.BORDER_REFLECT_101,
+        )
+
+    # 9. Vignette
     col = col * vig
 
-    # 9. Linear -> sRGB
+    # 10. Linear -> sRGB
     out = lin_to_srgb(col)
 
-    # 10. Film grain seeded by ABSOLUTE frame number
+    # 11. Film grain seeded by ABSOLUTE frame number
     grain_amp = float(g.get("grain", 0.015))
     if grain_amp > 0.0:
         rng = np.random.default_rng(12401 + int(frame))

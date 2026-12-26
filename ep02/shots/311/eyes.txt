@@ -1,0 +1,7 @@
+# Shot 311 giant Kang eyes at (0, 24, 11), gap 5.0 m, scale 13
+center 0 24 11
+gap 5.0
+scale 13.0
+open 3907:0.0 3930:0.0 3936:0.35 3943:1.0 3960:1.0
+look 0.0
+seed 311.0

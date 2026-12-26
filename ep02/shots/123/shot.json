@@ -1,0 +1,58 @@
+{
+  "shot": 123,
+  "sets": [
+    "ep02/assets/kitchen/kitchen.sculta"
+  ],
+  "lights": [
+    "ep02/assets/kitchen/kitchen_light.sculta"
+  ],
+  "extra": "scene_extra.sculta",
+  "characters": [
+    {
+      "name": "cassie",
+      "at": [0.05, 1.15, 0.0],
+      "rot_z": 0.0,
+      "alive": [
+        {"f": 1411, "v": 0.0, "ease": "hold"},
+        {"f": 1435, "v": 1.0, "ease": "hold"}
+      ],
+      "pose": [
+        {
+          "f": 1411,
+          "ease": "smooth",
+          "bones": {
+            "head": [2.0, 0.0, 0.0]
+          }
+        }
+      ],
+      "face": [
+        {
+          "f": 1411,
+          "ease": "smooth",
+          "sad": 0.7,
+          "brow_worry": 0.8,
+          "tear": 0.8,
+          "look_right": 0.12
+        }
+      ],
+      "blinks": [1430],
+      "speech": ["C06"]
+    }
+  ],
+  "camera": [
+    {"f": 1411, "eye": [-0.10, -0.18, 1.55], "target": [0.05, 1.10, 1.49], "fov": 24, "roll": 0.0, "ease": "hold"},
+    {"f": 1467, "eye": [-0.10, -0.18, 1.55], "target": [0.05, 1.10, 1.49], "fov": 24, "roll": 0.0, "ease": "hold"}
+  ],
+  "shake": {"amp": 0.0, "freq": 7.0},
+  "focus": [{"f": 1411, "dist": 1.29, "blur": 0.0}],
+  "layers": [
+    {"sculta": "main"}
+  ],
+  "grade": {
+    "exposure": 1.0,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [1.0, 1.0, 1.0],
+    "bloom": 0.10,
+    "vignette": 0.18
+  }
+}

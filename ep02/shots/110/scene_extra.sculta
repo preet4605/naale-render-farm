@@ -1,0 +1,4 @@
+# Shot 110 extra: soft warm-white face key (~45 deg side), gentle cool fill, crimson rim from window
+area_light("s110_face_key", at=(-0.82, 0.25, 1.92), target=(0.05, 1.08, 1.55), color=(1.0, 0.89, 0.76), intensity=3.0, radius=0.38, spread=95)
+area_light("s110_face_fill", at=(0.85, 0.30, 1.52), target=(0.05, 1.08, 1.53), color=(0.76, 0.85, 1.0), intensity=1.1, radius=0.45, spread=105)
+area_light("s110_crimson_rim", at=(0.22, 1.98, 1.88), target=(0.05, 1.12, 1.57), color=(1.0, 0.22, 0.16), intensity=3.8, radius=0.30, spread=88)

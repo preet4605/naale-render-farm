@@ -1,0 +1,2 @@
+sky(elevation=0, azimuth=0, turbidity=1, strength=0)
+post(exposure=1.0, tonemap="none", bloom=0, vignette=0, grain=0, ao=0)

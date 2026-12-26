@@ -2,13 +2,15 @@
 """Build a self-contained single-frame Sculta scene (and optional matte scene)."""
 from __future__ import annotations
 
+import math
 import os
 import re
 import shutil
 from pathlib import Path
 from typing import Any
 
-from shotlib import ShotError, resolve_project_path
+from characters import euler_zyx_to_mat, stage_characters
+from shotlib import ShotError, prop_transform_at, prop_visible_at, resolve_project_path
 
 
 def _zero_sculta_post(text: str) -> str:
@@ -113,6 +115,265 @@ def stage_scene_assets(shot: dict[str, Any], work_dir: Path) -> tuple[list[str],
     return set_names, light_names, extra_name
 
 
+def _transform_point_z(pt: tuple[float, float, float], at: list[float], rot_z: float, scale: float) -> tuple[float, float, float]:
+    px, py, pz = pt[0] * scale, pt[1] * scale, pt[2] * scale
+    ang = math.radians(rot_z)
+    cs, sn = math.cos(ang), math.sin(ang)
+    rx = px * cs - py * sn
+    ry = px * sn + py * cs
+    return rx + at[0], ry + at[1], pz + at[2]
+
+
+_SKIP_PREFIXES = (
+    "mat_def(",
+    "light(",
+    "spot(",
+    "anim(",
+    "camera(",
+    "key(",
+    "include ",
+    "units(",
+    "sky(",
+    "post(",
+    "bone(",
+    "skin(",
+)
+
+
+def _transform_point_3d(
+    pt: tuple[float, float, float],
+    at: list[float] | tuple[float, float, float],
+    rot: list[float] | tuple[float, float, float],
+    scale: float,
+) -> tuple[float, float, float]:
+    px, py, pz = pt[0] * scale, pt[1] * scale, pt[2] * scale
+    M = euler_zyx_to_mat(float(rot[0]), float(rot[1]), float(rot[2]))
+    rx = M[0][0] * px + M[0][1] * py + M[0][2] * pz
+    ry = M[1][0] * px + M[1][1] * py + M[1][2] * pz
+    rz = M[2][0] * px + M[2][1] * py + M[2][2] * pz
+    return rx + at[0], ry + at[1], rz + at[2]
+
+
+def _read_bone_head(char_text: str, bone_short: str) -> tuple[str, tuple[float, float, float]]:
+    """Read full bone name and rest-pose head (at) from a character's bone() line."""
+    pat = re.compile(
+        rf'bone\(\s*name\s*=\s*["\']([A-Za-z0-9_]*?_b_{re.escape(bone_short)})["\']'
+        rf'[^)]*\bat\s*=\s*\(\s*([0-9.eE+-]+)\s*,\s*([0-9.eE+-]+)\s*,\s*([0-9.eE+-]+)\s*\)'
+    )
+    m = pat.search(char_text)
+    if not m:
+        raise ShotError(f"bone '{bone_short}' not found in character bone() lines")
+    return m.group(1), (float(m.group(2)), float(m.group(3)), float(m.group(4)))
+
+
+def _transform_prop_sculta(
+    text: str,
+    at: list[float] | tuple[float, float, float],
+    rot_z: float,
+    scale: float,
+    mat_prefix: str = "",
+    part_prefix: str = "",
+    rot_xyz: list[float] | tuple[float, float, float] | None = None,
+    skin_bone: str | None = None,
+) -> str:
+    """Apply scale -> rot(rx,ry,rz) -> move(at) to every part line and pivot in a prop file."""
+    mat_map: dict[str, str] = {}
+    if mat_prefix:
+        for m in re.finditer(r'mat_def\(\s*["\']([^"\']+)["\']', text):
+            name = m.group(1)
+            mat_map[name] = f"{mat_prefix}{name}"
+
+    rot = tuple(float(x) for x in rot_xyz) if rot_xyz is not None else (0.0, 0.0, float(rot_z))
+
+    tf_parts: list[str] = []
+    if abs(scale - 1.0) > 1e-6:
+        tf_parts.append(f"scale({scale:.6f})")
+    if any(abs(r) > 1e-6 for r in rot):
+        tf_parts.append(f"rot({rot[0]:.6f},{rot[1]:.6f},{rot[2]:.6f})")
+    if any(abs(v) > 1e-6 for v in at):
+        tf_parts.append(f"move({at[0]:.6f},{at[1]:.6f},{at[2]:.6f})")
+    tf_chain = (" | " + " | ".join(tf_parts)) if tf_parts else ""
+
+    def _xform_pivot(m: re.Match[str]) -> str:
+        px, py, pz = float(m.group(1)), float(m.group(2)), float(m.group(3))
+        nx, ny, nz = _transform_point_3d((px, py, pz), at, rot, scale)
+        return f"pivot(({nx:.6f},{ny:.6f},{nz:.6f}))"
+
+    part_map: dict[str, str] = {}
+    part_names: list[str] = []
+    if part_prefix:
+        for raw in text.splitlines():
+            ls = raw.strip()
+            if not ls or ls.startswith("#") or ls.startswith(_SKIP_PREFIXES):
+                continue
+            m_assign = re.match(r'^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.+)$', ls)
+            if m_assign:
+                old_p = m_assign.group(1)
+                part_map[old_p] = f"{part_prefix}{old_p}"
+
+    out_lines: list[str] = []
+    for raw in text.splitlines():
+        ls = raw.strip()
+        if not ls or ls.startswith("#"):
+            out_lines.append(raw)
+            continue
+        if ls.startswith(_SKIP_PREFIXES):
+            line = raw
+            if mat_map and ls.startswith("mat_def("):
+                for old, new in mat_map.items():
+                    line = re.sub(rf'mat_def\(\s*["\']{re.escape(old)}["\']', f'mat_def("{new}"', line)
+            out_lines.append(line)
+            continue
+        m_assign = re.match(r'^(\s*)([A-Za-z_][A-Za-z0-9_]*)(\s*=\s*)(.+)$', raw)
+        if not m_assign:
+            out_lines.append(raw)
+            continue
+        indent, pname, eq, rhs = m_assign.group(1), m_assign.group(2), m_assign.group(3), m_assign.group(4)
+        new_pname = part_map.get(pname, pname)
+        part_names.append(new_pname)
+        if mat_map:
+            for old, new in mat_map.items():
+                rhs = re.sub(rf'\bmat\(\s*["\']{re.escape(old)}["\']\s*\)', f'mat("{new}")', rhs)
+        if tf_chain:
+            # Insert transform chain before | mat(, | pivot(, or | smooth( (first matching metadata stage)
+            m_ins = re.search(r'\s*\|\s*(?:mat|pivot|smooth)\(', rhs)
+            if m_ins:
+                rhs = rhs[: m_ins.start()] + tf_chain + rhs[m_ins.start() :]
+            else:
+                rhs = rhs + tf_chain
+            # Also transform pivot((x,y,z)) coordinates
+            rhs = re.sub(
+                r'pivot\(\(\s*([0-9.eE+-]+)\s*,\s*([0-9.eE+-]+)\s*,\s*([0-9.eE+-]+)\s*\)\)',
+                _xform_pivot,
+                rhs,
+            )
+        out_lines.append(indent + new_pname + eq + rhs)
+    if skin_bone:
+        for pn in part_names:
+            out_lines.append(
+                f'skin(part="{pn}",bones=["{skin_bone}"],max_influences=1,skinning="dqs")'
+            )
+    return "\n".join(out_lines) + "\n"
+
+
+def stage_props(
+    shot: dict[str, Any],
+    frame: int,
+    work_dir: Path,
+    char_names: list[str] | None = None,
+) -> list[str]:
+    """Copy and transform all visible shot props for the given frame into work_dir."""
+    props = shot.get("props") or []
+    if not props:
+        return []
+    work_dir.mkdir(parents=True, exist_ok=True)
+    shot_dir = Path(shot["shot_dir"])
+    chars = shot.get("characters") or []
+    prop_names: list[str] = []
+    for i, prop in enumerate(props):
+        if not prop_visible_at(prop, frame):
+            continue
+        src = resolve_project_path(prop["file"], shot_dir)
+        inc_map = _stage_textures_for_sculta(src, work_dir)
+        txt = _rewrite_includes(src.read_text(encoding="utf-8"), inc_map)
+        txt = _zero_sculta_post(txt)
+        attach = prop.get("attach")
+        if attach is not None:
+            cname = attach["character"]
+            cidx = next((idx for idx, c in enumerate(chars) if c["name"] == cname), None)
+            if cidx is None:
+                raise ShotError(f"props[{i}]['attach']: character '{cname}' not found in shot")
+            if char_names is None:
+                char_names = stage_characters(shot, int(frame), work_dir)
+            char_txt = (work_dir / char_names[cidx]).read_text(encoding="utf-8")
+            bone_full, bone_head = _read_bone_head(char_txt, attach["bone"])
+            off = attach.get("at", [0.0, 0.0, 0.0])
+            rot = attach.get("rot", [0.0, 0.0, 0.0])
+            scale = float(prop.get("scale", 1.0))
+            at_world = [
+                bone_head[0] + float(off[0]),
+                bone_head[1] + float(off[1]),
+                bone_head[2] + float(off[2]),
+            ]
+            txt = _transform_prop_sculta(
+                txt,
+                at_world,
+                0.0,
+                scale,
+                mat_prefix=f"p{i}_",
+                part_prefix=f"p{i}_",
+                rot_xyz=rot,
+                skin_bone=bone_full,
+            )
+        else:
+            at, rot_z, scale = prop_transform_at(prop, frame)
+            txt = _transform_prop_sculta(
+                txt,
+                at,
+                rot_z,
+                scale,
+                mat_prefix=f"p{i}_",
+                part_prefix=f"p{i}_",
+            )
+        dst_name = f"prop_{i}_{src.stem}_f{int(frame):04d}.sculta"
+        (work_dir / dst_name).write_text(txt, encoding="utf-8")
+        prop_names.append(dst_name)
+    return prop_names
+
+
+def _expand_includes_text(
+    src_path: Path,
+    base_dir: Path,
+    seen: set[Path] | None = None,
+) -> list[str]:
+    """Recursively expand include "..." lines into raw text lines, stripping units()."""
+    if seen is None:
+        seen = set()
+    rs = src_path.resolve()
+    if rs in seen:
+        return []
+    seen.add(rs)
+    if not src_path.is_file():
+        return []
+    out: list[str] = []
+    for raw in src_path.read_text(encoding="utf-8").splitlines():
+        ls = raw.strip()
+        if ls.startswith("units("):
+            continue
+        m = re.match(r'^include\s+["\']([^"\']+)["\']', ls)
+        if m:
+            ip = Path(m.group(1))
+            sub = ip if ip.is_absolute() else (src_path.parent / ip)
+            if not sub.is_file() and not ip.is_absolute():
+                sub = base_dir / ip.name
+            if sub.is_file():
+                out.extend(_expand_includes_text(sub, base_dir, seen))
+            continue
+        out.append(raw)
+    return out
+
+
+def _keep_last_directives(lines: list[str], prefixes: tuple[str, ...]) -> list[str]:
+    """Keep only the last occurrence of each directive prefix (e.g. post(, sky())."""
+    last_idx: dict[str, int] = {}
+    for idx, line in enumerate(lines):
+        ls = line.strip()
+        for p in prefixes:
+            if ls.startswith(p):
+                last_idx[p] = idx
+    out: list[str] = []
+    for idx, line in enumerate(lines):
+        ls = line.strip()
+        drop = False
+        for p in prefixes:
+            if ls.startswith(p) and last_idx.get(p) != idx:
+                drop = True
+                break
+        if not drop:
+            out.append(line)
+    return out
+
+
 def write_frame_scene(
     shot: dict[str, Any],
     cam: dict[str, Any],
@@ -120,23 +381,29 @@ def write_frame_scene(
     marker_world: tuple[float, float, float] | None = None,
     marker_radius: float = 0.08,
 ) -> Path:
-    """Write a single-frame Sculta scene with a direct static camera matching cam exactly."""
+    """Write a self-contained single-frame Sculta scene with no include lines."""
     set_names, light_names, extra_name = stage_scene_assets(shot, work_dir)
+    char_names = stage_characters(shot, int(cam["frame"]), work_dir)
+    prop_names = stage_props(shot, int(cam["frame"]), work_dir, char_names=char_names)
     eye = cam["eye"]
     tgt = cam["target"]
     fov = float(cam["fov"])
-    roll = float(cam["roll"])
+
+    body_lines: list[str] = []
+    seen_inc: set[Path] = set()
+    ordered_names = [*set_names, *char_names, *prop_names, *light_names]
+    if extra_name:
+        ordered_names.append(extra_name)
+    for name in ordered_names:
+        body_lines.extend(_expand_includes_text(work_dir / name, work_dir, seen_inc))
+
+    body_lines = _keep_last_directives(body_lines, ("post(", "sky("))
 
     lines: list[str] = [
         'units("m")',
         f"# Auto-generated by ep02/pipeline/build_scene.py for shot {shot['shot']} frame {cam['frame']}",
+        *body_lines,
     ]
-    for s in set_names:
-        lines.append(f'include "{s}"')
-    for l in light_names:
-        lines.append(f'include "{l}"')
-    if extra_name:
-        lines.append(f'include "{extra_name}"')
 
     if marker_world is not None:
         mx, my, mz = marker_world
@@ -150,10 +417,9 @@ def write_frame_scene(
         )
 
     lines.append("anim(fps=24)")
-    roll_part = f", roll={roll:.6f}" if abs(roll) > 1e-6 else ""
     lines.append(
         f"camera(eye=({eye[0]:.7f},{eye[1]:.7f},{eye[2]:.7f}), "
-        f"target=({tgt[0]:.7f},{tgt[1]:.7f},{tgt[2]:.7f}), fov={fov:.6f}{roll_part})"
+        f"target=({tgt[0]:.7f},{tgt[1]:.7f},{tgt[2]:.7f}), fov={fov:.6f})"
     )
     scene_path = work_dir / f"scene_f{int(cam['frame']):04d}.sculta"
     scene_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -166,47 +432,46 @@ def write_matte_scene(
     prefix: str,
     work_dir: Path,
 ) -> Path:
-    """Write a white-emissive matte scene containing only geometry parts matching prefix."""
+    """Write a self-contained white-emissive matte scene containing only geometry parts matching prefix."""
     shot_dir = Path(shot["shot_dir"])
     sources: list[Path] = [resolve_project_path(s, shot_dir) for s in shot["sets"]]
+    for prop in shot.get("props") or []:
+        if not prop_visible_at(prop, int(cam["frame"])):
+            continue
+        sources.append(resolve_project_path(prop["file"], shot_dir))
+    for l in shot.get("lights") or []:
+        sources.append(resolve_project_path(l, shot_dir))
     if shot.get("extra"):
         sources.append(resolve_project_path(shot["extra"], shot_dir))
 
-    # Expand one level of includes from extra/sets so prefixes inside included characters are found
-    expanded: list[Path] = []
+    # Recursively expand includes from sets, props, lights, and extra
+    all_lines: list[str] = []
     seen: set[Path] = set()
     for src in sources:
-        rs = src.resolve()
-        if rs in seen:
-            continue
-        seen.add(rs)
-        expanded.append(src)
-        txt = src.read_text(encoding="utf-8")
-        for inc in re.findall(r'^\s*include\s+["\']([^"\']+)["\']', txt, flags=re.MULTILINE):
-            ip = Path(inc)
-            sub = ip if ip.is_absolute() else (src.parent / ip)
-            if sub.is_file() and sub.resolve() not in seen:
-                seen.add(sub.resolve())
-                expanded.append(sub)
+        all_lines.extend(_expand_includes_text(src, work_dir, seen))
+
+    # Also include staged character text if any
+    char_names = stage_characters(shot, int(cam["frame"]), work_dir)
+    for cname in char_names:
+        all_lines.extend(_expand_includes_text(work_dir / cname, work_dir, seen))
 
     matched_lines: list[str] = []
-    for src in expanded:
-        for line in src.read_text(encoding="utf-8").splitlines():
-            ls = line.strip()
-            if not ls or ls.startswith("#"):
-                continue
-            if ls.startswith(prefix) and "=" in ls:
-                # Replace material assignment with unlit white matte
-                cleaned = re.sub(r'\|\s*mat\([^)]*\)', '| mat("pipmatte")', ls)
-                if '| mat("pipmatte")' not in cleaned:
-                    cleaned += ' | mat("pipmatte")'
-                matched_lines.append(cleaned)
-            elif ls.startswith("bone(") and prefix in ls:
-                matched_lines.append(ls)
-            elif ls.startswith("skin(") and prefix in ls:
-                matched_lines.append(ls)
-            elif ls.startswith("key(") and f'node="{prefix}' in ls:
-                matched_lines.append(ls)
+    for line in all_lines:
+        ls = line.strip()
+        if not ls or ls.startswith("#"):
+            continue
+        if ls.startswith(prefix) and "=" in ls:
+            # Replace material assignment with unlit white matte
+            cleaned = re.sub(r'\|\s*mat\([^)]*\)', '| mat("pipmatte")', ls)
+            if '| mat("pipmatte")' not in cleaned:
+                cleaned += ' | mat("pipmatte")'
+            matched_lines.append(cleaned)
+        elif ls.startswith("bone(") and prefix in ls:
+            matched_lines.append(ls)
+        elif ls.startswith("skin(") and prefix in ls:
+            matched_lines.append(ls)
+        elif ls.startswith("key(") and f'node="{prefix}' in ls:
+            matched_lines.append(ls)
 
     if not matched_lines:
         raise ShotError(f"matte prefix '{prefix}' matched no parts in shot {shot['shot']}")
@@ -214,8 +479,6 @@ def write_matte_scene(
     eye = cam["eye"]
     tgt = cam["target"]
     fov = float(cam["fov"])
-    roll = float(cam["roll"])
-    roll_part = f", roll={roll:.6f}" if abs(roll) > 1e-6 else ""
 
     lines = [
         'units("m")',
@@ -225,7 +488,7 @@ def write_matte_scene(
         *matched_lines,
         "anim(fps=24)",
         f"camera(eye=({eye[0]:.7f},{eye[1]:.7f},{eye[2]:.7f}), "
-        f"target=({tgt[0]:.7f},{tgt[1]:.7f},{tgt[2]:.7f}), fov={fov:.6f}{roll_part})",
+        f"target=({tgt[0]:.7f},{tgt[1]:.7f},{tgt[2]:.7f}), fov={fov:.6f})",
     ]
     safe_prefix = re.sub(r"[^a-zA-Z0-9_]+", "_", prefix)
     out = work_dir / f"matte_{safe_prefix}_f{int(cam['frame']):04d}.sculta"

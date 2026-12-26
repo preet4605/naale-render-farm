@@ -1,0 +1,27 @@
+{
+  "shot": 305,
+  "sets": [
+    "ep02/assets/crater/crater.sculta"
+  ],
+  "lights": [
+    "ep02/assets/crater/crater_light.sculta"
+  ],
+  "extra": "scene_extra.sculta",
+  "camera": [
+    {"f": 3559, "eye": [0.0, -60.0, 3.0], "target": [0.0, -10.0, 0.0], "fov": 58, "roll": 0, "ease": "smooth"},
+    {"f": 3622, "eye": [0.0, -46.0, 22.0], "target": [0.0, 0.0, -14.0], "fov": 58, "roll": 0, "ease": "smooth"}
+  ],
+  "shake": {"amp": 0.0, "freq": 7.0},
+  "focus": [{"f": 3559, "dist": 30.0, "blur": 0.0}],
+  "layers": [
+    {"storm": "back", "place": "back"},
+    {"sculta": "main"}
+  ],
+  "grade": {
+    "exposure": 1.0,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [1.0, 1.0, 1.0],
+    "bloom": 0.22,
+    "vignette": 0.18
+  }
+}

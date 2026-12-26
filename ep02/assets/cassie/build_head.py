@@ -7,10 +7,13 @@ sys.path.insert(0,str(here.parent/'human'))
 from human_head import build_head, curve
 
 def waves(mat,loft,line,section,depth,rng,patch):
+    hairstyle(mat,loft,line,section,depth,rng,patch)
+
+def hairstyle(mat,loft,line,section,depth,rng,patch,tied=False,full=False):
     # The hairline is the zero crossing of the scalp offset. The crown
     # blends into a raised copy of the skull and closes at a tiny pole.
     def hairline(t):
-        return 252-34*abs(sin(t))**2.4-1.15*(1-cos(9*t+1.62))
+        return 244-34*abs(sin(t))**2.4-1.15*(1-cos(9*t+1.62))
     def scalp(t,z):
         co=cos(t)
         rise=max(0,min(1,(z-hairline(t))/12)) if co>0 else 1
@@ -22,27 +25,28 @@ def waves(mat,loft,line,section,depth,rng,patch):
         if co>0:
             offset=max(-6,min(offset,.85*(z-hairline(t))))
             offset+=(3.5-offset)*max(0,1-5*co)
+        if .9<abs((t+pi)%(2*pi)-pi)<1.5 and z<hairline(t)+4: offset-=2
         return x+offset*sin(t),-d-offset*co
     rings=[]
     for z in [122,139,161,185,207]+list(range(212,264,2))+[266,270,274,278,282,286,289,292,294,296,297,298]:
         rings.append((z,[scalp(i*pi/56,z) for i in range(112)]))
     for i,factor in enumerate([.87,.95,1,1.09,1.16]):
-        col=tuple(c*factor for c in (.10,.055,.03))
+        col=tuple(c*factor for c in ((.045,.030,.024) if tied else (.040,.026,.020) if full else (.10,.055,.03)))
         mat('umber'+str(i),col,.68,',ior=1.08,noise_scale=190,noise_color=0.16,emissive=(0.10,0.055,0.03),emissive_strength=0.10')
     loft('cap',rings,'umber2')
     for s,h in [(-1,'l'),(1,'r')]:
-        for j in range(22):
+        for j in range(0 if tied else 22):
             # Sweep each section from an off-centre part to the nape.
             u=j/21
             a=-.51+u*2.06
             x=79*cos(a)
-            y=97*sin(a)+8
+            y=97*sin(a)+8-(3 if j<2 else 0)
             root=-10+6*u
             front=1-u
             lift=rng.uniform(-2,4)
             tuck=1 if s<0 and j<7 else 0
-            end=rng.uniform(-20,23)
-            sway=rng.uniform(-13,13)
+            end=rng.uniform(-35,5) if full else rng.uniform(-20,23)
+            sway=rng.uniform(-13,13)*(2 if full else 1)
             table=[(end,x*.94+sway,y+7+lift,.30),(end+22,x*.99+sway,y+4,.75),
                 (64,x+6*sin(j)+3,y-4+18*tuck,.93),
                 (112,x+4,y+32*tuck,1),(150,x+5,y+49*tuck,1),
@@ -55,7 +59,7 @@ def waves(mat,loft,line,section,depth,rng,patch):
                 z,xx,yy,r=table[n]
                 table[n]=(z-(n-7)*6*front**5,xx,yy-(n-7)*3*front**5,r)
             rings=[]
-            width=rng.uniform(8,12)
+            width=rng.uniform(8,12)*(1.25 if full else 1)
             for n in range(len(table)-1):
                 for m in range(3):
                     z=table[n][0]+(table[n+1][0]-table[n][0])*m/3
@@ -74,7 +78,8 @@ def waves(mat,loft,line,section,depth,rng,patch):
         count=10 if s<0 else 14
         for j in range(count):
             u=(j+.5)/count
-            root=-.18+s*u*(1.26+.18*s)
+            part=.16 if full else -.18
+            root=part+s*u*(1.26-part*s)
             rows=[]
             for i in range(25):
                 v=i/24
@@ -91,12 +96,23 @@ def waves(mat,loft,line,section,depth,rng,patch):
                     row.append((x+lift*sin(angle),y-lift*cos(angle),height))
                 rows.append(row)
             patch('sweep_'+h+str(j),rows,'umber'+str((j*3+1)%5),th=.24)
-        for j in range(3):
-            line('wisp_'+h+str(j),[(s*x,y+j*2,z-j*3) for x,y,z in [
-                (51,-49,237),(60,-46,221),(67,-46,194),(71,-40,168),
-                (69,-42,141),(73,-36,118),(77,-30,99)]],.46+j*.17,'umber2')
+        for j in range(2):
+            rows=[]
+            for i in range(14):
+                u=i/13
+                z=hairline(1.04)+(118-hairline(1.04))*u
+                a=1.04+.13*j+.17*u+.07*sin(2*pi*u)
+                r=section(z)[0]
+                row=[]
+                for q in (-.5,0,.5):
+                    t=a+q*(5-4.4*u)/r
+                    x=r*sin(t)
+                    d=1.5+2.5*u
+                    row.append((s*(x+d*sin(t)),-depth(x,z)-d*cos(t),z))
+                rows.append(row)
+            patch('wisp_'+h+str(j),rows,'umber2',th=.35)
 
-params=dict(prefix='cs',hair_style=waves,freckles=.68,eye_size=.94)
+params=dict(prefix='cs',hair_style=waves,freckles=.68,eye_size=1.10,lip_fullness=.85)
 talk=dict(jaw_open=.34,mouth_wide=.35,brow_worry=.9,sad=.35,tear=1)
 light="""post(exposure=1,tonemap="aces",bloom=0,vignette=0,grain=0,ao=0.22,ao_radius=0.012)
 cs_m_backdrop = box(3,0.01,3,at=(0,0.42,0.16)) | mat("grey",color=(0.08,0.08,0.08),emissive=(0.16,0.16,0.16),emissive_strength=1)

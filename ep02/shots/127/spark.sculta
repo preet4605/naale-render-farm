@@ -1,0 +1,6 @@
+# Small glowing red forge-like spark with a short vertical ember tail
+mat_def("s127_spark_core", color=(1.0, 0.35, 0.08), metallic=0.0, roughness=0.2, emissive=(1.0, 0.28, 0.06), emissive_strength=10.0)
+mat_def("s127_spark_tail", color=(0.95, 0.14, 0.03), metallic=0.0, roughness=0.5, emissive=(0.95, 0.10, 0.02), emissive_strength=4.5)
+s127_core = sphere(r=0.032, segs=16, rings=12) | mat("s127_spark_core")
+s127_tail_1 = cyl(0.016, 0.14, segs=12) | move(0.0, 0.0, 0.09) | mat("s127_spark_tail")
+s127_tail_2 = cyl(0.008, 0.22, segs=10) | move(0.0, 0.0, 0.24) | mat("s127_spark_tail")

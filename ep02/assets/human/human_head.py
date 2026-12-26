@@ -108,9 +108,9 @@ def build_head(params):
     mat('brow',(.086,.043,.023),.6)
     # z, transverse radius, front depth, back depth
     # One uninterrupted loft. Spread the submental turn over 15 mm (61–76).
-    profile = [(0,46,43,55),(19,40,39,52),(52,37,37,51),(61,37,39,51),
-        (65,37.3,43,51.5),(69,38,53,52),(73,39,67,53),(76,40,74,54),
-        (84,43,81,58),(94,48,82,65),
+    profile = [(0,46,43,55),(19,40,39,52),(52,37,37,51),(61,37,41,51),
+        (65,37.3,46,51.5),(69,38,52.5,52),(73,39,60,53),(76,40,66,54),
+        (84,43,79,58),(94,48,82,65),
         (110,55,83,73),(128,63,81,83),(151,69,79,94),(170,69,78,99),
         (191,68,81,100),(211,69,79,97),(232,68,72,91),(249,64,61,82),
         (266,54,45,67),(284,36,25,46),(291,18,7,26),(293,2,-8,12)]
@@ -147,7 +147,8 @@ def build_head(params):
         base=top-(drop+.45)*(1-u*u)**.82
         r=min(1,max(0,min(half-3-abs(x),top+m-z,z-base+m)/3))
         return 17*r*r*(3-2*r)
-    angles=[i*pi/144 for i in range(-48,49)]+[pi/3+i*pi/36 for i in range(1,48)]
+    outer=[102,105,109,*range(114,175,5),177]
+    angles=[i*pi/144 for i in range(-80,81)]+[s*a*pi/180 for a in outer for s in (-1,1)]+[pi]
     zs=[0,12,25,45,52,56,59,*range(61,78),80,83,86,90,93]+list(range(96,197,2))+list(range(197,271,4))+[273,277,281,284,287,289,291,292,293]
     # Submillimetre samples along the indented nasal floor.
     angles=sorted(angles+[(i+.5)*pi/144 for i in range(-10,10)])
@@ -232,12 +233,13 @@ def build_head(params):
             z=182+(-46+.42*u+.96*t*sqrt(1-u*u))*p('nose_length',1)
             return x,-depth(x,z)-.16,z
         patch('naris_'+h,[[nostril(i/8.1,t) for i in range(-8,9)] for t in (-1,0,1)],'nostril',th=.14)
-    mat('upper',(.55,.27,.24),.45)
-    mat('lower',(.55,.27,.24),.45)
+    tint=tuple(v*f for v,f in zip(skin,(.86,.66,.70)))
+    mat('upper',tint,.6)
+    mat('lower',tuple(v*1.05 for v in tint),.6)
     mat('inside',(.059,.009,.012),.68)
     mat('tongue',(.36,.075,.073),.43)
     mat('enamel',(.68,.59,.49),.33)
-    lip=p('lip_fullness',1)
+    lip=p('lip_fullness',.85)
     def mouth(u,bottom=False):
         x=half*u
         a=max(0,1-u*u)**.82

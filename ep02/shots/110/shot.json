@@ -1,0 +1,179 @@
+{
+  "shot": 110,
+  "sets": [
+    "ep02/assets/kitchen/kitchen.sculta",
+    "ep02/assets/kitchen/hillroad.sculta"
+  ],
+  "lights": [
+    "ep02/assets/kitchen/kitchen_light.sculta"
+  ],
+  "extra": "scene_extra.sculta",
+  "characters": [
+    {
+      "name": "cassie",
+      "at": [
+        0.05,
+        1.15,
+        0.0
+      ],
+      "rot_z": 0.0,
+      "alive": 1.0,
+      "pose": [
+        {
+          "f": 727,
+          "ease": "smooth",
+          "bones": {
+            "head": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "f": 747,
+          "ease": "smooth",
+          "bones": {
+            "head": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "f": 756,
+          "ease": "smooth",
+          "bones": {
+            "head": [
+              0.0,
+              0.0,
+              -14.0
+            ]
+          }
+        }
+      ],
+      "face": [
+        {
+          "f": 727,
+          "ease": "smooth",
+          "brow_up": 0.1,
+          "brow_worry": 0.35,
+          "look_left": 0.0
+        },
+        {
+          "f": 735,
+          "ease": "smooth",
+          "brow_up": 0.7
+        },
+        {
+          "f": 744,
+          "ease": "linear",
+          "look_left": 0.0
+        },
+        {
+          "f": 746,
+          "ease": "smooth",
+          "look_left": 0.85
+        }
+      ],
+      "blinks": [
+        741
+      ],
+      "speech": [
+        "C02"
+      ]
+    }
+  ],
+  "camera": [
+    {
+      "f": 727,
+      "eye": [
+        -0.16,
+        -0.45,
+        1.52
+      ],
+      "target": [
+        0.05,
+        1.1,
+        1.45
+      ],
+      "fov": 34,
+      "roll": 0.0,
+      "ease": "smooth"
+    },
+    {
+      "f": 747,
+      "eye": [
+        -0.1,
+        -0.15,
+        1.55
+      ],
+      "target": [
+        0.05,
+        1.1,
+        1.48
+      ],
+      "fov": 22,
+      "roll": 2.0,
+      "ease": "hold"
+    },
+    {
+      "f": 781,
+      "eye": [
+        -0.1,
+        -0.15,
+        1.55
+      ],
+      "target": [
+        0.05,
+        1.1,
+        1.48
+      ],
+      "fov": 22,
+      "roll": 2.0,
+      "ease": "hold"
+    }
+  ],
+  "shake": {
+    "amp": 0.0,
+    "freq": 7.0
+  },
+  "focus": [
+    {
+      "f": 727,
+      "dist": 1.56,
+      "blur": 0.0
+    },
+    {
+      "f": 747,
+      "dist": 1.26,
+      "blur": 0.0
+    }
+  ],
+  "layers": [
+    {
+      "fx": "crimson_sky",
+      "params": "sky.txt",
+      "place": "back"
+    },
+    {
+      "sculta": "main"
+    }
+  ],
+  "grade": {
+    "exposure": 1.0,
+    "lift": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "tint": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "bloom": 0.1,
+    "vignette": 0.18
+  }
+}

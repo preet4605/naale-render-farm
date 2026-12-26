@@ -1,0 +1,29 @@
+{
+  "shot": 125,
+  "sets": [
+    "ep02/shots/125/white_bg.sculta"
+  ],
+  "lights": [
+    "ep02/shots/125/white_light.sculta"
+  ],
+  "camera": [
+    {"f": 1530, "eye": [0.0, -60.0, 2.0], "target": [0.0, 0.0, 0.0], "fov": 48, "roll": 0, "ease": "smooth"},
+    {"f": 1557, "eye": [0.0, -90.0, 3.0], "target": [0.0, 0.0, 0.0], "fov": 48, "roll": 0, "ease": "smooth"}
+  ],
+  "shake": {"amp": 0.0, "freq": 7.0},
+  "focus": [{"f": 1530, "dist": 60.0, "blur": 0.0}],
+  "layers": [
+    {"sculta": "main"},
+    {"fx": "dome_glow", "params": "dome.txt", "place": "front"}
+  ],
+  "grade": {
+    "exposure": 1.0,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [1.0, 1.0, 1.0],
+    "bloom": 0.25,
+    "vignette": 0.0,
+    "light_wrap": 0.0,
+    "ca": 0.0,
+    "grain": 0.004
+  }
+}

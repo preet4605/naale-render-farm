@@ -6,6 +6,8 @@ Usage:
 """
 from __future__ import annotations
 
+import os
+import re
 import shutil
 import subprocess
 import sys
@@ -42,8 +44,9 @@ def _run_sculta(
     work_dir: Path,
     has_anim: bool = False,
 ) -> None:
+    sculta_bin = os.environ.get("SCULTA", "sculta")
     cmd = [
-        "sculta",
+        sculta_bin,
         "render",
         "--scene",
         "--lit",
@@ -67,9 +70,23 @@ def _run_sculta(
     ]
     res = subprocess.run(cmd, cwd=str(work_dir), capture_output=True, text=True)
     if res.returncode != 0:
+        msg = (res.stderr or res.stdout)
+        if re.search(r"bone.*(?:limit|max|exceed|too many)|(?:limit|max|exceed|too many).*bone", msg, re.IGNORECASE):
+            try:
+                bone_count = sum(
+                    1
+                    for line in scene_path.read_text(encoding="utf-8").splitlines()
+                    if line.strip().startswith("bone(")
+                )
+            except OSError:
+                bone_count = -1
+            raise ShotError(
+                f"sculta bone limit exceeded on {scene_path.name} ({bone_count} bones in scene); "
+                f"set SCULTA env var to an engine built with a higher bone limit:\n{msg[-1200:]}"
+            )
         raise ShotError(
             f"sculta failed on {scene_path.name} (rc={res.returncode}):\n"
-            f"{(res.stderr or res.stdout)[-1200:]}"
+            f"{msg[-1200:]}"
         )
     if not out_png.is_file():
         # When --frames is used, sculta may append _000N before .png
@@ -105,6 +122,8 @@ def render_frame(
                 shot_start = shot["camera"][0]["f"]
 
         cam = camera_at(shot, frame)
+        roll_deg = float(cam["roll"])
+        cam_unrolled = dict(cam, roll=0.0)
         _, bg_blur = focus_at(shot, frame)
         shot_dir = Path(shot["shot_dir"])
         frame_offset = max(0, frame - shot_start)
@@ -113,8 +132,8 @@ def render_frame(
             ex_txt = resolve_project_path(shot["extra"], shot_dir).read_text(encoding="utf-8")
             has_anim = ("key(" in ex_txt) and ("t=0)" not in ex_txt or ex_txt.count("key(") > 1)
 
-        # Render Sculta main pass
-        scene_path = write_frame_scene(shot, cam, work_dir)
+        # Render Sculta main pass (always roll 0; roll is applied in compositor)
+        scene_path = write_frame_scene(shot, cam_unrolled, work_dir)
         main_png = work_dir / f"main_f{frame:04d}.png"
         _run_sculta(scene_path, main_png, w, h, frame_offset, work_dir, has_anim=has_anim)
         sculta_rgb, sculta_alpha = load_png_lin(main_png)
@@ -124,7 +143,7 @@ def render_frame(
 
         def get_matte(prefix: str):
             if prefix not in matte_cache:
-                m_scene = write_matte_scene(shot, cam, prefix, work_dir)
+                m_scene = write_matte_scene(shot, cam_unrolled, prefix, work_dir)
                 m_png = work_dir / f"matte_{prefix}_f{frame:04d}.png"
                 _run_sculta(m_scene, m_png, w, h, frame_offset, work_dir, has_anim=has_anim)
                 _, m_alpha = load_png_lin(m_png)
@@ -143,11 +162,11 @@ def render_frame(
             if "fx" in ly:
                 p_path = resolve_project_path(ly["params"], shot_dir)
                 rgb_lin, alpha, is_premul = render_fx_frame(
-                    ly["fx"], frame, w, h, cam, p_path, work_dir
+                    ly["fx"], frame, w, h, cam_unrolled, p_path, work_dir
                 )
             elif "storm" in ly:
                 rgb_lin, alpha, is_premul = render_storm_frame(
-                    ly["storm"], frame, w, h, cam, work_dir
+                    ly["storm"], frame, w, h, cam_unrolled, work_dir
                 )
             else:
                 raise ShotError(f"unknown layer entry: {ly!r}")
@@ -167,6 +186,7 @@ def render_frame(
             front_layers=front_layers,
             grade=shot.get("grade"),
             bg_blur_px=bg_blur,
+            roll=roll_deg,
         )
         out_path.parent.mkdir(parents=True, exist_ok=True)
         cv2.imwrite(str(out_path), cv2.cvtColor(out_rgb_u8, cv2.COLOR_RGB2BGR))

@@ -1,0 +1,4 @@
+# Shot 105 extra: soft warm headlight cones on the road ahead of the van at f395
+spot(name="s105_hl_l", at=(-6.52, 59.58, -10.62), target=(-5.2, 51.0, -10.2), angle=34, inner=14, color=(1.0, 0.90, 0.68), intensity=260)
+spot(name="s105_hl_r", at=(-5.14, 59.78, -10.62), target=(-3.8, 51.2, -10.2), angle=34, inner=14, color=(1.0, 0.90, 0.68), intensity=260)
+spot(name="s105_van_fill", at=(-1.5, 57.5, -8.2), target=(-6.0, 62.0, -10.4), angle=55, inner=26, color=(0.98, 0.78, 0.76), intensity=95)

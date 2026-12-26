@@ -1,0 +1,5 @@
+# Shot 311 hologram power-down (1 -> 0 over f3907-3925)
+center 0 0 12
+radius 7.5
+power 3907:1.0 3915:0.48 3925:0.0 3960:0.0
+seed 311.0

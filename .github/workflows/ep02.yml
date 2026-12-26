@@ -39,7 +39,10 @@ jobs:
           path: |
             ~/.cargo/registry
             sculta-engine/ext/sculta/target
-          key: sculta-cargo-${{ runner.os }}-${{ hashFiles('sculta-engine/**/*.rs', 'sculta-engine/**/Cargo.lock') }}
+          key: sculta-ep02-1024-${{ runner.os }}-${{ hashFiles('sculta-engine/**/*.rs', 'sculta-engine/**/Cargo.lock') }}
+
+      - name: Raise engine limits for multi-character scenes
+        run: bash ep02/farm/patch_engine.sh sculta-engine/ext/sculta
 
       - name: Build Sculta CLI
         env:

@@ -1,0 +1,49 @@
+# Shot 305 extra: breathing blue shaft glow + 7 dark human stand-ins (1.7 m high, rounded body & head)
+mat_def("s305_fig", color=(0.04, 0.045, 0.065), metallic=0.1, roughness=0.72)
+
+# Blue glow from deep shaft (strong at f3570 = t=0.46s and f3616 = t=2.38s)
+light(name="s305_shaft_pulse", at=(0.0, 0.0, -24.0), color=(0.24, 0.62, 1.0), intensity=26000)
+spot(name="s305_rim_blue", at=(0.0, -14.0, -4.0), target=(0.0, -32.2, 1.1), angle=62, inner=30, color=(0.30, 0.66, 1.0), intensity=1400)
+
+# Seven simple dark stand-in figures (1.7 m high) at the marked south-lip pad positions z=0.0
+# Actor 1: (-2.40, -32.20, 0.0)
+s305_f1_ll = cyl(0.065, 0.78, segs=10) | move(-2.49, -32.20, 0.39) | mat("s305_fig") | smooth(35)
+s305_f1_lr = cyl(0.065, 0.78, segs=10) | move(-2.31, -32.20, 0.39) | mat("s305_fig") | smooth(35)
+s305_f1_to = sphere(r=0.19, segs=12, rings=10) | scale(1.05, 0.72, 1.65) | move(-2.40, -32.20, 1.08) | mat("s305_fig") | smooth(40)
+s305_f1_hd = sphere(r=0.11, segs=12, rings=10) | move(-2.40, -32.20, 1.59) | mat("s305_fig") | smooth(40)
+
+# Actor 2: (-1.60, -32.20, 0.0)
+s305_f2_ll = cyl(0.065, 0.78, segs=10) | move(-1.69, -32.20, 0.39) | mat("s305_fig") | smooth(35)
+s305_f2_lr = cyl(0.065, 0.78, segs=10) | move(-1.51, -32.20, 0.39) | mat("s305_fig") | smooth(35)
+s305_f2_to = sphere(r=0.19, segs=12, rings=10) | scale(1.05, 0.72, 1.65) | move(-1.60, -32.20, 1.08) | mat("s305_fig") | smooth(40)
+s305_f2_hd = sphere(r=0.11, segs=12, rings=10) | move(-1.60, -32.20, 1.59) | mat("s305_fig") | smooth(40)
+
+# Actor 3: (-0.80, -32.20, 0.0)
+s305_f3_ll = cyl(0.065, 0.78, segs=10) | move(-0.89, -32.20, 0.39) | mat("s305_fig") | smooth(35)
+s305_f3_lr = cyl(0.065, 0.78, segs=10) | move(-0.71, -32.20, 0.39) | mat("s305_fig") | smooth(35)
+s305_f3_to = sphere(r=0.19, segs=12, rings=10) | scale(1.05, 0.72, 1.65) | move(-0.80, -32.20, 1.08) | mat("s305_fig") | smooth(40)
+s305_f3_hd = sphere(r=0.11, segs=12, rings=10) | move(-0.80, -32.20, 1.59) | mat("s305_fig") | smooth(40)
+
+# Actor 4: (0.00, -32.20, 0.0)
+s305_f4_ll = cyl(0.065, 0.78, segs=10) | move(-0.09, -32.20, 0.39) | mat("s305_fig") | smooth(35)
+s305_f4_lr = cyl(0.065, 0.78, segs=10) | move(0.09, -32.20, 0.39) | mat("s305_fig") | smooth(35)
+s305_f4_to = sphere(r=0.19, segs=12, rings=10) | scale(1.05, 0.72, 1.65) | move(0.00, -32.20, 1.08) | mat("s305_fig") | smooth(40)
+s305_f4_hd = sphere(r=0.11, segs=12, rings=10) | move(0.00, -32.20, 1.59) | mat("s305_fig") | smooth(40)
+
+# Actor 5: (0.80, -32.20, 0.0)
+s305_f5_ll = cyl(0.065, 0.78, segs=10) | move(0.71, -32.20, 0.39) | mat("s305_fig") | smooth(35)
+s305_f5_lr = cyl(0.065, 0.78, segs=10) | move(0.89, -32.20, 0.39) | mat("s305_fig") | smooth(35)
+s305_f5_to = sphere(r=0.19, segs=12, rings=10) | scale(1.05, 0.72, 1.65) | move(0.80, -32.20, 1.08) | mat("s305_fig") | smooth(40)
+s305_f5_hd = sphere(r=0.11, segs=12, rings=10) | move(0.80, -32.20, 1.59) | mat("s305_fig") | smooth(40)
+
+# Actor 6: (1.60, -32.20, 0.0)
+s305_f6_ll = cyl(0.065, 0.78, segs=10) | move(1.51, -32.20, 0.39) | mat("s305_fig") | smooth(35)
+s305_f6_lr = cyl(0.065, 0.78, segs=10) | move(1.69, -32.20, 0.39) | mat("s305_fig") | smooth(35)
+s305_f6_to = sphere(r=0.19, segs=12, rings=10) | scale(1.05, 0.72, 1.65) | move(1.60, -32.20, 1.08) | mat("s305_fig") | smooth(40)
+s305_f6_hd = sphere(r=0.11, segs=12, rings=10) | move(1.60, -32.20, 1.59) | mat("s305_fig") | smooth(40)
+
+# Actor 7: (2.40, -32.20, 0.0)
+s305_f7_ll = cyl(0.065, 0.78, segs=10) | move(2.31, -32.20, 0.39) | mat("s305_fig") | smooth(35)
+s305_f7_lr = cyl(0.065, 0.78, segs=10) | move(2.49, -32.20, 0.39) | mat("s305_fig") | smooth(35)
+s305_f7_to = sphere(r=0.19, segs=12, rings=10) | scale(1.05, 0.72, 1.65) | move(2.40, -32.20, 1.08) | mat("s305_fig") | smooth(40)
+s305_f7_hd = sphere(r=0.11, segs=12, rings=10) | move(2.40, -32.20, 1.59) | mat("s305_fig") | smooth(40)

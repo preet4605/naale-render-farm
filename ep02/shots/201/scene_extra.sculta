@@ -1,3 +1,7 @@
 # Shot 201 extra: Scott standing small on the Axia lane at (-2, 0, 0.28), facing right (+X)
 include "../../../sculta-ep02/shot01/scott_v2.sculta"
 key(node="sc_pelvis", t=0, pos=(-2.0, 0.0, 0.28), rot=(0, 0, 90))
+# Cool rim light behind/left of Scott + warm visor glow + gentle front fill to separate him from ground
+spot(name="s201_scott_rim", at=(-4.8, 2.2, 3.6), target=(-2.0, 0.0, 1.3), angle=28, inner=14, color=(0.72, 0.86, 1.0), intensity=110)
+light(name="s201_scott_visor", at=(-1.35, -0.55, 1.85), color=(1.0, 0.72, 0.42), intensity=18)
+spot(name="s201_scott_fill", at=(-0.4, -3.6, 2.2), target=(-2.0, 0.0, 1.1), angle=32, inner=14, color=(0.86, 0.80, 0.96), intensity=45)

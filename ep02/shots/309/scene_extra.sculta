@@ -1,0 +1,30 @@
+# Shot 309 extra: blue hologram light from (0,0,12), wiped finger streak in dust (flush within 0.0004m of dust top z=0.8825), dust crumbs, clock second hand turning backwards
+mat_def("s309_trail_mat", color=(0.10, 0.13, 0.17), metallic=0.0, roughness=0.55)
+mat_def("s309_crumb_mat", color=(0.44, 0.46, 0.48), metallic=0.0, roughness=0.95)
+
+# Three overlapping very flat ellipsoids along rot 8 deg around (-4.05, -13.10)
+# Dust surface at (-4.05, -13.10) measured via sculta eval --json on hall_table.sculta (+0.03 world z): 0.88250 m
+# Ellipsoids centered at z=0.88250 with half-height 0.00035 m -> top at 0.88285 (+0.00035 m <= 0.0004 m above dust surface)
+s309_trail_1 = sphere(r=1.0, segs=24, rings=10) | scale(0.034, 0.0105, 0.00035) | move(-0.030, 0.0, 0.0) | rot(0, 0, 8) | move(-4.05, -13.10, 0.8825) | mat("s309_trail_mat") | smooth(40)
+s309_trail_2 = sphere(r=1.0, segs=24, rings=10) | scale(0.030, 0.0095, 0.00035) | move(0.008, 0.0, 0.0) | rot(0, 0, 8) | move(-4.05, -13.10, 0.8825) | mat("s309_trail_mat") | smooth(40)
+s309_trail_3 = sphere(r=1.0, segs=24, rings=10) | scale(0.022, 0.0070, 0.00035) | move(0.040, 0.0, 0.0) | rot(0, 0, 8) | move(-4.05, -13.10, 0.8825) | mat("s309_trail_mat") | smooth(40)
+
+# Ten dust crumbs (spheres of 0.6 to 1.4 mm radius) along the lower edge and the end
+s309_crumb_01 = sphere(r=0.0009, segs=8, rings=6) | move(-0.052, -0.0112, 0.0006) | rot(0, 0, 8) | move(-4.05, -13.10, 0.8825) | mat("s309_crumb_mat") | smooth(35)
+s309_crumb_02 = sphere(r=0.0012, segs=8, rings=6) | move(-0.038, -0.0124, 0.0008) | rot(0, 0, 8) | move(-4.05, -13.10, 0.8825) | mat("s309_crumb_mat") | smooth(35)
+s309_crumb_03 = sphere(r=0.0007, segs=8, rings=6) | move(-0.021, -0.0118, 0.0005) | rot(0, 0, 8) | move(-4.05, -13.10, 0.8825) | mat("s309_crumb_mat") | smooth(35)
+s309_crumb_04 = sphere(r=0.0014, segs=8, rings=6) | move(-0.004, -0.0116, 0.0009) | rot(0, 0, 8) | move(-4.05, -13.10, 0.8825) | mat("s309_crumb_mat") | smooth(35)
+s309_crumb_05 = sphere(r=0.0008, segs=8, rings=6) | move(0.012, -0.0112, 0.0005) | rot(0, 0, 8) | move(-4.05, -13.10, 0.8825) | mat("s309_crumb_mat") | smooth(35)
+s309_crumb_06 = sphere(r=0.0011, segs=8, rings=6) | move(0.028, -0.0096, 0.0007) | rot(0, 0, 8) | move(-4.05, -13.10, 0.8825) | mat("s309_crumb_mat") | smooth(35)
+s309_crumb_07 = sphere(r=0.0013, segs=8, rings=6) | move(0.046, -0.0080, 0.0008) | rot(0, 0, 8) | move(-4.05, -13.10, 0.8825) | mat("s309_crumb_mat") | smooth(35)
+s309_crumb_08 = sphere(r=0.0010, segs=8, rings=6) | move(0.060, -0.0042, 0.0007) | rot(0, 0, 8) | move(-4.05, -13.10, 0.8825) | mat("s309_crumb_mat") | smooth(35)
+s309_crumb_09 = sphere(r=0.0014, segs=8, rings=6) | move(0.065, 0.0008, 0.0009) | rot(0, 0, 8) | move(-4.05, -13.10, 0.8825) | mat("s309_crumb_mat") | smooth(35)
+s309_crumb_10 = sphere(r=0.0006, segs=8, rings=6) | move(0.062, 0.0056, 0.0004) | rot(0, 0, 8) | move(-4.05, -13.10, 0.8825) | mat("s309_crumb_mat") | smooth(35)
+
+# Blue hologram light from (0, 0, 12) + gentle macro rim on dust/clock
+spot(name="s309_holo_key", at=(0.0, 0.0, 12.0), target=(-3.9, -13.0, 0.92), angle=38, inner=18, color=(0.30, 0.68, 1.0), intensity=1800)
+spot(name="s309_clock_fill", at=(-4.15, -13.65, 1.30), target=(-3.88, -12.78, 1.02), angle=52, inner=24, color=(0.76, 0.86, 1.0), intensity=1.6)
+
+# Second hand turning backwards across 53 frames (2.2s)
+key(node="pr_clock_second", t=0.0, rot=(0, 0, 0))
+key(node="pr_clock_second", t=2.2, rot=(0, -34, 0))

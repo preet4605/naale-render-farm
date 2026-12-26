@@ -113,6 +113,104 @@ def validate_shot(data: dict[str, Any], shot_dir: Path, check_files: bool = True
         if check_files and not ep.is_file():
             raise ShotError(f"missing extra scene file: {extra} (resolved: {ep})")
 
+    props_raw = data.get("props", [])
+    if props_raw is None:
+        props_raw = []
+    if not isinstance(props_raw, list):
+        raise ShotError("'props' must be a list of prop placement objects")
+    norm_props: list[dict[str, Any]] = []
+    for idx, pr in enumerate(props_raw):
+        if not isinstance(pr, dict):
+            raise ShotError(f"props[{idx}] must be an object")
+        pf = pr.get("file")
+        if not isinstance(pf, str) or not pf:
+            raise ShotError(f"props[{idx}] missing required string 'file'")
+        pp = resolve_project_path(pf, shot_dir)
+        if check_files and not pp.is_file():
+            raise ShotError(f"props[{idx}]: missing prop file: {pf} (resolved: {pp})")
+        at = _as_vec3(pr.get("at", [0.0, 0.0, 0.0]), f"props[{idx}]['at']")
+        try:
+            rot_z = float(pr.get("rot_z", 0.0))
+            scale = float(pr.get("scale", 1.0))
+        except (TypeError, ValueError) as exc:
+            raise ShotError(f"props[{idx}] invalid rot_z/scale") from exc
+        if not math.isfinite(rot_z) or not math.isfinite(scale) or scale <= 0.0:
+            raise ShotError(f"props[{idx}] rot_z/scale out of range: rot_z={rot_z}, scale={scale}")
+        prop_from: int | None = None
+        prop_to: int | None = None
+        if pr.get("from") is not None:
+            try:
+                prop_from = int(pr["from"])
+            except (TypeError, ValueError) as exc:
+                raise ShotError(f"props[{idx}]['from'] must be an integer") from exc
+        if pr.get("to") is not None:
+            try:
+                prop_to = int(pr["to"])
+            except (TypeError, ValueError) as exc:
+                raise ShotError(f"props[{idx}]['to'] must be an integer") from exc
+        if prop_from is not None and prop_to is not None and prop_to <= prop_from:
+            raise ShotError(f"props[{idx}]: 'to' ({prop_to}) must be > 'from' ({prop_from})")
+        attach_raw = pr.get("attach")
+        norm_attach: dict[str, Any] | None = None
+        if attach_raw is not None:
+            if not isinstance(attach_raw, dict):
+                raise ShotError(f"props[{idx}]['attach'] must be an object")
+            achar = attach_raw.get("character")
+            abone = attach_raw.get("bone")
+            if not isinstance(achar, str) or not achar:
+                raise ShotError(f"props[{idx}]['attach'] missing required string 'character'")
+            if not isinstance(abone, str) or not abone:
+                raise ShotError(f"props[{idx}]['attach'] missing required string 'bone'")
+            aat = _as_vec3(attach_raw.get("at", [0.0, 0.0, 0.0]), f"props[{idx}]['attach']['at']")
+            arot = _as_vec3(attach_raw.get("rot", [0.0, 0.0, 0.0]), f"props[{idx}]['attach']['rot']")
+            norm_attach = {"character": achar, "bone": abone, "at": aat, "rot": arot}
+        keys_raw = pr.get("keys", [])
+        if keys_raw is None:
+            keys_raw = []
+        if not isinstance(keys_raw, list):
+            raise ShotError(f"props[{idx}]['keys'] must be a list")
+        norm_pkeys: list[dict[str, Any]] = []
+        prev_pf: int | None = None
+        last_at, last_rz, last_sc = list(at), rot_z, scale
+        for kidx, pk in enumerate(keys_raw):
+            if not isinstance(pk, dict) or "f" not in pk:
+                raise ShotError(f"props[{idx}]['keys'][{kidx}] must be an object with 'f'")
+            try:
+                kf = int(pk["f"])
+            except (TypeError, ValueError) as exc:
+                raise ShotError(f"props[{idx}]['keys'][{kidx}]['f'] must be an integer") from exc
+            if prev_pf is not None and kf <= prev_pf:
+                raise ShotError(
+                    f"props[{idx}]['keys'] must have strictly increasing 'f': {kf} <= {prev_pf}"
+                )
+            prev_pf = kf
+            kat = _as_vec3(pk.get("at", last_at), f"props[{idx}]['keys'][{kidx}]['at']")
+            krz = float(pk.get("rot_z", last_rz))
+            ksc = float(pk.get("scale", last_sc))
+            if not math.isfinite(krz) or not math.isfinite(ksc) or ksc <= 0.0:
+                raise ShotError(f"props[{idx}]['keys'][{kidx}] invalid rot_z/scale")
+            kease = pk.get("ease", "linear")
+            if kease not in VALID_EASES:
+                raise ShotError(
+                    f"props[{idx}]['keys'][{kidx}]['ease']={kease!r} invalid; expected one of {sorted(VALID_EASES)}"
+                )
+            last_at, last_rz, last_sc = list(kat), krz, ksc
+            norm_pkeys.append({"f": kf, "at": kat, "rot_z": krz, "scale": ksc, "ease": kease})
+        entry_p: dict[str, Any] = {
+            "file": pf,
+            "at": at,
+            "rot_z": rot_z,
+            "scale": scale,
+            "keys": norm_pkeys,
+        }
+        if norm_attach is not None:
+            entry_p["attach"] = norm_attach
+        if prop_from is not None:
+            entry_p["from"] = prop_from
+        if prop_to is not None:
+            entry_p["to"] = prop_to
+        norm_props.append(entry_p)
+
     cam_keys = data["camera"]
     if not isinstance(cam_keys, list) or len(cam_keys) == 0:
         raise ShotError("'camera' must be a non-empty list of camera keys")
@@ -268,12 +366,155 @@ def validate_shot(data: dict[str, Any], shot_dir: Path, check_files: bool = True
     grade["ca"] = float(grade_raw.get("ca", DEFAULT_GRADE["ca"]))
     grade["grain"] = float(grade_raw.get("grain", DEFAULT_GRADE["grain"]))
 
+    chars_raw = data.get("characters", [])
+    if chars_raw is None:
+        chars_raw = []
+    if not isinstance(chars_raw, list):
+        raise ShotError("'characters' must be a list of character objects")
+    norm_chars: list[dict[str, Any]] = []
+    for idx, ch in enumerate(chars_raw):
+        if not isinstance(ch, dict):
+            raise ShotError(f"characters[{idx}] must be an object")
+        cname = ch.get("name")
+        if not isinstance(cname, str) or not cname:
+            raise ShotError(f"characters[{idx}] missing required string 'name'")
+        if check_files:
+            cmod = PROJECT_ROOT / "ep02" / "assets" / cname / "character.py"
+            if not cmod.is_file():
+                raise ShotError(f"characters[{idx}]: missing character module: {cmod}")
+        cat = _as_vec3(ch.get("at", [0.0, 0.0, 0.0]), f"characters[{idx}]['at']")
+        try:
+            crot_z = float(ch.get("rot_z", 0.0))
+        except (TypeError, ValueError) as exc:
+            raise ShotError(f"characters[{idx}] invalid rot_z") from exc
+        if not math.isfinite(crot_z):
+            raise ShotError(f"characters[{idx}] non-finite rot_z: {crot_z}")
+
+        move_raw = ch.get("move", []) or []
+        if not isinstance(move_raw, list):
+            raise ShotError(f"characters[{idx}]['move'] must be a list")
+        norm_move: list[dict[str, Any]] = []
+        last_at, last_rz = list(cat), crot_z
+        prev_mf: int | None = None
+        for kidx, mk in enumerate(move_raw):
+            if not isinstance(mk, dict) or "f" not in mk:
+                raise ShotError(f"characters[{idx}]['move'][{kidx}] must be an object with 'f'")
+            mf = int(mk["f"])
+            if prev_mf is not None and mf <= prev_mf:
+                raise ShotError(f"characters[{idx}]['move'] must have strictly increasing 'f': {mf} <= {prev_mf}")
+            prev_mf = mf
+            mat = _as_vec3(mk.get("at", last_at), f"characters[{idx}]['move'][{kidx}]['at']")
+            mrz = float(mk.get("rot_z", last_rz))
+            mease = mk.get("ease", "smooth")
+            if mease not in VALID_EASES:
+                raise ShotError(f"characters[{idx}]['move'][{kidx}]['ease']={mease!r} invalid")
+            last_at, last_rz = list(mat), mrz
+            norm_move.append({"f": mf, "at": mat, "rot_z": mrz, "ease": mease})
+
+        pose_raw = ch.get("pose", []) or []
+        if not isinstance(pose_raw, list):
+            raise ShotError(f"characters[{idx}]['pose'] must be a list")
+        norm_pose: list[dict[str, Any]] = []
+        prev_pf_c: int | None = None
+        for kidx, pk in enumerate(pose_raw):
+            if not isinstance(pk, dict) or "f" not in pk:
+                raise ShotError(f"characters[{idx}]['pose'][{kidx}] must be an object with 'f'")
+            pf_c = int(pk["f"])
+            if prev_pf_c is not None and pf_c <= prev_pf_c:
+                raise ShotError(f"characters[{idx}]['pose'] must have strictly increasing 'f': {pf_c} <= {prev_pf_c}")
+            prev_pf_c = pf_c
+            pease = pk.get("ease", "smooth")
+            if pease not in VALID_EASES:
+                raise ShotError(f"characters[{idx}]['pose'][{kidx}]['ease']={pease!r} invalid")
+            bones_raw = pk.get("bones", {}) or {}
+            if not isinstance(bones_raw, dict):
+                raise ShotError(f"characters[{idx}]['pose'][{kidx}]['bones'] must be an object")
+            norm_bones = {
+                str(bn): _as_vec3(bv, f"characters[{idx}]['pose'][{kidx}]['bones']['{bn}']")
+                for bn, bv in bones_raw.items()
+            }
+            norm_pose.append({"f": pf_c, "ease": pease, "bones": norm_bones})
+
+        face_raw = ch.get("face", []) or []
+        if not isinstance(face_raw, list):
+            raise ShotError(f"characters[{idx}]['face'] must be a list")
+        norm_face: list[dict[str, Any]] = []
+        prev_ff: int | None = None
+        for kidx, fk in enumerate(face_raw):
+            if not isinstance(fk, dict) or "f" not in fk:
+                raise ShotError(f"characters[{idx}]['face'][{kidx}] must be an object with 'f'")
+            ff = int(fk["f"])
+            if prev_ff is not None and ff <= prev_ff:
+                raise ShotError(f"characters[{idx}]['face'] must have strictly increasing 'f': {ff} <= {prev_ff}")
+            prev_ff = ff
+            fease = fk.get("ease", "smooth")
+            if fease not in VALID_EASES:
+                raise ShotError(f"characters[{idx}]['face'][{kidx}]['ease']={fease!r} invalid")
+            entry_f: dict[str, Any] = {"f": ff, "ease": fease}
+            for fn, fv in fk.items():
+                if fn in ("f", "ease"):
+                    continue
+                fval = float(fv)
+                if not math.isfinite(fval):
+                    raise ShotError(f"characters[{idx}]['face'][{kidx}]['{fn}'] non-finite")
+                entry_f[str(fn)] = fval
+            norm_face.append(entry_f)
+
+        blinks_raw = ch.get("blinks", []) or []
+        if not isinstance(blinks_raw, list):
+            raise ShotError(f"characters[{idx}]['blinks'] must be a list of frame numbers")
+        norm_blinks = [int(b) for b in blinks_raw]
+
+        speech_raw = ch.get("speech", []) or []
+        if not isinstance(speech_raw, list):
+            raise ShotError(f"characters[{idx}]['speech'] must be a list of cue ids")
+        norm_speech = [str(cid) for cid in speech_raw]
+        if norm_speech and check_files:
+            ls_path = PROJECT_ROOT / "ep02" / "pipeline" / "lipsync.json"
+            if ls_path.is_file():
+                ls_data = json.loads(ls_path.read_text(encoding="utf-8"))
+                for cid in norm_speech:
+                    if cid not in ls_data:
+                        raise ShotError(f"characters[{idx}]: unknown speech cue id '{cid}'")
+
+        alive_raw = ch.get("alive", 1)
+        if isinstance(alive_raw, list):
+            norm_alive: Any = []
+            for kidx, ak in enumerate(alive_raw):
+                if not isinstance(ak, dict) or "f" not in ak or "v" not in ak:
+                    raise ShotError(f"characters[{idx}]['alive'][{kidx}] must have 'f' and 'v'")
+                norm_alive.append({"f": int(ak["f"]), "v": float(ak["v"]), "ease": str(ak.get("ease", "hold"))})
+        else:
+            norm_alive = float(alive_raw)
+
+        norm_chars.append({
+            "name": cname,
+            "at": cat,
+            "rot_z": crot_z,
+            "move": norm_move,
+            "pose": norm_pose,
+            "face": norm_face,
+            "blinks": norm_blinks,
+            "speech": norm_speech,
+            "alive": norm_alive,
+        })
+
+    char_names_set = {c["name"] for c in norm_chars}
+    for idx, pr in enumerate(norm_props):
+        att = pr.get("attach")
+        if att is not None and att["character"] not in char_names_set:
+            raise ShotError(
+                f"props[{idx}]['attach']: character '{att['character']}' is not in shot 'characters'"
+            )
+
     return {
         "shot": shot_num,
         "shot_dir": str(shot_dir),
         "sets": list(sets),
         "lights": list(lights),
         "extra": extra,
+        "props": norm_props,
+        "characters": norm_chars,
         "camera": norm_keys,
         "shake": shake_norm,
         "focus": focus_norm,
@@ -432,6 +673,53 @@ def camera_at(shot: dict[str, Any], frame: int, apply_shake: bool = True) -> dic
                 tgt[j] + (right[j] * nx + up[j] * ny) * amp for j in range(3)
             ]
     return cam
+
+
+def prop_visible_at(prop: dict[str, Any], frame: int) -> bool:
+    """Return True if a prop is active on the given frame ('from' inclusive, 'to' exclusive)."""
+    f = int(frame)
+    pf = prop.get("from")
+    pt = prop.get("to")
+    if pf is not None and f < int(pf):
+        return False
+    if pt is not None and f >= int(pt):
+        return False
+    return True
+
+
+def prop_transform_at(prop: dict[str, Any], frame: int) -> tuple[list[float], float, float]:
+    """Return (at [x,y,z], rot_z deg, scale) for a prop entry at absolute frame."""
+    base_at = list(prop.get("at", [0.0, 0.0, 0.0]))
+    base_rz = float(prop.get("rot_z", 0.0))
+    base_sc = float(prop.get("scale", 1.0))
+    keys = prop.get("keys") or []
+    if not keys:
+        return base_at, base_rz, base_sc
+    f = int(frame)
+    if f <= keys[0]["f"]:
+        k = keys[0]
+        return list(k.get("at", base_at)), float(k.get("rot_z", base_rz)), float(k.get("scale", base_sc))
+    if f >= keys[-1]["f"]:
+        k = keys[-1]
+        return list(k.get("at", base_at)), float(k.get("rot_z", base_rz)), float(k.get("scale", base_sc))
+    for i in range(len(keys) - 1):
+        k0, k1 = keys[i], keys[i + 1]
+        if k0["f"] <= f <= k1["f"]:
+            a0, a1 = k0.get("at", base_at), k1.get("at", base_at)
+            r0, r1 = float(k0.get("rot_z", base_rz)), float(k1.get("rot_z", base_rz))
+            s0, s1 = float(k0.get("scale", base_sc)), float(k1.get("scale", base_sc))
+            if f == k0["f"]:
+                return list(a0), r0, s0
+            if f == k1["f"]:
+                return list(a1), r1, s1
+            t = (f - k0["f"]) / float(k1["f"] - k0["f"])
+            u = _interp_ease(k0.get("ease", "linear"), t)
+            at = [a0[j] + (a1[j] - a0[j]) * u for j in range(3)]
+            rz = r0 + (r1 - r0) * u
+            sc = s0 + (s1 - s0) * u
+            return at, float(rz), float(sc)
+    k = keys[-1]
+    return list(k.get("at", base_at)), float(k.get("rot_z", base_rz)), float(k.get("scale", base_sc))
 
 
 def focus_at(shot: dict[str, Any], frame: int) -> tuple[float, float]:

@@ -1,0 +1,12 @@
+# Shot 312 extra: single dark 1.8 m silhouette on balcony edge at (0, -20.6, 10.56), thin blue rim only
+mat_def("s312_sil", color=(0.015, 0.018, 0.028), metallic=0.15, roughness=0.58)
+# Properly joined 1.80 m figure (feet z=10.56, head top z=12.36)
+s312_ll = cyl(0.068, 0.86, segs=12) | move(-0.09, -20.6, 10.99) | mat("s312_sil") | smooth(35)
+s312_lr = cyl(0.068, 0.86, segs=12) | move(0.09, -20.6, 10.99) | mat("s312_sil") | smooth(35)
+s312_hips = box(0.32, 0.19, 0.16, z0=11.34) | bevel("all", 0.05, 2) | move(0.0, -20.6, 0.0) | mat("s312_sil") | smooth(40)
+s312_torso = box(0.38, 0.21, 0.48, z0=11.46) | bevel("all", 0.06, 2) | move(0.0, -20.6, 0.0) | mat("s312_sil") | smooth(40)
+s312_shld = box(0.46, 0.18, 0.13, z0=11.86) | bevel("all", 0.05, 2) | move(0.0, -20.6, 0.0) | mat("s312_sil") | smooth(40)
+s312_neck = cyl(0.055, 0.17, segs=12) | move(0.0, -20.6, 11.985) | mat("s312_sil") | smooth(35)
+s312_head = sphere(r=0.115, segs=14, rings=12) | move(0.0, -20.6, 12.18) | mat("s312_sil") | smooth(40)
+# Thin cold-blue rim from ahead/above (from Kang's eyes side)
+spot(name="s312_blue_rim", at=(0.0, -10.0, 12.6), target=(0.0, -20.6, 11.75), angle=28, inner=12, color=(0.24, 0.68, 1.0), intensity=280)

@@ -1,0 +1,5 @@
+# Crimson sky for Shot 104
+tear 0.6
+white 0.0
+speed 1.0
+seed 104.0

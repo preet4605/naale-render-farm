@@ -1,0 +1,27 @@
+{
+  "shot": 311,
+  "sets": [
+    "ep02/assets/crater/hall.sculta"
+  ],
+  "lights": [
+    "ep02/assets/crater/hall_dark_light.sculta"
+  ],
+  "camera": [
+    {"f": 3907, "eye": [0.0, -24.0, 12.4], "target": [0.0, 4.0, 11.6], "fov": 60, "roll": 0, "ease": "hold"},
+    {"f": 3960, "eye": [0.0, -24.0, 12.4], "target": [0.0, 4.0, 11.6], "fov": 60, "roll": 0, "ease": "hold"}
+  ],
+  "shake": {"amp": 0.0, "freq": 7.0},
+  "focus": [{"f": 3907, "dist": 24.0, "blur": 0.0}],
+  "layers": [
+    {"sculta": "main"},
+    {"fx": "hologram", "params": "hologram.txt", "place": "front"},
+    {"fx": "kang_eyes", "params": "eyes.txt", "place": "front"}
+  ],
+  "grade": {
+    "exposure": 0.92,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [1.0, 1.0, 1.0],
+    "bloom": 0.24,
+    "vignette": 0.22
+  }
+}

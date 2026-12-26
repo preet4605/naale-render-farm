@@ -1,0 +1,42 @@
+{
+  "shot": 316,
+  "sets": [
+    "ep02/shots/316/black_bg.sculta"
+  ],
+  "lights": [
+    "ep02/shots/316/black_light.sculta"
+  ],
+  "props": [
+    {
+      "file": "ep02/shots/316/title_card.sculta",
+      "at": [0.0, 0.0, 0.0],
+      "rot_z": 0.0,
+      "scale": 1.0,
+      "keys": [
+        {"f": 4264, "at": [0.0, 0.0, 0.0], "scale": 0.90, "ease": "smooth"},
+        {"f": 4267, "at": [0.0, 0.0, 0.0], "scale": 1.04, "ease": "smooth"},
+        {"f": 4270, "at": [0.0, 0.0, 0.0], "scale": 1.00, "ease": "linear"},
+        {"f": 4295, "at": [0.0, 0.0, 0.0], "scale": 1.035, "ease": "linear"}
+      ]
+    }
+  ],
+  "camera": [
+    {"f": 4264, "eye": [0.0, -5.0, 0.0], "target": [0.0, 0.0, 0.0], "fov": 50, "roll": 0, "ease": "hold"},
+    {"f": 4295, "eye": [0.0, -5.0, 0.0], "target": [0.0, 0.0, 0.0], "fov": 50, "roll": 0, "ease": "hold"}
+  ],
+  "shake": {"amp": 0.0, "freq": 7.0},
+  "focus": [{"f": 4264, "dist": 5.0, "blur": 0.0}],
+  "layers": [
+    {"sculta": "main"}
+  ],
+  "grade": {
+    "exposure": 1.0,
+    "lift": [0.004, 0.001, -0.012],
+    "tint": [1.0, 1.0, 1.0],
+    "bloom": 0.28,
+    "vignette": 0.0,
+    "light_wrap": 0.0,
+    "ca": 0.0,
+    "grain": 0.0
+  }
+}

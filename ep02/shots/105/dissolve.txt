@@ -1,0 +1,7 @@
+# White dissolve wall far behind the van on the road (y~84..96)
+origin 0 98 -14
+dir 0 -1 0
+distance 343:0.0 395:2.0 445:10.0
+edge 2.2
+opacity 0.90
+seed 105.0

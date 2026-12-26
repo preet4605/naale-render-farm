@@ -1,0 +1,45 @@
+{
+  "shot": 309,
+  "sets": [
+    "ep02/assets/crater/hall.sculta"
+  ],
+  "lights": [
+    "ep02/assets/crater/hall_light.sculta"
+  ],
+  "props": [
+    {
+      "file": "ep02/assets/props/hall_table.sculta",
+      "at": [-4.2, -13.0, 0.03],
+      "rot_z": 0.0,
+      "scale": 1.0
+    },
+    {
+      "file": "ep02/assets/props/old_clock.sculta",
+      "at": [-3.88, -12.78, 1.02],
+      "rot_z": -10.0,
+      "scale": 1.0
+    }
+  ],
+  "extra": "scene_extra.sculta",
+  "camera": [
+    {"f": 3790, "eye": [-4.05, -13.52, 1.06], "target": [-4.05, -13.10, 0.89], "fov": 42, "roll": 0, "ease": "smooth"},
+    {"f": 3822, "eye": [-3.96, -13.45, 1.05], "target": [-3.94, -12.92, 0.96], "fov": 40, "roll": 0, "ease": "smooth"},
+    {"f": 3843, "eye": [-3.90, -13.42, 1.06], "target": [-3.88, -12.78, 1.02], "fov": 38, "roll": 0, "ease": "smooth"}
+  ],
+  "shake": {"amp": 0.0, "freq": 7.0},
+  "focus": [
+    {"f": 3790, "dist": 0.44, "blur": 1.2},
+    {"f": 3816, "dist": 0.46, "blur": 1.0},
+    {"f": 3843, "dist": 0.57, "blur": 0.0}
+  ],
+  "layers": [
+    {"sculta": "main"}
+  ],
+  "grade": {
+    "exposure": 1.08,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [1.0, 1.0, 1.0],
+    "bloom": 0.16,
+    "vignette": 0.18
+  }
+}
