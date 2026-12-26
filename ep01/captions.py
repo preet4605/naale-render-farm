@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1080, 1920
 FPS = 24
-NUM_FRAMES = 2280
+NUM_FRAMES = 2976
 
 _LOCAL_FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
 FONT_DIR = _LOCAL_FONTS if os.path.isdir(_LOCAL_FONTS) else "/usr/share/fonts/truetype/noto"
@@ -60,6 +60,8 @@ KEY_COLORS: dict[str, tuple[int, int, int]] = {
     "SE": (90, 170, 255),
     "KYUN": (255, 214, 90),
     "ZERO": (255, 214, 90),
+    "BATTLEWORLD": (70, 230, 120),
+    "CASSIE": (255, 214, 90),
 }
 
 CHUNK_PRE_SEC = 0.04
@@ -83,8 +85,8 @@ FAN_START_F, FAN_END_F = 0, 71
 FAN_FADE_FRAMES = 8
 
 # Extra text: Title
-TITLE_START_F, TITLE_END_F = 2242, 2279
-TITLE_WIPE_END_F = 2254
+TITLE_START_F, TITLE_END_F = 2938, 2975
+TITLE_WIPE_END_F = 2950
 TITLE_WIPE_H = 60.0
 TITLE_COLOR = (120, 185, 255)
 TITLE_LINES = (("BENEATH", 850), ("BATTLEWORLD", 960))
@@ -92,7 +94,7 @@ TITLE_SIZE = 92
 SUB_TEXT = "EPISODE 2: FOUR EGGS"
 SUB_SIZE = 36
 SUB_CY = 1070
-SUB_START_F = 2256
+SUB_START_F = 2952
 SUB_FADE_FRAMES = 6
 
 SPANS=[
@@ -130,18 +132,33 @@ SPANS=[
 ('V12', 65.08, 65.84, 'Atoms ke neeche.'),
 ('V12', 66.4, 67.05, 'Quarks ke neeche.'),
 ('V12', 67.55, 68.64, 'Seedha Quantum Realm mein.'),
-('V13', 69.2, 72.59, 'Upar *DOOM* ne nayi duniya bana kar aasman band kar diya,'),
-('V13', 73.0, 74.67, 'aur sabki yaaddasht mita di.'),
-('V14', 75.1, 77.14, 'Par Quantum Realm waqt ke bahar hai.'),
-('V14', 77.54, 79.35, '*DOOM* ka jaadu wahan pahunchta hi nahi.'),
-('V14', 79.97, 81.42, 'Scott ko sab yaad hai.'),
-('V15', 82.9, 83.82, 'Tabhi zameen hili.'),
-('V15', 84.0, 85.82, 'Ek *NEELA* dhamaka upar gaya,'),
-('V15', 86.2, 87.92, 'aur Battleworld ki chhat se takraya.'),
-('V15', 88.17, 88.68, '*NEECHE* *SE.*'),
-('S03', 88.9, 89.48, 'Ruko...'),
-('S03', 89.73, 91.2, 'yeh *DOOM* nahi hai.'),
-('S03', 91.4, 92.5, '*NEECHE* koi aur hai.')]
+('S04', 69.40, 70.10, 'Main...'),
+('S04', 71.10, 72.92, 'zinda hoon?'),
+('V13', 73.30, 74.15, 'Zinda tha.'),
+('V13', 74.40, 76.85, 'Par akela, toote suit ke saath,'),
+('V13', 77.20, 78.34, 'waqt ke bhi neeche.'),
+('S05', 78.70, 79.45, '*CASSIE?*'),
+('S05', 79.95, 81.33, '*CASSIE,* sun rahi ho?'),
+('V14', 82.20, 83.25, 'Jawab nahi aaya.'),
+('V14', 83.55, 85.95, 'Upar do duniyaen takra kar khatam ho chuki thin.'),
+('V15', 86.40, 88.35, '*DOOM* ne bache hue tukde jode,'),
+('V15', 88.65, 90.20, 'aur khud ki duniya banayi.'),
+('V15', 90.55, 91.44, '*BATTLEWORLD.*'),
+('V16', 92.00, 93.35, 'Phir aasman band kiya,'),
+('V16', 93.65, 95.60, 'aur sabki yaaddasht mita di.'),
+('V16', 96.20, 98.41, 'Par woh Janet ka ek niyam bhool gaya.'),
+('V17', 99.00, 101.05, 'Quantum Realm waqt ke bahar hai.'),
+('V17', 101.40, 103.30, '*DOOM* ka jaadu wahan pahunchta hi nahi.'),
+('V17', 103.85, 105.13, 'Scott ko sab yaad hai.'),
+('S06', 105.90, 107.60, 'Sab bhool gaye...'),
+('S06', 108.15, 110.11, 'toh kya *CASSIE* bhi?'),
+('V18', 111.90, 112.82, 'Tabhi zameen hili.'),
+('V18', 113.00, 114.82, 'Ek *NEELA* dhamaka upar gaya,'),
+('V18', 115.20, 116.92, 'aur *BATTLEWORLD* ki chhat se takraya.'),
+('V18', 117.17, 117.68, '*NEECHE* *SE.*'),
+('S07', 117.90, 118.48, 'Ruko...'),
+('S07', 118.73, 120.20, 'yeh *DOOM* nahi hai.'),
+('S07', 120.40, 121.50, '*NEECHE* koi aur hai.')]
 
 _OUTLINE_KERNEL = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * OUTLINE_PX + 1, 2 * OUTLINE_PX + 1))
 _THIN_OUTLINE_KERNEL = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
@@ -332,6 +349,21 @@ def _best_two_line_split(chunk: Chunk, words: tuple[Word, ...], shrink_px: int) 
     return words[:best_split], words[best_split:]
 
 
+_LOWER_CAPTION_WINDOWS: tuple[tuple[float, float], ...] = (
+    (27.3, 30.0),  # "FOUR EGGS" below recipe card underline
+    (35.2, 37.6),  # "CHAAR cheezein" below palm vials
+    (39.0, 40.4),  # "Pym Particle VIALS" below regulator
+    (41.0, 43.4),  # "Ek vial insaan ko cheenti..." below ant
+)
+
+
+def _chunk_center_y(chunk: Chunk, num_lines: int = 1) -> float:
+    for w0, w1 in _LOWER_CAPTION_WINDOWS:
+        if chunk.start < w1 and chunk.end > w0:
+            return 1160.0 if num_lines >= 2 else 1168.0
+    return float(CENTER_Y)
+
+
 def _layout_chunk(chunk: Chunk) -> tuple[list[tuple[Word, str, int, tuple[int, int, int], float, float]], float, float, float, float]:
     """Return (placed_words, vis_x0, vis_y0, vis_x1, vis_y1) in canvas coordinates."""
     words = chunk.words
@@ -366,7 +398,11 @@ def _layout_chunk(chunk: Chunk) -> tuple[list[tuple[Word, str, int, tuple[int, i
 
     raw_top = baselines[0] + line_infos[0][3]
     raw_bot = baselines[-1] + line_infos[-1][4]
-    shift_y = CENTER_Y - 0.5 * (raw_top + raw_bot)
+    center_y = _chunk_center_y(chunk, len(lines))
+    shift_y = center_y - 0.5 * (raw_top + raw_bot)
+    max_bot = CHECK_Y1 - (OUTLINE_PX + SHADOW_DY + 8)
+    if raw_bot + shift_y > max_bot:
+        shift_y = max_bot - raw_bot
 
     cur_norm = max(MIN_FONT_SIZE, base_norm - shrink_px)
     gap = WORD_GAP_BASE * (cur_norm / base_norm)
@@ -745,7 +781,7 @@ def _cmd_check() -> int:
             failures.append(f"Chunk intersects silence 55.6-58.1s: chunk {c.index} ({c.start:.3f}-{c.end:.3f}) {c.text!r}")
 
     # 2. Sample frames: every chunk first, middle, last + special frames + all silence frames
-    test_frames: set[int] = {0, 71, 2242, 2256, 2279}
+    test_frames: set[int] = {0, 71, TITLE_START_F, SUB_START_F, TITLE_END_F}
     for c in CHUNKS:
         f0 = max(0, int(np.ceil(c.start * FPS - 1e-9)))
         f1 = min(NUM_FRAMES - 1, int(np.ceil(c.end * FPS - 1e-9)) - 1)

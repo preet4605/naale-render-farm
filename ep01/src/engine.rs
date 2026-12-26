@@ -230,7 +230,7 @@ fn air_profile(frame: i32) -> Option<AirProfile> {
     match set {
         b'A' => Some(AIR_A),
         b'B' => Some(AIR_B),
-        b'C' if shot == 42 => Some(AIR_F),
+        b'C' if shot == 46 => Some(AIR_F),
         b'C' => Some(AIR_C),
         b'D' => Some(AIR_D),
         b'E' => Some(AIR_E),

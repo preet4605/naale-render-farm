@@ -1,5 +1,5 @@
-//! Set C: Inserts, macro hardware, holograms, visor HUD, and silhouettes.
-//! Shots: 8, 9, 11, 22, 23, 24, 25, 30, 42.
+//! Set C: Inserts, macro hardware, holograms, visor HUD, silhouettes, and cosmic shots.
+//! Shots: 8, 9, 11, 22, 23, 24, 25, 30, 43, 44, 46 (reuses shot_42).
 use crate::antman::*;
 use crate::engine::*;
 use crate::m::*;
@@ -16,7 +16,9 @@ pub fn render(c: &Ctx) -> Vec<u8> {
         24 => shot_24(c),
         25 => shot_25(c),
         30 => shot_30(c),
-        42 => shot_42(c),
+        43 => shot_43(c),
+        44 => shot_44(c),
+        46 => shot_42(c),
         _ => vec![0u8; c.w * c.h * 3],
     }
 }
@@ -1174,7 +1176,7 @@ impl World for Set24 {
         }
 
         // Small label "1 VIAL" beside it
-        let lbl_d = text_d(x - 0.085, y - (ft_y + 0.085), "1 VIAL", 0.016, 0.026);
+        let lbl_d = text_d(x - 0.032, y - (ft_y + 0.088), "1 VIAL", 0.014, 0.022);
         e += cyan * (ss(0.0030, 0.0007, lbl_d) * 1.2);
 
         Mat {
@@ -1658,14 +1660,13 @@ impl World for Set42 {
 }
 
 fn shot_42(c: &Ctx) -> Vec<u8> {
-    let ft = c.f as f32 / 24.0;
     let xs = [-1.56, -1.04, -0.52, 0.0, 0.52, 1.04, 1.56];
     let hs = [1.74, 1.86, 1.68, 1.82, 1.76, 1.90, 1.72];
     let ws = [0.22, 0.25, 0.20, 0.24, 0.21, 0.26, 0.22];
     let mut eye_on = [0.0f32; 7];
     for i in 0..7 {
-        let t0 = 73.4 + i as f32 * 0.2;
-        eye_on[i] = ss(t0, t0 + 0.08, ft);
+        let t0 = 0.48 + i as f32 * 0.2;
+        eye_on[i] = ss(t0, t0 + 0.08, c.t);
     }
 
     let world = Set42 { xs, hs, ws, eye_on };
@@ -1694,6 +1695,454 @@ fn shot_42(c: &Ctx) -> Vec<u8> {
         frame: c.f,
         lights,
         parts: vec![],
+        ..View::default()
+    };
+    frame(&world, &view, c.w, c.h)
+}
+
+// ---------------------------------------------------------------------------
+// SHOT 43 (NEW): Two Earths colliding & shattering in deep space (82.2-86.4s)
+// ---------------------------------------------------------------------------
+
+const M_EARTH_A: u8 = 52;
+const M_EARTH_B: u8 = 53;
+const M_SHARD_E: u8 = 54;
+
+fn starfield(d: V) -> V {
+    let q = v((d.0 * 90.0).floor(), (d.1 * 90.0).floor(), (d.2 * 90.0).floor());
+    let h = hash(q.0 as i32, q.1 as i32, q.2 as i32);
+    let mut col = v(0.003, 0.004, 0.009);
+    if h > 0.992 {
+        let b = ((h - 0.992) / 0.008).powi(2) * 1.4;
+        let tint = if hash(q.0 as i32 + 7, q.1 as i32, q.2 as i32) > 0.5 {
+            v(0.85, 0.92, 1.0)
+        } else {
+            v(1.0, 0.88, 0.72)
+        };
+        col += tint * b;
+    }
+    let neb = fbm(d * 2.2, 2);
+    col += v(0.012, 0.018, 0.042) * ss(0.45, 0.85, neb);
+    col
+}
+
+struct Set43 {
+    u: f32,
+    t: f32,
+    c1: V,
+    c2: V,
+    r: f32,
+    shards: [(V, V, f32); 12], // (pos, half-extents, rot)
+}
+
+impl World for Set43 {
+    fn map(&self, p: V) -> (f32, u8) {
+        let mut best = (1e9f32, M_EARTH_A);
+        if self.u < 0.45 {
+            let d1 = (p - self.c1).len() - self.r;
+            let d2 = (p - self.c2).len() - self.r;
+            if d1 < best.0 {
+                best = (d1, M_EARTH_A);
+            }
+            if d2 < best.0 {
+                best = (d2, M_EARTH_B);
+            }
+        } else {
+            for i in 0..12 {
+                let (sp, he, ang) = self.shards[i];
+                let q = p - sp;
+                let max_e = he.0.max(he.1).max(he.2);
+                let bd = q.len() - max_e * 1.8;
+                if bd < best.0 {
+                    let rq = rot_y(q, ang);
+                    let sd = rbx(rq, he, max_e * 0.14);
+                    if sd < best.0 {
+                        best = (sd, M_SHARD_E);
+                    }
+                }
+            }
+        }
+        best
+    }
+
+    fn mat(&self, p: V, _n: V, m: u8) -> Mat {
+        match m {
+            M_EARTH_A | M_EARTH_B => {
+                let c = if m == M_EARTH_A { self.c1 } else { self.c2 };
+                let lp = rot_y((p - c).norm(), self.t * (if m == M_EARTH_A { 0.18 } else { -0.14 }));
+                let cont = fbm(lp * 3.1 + if m == M_EARTH_A { v(1.2, 0.4, 2.1) } else { v(5.4, 1.8, -0.9) }, 3);
+                let cloud = fbm(lp * 5.2 + v(self.t * 0.08, 0.0, 1.7), 2);
+                let land = ss(0.46, 0.56, cont);
+                let mut a = if m == M_EARTH_A {
+                    mixv(v(0.05, 0.18, 0.48), v(0.16, 0.34, 0.14), land)
+                } else {
+                    mixv(v(0.08, 0.16, 0.42), v(0.44, 0.28, 0.14), land)
+                };
+                a = mixv(a, v(0.88, 0.90, 0.94), ss(0.58, 0.80, cloud) * 0.65);
+
+                // Intensifying white-orange magma seam where the two Earths crush together
+                let other = if m == M_EARTH_A { self.c2 } else { self.c1 };
+                let seam_d = (p - (c + other) * 0.5).len();
+                let crush = ss(0.05, 0.45, self.u);
+                let seam_w = ss(0.95, 0.22, seam_d) * crush;
+                let crack = ss(0.42, 0.72, fbm(p * 3.8, 2)) * seam_w;
+                let e = mixv(v(1.8, 0.45, 0.08), v(3.6, 2.4, 1.2), seam_w) * (seam_w * 0.8 + crack * 1.4);
+
+                Mat {
+                    a,
+                    ro: mix(0.28, 0.72, land),
+                    sp: mix(0.35, 0.06, land),
+                    e,
+                    refl: 0.08,
+                }
+            }
+            _ => {
+                let f = fbm(p * 4.5, 2);
+                let glow = ss(0.45, 0.82, f) * (1.0 - ss(0.45, 1.0, self.u) * 0.55);
+                Mat {
+                    a: mixv(v(0.06, 0.06, 0.09), v(0.18, 0.14, 0.12), f),
+                    ro: 0.68,
+                    sp: 0.15,
+                    e: v(2.6, 0.85, 0.18) * glow * 1.15,
+                    refl: 0.05,
+                }
+            }
+        }
+    }
+
+    fn sky(&self, d: V) -> V {
+        starfield(d)
+    }
+
+    fn glow(&self, o: V, d: V, _t: f32) -> V {
+        if d.2.abs() < 1e-4 {
+            return v(0., 0., 0.);
+        }
+        let tz = (0.0 - o.2) / d.2;
+        if tz <= 0.0 {
+            return v(0., 0., 0.);
+        }
+        let hp = o + d * tz;
+        let dist = (hp.0 * hp.0 + hp.1 * hp.1).sqrt();
+        if self.u < 0.45 {
+            // Building orange-white impact core at collision seam
+            let k = ss(0.18, 0.45, self.u);
+            let core = (-dist * dist * 3.8).exp() * k;
+            v(3.2, 1.4, 0.38) * (core * 1.45)
+        } else {
+            // Expanding orange-white shockwave ring + fading flash
+            let su = (self.u - 0.45) / 0.55;
+            let ring_r = 0.25 + su * 3.1;
+            let ring = (-((dist - ring_r) / (0.14 + su * 0.18)).powi(2)).exp() * (1.0 - su);
+            let flash = (-dist * dist * 1.6).exp() * (-su * 5.0).exp();
+            v(3.4, 1.7, 0.55) * (ring * 1.85 + flash * 2.2)
+        }
+    }
+}
+
+fn shot_43(c: &Ctx) -> Vec<u8> {
+    let r = 0.82;
+    let crush = ss(0.0, 0.45, c.u);
+    let sep = mix(1.05, 0.52, crush);
+    let c1 = v(-sep, 0.08 * (1.0 - crush), 0.0);
+    let c2 = v(sep, -0.08 * (1.0 - crush), 0.0);
+
+    let su = ((c.u - 0.45) / 0.55).max(0.0);
+    let mut shards = [(v(0., 0., 0.), v(0.2, 0.12, 0.18), 0.0); 12];
+    for i in 0..12 {
+        let a = hash(i, 3, 19) * TAU;
+        let el = (hash(i, 7, 23) - 0.5) * 1.7;
+        let spd = 0.9 + hash(i, 11, 31) * 2.2;
+        let dir = v(a.cos() * el.cos(), el.sin(), a.sin() * el.cos() * 0.55).norm();
+        let pos = dir * (0.15 + spd * su.powf(0.85));
+        let sz = 0.11 + hash(i, 13, 37) * 0.17;
+        let he = v(sz, sz * (0.45 + hash(i, 17, 41) * 0.45), sz * (0.55 + hash(i, 19, 43) * 0.45));
+        shards[i as usize] = (pos, he, hash(i, 23, 47) * TAU + su * 2.4);
+    }
+
+    let world = Set43 { u: c.u, t: c.t, c1, c2, r, shards };
+    let dist = mix(4.6, 5.2, ss(0.45, 1.0, c.u));
+    let cam = v(0.0, 0.18, dist);
+    let tgt = v(0.0, 0.0, 0.0);
+    let lights = vec![
+        Light {
+            p: v(3.5, 2.8, 3.8),
+            c: v(1.0, 0.95, 0.88) * 18.0,
+            dir: v(-0.6, -0.4, -0.6).norm(),
+            ci: -2.,
+            co: -2.,
+            soft: 12.,
+            fog: 0.,
+            skip: 0.05,
+        },
+        Light {
+            p: v(-3.0, -1.8, 2.6),
+            c: v(0.35, 0.55, 1.0) * 6.5,
+            dir: v(0.6, 0.3, -0.5).norm(),
+            ci: -2.,
+            co: -2.,
+            soft: 10.,
+            fog: 0.,
+            skip: 0.05,
+        },
+    ];
+    let mut parts = Vec::new();
+    if c.u >= 0.45 {
+        for i in 0..28 {
+            let a = hash(i, 5, 59) * TAU;
+            let el = (hash(i, 9, 61) - 0.5) * 1.6;
+            let spd = 1.4 + hash(i, 11, 67) * 2.8;
+            let p = v(a.cos() * el.cos(), el.sin(), a.sin() * el.cos() * 0.4) * (spd * su);
+            parts.push(Part {
+                p,
+                r: 0.018 + hash(i, 13, 71) * 0.022,
+                c: v(3.2, 1.4, 0.32) * (1.0 - su * 0.7),
+            });
+        }
+    }
+    let view = View {
+        cam,
+        tgt,
+        fov: 46.0,
+        focus: dist,
+        dof: 0.0,
+        amb: v(0.010, 0.012, 0.022),
+        exposure: 1.05,
+        tmax: 18.0,
+        frame: c.f,
+        lights,
+        parts,
+        ..View::default()
+    };
+    frame(&world, &view, c.w, c.h)
+}
+
+// ---------------------------------------------------------------------------
+// SHOT 44 (NEW): Doom's gauntlet pulls shards into Battleworld (86.4-92.0s)
+// ---------------------------------------------------------------------------
+
+const M_BW_PLANET: u8 = 55;
+const M_BW_SHARD: u8 = 56;
+
+struct Set44 {
+    u: f32,
+    t: f32,
+    gaunt: Group,
+    palm_p: V,
+    planet_c: V,
+    planet_r: f32,
+    shards: [(V, V, f32); 10],
+    tendrils: [(V, V); 6],
+}
+
+impl World for Set44 {
+    fn map(&self, p: V) -> (f32, u8) {
+        let mut best = (1e9f32, M_BW_PLANET);
+
+        // Doom's dark metal gauntlet in lower foreground (reusing M_GAUNTLET / glove from shot_08)
+        if let Some(gd) = self.gaunt.map(p, best.0) {
+            if gd.0 < best.0 {
+                best = (gd.0, M_GAUNTLET);
+            }
+        }
+
+        // Central Battleworld sphere growing/solidifying as shards pull inward by u = 0.78
+        let core_k = ss(0.15, 0.78, self.u);
+        if core_k > 0.02 {
+            let pd = (p - self.planet_c).len() - self.planet_r * mix(0.45, 1.0, core_k);
+            if pd < best.0 {
+                best = (pd, M_BW_PLANET);
+            }
+        }
+
+        // 10 continental shards pulling inward and snapping together by u = 0.78
+        if self.u < 0.80 {
+            for i in 0..10 {
+                let (sp, he, ang) = self.shards[i];
+                let q = p - sp;
+                let max_e = he.0.max(he.1).max(he.2);
+                let bd = q.len() - max_e * 1.8;
+                if bd < best.0 {
+                    let rq = rot_y(q, ang);
+                    let sd = rbx(rq, he, max_e * 0.14);
+                    if sd < best.0 {
+                        best = (sd, M_BW_SHARD);
+                    }
+                }
+            }
+        }
+        best
+    }
+
+    fn mat(&self, p: V, _n: V, m: u8) -> Mat {
+        match m {
+            M_GAUNTLET => {
+                let sc = fbm(v(p.0 * 140., p.1 * 60., p.2 * 140.), 2);
+                let scratch = ss(0.62, 0.85, noise(v(p.0 * 280., p.1 * 45., p.2 * 280.)));
+                Mat {
+                    a: v(0.10, 0.105, 0.11) * mix(0.82, 1.28, scratch.max(sc * 0.5)),
+                    ro: mix(0.24, 0.42, sc),
+                    sp: 0.55,
+                    e: v(0., 0., 0.),
+                    refl: 0.12,
+                }
+            }
+            M_BW_PLANET => {
+                let lp = rot_y((p - self.planet_c).norm(), self.t * 0.22);
+                // Dark patchwork continents crisscrossed by bright emerald glowing seams
+                let n1 = (lp.0 * 5.0 + lp.1 * 3.0).sin().abs();
+                let n2 = (lp.2 * 4.6 - lp.0 * 2.8).sin().abs();
+                let n3 = (lp.1 * 5.4 + lp.2 * 2.4).sin().abs();
+                let seam = ss(0.11, 0.015, n1.min(n2).min(n3));
+                let patch = fbm(lp * 3.6, 2);
+                let a = mixv(v(0.035, 0.045, 0.055), v(0.11, 0.12, 0.14), patch);
+                let e = v(0.08, 2.2, 0.65) * (seam * (0.75 + 0.55 * ss(0.55, 0.82, self.u)));
+                Mat {
+                    a,
+                    ro: mix(0.58, 0.22, seam),
+                    sp: 0.35,
+                    e,
+                    refl: 0.06,
+                }
+            }
+            _ => {
+                let f = fbm(p * 6.5, 2);
+                let rim = ss(0.45, 0.80, f);
+                Mat {
+                    a: mixv(v(0.05, 0.06, 0.07), v(0.15, 0.17, 0.16), f),
+                    ro: 0.50,
+                    sp: 0.25,
+                    e: v(0.08, 2.0, 0.62) * rim * 0.9,
+                    refl: 0.06,
+                }
+            }
+        }
+    }
+
+    fn sky(&self, d: V) -> V {
+        starfield(d)
+    }
+
+    fn glow(&self, o: V, d: V, tmax: f32) -> V {
+        let mut out = v(0., 0., 0.);
+        // Emerald energy tendrils reaching up from Doom's palm to the assembling sphere
+        let t_on = 1.0 - ss(0.84, 1.0, self.u) * 0.45;
+        for &(a, b) in &self.tendrils {
+            let ab = b - a;
+            let len = ab.len();
+            if len < 1e-4 {
+                continue;
+            }
+            let dir = ab * (1.0 / len);
+            let (dist, tr) = ray_line(o, d, a, dir);
+            if tr > 0.0 && tr < tmax + 0.5 {
+                let hp = o + d * tr;
+                let s = (hp - a).dot(dir);
+                if s >= 0.0 && s <= len {
+                    let wave = 0.72 + 0.28 * (s * 18.0 - self.t * 8.0).sin();
+                    let core = ss(0.018, 0.0, dist);
+                    let halo = (-dist * 26.0).exp() * 0.22;
+                    out += v(0.10, 2.2, 0.65) * ((core * 1.4 + halo) * wave * t_on);
+                }
+            }
+        }
+        out
+    }
+}
+
+fn shot_44(c: &Ctx) -> Vec<u8> {
+    let planet_c = v(0.0, 0.24, 0.0);
+    let planet_r = 0.34;
+    let palm_p = v(0.0, -0.34, 0.62);
+
+    // Reuse glove SDF from antman.rs / shot_08 rising in lower foreground, palm open upward
+    let h = Hand {
+        pos: palm_p + v(0.0, -0.04, 0.06),
+        f: v(0.0, 0.52, -0.85).norm(),
+        n: v(0.0, 0.85, 0.52).norm(),
+        curl: [0.35, 0.38, 0.42, 0.46, 0.40],
+        spread: 0.06,
+        thumb: 0.28,
+    };
+    let gaunt = Group::new(glove(&h, true), 0.008);
+
+    // 10 continental shards pull inward and snap together by u = 0.78
+    let pull = ss(0.0, 0.78, c.u);
+    let mut shards = [(v(0., 0., 0.), v(0.08, 0.05, 0.08), 0.0); 10];
+    let mut tendrils = [(palm_p, planet_c); 6];
+    for i in 0..10 {
+        let a = i as f32 * (TAU / 10.0) + 0.3;
+        let el = (hash(i, 3, 29) - 0.5) * 1.2;
+        let start_d = 0.62 + hash(i, 7, 31) * 0.45;
+        let dir = v(a.cos() * el.cos(), el.sin(), a.sin() * el.cos() * 0.6).norm();
+        let pos = planet_c + dir * mix(start_d, planet_r * 0.72, pull);
+        let sz = 0.075 + hash(i, 11, 37) * 0.045;
+        let he = v(sz, sz * 0.55, sz * 0.78);
+        shards[i as usize] = (pos, he, a + c.t * 0.4);
+        if i < 6 {
+            tendrils[i as usize] = (palm_p + v((i as f32 - 2.5) * 0.022, 0.02, -0.02), pos);
+        }
+    }
+
+    let world = Set44 {
+        u: c.u,
+        t: c.t,
+        gaunt,
+        palm_p,
+        planet_c,
+        planet_r,
+        shards,
+        tendrils,
+    };
+
+    let dist = mix(1.85, 1.52, ss(0.0, 1.0, c.u));
+    let cam = v(0.0, -0.06, dist);
+    let tgt = v(0.0, 0.08, 0.0);
+    let lights = vec![
+        // Emerald energy pool above Doom's palm illuminating both gauntlet and planet underside
+        Light {
+            p: v(0.0, -0.08, 0.34),
+            c: v(0.12, 1.85, 0.55) * 1.6,
+            dir: v(0.0, 0.2, -1.0).norm(),
+            ci: -2.,
+            co: -2.,
+            soft: 12.,
+            fog: 0.,
+            skip: 0.02,
+        },
+        Light {
+            p: v(1.4, 1.5, 1.8),
+            c: v(0.85, 0.92, 1.0) * 5.2,
+            dir: v(-0.6, -0.5, -0.6).norm(),
+            ci: -2.,
+            co: -2.,
+            soft: 10.,
+            fog: 0.,
+            skip: 0.04,
+        },
+    ];
+    let mut parts = Vec::with_capacity(14);
+    for i in 0..14 {
+        let life = ((c.t * 0.75 + hash(i, 5, 43)) % 1.0).max(0.0);
+        let p = mixv(palm_p + v((hash(i, 1, 13) - 0.5) * 0.14, 0.02, 0.0), planet_c, life);
+        parts.push(Part {
+            p,
+            r: 0.008 + (1.0 - life) * 0.006,
+            c: v(0.18, 2.6, 0.78) * (1.0 - life * 0.5),
+        });
+    }
+    let view = View {
+        cam,
+        tgt,
+        fov: 44.0,
+        focus: dist,
+        dof: 0.0,
+        amb: v(0.008, 0.014, 0.012),
+        exposure: 1.05,
+        tmax: 12.0,
+        frame: c.f,
+        lights,
+        parts,
         ..View::default()
     };
     frame(&world, &view, c.w, c.h)

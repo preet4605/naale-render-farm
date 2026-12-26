@@ -1,4 +1,4 @@
-//! Set F: Quantum Realm (shots 39, 40, 41, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52)
+//! Set F: Quantum Realm (shots 39, 40, 41, 42, 45, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56)
 use crate::antman::*;
 use crate::engine::*;
 use crate::m::*;
@@ -456,7 +456,7 @@ fn kneel_to_stand(k: f32) -> Pose {
 }
 
 /// Build open left palm glove and resting broken regulator + 4 empty clear vials at (0.1, 1.12, 0.36).
-fn build_palm(ft: f32) -> (Group, PalmProp) {
+fn build_palm(u_palm: f32) -> (Group, PalmProp) {
     let centre = v(0.1, 1.12, 0.36);
     let h = Hand {
         pos: centre + v(0.0, -0.024, -0.042),
@@ -468,8 +468,8 @@ fn build_palm(ft: f32) -> (Group, PalmProp) {
     };
     let g = Group::new(glove(&h, false), 0.007);
 
-    // Light taps at 79.5, 79.8, 80.1, 80.4 -> each vial rocks briefly
-    let tap_t = [79.5f32, 79.8, 80.1, 80.4];
+    // Light taps mapped across u_palm -> each vial rocks briefly
+    let tap_u = [0.18f32, 0.31, 0.43, 0.55];
     let base_offsets = [
         v(-0.022, 0.009, -0.018),
         v(-0.019, 0.009, 0.000),
@@ -478,7 +478,7 @@ fn build_palm(ft: f32) -> (Group, PalmProp) {
     ];
     let mut vials = [(v(0., 0., 0.), v(0., 0., 0.)); 4];
     for i in 0..4 {
-        let dt = ft - tap_t[i];
+        let dt = (u_palm - tap_u[i]) * 2.4;
         let rock = if dt > 0.0 && dt < 0.28 {
             (-dt * 12.0).exp() * (dt * 42.0).sin() * 0.0038
         } else {
@@ -642,9 +642,9 @@ impl Set {
         let phase = self.ft - cyc as f32 * period;
         let active_dur = 4.0 / 24.0;
 
-        // In shot 40 (69..71 s), ensure a bolt appears clearly in view around 69.8..70.0 s
-        let (is_on, p_norm, az) = if self.shot == 40 && self.ft >= 69.65 && self.ft <= 69.85 {
-            let pn = (self.ft - 69.65) / active_dur;
+        // In shot 41 (73.3..78.7 s), ensure a bolt appears clearly in view around 74.5..74.85 s
+        let (is_on, p_norm, az) = if self.shot == 41 && self.ft >= 74.5 && self.ft <= 74.85 {
+            let pn = (self.ft - 74.5) / active_dur;
             (pn >= 0.0 && pn <= 1.0, pn, -std::f32::consts::FRAC_PI_2 - 0.18)
         } else {
             let pn = phase / active_dur;
@@ -677,7 +677,7 @@ impl Set {
     /// Analytic crater smoke (thin dark volume, max 12 samples).
     fn crater_smoke(&self, o: V, d: V, tmax: f32) -> V {
         let mut sum = 0.0f32;
-        let (a, b, j, tint) = if self.shot == 47 {
+        let (a, b, j, tint) = if self.shot == 51 {
             let tc = (CRATER_C - o).dot(d);
             let a = (tc - 12.0).max(0.0);
             let b = (tc + 12.0).min(tmax);
@@ -971,7 +971,7 @@ impl World for Set {
         let mut out = v(0., 0., 0.);
 
         // Crater smoke volume (shots where crater is visible)
-        if !self.dark_mode && matches!(self.shot, 40 | 47 | 48 | 49 | 51) {
+        if !self.dark_mode && matches!(self.shot, 41 | 51 | 52 | 53 | 55) {
             out += self.crater_smoke(o, d, t);
         }
 
@@ -1067,10 +1067,26 @@ fn s47_cam(wt: f32) -> (V, V, f32) {
 }
 
 pub fn render(c: &Ctx) -> Vec<u8> {
-    let ft = c.f as f32 / 24.0;
+    // Remap shots 50..56 back by -696 frames so old 46..52 (including Shot 50 bridge) match v1 identically.
+    let ft = if c.shot >= 50 {
+        (c.f - 696) as f32 / 24.0
+    } else {
+        c.f as f32 / 24.0
+    };
     let spires = build_spires();
     let corals = build_corals(ft);
-    let vault_closed = vault_progress(ft);
+    let vault_closed = if c.shot <= 42 {
+        0.08
+    } else if c.shot == 45 {
+        let p1 = eout(0.04, 0.28, c.u) * 0.34;
+        let p2 = eout(0.32, 0.52, c.u) * 0.32;
+        let p3 = eout(0.55, 0.76, c.u) * 0.26;
+        (0.08 + p1 + p2 + p3).min(1.0)
+    } else if c.shot >= 47 {
+        1.0
+    } else {
+        vault_progress(ft)
+    };
 
     let mut set = Set {
         shot: c.shot,
@@ -1086,7 +1102,7 @@ pub fn render(c: &Ctx) -> Vec<u8> {
         peb_lo: v(0., 0., 0.),
         peb_hi: v(0., 0., 0.),
         vault_closed,
-        vault_dim: c.shot >= 43,
+        vault_dim: c.shot >= 47,
         vault_impact: 0.0,
         sheet_y: 14.0,
         sheet_on: 0.0,
@@ -1094,7 +1110,7 @@ pub fn render(c: &Ctx) -> Vec<u8> {
         col_on: 0.0,
         seam_open: 0.0,
         seam_bright: 0.0,
-        crater_blue: if c.shot >= 47 { 0.42 } else { 0.0 },
+        crater_blue: if c.shot >= 51 { 0.42 } else { 0.0 },
         dark_mode: false,
         cam: v(0., 1.2, 3.0),
     };
@@ -1153,7 +1169,70 @@ pub fn render(c: &Ctx) -> Vec<u8> {
         }
 
         40 => {
-            // Very wide crane up: tiny man at origin, rivers, coral, spires, one lightning bolt
+            // NEW: Scott wakes up kneeling low on magenta rock, cracked visor, steam, violet lightning flicker
+            let lift = ss(0.18, 0.92, c.u);
+            let mut pose = kneel_to_stand(0.0);
+            pose.pelvis = v(0.0, 0.24, -0.04);
+            pose.chest = v(0.0, mix(0.46, 0.56, lift), mix(0.22, 0.14, lift));
+            pose.head = v(0.0, mix(0.70, 0.82, lift), mix(0.32, 0.20, lift));
+            pose.hf = mixv(v(0.04, -0.45, 0.89).norm(), v(0.06, 0.14, 0.99).norm(), lift).norm();
+            pose.hands[0].pos = v(-0.22, 0.06, 0.36);
+            pose.hands[1].pos = v(0.22, 0.06, 0.28);
+            set.man = Some(make_damaged_man(&pose));
+
+            let cm = ss(0.0, 1.0, c.u);
+            view.cam = mixv(v(-0.26, 0.62, 1.18), v(-0.20, 0.72, 1.08), cm);
+            view.tgt = pose.head + v(0.0, -0.03, 0.0);
+            view.fov = 28.0; // tight ~50mm low-angle close-up
+            view.focus = (view.tgt - view.cam).len();
+            view.dof = 0.008;
+
+            // Magenta/violet rim + subtle violet lightning flicker around u=0.35 and u=0.75
+            let l1 = (-((c.u - 0.35) / 0.045).powi(2)).exp();
+            let l2 = (-((c.u - 0.75) / 0.040).powi(2)).exp();
+            let v_flash = (l1 + l2).min(1.0);
+            let rp = pose.head + v(0.55, 0.28, -0.45);
+            view.lights.push(Light {
+                p: rp,
+                c: v(0.85, 0.28, 1.45) * (2.6 + 5.5 * v_flash),
+                dir: (pose.head - rp).norm(),
+                ci: -2.,
+                co: -2.,
+                soft: 12.,
+                fog: 0.,
+                skip: 0.05,
+            });
+            let kp = pose.head + v(-0.35, 0.22, 0.75);
+            view.lights.push(Light {
+                p: kp,
+                c: v(0.95, 0.40, 0.85) * (1.8 + 3.0 * v_flash),
+                dir: (pose.head - kp).norm(),
+                ci: -2.,
+                co: -2.,
+                soft: 12.,
+                fog: 0.,
+                skip: 0.05,
+            });
+
+            // Venting steam particles rising past helmet & shoulders
+            for i in 0..16 {
+                let side = if i & 1 == 0 { 0.17 } else { -0.17 };
+                let life = ((ft * 0.9 + hash(i, 3, 19)) % 1.0).max(0.0);
+                let spread = 0.04 + life * 0.16;
+                let px = pose.chest.0 + side + (hash(i, 5, 23) - 0.5) * spread;
+                let py = pose.chest.1 + 0.08 + life * 0.36;
+                let pz = pose.chest.2 - 0.06 + (hash(i, 7, 29) - 0.5) * spread;
+                let alpha = (1.0 - life) * 0.075;
+                view.parts.push(Part {
+                    p: v(px, py, pz),
+                    r: 0.024 + life * 0.032,
+                    c: v(0.82, 0.62, 0.95) * alpha,
+                });
+            }
+        }
+
+        41 => {
+            // EXTENDED old shot 40: very wide crane up
             let pose = stand(v(0., 0., 0.), v(0., 0., -1.));
             set.man = Some(make_damaged_man(&pose));
             let s = ss(0.0, 1.0, c.u);
@@ -1165,8 +1244,93 @@ pub fn render(c: &Ctx) -> Vec<u8> {
             view.parts.extend(steam_parts(v(0., 0., 0.), ft, 6, 0.0));
         }
 
-        41 => {
-            // Looking straight up as vault closes; slow roll 4 deg; dust falls on pushes
+        42 => {
+            // NEW: Side/3-quarter close-up on Scott's cracked helmet; gloved hand taps broken blue comm button
+            let mut pose = stand(v(0.0, 0.0, 0.0), v(0.0, 0.0, 1.0));
+            let droop = ss(0.70, 0.98, c.u);
+            pose.hf = mixv(v(-0.18, 0.04, 0.98).norm(), v(-0.18, -0.22, 0.96).norm(), droop).norm();
+            pose.head.1 -= droop * 0.015;
+            // Temple comm button sits on his right side (-x) near the ear cup
+            let comm_p = pose.head + v(-0.095, -0.008, 0.020);
+            // Rhythmic tapping motion before comm dies at u=0.70
+            let tap = if c.u < 0.68 {
+                (c.u * 26.0).sin().max(0.0) * 0.022
+            } else {
+                0.0
+            };
+            let drop_h = ss(0.72, 1.0, c.u) * 0.06;
+            pose.hands[0] = Hand {
+                pos: comm_p + v(-0.038 - tap, -0.025 - drop_h, 0.028),
+                f: v(0.68, 0.45, -0.58).norm(),
+                n: v(0.50, -0.82, 0.28).norm(),
+                curl: [0.05, 0.65, 0.72, 0.78, 0.80],
+                spread: 0.03,
+                thumb: 0.3,
+            };
+            set.man = Some(make_damaged_man(&pose));
+
+            let cm = ss(0.0, 1.0, c.u);
+            view.cam = mixv(v(-0.46, 1.62, 0.48), v(-0.42, 1.60, 0.44), cm);
+            view.tgt = pose.head + v(-0.03, -0.01, 0.01);
+            view.fov = 29.0;
+            view.focus = (view.tgt - view.cam).len();
+            view.dof = 0.007;
+
+            // Blue comm LED flickers weakly for u < 0.65, sparks at 0.55..0.68, dead for u >= 0.70
+            let flick = if c.u < 0.65 {
+                let n = noise(v(c.t * 28.0, 3.1, 7.7));
+                if n > 0.35 { 0.35 + 0.65 * n } else { 0.08 }
+            } else if c.u < 0.70 {
+                (1.0 - ss(0.65, 0.70, c.u)) * 0.3
+            } else {
+                0.0
+            };
+            if flick > 0.01 {
+                view.parts.push(Part {
+                    p: comm_p + v(-0.006, 0.0, 0.006),
+                    r: 0.0075,
+                    c: v(0.25, 0.85, 3.2) * flick,
+                });
+                view.lights.push(Light {
+                    p: comm_p + v(-0.03, 0.0, 0.03),
+                    c: v(0.18, 0.65, 1.9) * (0.28 * flick),
+                    dir: (pose.head - comm_p).norm(),
+                    ci: -2.,
+                    co: -2.,
+                    soft: 14.,
+                    fog: 0.,
+                    skip: 0.01,
+                });
+            }
+            // Weak sparks bursting at u=0.55..0.68
+            if c.u >= 0.55 && c.u <= 0.68 {
+                let sp_k = ss(0.55, 0.58, c.u) * (1.0 - ss(0.64, 0.68, c.u));
+                let dt = (c.u - 0.55) * 3.5;
+                for i in 0..14 {
+                    let a = hash(i, 3, 17) * TAU;
+                    let b = (hash(i, 7, 29) - 0.3) * 1.4;
+                    let spd = 0.05 + hash(i, 11, 41) * 0.12;
+                    let px = comm_p.0 - 0.01 - spd * dt * (0.5 + a.cos().abs());
+                    let py = comm_p.1 + b * spd * dt - 0.09 * dt * dt;
+                    let pz = comm_p.2 + a.sin() * spd * dt;
+                    let is_white = i % 3 == 0;
+                    let col = if is_white {
+                        v(2.6, 2.8, 3.4)
+                    } else {
+                        v(0.45, 1.4, 3.6)
+                    };
+                    view.parts.push(Part {
+                        p: v(px, py, pz),
+                        r: 0.0045,
+                        c: col * sp_k,
+                    });
+                }
+            }
+            view.parts.extend(steam_parts(v(0., -0.04, 0.), ft, 6, 0.0));
+        }
+
+        45 => {
+            // Vault plates closing (old shot 41); dust falls on pushes (u=0.25, 0.50, 0.74)
             let pose = stand(v(0., 0., 0.), v(0., 0., -1.));
             set.man = Some(make_damaged_man(&pose));
             view.cam = v(0.0, 1.2, 2.2);
@@ -1189,12 +1353,12 @@ pub fn render(c: &Ctx) -> Vec<u8> {
                 skip: 0.2,
             });
 
-            // Dust falls on every push (71.3, 71.85, 72.4)
+            // Dust falls on every push (u=0.25, 0.50, 0.74)
             let mut push_amp = 0.15f32;
-            for pt in [71.3f32, 71.85, 72.4] {
-                let dt = ft - pt;
-                if dt >= 0.0 && dt < 0.7 {
-                    push_amp += (-dt * 4.5).exp() * 0.85;
+            for pu in [0.25f32, 0.50, 0.74] {
+                let du = c.u - pu;
+                if du >= 0.0 && du < 0.22 {
+                    push_amp += (-du * 14.0).exp() * 0.85;
                 }
             }
             for i in 0..32 {
@@ -1209,8 +1373,8 @@ pub fn render(c: &Ctx) -> Vec<u8> {
             }
         }
 
-        43 => {
-            // Thin sheet of green light falls from y=14 to y=3.4 and breaks into sparks, dies by 76.6
+        47 => {
+            // Green sheet falls from y=14 to y=3.4 and breaks into sparks (old shot 43)
             let pose = stand(v(0., 0., 0.), v(0., 0., -1.));
             set.man = Some(make_damaged_man(&pose));
             view.cam = v(1.5, 0.9, 2.6);
@@ -1218,9 +1382,9 @@ pub fn render(c: &Ctx) -> Vec<u8> {
             view.fov = 56.0;
             view.focus = 4.0;
 
-            let fall = ss(74.9, 76.0, ft);
+            let fall = ss(0.0, 0.52, c.u);
             set.sheet_y = mix(14.0, 3.4, fall);
-            set.sheet_on = ss(74.9, 75.05, ft) * (1.0 - ss(76.25, 76.6, ft));
+            set.sheet_on = ss(0.0, 0.07, c.u) * (1.0 - ss(0.62, 0.78, c.u));
 
             if set.sheet_on > 0.02 {
                 let sp = v(0.0, set.sheet_y + 0.3, -1.5);
@@ -1236,10 +1400,10 @@ pub fn render(c: &Ctx) -> Vec<u8> {
                 });
             }
 
-            // Sparks breaking off at y=3.4 around 75.95..76.6
-            if ft > 75.85 && ft < 76.75 {
-                let s_on = ss(75.85, 76.0, ft) * (1.0 - ss(76.35, 76.75, ft));
-                let dt = (ft - 75.9).max(0.0);
+            // Sparks breaking off at y=3.4
+            if c.u > 0.44 && c.u < 0.85 {
+                let s_on = ss(0.44, 0.51, c.u) * (1.0 - ss(0.68, 0.85, c.u));
+                let dt = (c.u - 0.46).max(0.0) * 2.17;
                 for i in 0..48 {
                     let a = hash(i, 7, 53) * TAU;
                     let r = hash(i, 9, 59) * 2.6;
@@ -1257,8 +1421,8 @@ pub fn render(c: &Ctx) -> Vec<u8> {
             }
         }
 
-        44 => {
-            // Rises from one knee to standing by ss(.05, .7, u); steam bursts at 77.4 and 78.2
+        48 => {
+            // Rises from one knee to standing by ss(.05, .7, u); steam bursts (old shot 44)
             let k = ss(0.05, 0.70, c.u);
             let pose = kneel_to_stand(k);
             set.man = Some(make_damaged_man(&pose));
@@ -1283,55 +1447,87 @@ pub fn render(c: &Ctx) -> Vec<u8> {
                 skip: 0.05,
             });
 
-            let burst = (-(ft - 77.4).abs() * 8.0).exp() * ss(77.35, 77.4, ft)
-                + (-(ft - 78.2).abs() * 8.0).exp() * ss(78.15, 78.2, ft);
+            let burst = (-(c.u - 0.15).abs() * 18.0).exp() * ss(0.12, 0.15, c.u)
+                + (-(c.u - 0.50).abs() * 18.0).exp() * ss(0.47, 0.50, c.u);
             view.parts.extend(steam_parts(v(0., k * 0.1, 0.), ft, 18, burst));
         }
 
-        45 => {
-            // Open left palm insert: broken silver regulator, glass shards, 4 EMPTY clear vials
-            let (g, prop) = build_palm(ft);
-            set.palm_glove = Some(g);
-            set.palm = Some(prop);
+        49 => {
+            // EXTENDED old shot 45: u < 0.52 palm/regulator/4 empty vials; u >= 0.52 tight 85mm close-up on cracked visor looking up at sealed green sky
+            if c.u < 0.52 {
+                let u_palm = c.u / 0.52;
+                let (g, prop) = build_palm(u_palm);
+                set.palm_glove = Some(g);
+                set.palm = Some(prop);
 
-            let palm_tgt = v(0.1, 1.12, 0.36);
-            let top_cam = palm_tgt + v(-0.04, 0.40, 0.12); // ~0.42 m above palm
-            let tilt = ss(0.70, 1.0, c.u);
-            view.cam = mixv(top_cam, palm_tgt + v(0.0, 0.24, 0.36), tilt);
-            view.tgt = mixv(palm_tgt, v(0.0, 3.2, -32.0), tilt);
-            view.fov = 38.0;
-            view.focus = mix(0.42, 24.0, tilt);
-            view.dof = 0.012;
+                let palm_tgt = v(0.1, 1.12, 0.36);
+                let top_cam = palm_tgt + v(-0.04, 0.40, 0.12); // ~0.42 m above palm
+                let tilt = ss(0.70, 1.0, u_palm);
+                view.cam = mixv(top_cam, palm_tgt + v(0.0, 0.24, 0.36), tilt);
+                view.tgt = mixv(palm_tgt, v(0.0, 3.2, -32.0), tilt);
+                view.fov = 38.0;
+                view.focus = mix(0.42, 24.0, tilt);
+                view.dof = 0.012;
 
-            // Tight close-up key + magenta rim calibrated for ~0.4 m
-            let kp = palm_tgt + v(0.28, 0.36, 0.24);
-            let rp = palm_tgt + v(-0.28, 0.20, -0.25);
-            view.lights = vec![
-                Light {
-                    p: kp,
-                    c: v(0.85, 0.72, 1.0) * 0.32,
-                    dir: (palm_tgt - kp).norm(),
+                // Tight close-up key + magenta rim calibrated for ~0.4 m
+                let kp = palm_tgt + v(0.28, 0.36, 0.24);
+                let rp = palm_tgt + v(-0.28, 0.20, -0.25);
+                view.lights = vec![
+                    Light {
+                        p: kp,
+                        c: v(0.85, 0.72, 1.0) * 0.32,
+                        dir: (palm_tgt - kp).norm(),
+                        ci: -2.,
+                        co: -2.,
+                        soft: 16.,
+                        fog: 0.,
+                        skip: 0.02,
+                    },
+                    Light {
+                        p: rp,
+                        c: v(1.0, 0.30, 0.65) * 0.18,
+                        dir: (palm_tgt - rp).norm(),
+                        ci: -2.,
+                        co: -2.,
+                        soft: 12.,
+                        fog: 0.,
+                        skip: 0.02,
+                    },
+                ];
+            } else {
+                let u_vis = (c.u - 0.52) / 0.48;
+                let mut pose = stand(v(0.0, 0.0, 0.0), v(0.0, 0.0, 1.0));
+                pose.hf = v(0.08, 0.34, 0.94).norm(); // looking up at sealed green sky in dread
+                let breath = 0.002 * (std::f32::consts::PI * u_vis).sin();
+                pose.chest.1 += breath;
+                pose.head.1 += breath;
+                set.man = Some(make_damaged_man(&pose));
+
+                let dist = mix(0.62, 0.59, ss(0.0, 1.0, u_vis)); // slow 3cm push-in
+                let cam_dir = v(-0.18, -0.14, 0.97).norm();
+                view.tgt = pose.head + v(0.0, 0.02, 0.0);
+                view.cam = view.tgt + cam_dir * dist;
+                view.fov = 20.0; // tight 85mm close-up
+                view.focus = dist;
+                view.dof = 0.006;
+
+                // Faint emerald reflection from the sealed vault sky on the cracked visor
+                let gp = pose.head + v(0.18, 0.36, 0.42);
+                view.lights.push(Light {
+                    p: gp,
+                    c: v(0.14, 1.15, 0.42) * 0.55,
+                    dir: (pose.head - gp).norm(),
                     ci: -2.,
                     co: -2.,
-                    soft: 16.,
+                    soft: 14.,
                     fog: 0.,
-                    skip: 0.02,
-                },
-                Light {
-                    p: rp,
-                    c: v(1.0, 0.30, 0.65) * 0.18,
-                    dir: (palm_tgt - rp).norm(),
-                    ci: -2.,
-                    co: -2.,
-                    soft: 12.,
-                    fog: 0.,
-                    skip: 0.02,
-                },
-            ];
+                    skip: 0.04,
+                });
+            }
         }
 
-        46 => {
-            // Ground level macro: 40 pebbles (1-4 cm), boots out of focus behind
+        50 => {
+            // SEAMLESS BRIDGE = old shot 46 (pebbles hopping; ft is remapped -696 frames)
             let pose = stand(v(0., 0., -0.45), v(0., 0., 1.));
             set.man = Some(make_damaged_man(&pose));
             let (pebs, lo, hi) = build_pebbles(ft);
@@ -1346,8 +1542,8 @@ pub fn render(c: &Ctx) -> Vec<u8> {
             view.dof = 0.018;
         }
 
-        47 => {
-            // Helmet front -> he turns head to his right -> whip pan in 6 frames to crater with overshoot
+        51 => {
+            // old shot 47: helmet front -> turns head to his right -> whip pan in 6 frames to crater with overshoot
             let torso_lead = 8.0_f32.to_radians() * ss(0.02, 0.32, c.u);
             let turn = ss(0.06, 0.42, c.u);
             let mut pose = stand(v(0.0, 0.0, 0.0), v(0.0, 0.0, 1.0));
@@ -1378,8 +1574,8 @@ pub fn render(c: &Ctx) -> Vec<u8> {
             view.tmax = 160.0;
         }
 
-        48 => {
-            // Wide, man is dark shape at LEFT edge from behind; sapphire column shoots up at t=0.15 in 5 frames
+        52 => {
+            // old shot 48: wide, man is dark shape at LEFT edge from behind; sapphire column shoots up
             let pose = stand(v(0.08, 0.0, 0.0), v(0., 0., -1.));
             let mut man = make_damaged_man(&pose);
             man.lens = 0.25;
@@ -1409,8 +1605,8 @@ pub fn render(c: &Ctx) -> Vec<u8> {
             }
         }
 
-        49 => {
-            // Near crater looking up the column; impact at film 86.9 -> ring wave, cracks, tremble, 250 gold dust Parts
+        53 => {
+            // old shot 49: near crater looking up the column; impact at film 86.9 (remapped ft)
             set.col_h = VAULT_Y;
             set.col_on = 1.0;
             set.vault_impact = (ft - 86.9).max(0.0);
@@ -1464,8 +1660,8 @@ pub fn render(c: &Ctx) -> Vec<u8> {
             }
         }
 
-        50 => {
-            // Helmet front close-up; gold dust settles; blue light moves across both lenses L->R
+        54 => {
+            // old shot 50: helmet front close-up; gold dust settles; blue light moves across both lenses L->R
             let mut pose = stand(v(0.0, 0.0, 0.0), v(0.0, 0.0, 1.0));
             let breath = 0.002 * (std::f32::consts::PI * c.u).sin();
             pose.chest.1 += breath;
@@ -1505,8 +1701,8 @@ pub fn render(c: &Ctx) -> Vec<u8> {
             }
         }
 
-        51 => {
-            // Over his shoulder to crater; column gone; blue seam opens like an eye 0->1.8 m by ss(.4,1,u)
+        55 => {
+            // old shot 51: over his shoulder to crater; blue seam opens like an eye
             let mut pose = stand(v(0.0, 0.0, 0.0), v(0.0, 0.0, -1.0));
             let cant = 2.0_f32.to_radians() * ss(0.35, 0.72, c.u);
             pose.hu = pose.hu.rot(pose.hf, cant).norm();
@@ -1535,8 +1731,8 @@ pub fn render(c: &Ctx) -> Vec<u8> {
             }
         }
 
-        52 => {
-            // Only the seam in darkness, nearer (9 m from crater), pulses at 92.6 and 93.0, black last 3 frames
+        56 => {
+            // old shot 52: only the seam in darkness, pulses at remapped ft 92.6 & 93.0, black last 3 frames
             set.dark_mode = true;
             set.seam_open = 1.0;
             let p1 = if ft >= 92.55 {
@@ -1550,8 +1746,8 @@ pub fn render(c: &Ctx) -> Vec<u8> {
                 0.0
             };
             let base_b = 0.28 + 1.45 * (p1 + p2).min(1.2);
-            // Fade to black over the last 3 frames (2239..2242)
-            let fade_out = ss(2238.5, 2241.5, c.f as f32);
+            // Fade to black over the last 3 frames (2935..2938, i.e. remapped 2239..2242)
+            let fade_out = ss(2934.5, 2937.5, c.f as f32);
             set.seam_bright = base_b * (1.0 - fade_out);
 
             view.cam = v(0.0, 1.2, -37.0); // 9 m from crater centre z=-46
@@ -1672,7 +1868,7 @@ mod tests {
         }
 
         let set = Set {
-            shot: 47,
+            shot: 51,
             u: 1.0,
             t: 1.0,
             ft: 2024.0 / 24.0,

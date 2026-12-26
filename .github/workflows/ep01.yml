@@ -5,7 +5,7 @@ on:
     inputs:
       tag: {description: Unique run tag, required: true, type: string}
       start: {description: First frame, default: '0', type: string}
-      end: {description: End frame (exclusive), default: '2280', type: string}
+      end: {description: End frame (exclusive), default: '2976', type: string}
       only: {description: 'Comma list of segment starts, empty = all', default: '', type: string}
 permissions:
   contents: read

@@ -6,9 +6,9 @@ import sys
 import time
 
 H = pathlib.Path(__file__).resolve().parent
-W, HH, SEG, N = 720, 1280, 24, 2280
+W, HH, SEG, N = 720, 1280, 24, 2976
 OUT_W, OUT_H, FPS = 1080, 1920, 24
-# Provisional uniform weights (95 segments of 24 frames = 2280 frames) until draft measurements are recorded.
+# Provisional uniform weights (124 segments of 24 frames = 2976 frames) until draft measurements are recorded.
 COST = [1.0] * (N // SEG)
 
 
