@@ -1,0 +1,35 @@
+# Episode 2 Prop: Kate's Modern Recurve Bow (1.45 m tall), grip at origin, aims -Y
+# Separate string part pr_bow_string plus one arrow.
+
+mat_def("pr_bow_black",color=(0.09,0.095,0.11),metallic=0.45,roughness=0.40,clearcoat=0.15,clearcoat_roughness=0.32)
+mat_def("pr_bow_purple",color=(0.32,0.11,0.44),metallic=0.62,roughness=0.28,clearcoat=0.55,clearcoat_roughness=0.16)
+mat_def("pr_bow_metal",color=(0.68,0.70,0.74),metallic=0.94,roughness=0.22)
+mat_def("pr_bow_grip",color=(0.14,0.12,0.15),metallic=0.0,roughness=0.78)
+mat_def("pr_bow_string_mat",color=(0.76,0.76,0.78),metallic=0.0,roughness=0.60)
+mat_def("pr_arrow_fletch",color=(0.48,0.14,0.62),metallic=0.0,roughness=0.68)
+
+# Sculpted riser centered at origin (grip at z=0)
+pr_bow_riser = box(0.028,0.056,0.44) | bevel("all",0.008,2) | mat("pr_bow_black") | smooth(40)
+pr_bow_grip = box(0.032,0.062,0.13) | bevel("all",0.011,2) | move(0,0.004,-0.01) | mat("pr_bow_grip") | smooth(45)
+pr_bow_riser_accent_u = box(0.031,0.030,0.12) | bevel("all",0.006,1) | move(0,-0.012,0.13) | mat("pr_bow_purple") | smooth(35)
+pr_bow_riser_accent_l = box(0.031,0.030,0.12) | bevel("all",0.006,1) | move(0,-0.012,-0.13) | mat("pr_bow_purple") | smooth(35)
+
+# Metal limb pockets & hardware bolts
+pr_bow_joint_u = box(0.036,0.050,0.048) | bevel("all",0.005,1) | move(0,0.008,0.22) | mat("pr_bow_metal") | smooth(35)
+pr_bow_joint_l = box(0.036,0.050,0.048) | bevel("all",0.005,1) | move(0,0.008,-0.22) | mat("pr_bow_metal") | smooth(35)
+pr_bow_bolt_u = cyl(0.006,0.042,segs=16,axis=x) | move(0,0.008,0.22) | mat("pr_bow_metal")
+pr_bow_bolt_l = cyl(0.006,0.042,segs=16,axis=x) | move(0,0.008,-0.22) | mat("pr_bow_metal")
+
+# Elegant tapered recurve limbs (matt black + deep purple inlay)
+pr_bow_limb_u = sweep([(-0.014,-0.007),(0.014,-0.007),(0.014,0.007),(-0.014,0.007)],bezier([(0,0,0.21),(0,0.045,0.36),(0,0.115,0.52),(0,0.13,0.65),(0,0.105,0.725)],segs=18),scale_end=0.52) | mat("pr_bow_purple") | smooth(42)
+pr_bow_limb_l = sweep([(-0.014,-0.007),(0.014,-0.007),(0.014,0.007),(-0.014,0.007)],bezier([(0,0,-0.21),(0,0.045,-0.36),(0,0.115,-0.52),(0,0.13,-0.65),(0,0.105,-0.725)],segs=18),scale_end=0.52) | mat("pr_bow_purple") | smooth(42)
+
+# Separate bowstring (pr_bow_string)
+pr_bow_string = cyl(0.0022,1.45,segs=10) | move(0,0.105,0) | mat("pr_bow_string_mat") | smooth(35) | pivot((0,0.105,0))
+
+# One arrow resting beside/across bow (nocked position offset slightly in +X so both clearly read)
+pr_bow_arrow_shaft = cyl(0.004,0.74,segs=14,axis=y) | move(0.08,-0.28,0.06) | mat("pr_bow_black") | smooth(40)
+pr_bow_arrow_tip = cone(0.009,0.0,0.036,segs=12) | rot(-90,0,0) | move(0.08,-0.65,0.06) | mat("pr_bow_metal")
+pr_bow_arrow_fletch1 = box(0.0015,0.070,0.018) | move(0.08,0.05,0.072) | mat("pr_arrow_fletch")
+pr_bow_arrow_fletch2 = box(0.0015,0.070,0.018) | rot(0,120,0) | move(0.090,0.05,0.054) | mat("pr_arrow_fletch")
+pr_bow_arrow_fletch3 = box(0.0015,0.070,0.018) | rot(0,-120,0) | move(0.070,0.05,0.054) | mat("pr_arrow_fletch")

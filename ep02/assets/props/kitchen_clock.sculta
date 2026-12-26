@@ -1,0 +1,20 @@
+# Episode 2 Prop: Kitchen Wall Clock (0.28 m dia), centre at origin, faces -Y
+# Separate hands pr_clock_hour, pr_clock_minute, pr_clock_second pivoted at (0, -0.026, 0).
+
+mat_def("pr_kitchen_rim",color=(0.86,0.84,0.78),metallic=0.10,roughness=0.24,clearcoat=0.35,clearcoat_roughness=0.22,weathering=0.08,weather_color=(0.24,0.20,0.14),weather_roughness=0.82,weather_scale=28,weather_seed=111,weather_coverage=0.12)
+mat_def("pr_kitchen_face",color=(0.90,0.88,0.84),metallic=0.0,roughness=0.32,base_color_tex="pr_clock_face.png")
+mat_def("pr_kitchen_hand",color=(0.08,0.08,0.09),metallic=0.45,roughness=0.38)
+mat_def("pr_kitchen_sec",color=(0.76,0.14,0.12),metallic=0.30,roughness=0.36)
+
+# Outer bevelled enamel/metal case (0.28 m OD, depth 0.044 m)
+pr_clock_case = pipe(0.140,0.122,0.044,segs=40) | bevel("top_rim",0.006,2) | bevel("bottom_rim",0.006,2) | rot(90,0,0) | move(0,0.002,0) | mat("pr_kitchen_rim") | smooth(40)
+pr_clock_back = cyl(0.136,0.012,segs=40,axis=y) | move(0,0.018,0) | mat("pr_kitchen_rim") | smooth(35)
+
+# Dial face facing -Y with planar UV mapping
+pr_clock_face = cyl(0.124,0.004,segs=40,axis=y) | uv_project(mode="planar",axis=y,scale=4.0,offset=(0.5,0.5)) | move(0,-0.012,0) | mat("pr_kitchen_face") | smooth(35)
+
+# Separate hands pivoted at centre (0, -0.026, 0)
+pr_clock_hour = box(0.012,0.004,0.072,z0=-0.012) | bevel("all",0.001,1) | rot(0,308,0) | move(0,-0.020,0) | mat("pr_kitchen_hand") | pivot((0,-0.020,0))
+pr_clock_minute = box(0.008,0.004,0.104,z0=-0.016) | bevel("all",0.001,1) | rot(0,60,0) | move(0,-0.025,0) | mat("pr_kitchen_hand") | pivot((0,-0.025,0))
+pr_clock_second = box(0.0035,0.003,0.116,z0=-0.022) | rot(0,180,0) | move(0,-0.030,0) | mat("pr_kitchen_sec") | pivot((0,-0.030,0))
+pr_clock_cap = cyl(0.009,0.014,segs=16,axis=y) | move(0,-0.028,0) | mat("pr_kitchen_hand") | smooth(35)

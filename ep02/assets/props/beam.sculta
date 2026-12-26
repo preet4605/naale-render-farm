@@ -1,0 +1,28 @@
+# Episode 2 Prop: Broken Ceiling Beam (2.6 x 0.18 x 0.22 m), origin at centre
+
+mat_def("pr_beam_wood",color=(0.48,0.34,0.22),metallic=0.0,roughness=0.86,base_color_tex="pr_wood_beam.png",noise_scale=28,noise_seed=71,noise_octaves=3,noise_color=0.07,noise_roughness=0.06,weathering=0.28,weather_color=(0.68,0.65,0.60),weather_roughness=0.92,weather_scale=14,weather_seed=72,weather_coverage=0.24)
+mat_def("pr_beam_plaster",color=(0.82,0.79,0.74),metallic=0.0,roughness=0.94,noise_scale=40,noise_seed=73,noise_octaves=3,noise_color=0.06,noise_roughness=0.04)
+mat_def("pr_beam_nail",color=(0.24,0.18,0.15),metallic=0.78,roughness=0.58)
+
+# Main timber body
+pr_beam_main = box(2.24,0.18,0.22) | bevel("all",0.008,1) | uv_project(mode="box",scale=0.6) | mat("pr_beam_wood")
+
+# Splintered shards at both ends (+X and -X)
+pr_beam_sp_l1 = box(0.24,0.06,0.07) | rot(6,8,-4) | move(-1.18,-0.04,0.05) | mat("pr_beam_wood")
+pr_beam_sp_l2 = box(0.20,0.05,0.06) | rot(-5,-10,6) | move(-1.16,0.05,-0.04) | mat("pr_beam_wood")
+pr_beam_sp_l3 = box(0.16,0.045,0.05) | rot(4,12,8) | move(-1.14,0.01,0.01) | mat("pr_beam_wood")
+
+pr_beam_sp_r1 = box(0.26,0.06,0.075) | rot(-4,-9,5) | move(1.19,0.04,0.04) | mat("pr_beam_wood")
+pr_beam_sp_r2 = box(0.22,0.055,0.06) | rot(6,11,-5) | move(1.17,-0.05,-0.05) | mat("pr_beam_wood")
+pr_beam_sp_r3 = box(0.15,0.04,0.05) | rot(-8,-6,-9) | move(1.15,0.0,-0.01) | mat("pr_beam_wood")
+
+# Plaster chunks stuck onto the beam
+pr_beam_plaster_1 = box(0.36,0.16,0.028) | bevel("all",0.008,1) | move(-0.42,0.01,0.118) | mat("pr_beam_plaster")
+pr_beam_plaster_2 = box(0.28,0.14,0.024) | bevel("all",0.007,1) | rot(0,0,7) | move(0.38,-0.02,0.115) | mat("pr_beam_plaster")
+pr_beam_plaster_3 = box(0.24,0.026,0.12) | bevel("all",0.007,1) | move(0.12,-0.095,0.03) | mat("pr_beam_plaster")
+
+# Bent rusty nails protruding from wood
+pr_beam_nail_1 = tube([(-0.88,-0.04,0.105),(-0.88,-0.04,0.155),(-0.85,-0.02,0.185)],0.0038) | mat("pr_beam_nail")
+pr_beam_nail_2 = tube([(0.72,0.05,0.105),(0.72,0.05,0.150),(0.76,0.03,0.172)],0.0038) | mat("pr_beam_nail")
+pr_beam_nail_3 = tube([(0.82,-0.05,-0.105),(0.82,-0.05,-0.148),(0.78,-0.02,-0.168)],0.0038) | mat("pr_beam_nail")
+pr_beam_nail_4 = tube([(-0.74,0.088,0.02),(-0.74,0.132,0.02),(-0.71,0.152,0.04)],0.0038) | mat("pr_beam_nail")

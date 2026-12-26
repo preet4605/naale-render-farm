@@ -1,0 +1,27 @@
+# LANG KITCHEN & HILL ROAD - Lighting & Post (kitchen_light.sculta)
+# Crimson sky light through the window as main motivation, strong soft cool-white
+# camera-side fill so a person at (0,0.6) is clearly readable, small warm under-cupboard
+# practicals, and warm dusk exterior sun/fill.
+
+# Main motivation: crimson sky light through back window (y=2.2) into kitchen
+spot(name="ki_key_crimson", at=(0.0, 5.2, 2.75), target=(0.0, 0.35, 0.90), angle=58, inner=26, color=(1.0, 0.28, 0.18), intensity=165)
+
+# Strong soft cool-white front fill from camera side so person at (0,0.6) & room are clearly readable
+spot(name="ki_fill_front", at=(-0.9, -2.15, 2.15), target=(0.0, 0.85, 1.15), angle=82, inner=44, color=(0.86, 0.91, 1.0), intensity=30)
+spot(name="ki_fill_bounce", at=(1.1, -1.9, 1.55), target=(-0.2, 0.95, 1.25), angle=84, inner=46, color=(0.82, 0.86, 0.96), intensity=19)
+
+# Small warm practicals under wall cupboards
+light(name="ki_prac_under_l", at=(-1.12, 1.98, 1.48), color=(1.0, 0.72, 0.38), intensity=5.5)
+light(name="ki_prac_under_r", at=(1.81, 1.98, 1.48), color=(1.0, 0.72, 0.38), intensity=6.5)
+
+# Gentle interior fill toward under-sink opening & right door so no black corners
+light(name="ki_fill_sink", at=(0.25, 1.15, 0.52), color=(0.86, 0.90, 0.98), intensity=3.2)
+
+# Exterior dusk sun (half as red) + cool soft fill so hillside shapes separate cleanly.
+# Direction from +X/+Y/+Z toward -X/-Y/-Z prevents coarse sun shadows from cutting across ki_wall_right.
+sun(name="hr_sun_crimson", dir=(-0.45, -0.55, -0.70), color=(0.95, 0.72, 0.60), intensity=3.2)
+spot(name="hr_dusk_fill", at=(10.0, 26.0, 50.0), target=(0.0, 68.0, -8.0), angle=58, inner=36, color=(0.92, 0.68, 0.58), intensity=7500)
+spot(name="hr_cool_fill", at=(-30.0, 30.0, 36.0), target=(0.0, 82.0, -10.0), angle=70, inner=44, color=(0.68, 0.80, 0.96), intensity=9000)
+
+# Post: aces, bloom 0, grain 0, vignette 0.10
+post(exposure=0.90, tonemap="aces", bloom=0, vignette=0.10, grain=0, ao=0.38, ao_radius=0.32)

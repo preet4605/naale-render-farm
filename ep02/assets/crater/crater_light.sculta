@@ -1,0 +1,17 @@
+# KANG'S CRATER - Lighting & Post (crater_light.sculta)
+# Cold blue breathing from deep below, storm rim, readable south lip, dim warm embers.
+
+light(name="cr_abyss_glow_lo", at=(0.0, 0.0, -35.0), color=(0.20, 0.56, 1.0), intensity=1800)
+light(name="cr_abyss_glow_mid", at=(0.0, 0.0, -14.0), color=(0.26, 0.60, 1.0), intensity=850)
+
+# Cool storm rim light across the crater & upper broken lip
+sun(name="cr_key_storm", dir=(0.30, -0.52, -0.80), color=(0.68, 0.78, 1.0), intensity=2.6)
+
+# Soft front fill so the 7 actors on the south lip & basalt rim read clearly
+spot(name="cr_fill_lip", at=(0.0, -58.0, 22.0), target=(0.0, -24.0, 0.0), angle=82, inner=50, color=(0.74, 0.82, 1.0), intensity=2400)
+
+# Warm dim ember bounce accents near lip
+light(name="cr_ember_l", at=(-28.5, 6.0, -1.5), color=(0.95, 0.30, 0.08), intensity=95)
+light(name="cr_ember_r", at=(28.5, 8.0, -3.5), color=(0.95, 0.28, 0.07), intensity=95)
+
+post(exposure=0.96, tonemap="aces", bloom=0, vignette=0.10, grain=0, ao=0.38, ao_radius=0.65)

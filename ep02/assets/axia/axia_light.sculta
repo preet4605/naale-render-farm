@@ -1,0 +1,17 @@
+# RUINED AXIA - Lighting & Post (axia_light.sculta)
+# Violet storm key, cool-white soft fill so faces stay clearly readable, pale rim.
+
+# Violet storm key sun from high side-front
+sun(name="ax_key_storm", dir=(0.35, -0.58, -0.73), color=(0.76, 0.62, 1.0), intensity=3.4)
+
+# Cool-white soft fill so actors & basalt textures read clearly (no black crush or hotspot)
+spot(name="ax_fill_cool", at=(-14.0, -32.0, 22.0), target=(0.0, 2.0, 1.5), angle=88, inner=52, color=(0.78, 0.86, 1.0), intensity=2400)
+spot(name="ax_fill_front", at=(12.0, -30.0, 16.0), target=(0.0, 0.0, 1.2), angle=86, inner=50, color=(0.82, 0.84, 0.98), intensity=1500)
+
+# Pale violet-white rim behind the lane & bridges (softened to avoid white specular hotspot)
+spot(name="ax_rim_pale", at=(0.0, 32.0, 18.0), target=(0.0, 0.0, 1.4), angle=82, inner=48, color=(0.80, 0.74, 1.0), intensity=1350)
+
+# Gentle illumination on the far castle silhouette
+spot(name="ax_castle_glow", at=(-18.0, 68.0, 56.0), target=(0.0, 134.0, 24.0), angle=84, inner=50, color=(0.72, 0.56, 1.0), intensity=24000)
+
+post(exposure=1.02, tonemap="aces", bloom=0, vignette=0.10, grain=0, ao=0.35, ao_radius=0.55)

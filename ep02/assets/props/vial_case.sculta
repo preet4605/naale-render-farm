@@ -1,0 +1,67 @@
+# Episode 2 Prop: Titanium Vial Case (0.32 x 0.20 x 0.12 m), base centre at origin
+# Separate lid pr_case_lid hinged at back (0, 0.10, 0.088). Holds 4 Pym vials at 35 deg in foam slots.
+
+mat_def("pr_case_ti",color=(0.38,0.40,0.43),metallic=0.86,roughness=0.38,anisotropy=0.45,noise_scale=90,noise_seed=41,noise_octaves=3,noise_color=0.04,noise_roughness=0.06,weathering=0.12,weather_color=(0.24,0.22,0.20),weather_roughness=0.72,weather_scale=40,weather_seed=42,weather_coverage=0.16)
+mat_def("pr_case_dark_metal",color=(0.14,0.15,0.17),metallic=0.86,roughness=0.32)
+mat_def("pr_case_foam",color=(0.032,0.034,0.038),metallic=0.0,roughness=0.96,noise_scale=200,noise_seed=43,noise_octaves=3,noise_color=0.02,noise_roughness=0.03)
+mat_def("pr_vial_steel",color=(0.74,0.77,0.81),metallic=0.92,roughness=0.22)
+mat_def("pr_vial_liquid",color=(1.0,0.06,0.02),metallic=0.0,roughness=0.08,clearcoat=1.0,clearcoat_roughness=0.03,emissive=(1.0,0.08,0.02),emissive_strength=2.6)
+mat_def("pr_vial_highlight",color=(1.0,0.86,0.82),metallic=0.0,roughness=0.04,emissive=(1.0,0.82,0.76),emissive_strength=3.4)
+
+# Lower shell (hollow interior)
+pr_case_base = box(0.32,0.20,0.088,z0=0) | bevel("all",0.008,2) | cut(box(0.288,0.168,0.078,z0=0.014)) | mat("pr_case_ti") | smooth(35)
+
+# Near-black foam insert with 4 clean angled slots
+pr_case_foam = box(0.286,0.166,0.056,z0=0.014) | bevel("top_rim",0.003,1) | cut(box(0.028,0.082,0.044) | rot(-55,0,0),at=(-0.096,-0.013,0.055)) | cut(box(0.028,0.082,0.044) | rot(-55,0,0),at=(-0.032,-0.013,0.055)) | cut(box(0.028,0.082,0.044) | rot(-55,0,0),at=(0.032,-0.013,0.055)) | cut(box(0.028,0.082,0.044) | rot(-55,0,0),at=(0.096,-0.013,0.055)) | mat("pr_case_foam")
+
+# Two front latches
+pr_case_latch_l = box(0.032,0.016,0.038,z0=0.052) | bevel("all",0.0025,1) | move(-0.085,-0.104,0) | mat("pr_case_dark_metal")
+pr_case_latch_r = box(0.032,0.016,0.038,z0=0.052) | bevel("all",0.0025,1) | move(0.085,-0.104,0) | mat("pr_case_dark_metal")
+
+# Front handle bar
+pr_case_handle = box(0.11,0.022,0.016,z0=0.038) | bevel("all",0.004,1) | move(0,-0.112,0) | mat("pr_case_dark_metal")
+
+# Four Pym vials tilted at 35 deg (tops to back) inside the 4 clean foam slots
+pr_case_vial_1_cb = cyl(0.0110,0.010,segs=20) | rot(-55,0,0) | move(-0.096,-0.03457,0.04879) | mat("pr_vial_steel") | smooth(40)
+pr_case_vial_1_cob = pipe(0.0110,0.0086,0.004,segs=20) | rot(-55,0,0) | move(-0.096,-0.02884,0.05281) | mat("pr_vial_steel") | smooth(40)
+pr_case_vial_1_liq = cyl(0.0092,0.040,segs=22) | rot(-55,0,0) | move(-0.096,-0.01082,0.06543) | mat("pr_vial_liquid") | smooth(40)
+pr_case_vial_1_hl = cyl(0.0010,0.038,segs=10) | rot(-55,0,0) | move(-0.099,-0.01587,0.07263) | mat("pr_vial_highlight") | smooth(35)
+pr_case_vial_1_gl = cyl(0.0007,0.048,segs=10) | rot(-55,0,0) | move(-0.1062,-0.01082,0.06543) | mat("pr_vial_steel") | smooth(35)
+pr_case_vial_1_gr = cyl(0.0007,0.048,segs=10) | rot(-55,0,0) | move(-0.0858,-0.01082,0.06543) | mat("pr_vial_steel") | smooth(35)
+pr_case_vial_1_cot = pipe(0.0110,0.0086,0.004,segs=20) | rot(-55,0,0) | move(-0.096,0.0072,0.07805) | mat("pr_vial_steel") | smooth(40)
+pr_case_vial_1_ct = cyl(0.0110,0.012,segs=20) | rot(-55,0,0) | move(-0.096,0.01376,0.08263) | mat("pr_vial_steel") | smooth(40)
+pr_case_vial_1_knurl = pipe(0.0116,0.0108,0.0055,segs=14) | rot(-55,0,0) | move(-0.096,0.01212,0.08149) | mat("pr_vial_steel")
+pr_case_vial_2_cb = cyl(0.0110,0.010,segs=20) | rot(-55,0,0) | move(-0.032,-0.03457,0.04879) | mat("pr_vial_steel") | smooth(40)
+pr_case_vial_2_cob = pipe(0.0110,0.0086,0.004,segs=20) | rot(-55,0,0) | move(-0.032,-0.02884,0.05281) | mat("pr_vial_steel") | smooth(40)
+pr_case_vial_2_liq = cyl(0.0092,0.040,segs=22) | rot(-55,0,0) | move(-0.032,-0.01082,0.06543) | mat("pr_vial_liquid") | smooth(40)
+pr_case_vial_2_hl = cyl(0.0010,0.038,segs=10) | rot(-55,0,0) | move(-0.035,-0.01587,0.07263) | mat("pr_vial_highlight") | smooth(35)
+pr_case_vial_2_gl = cyl(0.0007,0.048,segs=10) | rot(-55,0,0) | move(-0.0422,-0.01082,0.06543) | mat("pr_vial_steel") | smooth(35)
+pr_case_vial_2_gr = cyl(0.0007,0.048,segs=10) | rot(-55,0,0) | move(-0.0218,-0.01082,0.06543) | mat("pr_vial_steel") | smooth(35)
+pr_case_vial_2_cot = pipe(0.0110,0.0086,0.004,segs=20) | rot(-55,0,0) | move(-0.032,0.0072,0.07805) | mat("pr_vial_steel") | smooth(40)
+pr_case_vial_2_ct = cyl(0.0110,0.012,segs=20) | rot(-55,0,0) | move(-0.032,0.01376,0.08263) | mat("pr_vial_steel") | smooth(40)
+pr_case_vial_2_knurl = pipe(0.0116,0.0108,0.0055,segs=14) | rot(-55,0,0) | move(-0.032,0.01212,0.08149) | mat("pr_vial_steel")
+pr_case_vial_3_cb = cyl(0.0110,0.010,segs=20) | rot(-55,0,0) | move(0.032,-0.03457,0.04879) | mat("pr_vial_steel") | smooth(40)
+pr_case_vial_3_cob = pipe(0.0110,0.0086,0.004,segs=20) | rot(-55,0,0) | move(0.032,-0.02884,0.05281) | mat("pr_vial_steel") | smooth(40)
+pr_case_vial_3_liq = cyl(0.0092,0.040,segs=22) | rot(-55,0,0) | move(0.032,-0.01082,0.06543) | mat("pr_vial_liquid") | smooth(40)
+pr_case_vial_3_hl = cyl(0.0010,0.038,segs=10) | rot(-55,0,0) | move(0.029,-0.01587,0.07263) | mat("pr_vial_highlight") | smooth(35)
+pr_case_vial_3_gl = cyl(0.0007,0.048,segs=10) | rot(-55,0,0) | move(0.0218,-0.01082,0.06543) | mat("pr_vial_steel") | smooth(35)
+pr_case_vial_3_gr = cyl(0.0007,0.048,segs=10) | rot(-55,0,0) | move(0.0422,-0.01082,0.06543) | mat("pr_vial_steel") | smooth(35)
+pr_case_vial_3_cot = pipe(0.0110,0.0086,0.004,segs=20) | rot(-55,0,0) | move(0.032,0.0072,0.07805) | mat("pr_vial_steel") | smooth(40)
+pr_case_vial_3_ct = cyl(0.0110,0.012,segs=20) | rot(-55,0,0) | move(0.032,0.01376,0.08263) | mat("pr_vial_steel") | smooth(40)
+pr_case_vial_3_knurl = pipe(0.0116,0.0108,0.0055,segs=14) | rot(-55,0,0) | move(0.032,0.01212,0.08149) | mat("pr_vial_steel")
+pr_case_vial_4_cb = cyl(0.0110,0.010,segs=20) | rot(-55,0,0) | move(0.096,-0.03457,0.04879) | mat("pr_vial_steel") | smooth(40)
+pr_case_vial_4_cob = pipe(0.0110,0.0086,0.004,segs=20) | rot(-55,0,0) | move(0.096,-0.02884,0.05281) | mat("pr_vial_steel") | smooth(40)
+pr_case_vial_4_liq = cyl(0.0092,0.040,segs=22) | rot(-55,0,0) | move(0.096,-0.01082,0.06543) | mat("pr_vial_liquid") | smooth(40)
+pr_case_vial_4_hl = cyl(0.0010,0.038,segs=10) | rot(-55,0,0) | move(0.093,-0.01587,0.07263) | mat("pr_vial_highlight") | smooth(35)
+pr_case_vial_4_gl = cyl(0.0007,0.048,segs=10) | rot(-55,0,0) | move(0.0858,-0.01082,0.06543) | mat("pr_vial_steel") | smooth(35)
+pr_case_vial_4_gr = cyl(0.0007,0.048,segs=10) | rot(-55,0,0) | move(0.1062,-0.01082,0.06543) | mat("pr_vial_steel") | smooth(35)
+pr_case_vial_4_cot = pipe(0.0110,0.0086,0.004,segs=20) | rot(-55,0,0) | move(0.096,0.0072,0.07805) | mat("pr_vial_steel") | smooth(40)
+pr_case_vial_4_ct = cyl(0.0110,0.012,segs=20) | rot(-55,0,0) | move(0.096,0.01376,0.08263) | mat("pr_vial_steel") | smooth(40)
+pr_case_vial_4_knurl = pipe(0.0116,0.0108,0.0055,segs=14) | rot(-55,0,0) | move(0.096,0.01212,0.08149) | mat("pr_vial_steel")
+
+# Separate hinged lid pivoted at back edge (0, 0.10, 0.088)
+pr_case_lid = box(0.32,0.20,0.032,z0=0.088) | bevel("all",0.008,2) | mat("pr_case_ti") | smooth(35) | pivot((0,0.10,0.088))
+pr_case_lid_rib1 = box(0.24,0.012,0.006,z0=0.118) | bevel("all",0.002,1) | move(0,-0.045,0) | mat("pr_case_dark_metal") | group("pr_case_lid",pivot=(0,0.10,0.088))
+pr_case_lid_rib2 = box(0.24,0.012,0.006,z0=0.118) | bevel("all",0.002,1) | move(0,0.045,0) | mat("pr_case_dark_metal") | group("pr_case_lid",pivot=(0,0.10,0.088))
+pr_case_hinge_l = cyl(0.007,0.040,segs=14,axis=x) | move(-0.09,0.101,0.088) | mat("pr_case_dark_metal") | group("pr_case_lid",pivot=(0,0.10,0.088))
+pr_case_hinge_r = cyl(0.007,0.040,segs=14,axis=x) | move(0.09,0.101,0.088) | mat("pr_case_dark_metal") | group("pr_case_lid",pivot=(0,0.10,0.088))

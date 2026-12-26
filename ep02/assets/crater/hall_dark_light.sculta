@@ -1,0 +1,7 @@
+# KANG'S CATHEDRAL HALL - Lights-Off Variant (hall_dark_light.sculta)
+# Only soft blue light from (0,24,11) (the north alcove / Kang's eyes) lights the actors.
+
+spot(name="ha_dark_eyes", at=(0.0, 24.0, 11.0), target=(0.0, -12.0, 2.0), angle=62, inner=26, color=(0.24, 0.62, 1.0), intensity=1900)
+light(name="ha_dark_eyes_glow", at=(0.0, 24.0, 11.0), color=(0.20, 0.56, 1.0), intensity=180)
+
+post(exposure=0.90, tonemap="aces", bloom=0, vignette=0.18, grain=0, ao=0.40, ao_radius=0.55)

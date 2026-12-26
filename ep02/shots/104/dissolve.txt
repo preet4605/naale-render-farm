@@ -1,0 +1,8 @@
+# White dissolve moving from far road (y~62) toward hill (y~38)
+# Starts after f300 so sky tear reads clearly before road dissolves f311-321, hill f328
+origin 0 76 -10
+dir 0 -1 0
+distance 230:0.0 300:0.0 311:14.0 321:24.0 328:38.0 343:62.0
+edge 3.5
+opacity 230:0.0 300:0.0 308:1.0 343:1.0
+seed 104.0

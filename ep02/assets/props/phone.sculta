@@ -1,0 +1,40 @@
+# Episode 2 Prop: Smartphone (72 x 150 x 8 mm), origin at center, screen faces -Y
+# Include ONE screen variant alongside this file:
+#   phone_screen_ended.sculta | phone_screen_hope.sculta | phone_screen_dark.sculta
+
+mat_def("pr_phone_body",color=(0.11,0.115,0.13),metallic=0.78,roughness=0.34,clearcoat=0.18,clearcoat_roughness=0.25,noise_scale=95,noise_seed=11,noise_octaves=3,noise_color=0.04,noise_roughness=0.08,weathering=0.12,weather_color=(0.24,0.23,0.21),weather_roughness=0.78,weather_scale=60,weather_seed=12,weather_coverage=0.18)
+mat_def("pr_phone_bezel",color=(0.03,0.032,0.038),metallic=0.08,roughness=0.16,clearcoat=0.9,clearcoat_roughness=0.06)
+mat_def("pr_phone_lens_ring",color=(0.22,0.23,0.26),metallic=0.92,roughness=0.22)
+mat_def("pr_phone_lens",color=(0.02,0.03,0.055),metallic=0.15,roughness=0.06,clearcoat=1.0,clearcoat_roughness=0.02)
+mat_def("pr_phone_crack_mat",color=(0.82,0.88,0.95),metallic=0.0,roughness=0.15,emissive=(0.45,0.52,0.62),emissive_strength=0.18)
+mat_def("pr_phone_flash",color=(0.95,0.90,0.72),metallic=0.1,roughness=0.25)
+
+# Main dark graphite chassis (extruded along Z then rotated so thickness is along Y)
+pr_phone_body = extrude2d([(0.036,0.066),(0.03556,0.06878),(0.03428,0.07129),(0.03229,0.07328),(0.02978,0.07456),(0.027,0.075),(-0.027,0.075),(-0.02978,0.07456),(-0.03229,0.07328),(-0.03428,0.07129),(-0.03556,0.06878),(-0.036,0.066),(-0.036,-0.066),(-0.03556,-0.06878),(-0.03428,-0.07129),(-0.03229,-0.07328),(-0.02978,-0.07456),(-0.027,-0.075),(0.027,-0.075),(0.02978,-0.07456),(0.03229,-0.07328),(0.03428,-0.07129),(0.03556,-0.06878),(0.036,-0.066)],-0.0036,0.0036) | bevel("top_rim",0.0010,2) | bevel("bottom_rim",0.0010,2) | rot(90,0,0) | mat("pr_phone_body") | smooth(38)
+
+# Side buttons (+X power & -X volume)
+pr_phone_btn_pwr = box(0.0022,0.0030,0.017) | bevel("all",0.0005,1) | move(0.0365,0,0.026) | mat("pr_phone_body")
+pr_phone_btn_vol1 = box(0.0022,0.0030,0.014) | bevel("all",0.0005,1) | move(-0.0365,0,0.032) | mat("pr_phone_body")
+pr_phone_btn_vol2 = box(0.0022,0.0030,0.014) | bevel("all",0.0005,1) | move(-0.0365,0,0.014) | mat("pr_phone_body")
+
+# Front dark bezel perimeter frame (screen sits slightly proud inside at y=-0.00405)
+pr_phone_front_bezel = extrude2d([(0.034,0.0655),(0.03343,0.06837),(0.0318,0.0708),(0.02937,0.07243),(0.0265,0.073),(-0.0265,0.073),(-0.02937,0.07243),(-0.0318,0.0708),(-0.03343,0.06837),(-0.034,0.0655),(-0.034,-0.0655),(-0.03343,-0.06837),(-0.0318,-0.0708),(-0.02937,-0.07243),(-0.0265,-0.073),(0.0265,-0.073),(0.02937,-0.07243),(0.0318,-0.0708),(0.03343,-0.06837),(0.034,-0.0655)],-0.0004,0.0004) | bevel("top_rim",0.0003,1) | rot(90,0,0) | move(0,-0.00375,0) | mat("pr_phone_bezel") | smooth(35)
+
+# Subtle 3D hairline crack lines at top-right corner of front glass (facing -Y)
+pr_phone_crack_1 = tube([(0.032,-0.00438,0.068),(0.024,-0.00438,0.058),(0.018,-0.00438,0.049),(0.010,-0.00438,0.042)],0.00028) | mat("pr_phone_crack_mat")
+pr_phone_crack_2 = tube([(0.024,-0.00438,0.058),(0.015,-0.00438,0.056),(0.007,-0.00438,0.051)],0.00022) | mat("pr_phone_crack_mat")
+pr_phone_crack_3 = tube([(0.018,-0.00438,0.049),(0.017,-0.00438,0.036),(0.012,-0.00438,0.029)],0.00020) | mat("pr_phone_crack_mat")
+
+# Speaker earpiece recess at top of front bezel
+pr_phone_earpiece = box(0.014,0.0008,0.0016) | move(0,-0.0040,0.067) | mat("pr_phone_lens")
+
+# Rear camera bump (+Y side)
+pr_phone_cam_bump = extrude2d([(0.013,0.01),(0.01254,0.0123),(0.01124,0.01424),(0.0093,0.01554),(0.007,0.016),(-0.007,0.016),(-0.0093,0.01554),(-0.01124,0.01424),(-0.01254,0.0123),(-0.013,0.01),(-0.013,-0.01),(-0.01254,-0.0123),(-0.01124,-0.01424),(-0.0093,-0.01554),(-0.007,-0.016),(0.007,-0.016),(0.0093,-0.01554),(0.01124,-0.01424),(0.01254,-0.0123),(0.013,-0.01)],0,0.0032) | bevel("top_rim",0.0008,2) | rot(-90,0,0) | move(-0.017,0.0035,0.052) | mat("pr_phone_body") | smooth(38)
+pr_phone_lens_1 = cyl(0.0056,0.0016,segs=24,axis=y) | move(-0.022,0.0068,0.059) | mat("pr_phone_lens_ring") | smooth(40)
+pr_phone_lens_1g = cyl(0.0038,0.0018,segs=20,axis=y) | move(-0.022,0.0070,0.059) | mat("pr_phone_lens") | smooth(40)
+pr_phone_lens_2 = cyl(0.0056,0.0016,segs=24,axis=y) | move(-0.022,0.0068,0.044) | mat("pr_phone_lens_ring") | smooth(40)
+pr_phone_lens_2g = cyl(0.0038,0.0018,segs=20,axis=y) | move(-0.022,0.0070,0.044) | mat("pr_phone_lens") | smooth(40)
+pr_phone_flash = cyl(0.0024,0.0012,segs=16,axis=y) | move(-0.010,0.0066,0.059) | mat("pr_phone_flash")
+
+# Bottom USB-C port collar
+pr_phone_port = box(0.010,0.0032,0.0014) | move(0,0,-0.0748) | mat("pr_phone_lens")

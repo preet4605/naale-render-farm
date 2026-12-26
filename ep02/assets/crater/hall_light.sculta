@@ -1,0 +1,13 @@
+# KANG'S CATHEDRAL HALL - Lighting & Post (hall_light.sculta)
+# Controlled exposure so NO surface exceeds 80% white. Column edges readable in blue, north alcove darkest.
+
+# Main hologram-centre cold blue light
+light(name="ha_holo_main", at=(0.0, 0.0, 12.0), color=(0.30, 0.62, 1.0), intensity=1450)
+spot(name="ha_holo_down", at=(0.0, 0.0, 18.0), target=(0.0, -12.0, 0.5), angle=82, inner=48, color=(0.38, 0.66, 1.0), intensity=720)
+
+# Gentle blue fill aimed forward/up at columns and vault ribs (keeps balcony floor well below 80% white)
+spot(name="ha_fill_vault", at=(0.0, -16.0, 11.5), target=(0.0, 10.0, 21.0), angle=88, inner=54, color=(0.48, 0.66, 1.0), intensity=1050)
+# Subtle fill on balcony stone slabs from behind-left
+spot(name="ha_fill_balc", at=(-8.0, -28.0, 16.0), target=(0.0, -22.5, 10.56), angle=72, inner=42, color=(0.56, 0.66, 0.84), intensity=340)
+
+post(exposure=0.86, tonemap="aces", bloom=0, vignette=0.12, grain=0, ao=0.40, ao_radius=0.65)

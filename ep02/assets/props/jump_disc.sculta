@@ -1,0 +1,28 @@
+# Episode 2 Prop: Jump Disc (90 mm dia x 18 mm), base centre at origin
+# Ring light parts pr_disc_light_1..4 can be brightened one by one.
+
+mat_def("pr_disc_gunmetal",color=(0.21,0.22,0.25),metallic=0.90,roughness=0.30,noise_scale=110,noise_seed=51,noise_octaves=3,noise_color=0.05,noise_roughness=0.08,weathering=0.18,weather_color=(0.32,0.26,0.24),weather_roughness=0.68,weather_scale=50,weather_seed=52,weather_coverage=0.22)
+mat_def("pr_disc_red",color=(0.56,0.12,0.10),metallic=0.45,roughness=0.38,weathering=0.20,weather_color=(0.26,0.24,0.24),weather_roughness=0.65,weather_scale=60,weather_seed=53,weather_coverage=0.25)
+mat_def("pr_disc_core",color=(0.14,0.15,0.18),metallic=0.85,roughness=0.26)
+mat_def("pr_disc_light_mat_1",color=(0.95,0.22,0.16),metallic=0.0,roughness=0.22,emissive=(1.0,0.12,0.08),emissive_strength=1.15)
+mat_def("pr_disc_light_mat_2",color=(0.95,0.22,0.16),metallic=0.0,roughness=0.22,emissive=(1.0,0.12,0.08),emissive_strength=1.15)
+mat_def("pr_disc_light_mat_3",color=(0.95,0.22,0.16),metallic=0.0,roughness=0.22,emissive=(1.0,0.12,0.08),emissive_strength=1.15)
+mat_def("pr_disc_light_mat_4",color=(0.95,0.22,0.16),metallic=0.0,roughness=0.22,emissive=(1.0,0.12,0.08),emissive_strength=1.15)
+
+# Stepped gunmetal body with concentric grooves
+pr_disc_body = revolve([(0,0),(0.043,0),(0.045,0.002),(0.045,0.011),(0.043,0.0135),(0.036,0.014),(0.034,0.017),(0.024,0.017),(0.022,0.018),(0.014,0.018),(0.012,0.015),(0,0.015)],segs=48) | mat("pr_disc_gunmetal") | smooth(35)
+pr_disc_ring_red = pipe(0.037,0.0335,0.0026,segs=48) | move(0,0,0.0142) | mat("pr_disc_red") | smooth(38)
+pr_disc_hub = cyl(0.0115,0.004,segs=24) | bevel("top_rim",0.0012,2) | move(0,0,0.0145) | mat("pr_disc_core") | smooth(35)
+pr_disc_groove1 = pipe(0.0452,0.0435,0.0016,segs=48) | move(0,0,0.0065) | mat("pr_disc_core") | smooth(35)
+
+# 4 vial sockets around central ring
+pr_disc_socket_1 = box(0.022,0.018,0.011,z0=0.009) | bevel("all",0.002,1) | rot(0,0,0) | move(0.031,0,0) | mat("pr_disc_red") | smooth(30)
+pr_disc_socket_2 = box(0.022,0.018,0.011,z0=0.009) | bevel("all",0.002,1) | rot(0,0,90) | move(0,0.031,0) | mat("pr_disc_red") | smooth(30)
+pr_disc_socket_3 = box(0.022,0.018,0.011,z0=0.009) | bevel("all",0.002,1) | rot(0,0,180) | move(-0.031,0,0) | mat("pr_disc_red") | smooth(30)
+pr_disc_socket_4 = box(0.022,0.018,0.011,z0=0.009) | bevel("all",0.002,1) | rot(0,0,270) | move(0,-0.031,0) | mat("pr_disc_red") | smooth(30)
+
+# 4 independent ring lights
+pr_disc_light_1 = box(0.014,0.0045,0.003,z0=0.0165) | bevel("all",0.0008,1) | rot(0,0,135) | move(0.01308,0.01308,0) | mat("pr_disc_light_mat_1")
+pr_disc_light_2 = box(0.014,0.0045,0.003,z0=0.0165) | bevel("all",0.0008,1) | rot(0,0,225) | move(-0.01308,0.01308,0) | mat("pr_disc_light_mat_2")
+pr_disc_light_3 = box(0.014,0.0045,0.003,z0=0.0165) | bevel("all",0.0008,1) | rot(0,0,315) | move(-0.01308,-0.01308,0) | mat("pr_disc_light_mat_3")
+pr_disc_light_4 = box(0.014,0.0045,0.003,z0=0.0165) | bevel("all",0.0008,1) | rot(0,0,405) | move(0.01308,-0.01308,0) | mat("pr_disc_light_mat_4")

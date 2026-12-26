@@ -1,0 +1,14 @@
+# AXIA FORGE CAMP - Lighting & Post (forge_light.sculta)
+# Warm orange pool from the forge centre (0,-14) plus violet rim & subtle cool fill.
+
+# Warm orange forge fire pool at camp centre
+light(name="ax_forge_fire", at=(0.0, -14.0, 1.65), color=(1.0, 0.52, 0.16), intensity=65)
+spot(name="ax_forge_pool", at=(0.0, -14.0, 5.4), target=(0.0, -14.0, 0.2), angle=80, inner=44, color=(1.0, 0.58, 0.22), intensity=95)
+
+# Violet storm rim from behind the camp wall
+spot(name="ax_forge_rim", at=(-6.0, -4.0, 8.5), target=(0.0, -14.0, 1.4), angle=74, inner=40, color=(0.68, 0.46, 1.0), intensity=520)
+
+# Soft cool fill from camera side so faces & crates stay clearly readable
+spot(name="ax_forge_fill", at=(7.0, -24.0, 5.2), target=(0.0, -14.0, 1.1), angle=82, inner=48, color=(0.76, 0.84, 1.0), intensity=420)
+
+post(exposure=1.02, tonemap="aces", bloom=0, vignette=0.10, grain=0, ao=0.35, ao_radius=0.45)

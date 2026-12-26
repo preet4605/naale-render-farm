@@ -1,0 +1,5 @@
+center 0 0 2.2
+gap 0.34
+scale 1.0
+open 1.0
+look 0.0
