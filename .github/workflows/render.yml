@@ -5,7 +5,8 @@ on:
     inputs:
       tag: {description: Unique run tag, required: true, type: string}
       start: {description: First frame, default: '0', type: string}
-      end: {description: End frame (exclusive), default: '1642', type: string}
+      end: {description: End frame (exclusive), default: '1800', type: string}
+      only: {description: 'Comma list of segment starts, empty = all', default: '', type: string}
 permissions:
   contents: read
 jobs:
@@ -29,11 +30,12 @@ jobs:
         run: cargo build --release --locked
         env: {RUSTFLAGS: '-C target-cpu=x86-64-v3'}
       - name: Render
-        run: /tmp/v/bin/python shard.py "$SHARD" 20 "$START" "$END"
+        run: /tmp/v/bin/python shard.py "$SHARD" 20 "$START" "$END" "$ONLY"
         env:
           SHARD: ${{ matrix.shard }}
           START: ${{ inputs.start }}
           END: ${{ inputs.end }}
+          ONLY: ${{ inputs.only }}
       - uses: actions/upload-artifact@v7
         with:
           name: seg-${{ matrix.shard }}

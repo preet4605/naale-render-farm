@@ -1,8 +1,9 @@
-"""Burned-in captions for naale-baa (1080x1920, 24 fps, 1642 frames)."""
+"""Burned-in captions for naale-baa (1080x1920, 24 fps, 1800 frames)."""
 
 from __future__ import annotations
 
 import functools
+import json
 import math
 import os
 import re
@@ -15,7 +16,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1080, 1920
 FPS = 24
-NUM_FRAMES = 1642
+NUM_FRAMES = 1800
 
 _LOCAL_FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
 FONT_DIR = _LOCAL_FONTS if os.path.isdir(_LOCAL_FONTS) else "/usr/share/fonts/truetype/noto"
@@ -86,7 +87,9 @@ _RAW_DATA = """\
 58.95-60.50: Sirf@58.95 *KAL.*@59.35 / Bacha@60.05 kya?@60.30
 62.15-63.65: Woh@62.15 likhawat@62.30 / humein@62.70 nahi,@62.95
 63.70-65.20: use@63.70 *DADA*@63.95 se@64.35 / bachati@64.45 thi.@64.75
-65.90-68.30: Aur@65.90 agli@66.10 raat,@66.40 / *DOOSRE@66.90 GAON*@67.40 mein...@67.80"""
+65.90-68.16: Aur@65.90 agli@66.10 raat,@66.40 / *DOOSRE@66.90 GAON*@67.40 mein...@67.80
+69.55-70.35: *THAK.@69.55 THAK.*@69.983   [KNOCK]
+70.50-72.40: Beta,@70.50 / darwaza@71.05 khol.@71.65   [HER]"""
 
 _LINE_RE = re.compile(r"^([0-9.]+)-([0-9.]+):\s*(.*?)(?:\s+\[([A-Z]+)\])?$")
 _DILATE_3 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))
@@ -418,8 +421,46 @@ def _find_layout(t: float) -> CaptionLayout | None:
     return None
 
 
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "wave.json"), encoding="utf-8") as _fh:
+    _WAVE = json.load(_fh)
+WAVE_BARS = 41
+
+
+def _draw_wave(rgb: np.ndarray, f: int) -> None:
+    """Blood-red sound wave, driven by the real voice, only while she speaks (also when she copies someone)."""
+    t = f / FPS
+    for ln in _WAVE["lines"]:
+        a, b = ln["t0"] - 0.10, ln["t1"] + 0.15
+        if not a <= t < b:
+            continue
+        v = ln["v"]
+        cy, k = (960, 1.7) if ln["beat"] == "B21" else (1490, 1.0)
+        op = max(0.0, min(1.0, (t - a) / 0.12, (b - t) / 0.15))
+        pad = 90
+        half = int(100 * k) + pad
+        y0 = cy - half
+        mask = np.zeros((2 * half, rgb.shape[1]), np.uint8)
+        mid = WAVE_BARS // 2
+        for j in range(WAVE_BARS):
+            d = abs(j - mid)
+            i = int((t - ln["t0"] - d * 0.012) * _WAVE["fps"])
+            val = v[i] if 0 <= i < len(v) else 0.0
+            r = math.sin(j * 12.9898 + f * 78.233) * 43758.5453
+            h = (6 + 78 * val * (1 - 0.6 * (d / mid) ** 1.5) * (0.8 + 0.4 * (r - math.floor(r)))) * k
+            x = int(round(540 + (j - mid) * 14 * k))
+            cv2.line(mask, (x, int(half - h)), (x, int(half + h)), 255, max(1, int(round(8 * k))), cv2.LINE_AA)
+        fill = mask.astype(np.float32)[..., None] / 255 * op
+        dark = cv2.GaussianBlur(cv2.dilate(mask, _DILATE_3), (0, 0), 6).astype(np.float32)[..., None] / 255 * op * 0.75
+        glow = cv2.GaussianBlur(mask, (0, 0), 16 * k).astype(np.float32)[..., None] / 255 * op
+        roi = rgb[y0 : y0 + 2 * half].astype(np.float32)
+        roi = roi * (1 - dark) + np.array([190, 16, 12], np.float32) * glow * 0.9
+        roi = roi * (1 - fill) + np.array([232, 44, 36], np.float32) * fill
+        rgb[y0 : y0 + 2 * half] = np.clip(roi, 0, 255).astype(np.uint8)
+
+
 def draw(rgb: np.ndarray, f: int) -> np.ndarray:
     """Composite frame f's caption in place onto rgb (1920,1080,3 uint8 RGB) and return rgb."""
+    _draw_wave(rgb, f)
     t = f / FPS
     layout = _find_layout(t)
     if layout is None:

@@ -1,6 +1,6 @@
 //! World and characters as signed distance fields. Metres, y up. Door wall at x=-2.2, porch at x<-2.45.
 use crate::m::*;
-pub mod mt{pub const PLASTER:u8=0;pub const STONE:u8=1;pub const DOOR:u8=2;pub const IRON:u8=3;pub const BEAM:u8=4;pub const SK_A:u8=5;pub const SK_D:u8=6;pub const SK_N:u8=7;pub const SHIRT_A:u8=8;pub const PANTS:u8=9;pub const SHIRT_D:u8=10;pub const LUNGI:u8=11;pub const INDIGO:u8=12;pub const HAIR_B:u8=13;pub const HAIR_W:u8=14;pub const CHAIR:u8=15;pub const CHALK:u8=16;pub const PHONE:u8=17;pub const SCREEN:u8=18;pub const FLAME:u8=19;pub const LMETAL:u8=20;pub const MAT:u8=21;pub const MUD:u8=22;pub const CURTAIN:u8=23;pub const EYE:u8=24;pub const NAIL:u8=26;pub const CLOCK:u8=27;pub const LIP:u8=28;pub const DROP:u8=29;}
+pub mod mt{pub const PLASTER:u8=0;pub const STONE:u8=1;pub const DOOR:u8=2;pub const IRON:u8=3;pub const BEAM:u8=4;pub const SK_A:u8=5;pub const SK_D:u8=6;pub const SK_N:u8=7;pub const SHIRT_A:u8=8;pub const PANTS:u8=9;pub const SHIRT_D:u8=10;pub const LUNGI:u8=11;pub const INDIGO:u8=12;pub const HAIR_B:u8=13;pub const HAIR_W:u8=14;pub const CHAIR:u8=15;pub const CHALK:u8=16;pub const PHONE:u8=17;pub const SCREEN:u8=18;pub const FLAME:u8=19;pub const LMETAL:u8=20;pub const MAT:u8=21;pub const MUD:u8=22;pub const CURTAIN:u8=23;pub const EYE:u8=24;pub const NAIL:u8=26;pub const CLOCK:u8=27;pub const LIP:u8=28;pub const DROP:u8=29;pub const HAIR_N:u8=30;pub const ZARI:u8=31;pub const BANGLE:u8=32;}
 use mt::*;
 #[derive(Clone,Copy)]pub struct Cap{pub a:V,pub b:V,pub ra:f32,pub rb:f32,pub ba:V,pub iv:f32}
 #[derive(Clone)]pub struct Group{pub c:V,pub r:f32,pub caps:Vec<Cap>,pub k:f32,pub mat:u8,pub disp:u8,pub her:bool}
@@ -53,11 +53,17 @@ pub fn body(st:&mut St,p:&Pose){let w=p.who;let her=w==Who::Naale;let side=p.sid
  if her{let mut ribs=vec![c(p.pelvis,mid,0.082,0.060),c(mid,p.chest,0.062,0.098),c(p.chest-side*sw*0.8+up*0.07,p.chest+side*sw*0.8+up*0.07,0.042,0.042),c(p.chest,p.neck,0.07,0.04)];
   for i in 0..5{let y=-0.13+i as f32*0.042;for s in[-1.,1.]{let b=p.chest+up*y;ribs.push(c(b+fwd*0.085+side*s*0.02,b+side*s*0.105-up*0.02+fwd*0.01,0.011,0.012))}}
   st.groups.push(Group::new(ribs,0.022,sk,2,her));
-  t.push(c(p.pelvis-side*0.06,p.pelvis+side*0.06,0.105,0.105));t.push(c(p.pelvis+up*0.04,p.pelvis+up*0.12,0.10,0.082));t.push(c(p.chest+side*0.14+up*0.09+fwd*0.03,p.pelvis-side*0.05+up*0.1+fwd*0.045,0.05,0.07));t.push(c(p.chest+side*0.14+up*0.09-fwd*0.05,p.pelvis-side*0.05+up*0.1-fwd*0.05,0.05,0.07));
+  t.push(c(p.pelvis-side*0.06,p.pelvis+side*0.06,0.112,0.112));t.push(c(p.pelvis+up*0.04,p.pelvis+up*0.12,0.105,0.088));
+  t.push(c(p.chest-side*0.07+up*0.01,p.chest+side*0.07+up*0.01,0.112,0.112));t.push(c(p.chest-side*0.13+up*0.08,p.chest+side*0.13+up*0.08,0.056,0.056));
+  for j in 0..3{let o=side*(0.045*(j as f32-1.));t.push(c(p.chest-side*0.12+up*0.10+fwd*0.07+o*0.5,p.pelvis+side*0.08+up*0.08+fwd*0.085+o,0.034,0.046));}
+  st.groups.push(Group::new(vec![c(p.chest-side*0.07+up*0.11+fwd*0.112,p.pelvis+side*0.145+up*0.10+fwd*0.118,0.008,0.008)],0.002,ZARI,0,her));
+  let mut tail=vec![];for j in 0..4{let b0=p.chest-side*(0.06+0.045*j as f32)+up*0.10-fwd*0.06;let mut b1=b0-fwd*0.07+v(0.,-0.55-0.16*hash(j,4,9),0.);b1.1=b1.1.max(0.03);tail.push(c(b0,b1,0.028,0.010));}st.groups.push(Group::new(tail,0.04,INDIGO,4,her));
  }else{if w==Who::Dada{t.push(c(p.pelvis-side*0.05+up*0.03,p.pelvis+side*0.05+up*0.03,0.124,0.124));}let b=if w==Who::Dada{0.80}else{0.94};t.push(c(p.pelvis-side*0.055+up*0.02,p.pelvis+side*0.055+up*0.02,0.118*b,0.118*b));t.push(c(mid-side*0.05,mid+side*0.05,0.108*b,0.108*b));t.push(c(p.chest-side*0.075,p.chest+side*0.075,0.118*b,0.118*b));t.push(c(p.chest-side*0.13+up*0.085,p.chest+side*0.13+up*0.085,0.066,0.066));t.push(c(p.chest+up*0.1,mixv(p.chest+up*0.1,p.neck,0.35),0.072,0.062));if w==Who::Dada{let a=p.chest-side*0.115;st.groups.push(Group::new(vec![c(a+up*0.135+fwd*0.01,a+up*0.03+fwd*0.105,0.030,0.036),c(a+up*0.03+fwd*0.105,a-up*0.26+fwd*0.105+side*0.01,0.036,0.042),c(a+up*0.135+fwd*0.01,a+up*0.0-fwd*0.105,0.030,0.036),c(a-fwd*0.105,a-up*0.20-fwd*0.110,0.036,0.040)],0.03,LUNGI,4,her));}}
  let mut skin=vec![];let mut legs=vec![];
  for i in 0..2{let s=if i==0{1.}else{-1.};let sho=p.chest+side*s*sw+up*(if her{0.09}else{0.075});let h=&p.hands[i];let wr=h.pos;let el=ik(sho,wr,ua,fa,p.epole[i]);
-  if her{skin.push(c(sho,el,0.036,0.024));skin.push(c(el,wr,0.027,0.017));}
+  if her{skin.push(c(sho,el,0.036,0.024));skin.push(c(el,wr,0.027,0.017));t.push(c(sho,mixv(sho,el,0.22),0.052,0.048));
+   let ax=(wr-el).norm();let e1=ax.cross(if ax.1.abs()<0.9{v(0.,1.,0.)}else{v(1.,0.,0.)}).norm();let e2=ax.cross(e1);
+   for j in 0..4{let o=wr-ax*(0.034+0.017*j as f32);let n=if i==1&&j==1{7}else{12};let mut ring=vec![];for q in 0..n{let a=|k:i32|k as f32*0.5236;let pt=|x:f32|o+(e1*x.cos()+e2*x.sin())*0.028;ring.push(c(pt(a(q)),pt(a(q+1)),0.0038,0.0038));}st.groups.push(Group::new(ring,0.001,if j%2==1{ZARI}else{BANGLE},0,her));}}
   else if w==Who::Dada{t.push(c(sho,el,0.060,0.056));t.push(c(el,mixv(el,wr,0.45),0.055,0.054));skin.push(c(el,wr,0.036,0.024));}
   else{t.push(c(sho,mixv(sho,el,0.72),0.066,0.066));skin.push(c(sho,el,0.044,0.039));skin.push(c(el,wr,0.040,0.0255));}
   st.hand(h,if her{1.18}else{1.0},i==0,w);
@@ -67,22 +73,32 @@ pub fn body(st:&mut St,p:&Pose){let w=p.who;let her=w==Who::Naale;let side=p.sid
   else if w==Who::Dada{legs.push(c(hip,kn,0.105,0.098));legs.push(c(kn,mixv(kn,ft,0.80),0.098,0.092));skin.push(c(kn,ft,0.045,0.030));}
   else{legs.push(c(hip,kn,0.090,0.068));legs.push(c(kn,mixv(kn,ft,0.93),0.066,0.054));skin.push(c(mixv(kn,ft,0.8),ft,0.036,0.034));}
   st.groups.push(Group::new(foot.to_vec(),0.03,sk,1,her));}
- if her&&p.skirt{for i in 0..2{let s=if i==0{1.}else{-1.};let hip=p.pelvis+p.hside.norm()*s*hw;let kn=ik(hip,p.feet[i],th,sn,p.kpole[i]);legs.push(c(hip,mixv(hip,kn,0.80),0.092,0.088));}let(ka,kb)=(ik(p.pelvis+p.hside.norm()*hw,p.feet[0],th,sn,p.kpole[0]),ik(p.pelvis-p.hside.norm()*hw,p.feet[1],th,sn,p.kpole[1]));let km=(ka+kb)*0.5;legs.push(c(p.pelvis,mixv(p.pelvis,km,0.95),0.095,0.085));let mut rag=vec![];let ax=(km-p.pelvis).norm();let bk=ax.cross(p.hside.norm());for i in 0..15{let an=i as f32*0.4189;let o=p.hside.norm()*(0.150*an.cos())+bk*(0.085*an.sin());let a=mixv(p.pelvis,km,0.80)+o;rag.push(c(a,a+ax*(0.13+0.11*hash(i,2,5))+o*0.12,0.022,0.004));}st.groups.push(Group::new(rag,0.016,INDIGO,4,her));}
+ if her&&p.skirt{for i in 0..2{let s=if i==0{1.}else{-1.};let hip=p.pelvis+p.hside.norm()*s*hw;let kn=ik(hip,p.feet[i],th,sn,p.kpole[i]);legs.push(c(hip,mixv(hip,kn,0.80),0.092,0.088));}let(ka,kb)=(ik(p.pelvis+p.hside.norm()*hw,p.feet[0],th,sn,p.kpole[0]),ik(p.pelvis-p.hside.norm()*hw,p.feet[1],th,sn,p.kpole[1]));let ha=p.pelvis+p.hside.norm()*hw;let hb=p.pelvis-p.hside.norm()*hw;for j in 1..8{let q=j as f32*0.135;legs.push(c(mixv(ha,ka,q),mixv(hb,kb,q),0.062,0.062));}let mut rag=vec![];let(f0,f1)=(p.feet[0],p.feet[1]);legs.push(c(ka,mixv(ka,f0,0.55),0.084,0.066));legs.push(c(kb,mixv(kb,f1,0.55),0.084,0.066));for j in 0..5{let q=j as f32*0.13;legs.push(c(mixv(ka,f0,q),mixv(kb,f1,q),0.050,0.050));}let(h0,h1)=(mixv(ka,f0,0.52),mixv(kb,f1,0.52));for i in 0..16{let a=mixv(h0,h1,i as f32/15.)+v(0.02*(hash(i,1,7)-0.5),0.,0.03*(hash(i,2,7)-0.5));let mut b=a+v(0.,-(0.12+0.20*hash(i,3,7)),0.);b.1=b.1.max(0.02);rag.push(c(a,b,0.024,0.003));}
+for(m,(k,ft))in[(ka,f0),(kb,f1)].into_iter().enumerate(){let ax=(ft-k).norm();let e1=ax.cross(v(0.31,0.2,0.93)).norm();let e2=ax.cross(e1);for i in 0..8{let an=i as f32*0.7854;let a=mixv(k,ft,0.50)+(e1*an.cos()+e2*an.sin())*0.055;let mut b=a+(ax+v(0.,-0.7,0.)).norm()*(0.15+0.16*hash(i,m as i32,6));b.1=b.1.max(0.02);rag.push(c(a,b,0.021,0.003));}}
+st.groups.push(Group::new(rag,0.016,INDIGO,4,her));}
  if w==Who::Dada{let(k0,k1)=(ik(p.pelvis+p.hside.norm()*hw,p.feet[0],th,sn,p.kpole[0]),ik(p.pelvis-p.hside.norm()*hw,p.feet[1],th,sn,p.kpole[1]));legs.push(c(k0,k1,0.092,0.092));let(f0,f1)=(mixv(k0,p.feet[0],0.78),mixv(k1,p.feet[1],0.78));legs.push(c(f0,f1,0.088,0.088));legs.push(c((k0+k1)*0.5,(f0+f1)*0.5,0.09,0.09));}
  st.groups.push(Group::new(t,0.05,sh,3,her));if !legs.is_empty(){st.groups.push(Group::new(legs,0.06,pa,4,her));}st.groups.push(Group::new(skin,0.018,sk,if her{2}else{1},her));
  let f=p.hf.norm();let u=(p.hu-f*p.hu.dot(f)).norm();let r=u.cross(f);let g=p.gaze.norm();
+ if her{let hs=1.22f32;let mut hair=vec![];let at=|x:f32,y:f32,z:f32|p.head+(r*x+u*y+f*z)*hs;
+  for i in 0..36{let q=|k|hash(i,k,61);let an=0.95+(i as f32/35.)*(std::f32::consts::TAU-1.90);let(sn,cs)=an.sin_cos();let out=(r*sn+f*cs).norm();let back=(-cs).max(0.);
+   let root=at(sn*0.074,0.050,cs*0.092);let mid=at(sn*0.088,-0.075-0.03*q(1),cs*0.100)+out*(0.05*back);let len=0.46+0.24*q(2)+0.14*back;
+   let mut end=mid+v(0.,-len,0.)+out*(0.02+0.05*q(3)+0.07*back)+v(0.010*(st.t*1.3+i as f32).sin(),0.,0.010*(st.t*1.1+i as f32*2.).cos());if end.1<0.025{end=end+out*(0.025-end.1).min(0.30)*0.5;end.1=0.025;}
+   let m2=mixv(mid,end,0.5)+out*(0.012+0.05*back)+v(0.02*(q(4)-0.5),0.,0.02*(q(5)-0.5));hair.push(c(root,mid,0.018,0.016));hair.push(c(mid,m2,0.016,0.011));hair.push(c(m2,end,0.011,0.003));}
+  st.groups.push(Group::new(hair,0.014,HAIR_N,5,her));
+  let mut stray=vec![];for(x0,x1)in[(-0.030f32,0.005f32),(0.016,0.040),(-0.045,-0.036)]{let a=at(x0,0.088,0.078);let b=at(x1,0.004,0.112);let mut e=b+v(0.006*(st.t*1.7+x0*90.).sin(),-0.24,0.)+f*0.01;e.1=e.1.max(0.02);stray.push(c(a,b,0.0022,0.0016));stray.push(c(b,e,0.0016,0.0009));}
+  st.groups.push(Group::new(stray,0.002,HAIR_N,0,her));}
  st.heads.push(Head{pos:p.head,r,u,f,who:w,open:p.open,gaze:v(g.dot(r),g.dot(u),g.dot(f)),brow:p.brow,mouth:p.mouth,s:if her{1.22}else{1.},neck:p.neck,nr:if her{0.034}else if w==Who::Dada{0.045}else{0.047}});}
 pub fn head_local(h:&Head,p:V)->V{let q=p-h.pos;v(q.dot(h.r),q.dot(h.u),q.dot(h.f))*(1./h.s)}
 fn head(h:&Head,p:V)->(f32,u8){let pw=p;let q=head_local(h,p);let b=q.len()-0.19;let nk=cap(pw,h.pos-h.u*0.05*h.s-h.f*0.018*h.s,h.neck,h.nr,h.nr*1.15);
  if b>0.06{return if nk<b*h.s{(nk,sk(h.who))}else{(b*h.s,sk(h.who))}}
  let a=v(q.0.abs(),q.1,q.2);let (na,da)=(h.who==Who::Naale,h.who==Who::Dada);
- let mut d=ell(q-v(0.,0.034,-0.012),if na{v(0.070,0.112,0.098)}else{v(0.0745,0.092,0.096)});
- d=smin(d,ell(q-v(0.,-0.052,0.026),if na{v(0.036,0.078,0.052)}else if da{v(0.049,0.056,0.056)}else{v(0.052,0.056,0.058)}),0.045);
+ let mut d=ell(q-v(0.,0.034,-0.012),if na{v(0.071,0.100,0.097)}else{v(0.0745,0.092,0.096)});
+ d=smin(d,ell(q-v(0.,-0.052,0.026),if na{v(0.040,0.066,0.052)}else if da{v(0.049,0.056,0.056)}else{v(0.052,0.056,0.058)}),0.045);
  d=smin(d,ell(a-v(0.043,-0.012,0.052),v(0.022,0.015,0.024)),if na{0.018}else{0.03});
- if na||da{d=smax(d,-((a-v(0.056,-0.046,0.062)).len()-if na{0.026}else{0.014}),0.03);}
+ if na||da{d=smax(d,-((a-v(0.056,-0.046,0.062)).len()-if na{0.020}else{0.014}),0.03);}
  d=smin(d,cap(a,v(0.046,0.026+h.brow*0.004,0.070),v(0.013,0.025-h.brow*0.005,0.086),0.009,0.009),0.02);
  // nose
- let ns=if na{0.55}else{1.};d=smin(d,cap(q,v(0.,0.020,0.084),v(0.,-0.021,0.084+0.024*ns),0.0065,0.0105*ns.max(0.7)),0.016);d=smin(d,(a-v(0.0105,-0.0245,0.089+0.005*ns)).len()-0.0085*ns,0.010);d=smax(d,-((a-v(0.0058,-0.0325,0.096+0.004*ns)).len()-0.0036),0.004);
+ let ns=if na{0.80}else{1.};d=smin(d,cap(q,v(0.,0.020,0.084),v(0.,-0.021,0.084+0.024*ns),0.0065,0.0105*ns.max(0.7)),0.016);d=smin(d,(a-v(0.0105,-0.0245,0.089+0.005*ns)).len()-0.0085*ns,0.010);d=smax(d,-((a-v(0.0058,-0.0325,0.096+0.004*ns)).len()-0.0036),0.004);
  // sockets, eyeballs, lids
  let ec=v(0.0315,0.0065,0.0715);d=smax(d,-((a-v(0.032,0.007,0.103)).len()-if na{0.024}else{0.019}),0.016);
  let e=a-ec;let el=e.len();let eye=el-0.0148;let lid=el-0.0170;let ww=1.-(e.0/0.0158).powi(2);let hi=0.0095*h.open*ww.max(0.).sqrt();let gap=((e.1-0.0006).abs()-hi).max(e.0.abs()-0.0158);let lid=smax(lid,-gap,0.0022);
@@ -106,7 +122,8 @@ fn head(h:&Head,p:V)->(f32,u8){let pw=p;let q=head_local(h,p);let b=q.len()-0.19
   Who::Dada=>{let far=ell(q-v(0.,0.036,-0.016),v(0.0815,0.096,0.1005)).min(ell(q-v(0.,-0.066,0.036),v(0.0585,0.066,0.062)));if far>0.04{let e=far-0.025;if e<best.0{best=(e,HAIR_W)}return(best.0*h.s*0.85,best.1)}let n=noise(v(q.0*210.,q.1*52.,q.2*210.))*0.007+noise(q*60.)*0.006;let mut br=ell(q-v(0.,-0.072,0.034),v(0.0585,0.062,0.062))-n+0.003;br=smax(br,q.1+0.034+0.0-(a.0-0.035).max(0.)*2.2,0.008);br=smax(br,-(ell(q-v(0.,-0.0605,0.092),v(0.0215,0.0075+0.008*h.mouth,0.03))),0.006);
    let mu=cap(v(a.0,q.1,q.2+cv),v(0.003,-0.0445,0.0965),v(0.030,-0.058,0.083),0.0068,0.004)-n*0.35+0.001;br=smin(br,mu,0.006);let hr=smax(ell(q-v(0.,0.036,-0.016),v(0.0815,0.096,0.1005))-n*0.8+0.003,0.070-0.95*(0.052-q.2).max(0.)-q.1-n,0.008);let eb=cap(a,v(0.050,0.0285,0.074),v(0.015,0.0265,0.0935),0.003,0.005)-0.002*noise(q*400.);
    let w=br.min(hr).min(eb);if w<best.0{best=(w*0.8,HAIR_W)}}
-  _=>{}}
+  Who::Naale=>{let hb=ell(q-v(0.,0.036,-0.014),v(0.080,0.108,0.106));if hb>0.045{let e=hb-0.03;if e<best.0{best=(e,HAIR_N)}}else{let n=noise(v(q.0*170.,q.1*24.,q.2*60.))*0.007;let part=0.006*ss(0.007,0.,a.0)*ss(-0.02,0.04,q.2);let cut=0.076-0.55*a.0.min(0.06)-0.9*(0.060-q.2).max(0.);let hr=smax(hb-n+part,(cut-q.1)*0.7,0.010);if hr<best.0{best=(hr*0.8,HAIR_N)}}
+   let o=q-v(0.016,-0.036,0.096);let nath=((v(o.0,o.1,0.).len()-0.0085).powi(2)+o.2*o.2).sqrt()-0.0011;if nath<best.0{best=(nath,ZARI)}}}
  (best.0*h.s*0.85,best.1)}
 fn sk(w:Who)->u8{match w{Who::Aarav=>SK_A,Who::Dada=>SK_D,_=>SK_N}}
 /// Door-leaf space: x outward normal (toward room +), z across.
@@ -132,13 +149,13 @@ fn room(st:&St,p:V)->(f32,u8){let mut b=(p.1+if p.0< -4.1{0.22*ss(-4.1,-4.12,p.0
  if p.2< -1.6{let w=0.03*((p.0*34.).sin()+0.5*(p.0*71.+1.).sin())+0.05*st.curtain*(p.0*5.+st.t*2.2).sin()*ss(2.1,0.9,p.1);u(bx(v(p.0-1.75,p.1-1.35,p.2+2.08+w),v(0.42,0.75,0.012))*0.7,CURTAIN);}
  b}
 fn lantern(p:V,o:V)->(f32,u8){let q=p-o;let bb=bx(q-v(0.,0.15,0.),v(0.085,0.18,0.085));if bb>0.06{return(bb,LMETAL)}let mut d=cyl(q-v(0.,0.028,0.),0.066,0.026)-0.006;d=smin(d,cyl(q-v(0.,0.066,0.),0.036,0.014)-0.003,0.01);d=d.min(cyl(q-v(0.,0.222,0.),0.036,0.012)-0.004).min(cap(q,v(0.,0.232,0.),v(0.,0.262,0.),0.030,0.014));let a=v(q.0.abs(),q.1,q.2);d=d.min(cap(a,v(0.064,0.03,0.),v(0.064,0.21,0.),0.0045,0.0045)).min(cap(a,v(0.064,0.21,0.),v(0.03,0.226,0.),0.0045,0.0045));
- let hr=v(q.0,(q.1-0.245).max(0.)+0.0,q.2);let ring=((v(hr.0,hr.1,0.).len()-0.066).powi(2)+q.2*q.2).sqrt()-0.003;d=d.min(ring);for y in[0.105f32,0.175]{d=d.min((((q.0*q.0+q.2*q.2).sqrt()-0.053).powi(2)+(q.1-y).powi(2)).sqrt()-0.002);}
+ let hr=v(q.0,(q.1-0.245).max(0.)+0.0,q.2);let ring=((v(hr.0,hr.1,0.).len()-0.066).powi(2)+q.2*q.2).sqrt()-0.003;d=d.min(ring.max(0.21-q.1));for y in[0.105f32,0.175]{d=d.min((((q.0*q.0+q.2*q.2).sqrt()-0.053).powi(2)+(q.1-y).powi(2)).sqrt()-0.002);}
  let fl=ell(q-v(0.,0.118,0.),v(0.0135,0.034,0.0135));if fl<d{(fl,FLAME)}else{(d,LMETAL)}}
 /// Distance and material. `her` false hides Naale Baa (used by the wipe).
 pub fn map(st:&St,p:V,her:bool)->(f32,u8,i16){let r=room(st,p);let mut b=(r.0,r.1,-1i16);
  for(i,g)in st.groups.iter().enumerate(){if g.her&&!her{continue}let bd=(p-g.c).len()-g.r;if bd>=b.0{continue}if bd>0.08{b=(bd.max(0.05),g.mat,i as i16);continue}
   let mut d=1e9f32;for c in &g.caps{{let pa=p-c.a;let h=sat(pa.dot(c.ba)*c.iv);let q=(pa-c.ba*h).len()-mix(c.ra,c.rb,h);d=smin(d,q,g.k)}}
-  if d<0.06{let q=p-g.c;match g.disp{2=>{d+=0.004*(noise(q*42.)-0.5)}3=>{let n=noise(v(q.0*9.+q.1*6.,q.1*7.,q.2*9.))*2.2;d+=0.007*((q.1*38.+n*5.+q.0*14.).sin())*0.5-0.003;d*=0.85}4=>{let n=noise(q*7.)*3.;d+=0.006*((q.0*30.+q.2*34.+n*3.).sin())*0.5;d*=0.85}_=>{}}}
+  if d<0.06{let q=p-g.c;match g.disp{2=>{d+=0.004*(noise(q*42.)-0.5)}3=>{let n=noise(v(q.0*9.+q.1*6.,q.1*7.,q.2*9.))*2.2;d+=0.007*((q.1*38.+n*5.+q.0*14.).sin())*0.5-0.003;d*=0.85}4=>{let n=noise(q*7.)*3.;d+=0.006*((q.0*30.+q.2*34.+n*3.).sin())*0.5;d*=0.85}5=>{d+=0.0035*(noise(v(q.0*120.,q.1*7.,q.2*120.))-0.5);d*=0.85}_=>{}}}
   if d<b.0{b=(d*0.95,g.mat,i as i16)}}
  for(i,h)in st.heads.iter().enumerate(){if h.who==Who::Naale&&!her{continue}let bd=(p-h.pos).len()-0.27*h.s;if bd>=b.0{continue}if bd>0.1{let nb=(p-h.neck).len()-0.1;b=(bd.max(0.04),SK_A,1000+i as i16);let _=nb;continue}let d=head(h,p);if d.0<b.0{b=(d.0,d.1,1000+i as i16)}}
  if let Some(o)=st.lantern{let d=lantern(p,o);if d.0<b.0{b=(d.0,d.1,-2)}}
