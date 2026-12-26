@@ -1,0 +1,48 @@
+name: ep01
+run-name: ep01 ${{ inputs.tag }}
+on:
+  workflow_dispatch:
+    inputs:
+      tag: {description: Unique run tag, required: true, type: string}
+      start: {description: First frame, default: '0', type: string}
+      end: {description: End frame (exclusive), default: '2280', type: string}
+      only: {description: 'Comma list of segment starts, empty = all', default: '', type: string}
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: ep01
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - name: Install
+        run: |
+          python3 -m venv /tmp/v
+          /tmp/v/bin/pip install -q numpy pillow opencv-python-headless imageio-ffmpeg
+          echo "FFMPEG=$(/tmp/v/bin/python -c 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())')" >> "$GITHUB_ENV"
+      - name: Build renderer
+        run: cargo build --release --locked
+        env: {RUSTFLAGS: '-C target-cpu=x86-64-v3'}
+      - name: Render
+        run: /tmp/v/bin/python shard.py "$SHARD" 20 "$START" "$END" "$ONLY"
+        env:
+          SHARD: ${{ matrix.shard }}
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+          ONLY: ${{ inputs.only }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ep01-seg-${{ matrix.shard }}
+          path: ep01/out/[0-9][0-9][0-9][0-9].mp4
+          if-no-files-found: ignore
+          retention-days: 1
+          compression-level: 0
