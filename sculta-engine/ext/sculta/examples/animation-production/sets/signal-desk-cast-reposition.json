@@ -1,0 +1,1574 @@
+{
+  "expected_revision": 1,
+  "operations": [
+    {
+      "op": "put_actor",
+      "actor": {
+        "id": "attendant",
+        "document": {
+          "format": "sculta-rig-take-v1",
+          "id": "calibration_actors",
+          "timing": {
+            "fps": 24,
+            "frames": 49
+          },
+          "rig": {
+            "id": "tidal_longline",
+            "joints": [
+              {
+                "name": "anchor",
+                "parent": null,
+                "head": [
+                  0.0,
+                  0.0,
+                  1.025
+                ],
+                "tail": [
+                  0.0,
+                  0.0,
+                  1.232
+                ],
+                "roll": [
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              },
+              {
+                "name": "chassis",
+                "parent": "anchor",
+                "head": [
+                  0.0,
+                  0.0,
+                  1.224
+                ],
+                "tail": [
+                  0.0,
+                  0.0,
+                  1.613
+                ],
+                "roll": [
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              },
+              {
+                "name": "dome",
+                "parent": "chassis",
+                "head": [
+                  0.0,
+                  -0.017,
+                  1.676
+                ],
+                "tail": [
+                  0.0,
+                  -0.017,
+                  1.919
+                ],
+                "roll": [
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              },
+              {
+                "name": "wing",
+                "parent": "chassis",
+                "head": [
+                  0.251,
+                  0.046,
+                  1.548
+                ],
+                "tail": [
+                  0.463,
+                  0.093,
+                  1.318
+                ],
+                "roll": [
+                  0.22,
+                  1.0,
+                  0.11
+                ]
+              },
+              {
+                "name": "elink",
+                "parent": "wing",
+                "head": [
+                  0.463,
+                  0.093,
+                  1.318
+                ],
+                "tail": [
+                  0.635,
+                  -0.022,
+                  1.061
+                ],
+                "roll": [
+                  0.22,
+                  1.0,
+                  0.11
+                ]
+              },
+              {
+                "name": "glove",
+                "parent": "elink",
+                "head": [
+                  0.635,
+                  -0.022,
+                  1.061
+                ],
+                "tail": [
+                  0.701,
+                  -0.057,
+                  0.955
+                ],
+                "roll": [
+                  0.22,
+                  1.0,
+                  0.11
+                ]
+              },
+              {
+                "name": "spar",
+                "parent": "chassis",
+                "head": [
+                  -0.251,
+                  0.046,
+                  1.548
+                ],
+                "tail": [
+                  -0.439,
+                  0.086,
+                  1.294
+                ],
+                "roll": [
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              },
+              {
+                "name": "slink",
+                "parent": "spar",
+                "head": [
+                  -0.439,
+                  0.086,
+                  1.294
+                ],
+                "tail": [
+                  -0.615,
+                  -0.025,
+                  1.05
+                ],
+                "roll": [
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              },
+              {
+                "name": "mitt",
+                "parent": "slink",
+                "head": [
+                  -0.615,
+                  -0.025,
+                  1.05
+                ],
+                "tail": [
+                  -0.662,
+                  -0.069,
+                  0.942
+                ],
+                "roll": [
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              },
+              {
+                "name": "stride_a",
+                "parent": "anchor",
+                "head": [
+                  0.153,
+                  0.004,
+                  0.991
+                ],
+                "tail": [
+                  0.208,
+                  0.039,
+                  0.546
+                ],
+                "roll": [
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              },
+              {
+                "name": "shin_a",
+                "parent": "stride_a",
+                "head": [
+                  0.208,
+                  0.039,
+                  0.546
+                ],
+                "tail": [
+                  0.216,
+                  -0.017,
+                  0.121
+                ],
+                "roll": [
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              },
+              {
+                "name": "sole_a",
+                "parent": "shin_a",
+                "head": [
+                  0.216,
+                  -0.017,
+                  0.121
+                ],
+                "tail": [
+                  0.216,
+                  -0.232,
+                  0.07
+                ],
+                "roll": [
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              {
+                "name": "stride_b",
+                "parent": "anchor",
+                "head": [
+                  -0.153,
+                  0.004,
+                  0.991
+                ],
+                "tail": [
+                  -0.208,
+                  0.039,
+                  0.546
+                ],
+                "roll": [
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              },
+              {
+                "name": "shin_b",
+                "parent": "stride_b",
+                "head": [
+                  -0.208,
+                  0.039,
+                  0.546
+                ],
+                "tail": [
+                  -0.216,
+                  -0.017,
+                  0.121
+                ],
+                "roll": [
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              },
+              {
+                "name": "sole_b",
+                "parent": "shin_b",
+                "head": [
+                  -0.216,
+                  -0.017,
+                  0.121
+                ],
+                "tail": [
+                  -0.216,
+                  -0.232,
+                  0.07
+                ],
+                "roll": [
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "name": "cuff_flex_a",
+                "rgb": [
+                  52,
+                  154,
+                  171
+                ],
+                "influences": 3,
+                "bind_joints": [
+                  "wing",
+                  "elink",
+                  "glove"
+                ],
+                "lock_probe": false,
+                "shape": {
+                  "kind": "tube",
+                  "joints": [
+                    "wing",
+                    "elink",
+                    "glove"
+                  ],
+                  "radius": 0.056
+                }
+              },
+              {
+                "name": "leg_flex_a",
+                "rgb": [
+                  40,
+                  62,
+                  77
+                ],
+                "influences": 2,
+                "bind_joints": [
+                  "stride_a",
+                  "shin_a"
+                ],
+                "lock_probe": false,
+                "shape": {
+                  "kind": "tube",
+                  "joints": [
+                    "stride_a",
+                    "shin_a"
+                  ],
+                  "radius": 0.075
+                }
+              },
+              {
+                "name": "shoulder_cast_a",
+                "rgb": [
+                  140,
+                  218,
+                  229
+                ],
+                "influences": 1,
+                "bind_joints": [
+                  "wing"
+                ],
+                "lock_probe": false,
+                "shape": {
+                  "kind": "ellipsoid",
+                  "center": [
+                    0.251,
+                    0.046,
+                    1.548
+                  ],
+                  "radii": [
+                    0.095,
+                    0.083,
+                    0.076
+                  ]
+                }
+              },
+              {
+                "name": "palm_cast_a",
+                "rgb": [
+                  52,
+                  154,
+                  171
+                ],
+                "influences": 1,
+                "bind_joints": [
+                  "glove"
+                ],
+                "lock_probe": false,
+                "shape": {
+                  "kind": "ellipsoid",
+                  "center": [
+                    0.701,
+                    -0.057,
+                    0.955
+                  ],
+                  "radii": [
+                    0.069,
+                    0.051,
+                    0.084
+                  ]
+                }
+              },
+              {
+                "name": "boot_lock_a",
+                "rgb": [
+                  40,
+                  62,
+                  77
+                ],
+                "influences": 1,
+                "bind_joints": [
+                  "sole_a"
+                ],
+                "lock_probe": true,
+                "shape": {
+                  "kind": "box",
+                  "center": [
+                    0.216,
+                    -0.083,
+                    0.085
+                  ],
+                  "size": [
+                    0.168,
+                    0.301,
+                    0.154
+                  ]
+                }
+              },
+              {
+                "name": "sole_lock_a",
+                "rgb": [
+                  140,
+                  218,
+                  229
+                ],
+                "influences": 1,
+                "bind_joints": [
+                  "sole_a"
+                ],
+                "lock_probe": true,
+                "shape": {
+                  "kind": "box",
+                  "center": [
+                    0.216,
+                    -0.09,
+                    0.028
+                  ],
+                  "size": [
+                    0.171,
+                    0.306,
+                    0.047
+                  ]
+                }
+              },
+              {
+                "name": "knee_cast_a",
+                "rgb": [
+                  52,
+                  154,
+                  171
+                ],
+                "influences": 1,
+                "bind_joints": [
+                  "shin_a"
+                ],
+                "lock_probe": false,
+                "shape": {
+                  "kind": "ellipsoid",
+                  "center": [
+                    0.208,
+                    0.039,
+                    0.546
+                  ],
+                  "radii": [
+                    0.083,
+                    0.076,
+                    0.068
+                  ]
+                }
+              },
+              {
+                "name": "cuff_flex_b",
+                "rgb": [
+                  52,
+                  154,
+                  171
+                ],
+                "influences": 3,
+                "bind_joints": [
+                  "spar",
+                  "slink",
+                  "mitt"
+                ],
+                "lock_probe": true,
+                "shape": {
+                  "kind": "tube",
+                  "joints": [
+                    "spar",
+                    "slink",
+                    "mitt"
+                  ],
+                  "radius": 0.056
+                }
+              },
+              {
+                "name": "leg_flex_b",
+                "rgb": [
+                  40,
+                  62,
+                  77
+                ],
+                "influences": 2,
+                "bind_joints": [
+                  "stride_b",
+                  "shin_b"
+                ],
+                "lock_probe": false,
+                "shape": {
+                  "kind": "tube",
+                  "joints": [
+                    "stride_b",
+                    "shin_b"
+                  ],
+                  "radius": 0.075
+                }
+              },
+              {
+                "name": "shoulder_cast_b",
+                "rgb": [
+                  140,
+                  218,
+                  229
+                ],
+                "influences": 1,
+                "bind_joints": [
+                  "spar"
+                ],
+                "lock_probe": false,
+                "shape": {
+                  "kind": "ellipsoid",
+                  "center": [
+                    -0.251,
+                    0.046,
+                    1.548
+                  ],
+                  "radii": [
+                    0.095,
+                    0.083,
+                    0.076
+                  ]
+                }
+              },
+              {
+                "name": "palm_cast_b",
+                "rgb": [
+                  52,
+                  154,
+                  171
+                ],
+                "influences": 1,
+                "bind_joints": [
+                  "mitt"
+                ],
+                "lock_probe": false,
+                "shape": {
+                  "kind": "ellipsoid",
+                  "center": [
+                    -0.662,
+                    -0.069,
+                    0.942
+                  ],
+                  "radii": [
+                    0.069,
+                    0.051,
+                    0.084
+                  ]
+                }
+              },
+              {
+                "name": "boot_lock_b",
+                "rgb": [
+                  40,
+                  62,
+                  77
+                ],
+                "influences": 1,
+                "bind_joints": [
+                  "sole_b"
+                ],
+                "lock_probe": true,
+                "shape": {
+                  "kind": "box",
+                  "center": [
+                    -0.216,
+                    -0.083,
+                    0.085
+                  ],
+                  "size": [
+                    0.168,
+                    0.301,
+                    0.154
+                  ]
+                }
+              },
+              {
+                "name": "sole_lock_b",
+                "rgb": [
+                  140,
+                  218,
+                  229
+                ],
+                "influences": 1,
+                "bind_joints": [
+                  "sole_b"
+                ],
+                "lock_probe": true,
+                "shape": {
+                  "kind": "box",
+                  "center": [
+                    -0.216,
+                    -0.09,
+                    0.028
+                  ],
+                  "size": [
+                    0.171,
+                    0.306,
+                    0.047
+                  ]
+                }
+              },
+              {
+                "name": "knee_cast_b",
+                "rgb": [
+                  52,
+                  154,
+                  171
+                ],
+                "influences": 1,
+                "bind_joints": [
+                  "shin_b"
+                ],
+                "lock_probe": false,
+                "shape": {
+                  "kind": "ellipsoid",
+                  "center": [
+                    -0.208,
+                    0.039,
+                    0.546
+                  ],
+                  "radii": [
+                    0.083,
+                    0.076,
+                    0.068
+                  ]
+                }
+              },
+              {
+                "name": "ceramic_torso",
+                "rgb": [
+                  52,
+                  154,
+                  171
+                ],
+                "influences": 1,
+                "bind_joints": [
+                  "chassis"
+                ],
+                "lock_probe": true,
+                "shape": {
+                  "kind": "ellipsoid",
+                  "center": [
+                    0.0,
+                    0.0,
+                    1.368
+                  ],
+                  "radii": [
+                    0.237,
+                    0.123,
+                    0.272
+                  ]
+                }
+              },
+              {
+                "name": "collar_inset",
+                "rgb": [
+                  140,
+                  218,
+                  229
+                ],
+                "influences": 1,
+                "bind_joints": [
+                  "chassis"
+                ],
+                "lock_probe": false,
+                "shape": {
+                  "kind": "box",
+                  "center": [
+                    0.0,
+                    -0.12,
+                    1.4500000000000002
+                  ],
+                  "size": [
+                    0.194,
+                    0.035,
+                    0.073
+                  ]
+                }
+              },
+              {
+                "name": "hip_core",
+                "rgb": [
+                  40,
+                  62,
+                  77
+                ],
+                "influences": 1,
+                "bind_joints": [
+                  "anchor"
+                ],
+                "lock_probe": false,
+                "shape": {
+                  "kind": "box",
+                  "center": [
+                    0.0,
+                    0.014,
+                    1.025
+                  ],
+                  "size": [
+                    0.287,
+                    0.172,
+                    0.167
+                  ]
+                }
+              },
+              {
+                "name": "ceramic_visage",
+                "rgb": [
+                  52,
+                  154,
+                  171
+                ],
+                "influences": 1,
+                "bind_joints": [
+                  "dome"
+                ],
+                "lock_probe": false,
+                "shape": {
+                  "kind": "ellipsoid",
+                  "center": [
+                    0.0,
+                    -0.02,
+                    1.772
+                  ],
+                  "radii": [
+                    0.156,
+                    0.121,
+                    0.158
+                  ]
+                }
+              },
+              {
+                "name": "contrast_lens",
+                "rgb": [
+                  40,
+                  62,
+                  77
+                ],
+                "influences": 1,
+                "bind_joints": [
+                  "dome"
+                ],
+                "lock_probe": false,
+                "shape": {
+                  "kind": "ellipsoid",
+                  "center": [
+                    0.0,
+                    -0.116,
+                    1.784
+                  ],
+                  "radii": [
+                    0.131,
+                    0.036,
+                    0.054
+                  ]
+                }
+              },
+              {
+                "name": "illum_left",
+                "rgb": [
+                  244,
+                  220,
+                  163
+                ],
+                "influences": 1,
+                "bind_joints": [
+                  "dome"
+                ],
+                "lock_probe": false,
+                "shape": {
+                  "kind": "box",
+                  "center": [
+                    -0.048,
+                    -0.149,
+                    1.786
+                  ],
+                  "size": [
+                    0.043,
+                    0.016,
+                    0.019
+                  ]
+                }
+              },
+              {
+                "name": "illum_right",
+                "rgb": [
+                  244,
+                  220,
+                  163
+                ],
+                "influences": 1,
+                "bind_joints": [
+                  "dome"
+                ],
+                "lock_probe": false,
+                "shape": {
+                  "kind": "box",
+                  "center": [
+                    0.048,
+                    -0.149,
+                    1.786
+                  ],
+                  "size": [
+                    0.043,
+                    0.016,
+                    0.019
+                  ]
+                }
+              }
+            ]
+          },
+          "roles": [
+            {
+              "semantic": "root",
+              "joint": "anchor"
+            },
+            {
+              "semantic": "chest",
+              "joint": "chassis"
+            },
+            {
+              "semantic": "head",
+              "joint": "dome"
+            },
+            {
+              "semantic": "gesture_shoulder",
+              "joint": "wing"
+            },
+            {
+              "semantic": "gesture_elbow",
+              "joint": "elink"
+            },
+            {
+              "semantic": "gesture_hand",
+              "joint": "glove"
+            },
+            {
+              "semantic": "support_shoulder",
+              "joint": "spar"
+            },
+            {
+              "semantic": "support_elbow",
+              "joint": "slink"
+            },
+            {
+              "semantic": "support_hand",
+              "joint": "mitt"
+            },
+            {
+              "semantic": "near_thigh",
+              "joint": "stride_a"
+            },
+            {
+              "semantic": "near_shin",
+              "joint": "shin_a"
+            },
+            {
+              "semantic": "near_foot",
+              "joint": "sole_a"
+            },
+            {
+              "semantic": "far_thigh",
+              "joint": "stride_b"
+            },
+            {
+              "semantic": "far_shin",
+              "joint": "shin_b"
+            },
+            {
+              "semantic": "far_foot",
+              "joint": "sole_b"
+            }
+          ],
+          "base": {
+            "id": "calibration_stride",
+            "tracks": [
+              {
+                "joint": "anchor",
+                "rotation": [
+                  {
+                    "frame": 0,
+                    "xyzw": [
+                      0.0,
+                      0.0,
+                      -0.03489949670249985,
+                      0.9993908270190958
+                    ]
+                  },
+                  {
+                    "frame": 12,
+                    "xyzw": [
+                      0.0,
+                      0.0,
+                      0.02617694830786993,
+                      0.9996573249755574
+                    ]
+                  },
+                  {
+                    "frame": 24,
+                    "xyzw": [
+                      0.0,
+                      0.0,
+                      0.03489949670249985,
+                      0.9993908270190958
+                    ]
+                  },
+                  {
+                    "frame": 36,
+                    "xyzw": [
+                      0.0,
+                      0.0,
+                      -0.02617694830786993,
+                      0.9996573249755574
+                    ]
+                  },
+                  {
+                    "frame": 48,
+                    "xyzw": [
+                      0.0,
+                      0.0,
+                      -0.03489949670249985,
+                      0.9993908270190958
+                    ]
+                  }
+                ],
+                "translation": [
+                  {
+                    "frame": 0,
+                    "metres": [
+                      -0.28319999999999995,
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  {
+                    "frame": 12,
+                    "metres": [
+                      -0.14159999999999998,
+                      0.0,
+                      0.01652
+                    ]
+                  },
+                  {
+                    "frame": 24,
+                    "metres": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ]
+                  },
+                  {
+                    "frame": 36,
+                    "metres": [
+                      0.1534,
+                      0.0,
+                      0.01652
+                    ]
+                  },
+                  {
+                    "frame": 48,
+                    "metres": [
+                      0.295,
+                      0.0,
+                      0.0
+                    ]
+                  }
+                ]
+              },
+              {
+                "joint": "stride_a",
+                "rotation": [
+                  {
+                    "frame": 0,
+                    "xyzw": [
+                      -0.06957969549206283,
+                      -0.00028235272086060437,
+                      -0.0049549855083914586,
+                      0.997564050259824
+                    ]
+                  },
+                  {
+                    "frame": 12,
+                    "xyzw": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  },
+                  {
+                    "frame": 24,
+                    "xyzw": [
+                      0.06957969549206282,
+                      0.0002823527208606043,
+                      0.004954985508391456,
+                      0.9975640502598239
+                    ]
+                  },
+                  {
+                    "frame": 36,
+                    "xyzw": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  },
+                  {
+                    "frame": 48,
+                    "xyzw": [
+                      -0.06957969549206283,
+                      -0.00028235272086060437,
+                      -0.0049549855083914586,
+                      0.997564050259824
+                    ]
+                  }
+                ]
+              },
+              {
+                "joint": "stride_b",
+                "rotation": [
+                  {
+                    "frame": 0,
+                    "xyzw": [
+                      0.06957969549206282,
+                      -0.0002823527208606043,
+                      -0.004954985508391456,
+                      0.9975640502598239
+                    ]
+                  },
+                  {
+                    "frame": 12,
+                    "xyzw": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  },
+                  {
+                    "frame": 24,
+                    "xyzw": [
+                      -0.06957969549206283,
+                      0.00028235272086060437,
+                      0.0049549855083914586,
+                      0.997564050259824
+                    ]
+                  },
+                  {
+                    "frame": 36,
+                    "xyzw": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  },
+                  {
+                    "frame": 48,
+                    "xyzw": [
+                      0.06957969549206282,
+                      -0.0002823527208606043,
+                      -0.004954985508391456,
+                      0.9975640502598239
+                    ]
+                  }
+                ]
+              },
+              {
+                "joint": "shin_a",
+                "rotation": [
+                  {
+                    "frame": 0,
+                    "xyzw": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  },
+                  {
+                    "frame": 12,
+                    "xyzw": [
+                      -0.07842623185193748,
+                      0.00040451683861531933,
+                      0.00223432899631237,
+                      0.9969173337331283
+                    ]
+                  },
+                  {
+                    "frame": 24,
+                    "xyzw": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  },
+                  {
+                    "frame": 36,
+                    "xyzw": [
+                      0.026165983664794293,
+                      -0.00013496225359042692,
+                      -0.0007454574144230215,
+                      0.9996573249755575
+                    ]
+                  },
+                  {
+                    "frame": 48,
+                    "xyzw": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  }
+                ]
+              },
+              {
+                "joint": "shin_b",
+                "rotation": [
+                  {
+                    "frame": 0,
+                    "xyzw": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  },
+                  {
+                    "frame": 12,
+                    "xyzw": [
+                      0.026165983664794293,
+                      0.00013496225359042692,
+                      0.0007454574144230215,
+                      0.9996573249755575
+                    ]
+                  },
+                  {
+                    "frame": 24,
+                    "xyzw": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  },
+                  {
+                    "frame": 36,
+                    "xyzw": [
+                      -0.07842623185193748,
+                      -0.00040451683861531933,
+                      -0.00223432899631237,
+                      0.9969173337331283
+                    ]
+                  },
+                  {
+                    "frame": 48,
+                    "xyzw": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  }
+                ]
+              },
+              {
+                "joint": "wing",
+                "rotation": [
+                  {
+                    "frame": 0,
+                    "xyzw": [
+                      0.07807532124329675,
+                      -0.005001256276654642,
+                      0.005921262605355066,
+                      0.9969173337331283
+                    ]
+                  },
+                  {
+                    "frame": 12,
+                    "xyzw": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  },
+                  {
+                    "frame": 24,
+                    "xyzw": [
+                      -0.07807532124329677,
+                      0.00500125627665465,
+                      -0.005921262605355063,
+                      0.9969173337331284
+                    ]
+                  },
+                  {
+                    "frame": 36,
+                    "xyzw": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  },
+                  {
+                    "frame": 48,
+                    "xyzw": [
+                      0.07807532124329675,
+                      -0.005001256276654642,
+                      0.005921262605355066,
+                      0.9969173337331283
+                    ]
+                  }
+                ]
+              },
+              {
+                "joint": "spar",
+                "rotation": [
+                  {
+                    "frame": 0,
+                    "xyzw": [
+                      -0.07799583128785505,
+                      0.008510647098426792,
+                      -0.00022111108708974575,
+                      0.9969173337331283
+                    ]
+                  },
+                  {
+                    "frame": 12,
+                    "xyzw": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  },
+                  {
+                    "frame": 24,
+                    "xyzw": [
+                      0.07799583128785503,
+                      -0.008510647098426792,
+                      0.0002211110870897457,
+                      0.9969173337331284
+                    ]
+                  },
+                  {
+                    "frame": 36,
+                    "xyzw": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  },
+                  {
+                    "frame": 48,
+                    "xyzw": [
+                      -0.07799583128785505,
+                      0.008510647098426792,
+                      -0.00022111108708974575,
+                      0.9969173337331283
+                    ]
+                  }
+                ]
+              },
+              {
+                "joint": "dome",
+                "rotation": [
+                  {
+                    "frame": 0,
+                    "xyzw": [
+                      0.0,
+                      0.0,
+                      -0.03489949670249985,
+                      0.9993908270190958
+                    ]
+                  },
+                  {
+                    "frame": 12,
+                    "xyzw": [
+                      0.0,
+                      0.0,
+                      -0.01745240643728002,
+                      0.9998476951563913
+                    ]
+                  },
+                  {
+                    "frame": 24,
+                    "xyzw": [
+                      0.0,
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  },
+                  {
+                    "frame": 36,
+                    "xyzw": [
+                      0.0,
+                      0.0,
+                      0.01745240643728002,
+                      0.9998476951563913
+                    ]
+                  },
+                  {
+                    "frame": 48,
+                    "xyzw": [
+                      0.0,
+                      0.0,
+                      0.03489949670249985,
+                      0.9993908270190958
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "layers": [
+            {
+              "id": "single_arm_signal",
+              "start": 6,
+              "end": 41,
+              "fade_in": 6,
+              "fade_out": 7,
+              "weight": 0.88,
+              "mode": "additive",
+              "mask": [
+                "gesture_shoulder",
+                "gesture_elbow",
+                "gesture_hand"
+              ],
+              "clip": {
+                "id": "signal_on_stride",
+                "tracks": [
+                  {
+                    "joint": "wing",
+                    "rotation": [
+                      {
+                        "frame": 0,
+                        "xyzw": [
+                          0.0,
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      },
+                      {
+                        "frame": 7,
+                        "xyzw": [
+                          -0.014485854681831558,
+                          -0.3641973828840182,
+                          -0.11660632796419865,
+                          0.9238795325112872
+                        ]
+                      },
+                      {
+                        "frame": 14,
+                        "xyzw": [
+                          -0.022249648217614295,
+                          -0.5593914773360565,
+                          -0.17910229214194653,
+                          0.8090169943749498
+                        ]
+                      },
+                      {
+                        "frame": 24,
+                        "xyzw": [
+                          -0.02033859683711533,
+                          -0.5113446118509601,
+                          -0.16371896206406109,
+                          0.8433914458128887
+                        ]
+                      },
+                      {
+                        "frame": 35,
+                        "xyzw": [
+                          0.0,
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "joint": "elink",
+                    "rotation": [
+                      {
+                        "frame": 0,
+                        "xyzw": [
+                          0.0,
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      },
+                      {
+                        "frame": 8,
+                        "xyzw": [
+                          -0.09469260762312928,
+                          -0.22991893779651912,
+                          0.029338345801248444,
+                          0.9681476403781084
+                        ]
+                      },
+                      {
+                        "frame": 14,
+                        "xyzw": [
+                          -0.20041311665232392,
+                          -0.4866142358713244,
+                          0.06209343545435997,
+                          0.8480480961564293
+                        ]
+                      },
+                      {
+                        "frame": 22,
+                        "xyzw": [
+                          -0.15382599538720082,
+                          -0.37349810457937715,
+                          0.047659477958959584,
+                          0.913545457642601
+                        ]
+                      },
+                      {
+                        "frame": 27,
+                        "xyzw": [
+                          -0.20874012116192758,
+                          -0.5068326676996529,
+                          0.06467336797415714,
+                          0.8338858220671678
+                        ]
+                      },
+                      {
+                        "frame": 35,
+                        "xyzw": [
+                          0.0,
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "joint": "glove",
+                    "rotation": [
+                      {
+                        "frame": 0,
+                        "xyzw": [
+                          0.0,
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      },
+                      {
+                        "frame": 6,
+                        "xyzw": [
+                          0.0242581652723123,
+                          -0.013026261537841893,
+                          -0.09180558917700042,
+                          0.9953961983671793
+                        ]
+                      },
+                      {
+                        "frame": 14,
+                        "xyzw": [
+                          -0.05908406026941095,
+                          0.03172723135271127,
+                          0.2236049966315375,
+                          0.9723699203976758
+                        ]
+                      },
+                      {
+                        "frame": 20,
+                        "xyzw": [
+                          0.03959291890823316,
+                          -0.02126078831418767,
+                          -0.1498403200243787,
+                          0.987688340595138
+                        ]
+                      },
+                      {
+                        "frame": 27,
+                        "xyzw": [
+                          -0.05045920320852685,
+                          0.02709581580498181,
+                          0.1909640250183368,
+                          0.979924704620829
+                        ]
+                      },
+                      {
+                        "frame": 35,
+                        "xyzw": [
+                          0.0,
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "view": {
+            "eye": [
+              1.58,
+              -5.12,
+              2.15
+            ],
+            "target": [
+              0.07,
+              0.0,
+              1.02
+            ],
+            "fov": 28.0
+          }
+        },
+        "take": "layered",
+        "start_frame": 0,
+        "anchor_m": [
+          2.02,
+          1.065,
+          0.47
+        ],
+        "yaw_deg": -12.0,
+        "ground": {
+          "plane_y_m": 0.05,
+          "contact_meshes": [
+            "sole_lock_a",
+            "sole_lock_b",
+            "boot_lock_a",
+            "boot_lock_b"
+          ],
+          "max_adjust_m": 0.09
+        }
+      }
+    }
+  ]
+}

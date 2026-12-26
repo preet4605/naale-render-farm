@@ -1,0 +1,60 @@
+{
+  "expected_revision": 1,
+  "operations": [
+    {
+      "op": "put_part",
+      "part": {
+        "id": "desk",
+        "at": [
+          -0.5,
+          1.01,
+          -0.57
+        ],
+        "size": [
+          2.04,
+          0.16,
+          0.75
+        ],
+        "primitive": "block",
+        "yaw_deg": 8,
+        "surface": {
+          "rgb": [
+            70,
+            116,
+            105
+          ],
+          "roughness": 0.48,
+          "metallic": 0.05
+        }
+      }
+    },
+    {
+      "op": "put_part",
+      "part": {
+        "id": "lamp_base",
+        "at": [
+          0.31,
+          0.118,
+          -0.16
+        ],
+        "size": [
+          0.28,
+          0.08,
+          0.28
+        ],
+        "primitive": "column",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            86,
+            106,
+            91
+          ],
+          "roughness": 0.4,
+          "metallic": 0.52
+        },
+        "parent": "desk"
+      }
+    }
+  ]
+}

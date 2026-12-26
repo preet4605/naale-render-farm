@@ -1,0 +1,1223 @@
+{
+  "schema": 1,
+  "revision": 1,
+  "title": "Signal Desk / after hours",
+  "frame_count": 120,
+  "view": {
+    "eye": [
+      3.68,
+      2.24,
+      4.43
+    ],
+    "target": [
+      0.06,
+      1.1,
+      -0.64
+    ],
+    "fov": 39.0
+  },
+  "sun": {
+    "direction": [
+      -0.62,
+      0.51,
+      0.78
+    ],
+    "rgb": [
+      165,
+      200,
+      218
+    ],
+    "intensity": 1.35
+  },
+  "fills": [
+    {
+      "id": "window_bounce",
+      "at": [
+        0.8,
+        2.02,
+        -1.51
+      ],
+      "rgb": [
+        178,
+        218,
+        239
+      ],
+      "intensity": 14.0,
+      "range_m": 5.4
+    },
+    {
+      "id": "front_fill",
+      "at": [
+        -1.7,
+        1.93,
+        1.2
+      ],
+      "rgb": [
+        235,
+        213,
+        179
+      ],
+      "intensity": 7.0,
+      "range_m": 4.1
+    }
+  ],
+  "design": {
+    "parts": [
+      {
+        "id": "floor_0_0",
+        "at": [
+          -1.23,
+          0.025,
+          -1.04
+        ],
+        "size": [
+          2.45,
+          0.05,
+          2.07
+        ],
+        "primitive": "block",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            131,
+            101,
+            75
+          ],
+          "roughness": 0.69,
+          "metallic": 0.03
+        }
+      },
+      {
+        "id": "floor_0_1",
+        "at": [
+          -1.23,
+          0.025,
+          1.04
+        ],
+        "size": [
+          2.45,
+          0.05,
+          2.07
+        ],
+        "primitive": "block",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            131,
+            98,
+            75
+          ],
+          "roughness": 0.69,
+          "metallic": 0.03
+        }
+      },
+      {
+        "id": "floor_1_0",
+        "at": [
+          1.23,
+          0.025,
+          -1.04
+        ],
+        "size": [
+          2.45,
+          0.05,
+          2.07
+        ],
+        "primitive": "block",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            126,
+            101,
+            75
+          ],
+          "roughness": 0.69,
+          "metallic": 0.03
+        }
+      },
+      {
+        "id": "floor_1_1",
+        "at": [
+          1.23,
+          0.025,
+          1.04
+        ],
+        "size": [
+          2.45,
+          0.05,
+          2.07
+        ],
+        "primitive": "block",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            126,
+            98,
+            75
+          ],
+          "roughness": 0.69,
+          "metallic": 0.03
+        }
+      },
+      {
+        "id": "plaster_0",
+        "at": [
+          -1.23,
+          1.45,
+          -2.14
+        ],
+        "size": [
+          2.46,
+          2.9,
+          0.14
+        ],
+        "primitive": "block",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            75,
+            101,
+            100
+          ],
+          "roughness": 0.81,
+          "metallic": 0.01
+        }
+      },
+      {
+        "id": "dado_0",
+        "at": [
+          -1.23,
+          0.42,
+          -2.046
+        ],
+        "size": [
+          2.46,
+          0.72,
+          0.078
+        ],
+        "primitive": "block",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            44,
+            76,
+            78
+          ],
+          "roughness": 0.65,
+          "metallic": 0.04
+        }
+      },
+      {
+        "id": "trim_0",
+        "at": [
+          -1.23,
+          0.818,
+          -1.993
+        ],
+        "size": [
+          2.46,
+          0.052,
+          0.054
+        ],
+        "primitive": "block",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            161,
+            119,
+            73
+          ],
+          "roughness": 0.56,
+          "metallic": 0.08
+        }
+      },
+      {
+        "id": "plaster_1",
+        "at": [
+          1.23,
+          1.45,
+          -2.14
+        ],
+        "size": [
+          2.46,
+          2.9,
+          0.14
+        ],
+        "primitive": "block",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            75,
+            101,
+            100
+          ],
+          "roughness": 0.81,
+          "metallic": 0.01
+        }
+      },
+      {
+        "id": "dado_1",
+        "at": [
+          1.23,
+          0.42,
+          -2.046
+        ],
+        "size": [
+          2.46,
+          0.72,
+          0.078
+        ],
+        "primitive": "block",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            44,
+            76,
+            78
+          ],
+          "roughness": 0.65,
+          "metallic": 0.04
+        }
+      },
+      {
+        "id": "trim_1",
+        "at": [
+          1.23,
+          0.818,
+          -1.993
+        ],
+        "size": [
+          2.46,
+          0.052,
+          0.054
+        ],
+        "primitive": "block",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            161,
+            119,
+            73
+          ],
+          "roughness": 0.56,
+          "metallic": 0.08
+        }
+      },
+      {
+        "id": "desk",
+        "at": [
+          -0.5,
+          1.01,
+          -0.57
+        ],
+        "size": [
+          2.04,
+          0.16,
+          0.75
+        ],
+        "primitive": "block",
+        "yaw_deg": 8,
+        "surface": {
+          "rgb": [
+            112,
+            75,
+            52
+          ],
+          "roughness": 0.54,
+          "metallic": 0.04
+        }
+      },
+      {
+        "id": "desk_leg_0_0",
+        "at": [
+          -0.85,
+          -0.49,
+          -0.24
+        ],
+        "size": [
+          0.104,
+          0.96,
+          0.104
+        ],
+        "primitive": "block",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            82,
+            55,
+            42
+          ],
+          "roughness": 0.51,
+          "metallic": 0.06
+        },
+        "parent": "desk"
+      },
+      {
+        "id": "desk_leg_0_1",
+        "at": [
+          -0.85,
+          -0.49,
+          0.24
+        ],
+        "size": [
+          0.104,
+          0.96,
+          0.104
+        ],
+        "primitive": "block",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            82,
+            55,
+            42
+          ],
+          "roughness": 0.51,
+          "metallic": 0.06
+        },
+        "parent": "desk"
+      },
+      {
+        "id": "desk_leg_1_0",
+        "at": [
+          0.85,
+          -0.49,
+          -0.24
+        ],
+        "size": [
+          0.104,
+          0.96,
+          0.104
+        ],
+        "primitive": "block",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            82,
+            55,
+            42
+          ],
+          "roughness": 0.51,
+          "metallic": 0.06
+        },
+        "parent": "desk"
+      },
+      {
+        "id": "desk_leg_1_1",
+        "at": [
+          0.85,
+          -0.49,
+          0.24
+        ],
+        "size": [
+          0.104,
+          0.96,
+          0.104
+        ],
+        "primitive": "block",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            82,
+            55,
+            42
+          ],
+          "roughness": 0.51,
+          "metallic": 0.06
+        },
+        "parent": "desk"
+      },
+      {
+        "id": "lockbox",
+        "at": [
+          -0.77,
+          0.24,
+          -0.03
+        ],
+        "size": [
+          0.39,
+          0.32,
+          0.31
+        ],
+        "primitive": "block",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            55,
+            80,
+            76
+          ],
+          "roughness": 0.48,
+          "metallic": 0.2
+        },
+        "parent": "desk"
+      },
+      {
+        "id": "box_latch",
+        "at": [
+          0,
+          -0.032,
+          0.15
+        ],
+        "size": [
+          0.064,
+          0.08,
+          0.024
+        ],
+        "primitive": "block",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            179,
+            128,
+            61
+          ],
+          "roughness": 0.42,
+          "metallic": 0.55
+        },
+        "parent": "lockbox"
+      },
+      {
+        "id": "lamp_base",
+        "at": [
+          0.63,
+          0.118,
+          -0.16
+        ],
+        "size": [
+          0.28,
+          0.08,
+          0.28
+        ],
+        "primitive": "column",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            86,
+            106,
+            91
+          ],
+          "roughness": 0.4,
+          "metallic": 0.52
+        },
+        "parent": "desk"
+      },
+      {
+        "id": "lamp_stem",
+        "at": [
+          0,
+          0.292,
+          0
+        ],
+        "size": [
+          0.078,
+          0.52,
+          0.078
+        ],
+        "primitive": "column",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            72,
+            92,
+            76
+          ],
+          "roughness": 0.49,
+          "metallic": 0.44
+        },
+        "parent": "lamp_base"
+      },
+      {
+        "id": "lamp_shade",
+        "at": [
+          0,
+          0.286,
+          0
+        ],
+        "size": [
+          0.37,
+          0.2,
+          0.35
+        ],
+        "primitive": "ellipsoid",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            115,
+            148,
+            104
+          ],
+          "roughness": 0.46,
+          "metallic": 0.22
+        },
+        "parent": "lamp_stem"
+      },
+      {
+        "id": "lamp_glass",
+        "at": [
+          0,
+          -0.063,
+          0
+        ],
+        "size": [
+          0.24,
+          0.072,
+          0.24
+        ],
+        "primitive": "ellipsoid",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            233,
+            181,
+            102
+          ],
+          "roughness": 0.29,
+          "metallic": 0.02
+        },
+        "parent": "lamp_shade"
+      },
+      {
+        "id": "stool",
+        "at": [
+          0.84,
+          0.62,
+          0.48
+        ],
+        "size": [
+          0.49,
+          0.12,
+          0.47
+        ],
+        "primitive": "ellipsoid",
+        "yaw_deg": -12,
+        "surface": {
+          "rgb": [
+            124,
+            76,
+            53
+          ],
+          "roughness": 0.52,
+          "metallic": 0.05
+        }
+      },
+      {
+        "id": "stool_leg_0",
+        "at": [
+          -0.14,
+          -0.3,
+          -0.113
+        ],
+        "size": [
+          0.077,
+          0.6,
+          0.077
+        ],
+        "primitive": "block",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            72,
+            51,
+            39
+          ],
+          "roughness": 0.58,
+          "metallic": 0.04
+        },
+        "parent": "stool"
+      },
+      {
+        "id": "stool_leg_1",
+        "at": [
+          0.14,
+          -0.3,
+          -0.113
+        ],
+        "size": [
+          0.077,
+          0.6,
+          0.077
+        ],
+        "primitive": "block",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            72,
+            51,
+            39
+          ],
+          "roughness": 0.58,
+          "metallic": 0.04
+        },
+        "parent": "stool"
+      },
+      {
+        "id": "stool_leg_2",
+        "at": [
+          0,
+          -0.3,
+          0.17
+        ],
+        "size": [
+          0.077,
+          0.6,
+          0.077
+        ],
+        "primitive": "block",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            72,
+            51,
+            39
+          ],
+          "roughness": 0.58,
+          "metallic": 0.04
+        },
+        "parent": "stool"
+      },
+      {
+        "id": "window_frame",
+        "at": [
+          0.72,
+          1.89,
+          -2.016
+        ],
+        "size": [
+          1.56,
+          0.92,
+          0.12
+        ],
+        "primitive": "block",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            47,
+            64,
+            64
+          ],
+          "roughness": 0.52,
+          "metallic": 0.27
+        }
+      },
+      {
+        "id": "window_pane_0",
+        "at": [
+          -0.46,
+          0,
+          0.077
+        ],
+        "size": [
+          0.4,
+          0.72,
+          0.039
+        ],
+        "primitive": "block",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            110,
+            152,
+            164
+          ],
+          "roughness": 0.32,
+          "metallic": 0.05
+        },
+        "parent": "window_frame"
+      },
+      {
+        "id": "window_pane_1",
+        "at": [
+          0,
+          0,
+          0.077
+        ],
+        "size": [
+          0.4,
+          0.72,
+          0.039
+        ],
+        "primitive": "block",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            110,
+            152,
+            164
+          ],
+          "roughness": 0.32,
+          "metallic": 0.05
+        },
+        "parent": "window_frame"
+      },
+      {
+        "id": "window_pane_2",
+        "at": [
+          0.46,
+          0,
+          0.077
+        ],
+        "size": [
+          0.4,
+          0.72,
+          0.039
+        ],
+        "primitive": "block",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            110,
+            152,
+            164
+          ],
+          "roughness": 0.32,
+          "metallic": 0.05
+        },
+        "parent": "window_frame"
+      },
+      {
+        "id": "clock_boss",
+        "at": [
+          -1.49,
+          2.02,
+          -1.993
+        ],
+        "size": [
+          0.61,
+          0.61,
+          0.084
+        ],
+        "primitive": "ellipsoid",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            49,
+            58,
+            52
+          ],
+          "roughness": 0.51,
+          "metallic": 0.49
+        }
+      },
+      {
+        "id": "clock_face",
+        "at": [
+          0,
+          0,
+          0.05
+        ],
+        "size": [
+          0.52,
+          0.52,
+          0.031
+        ],
+        "primitive": "ellipsoid",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            218,
+            193,
+            142
+          ],
+          "roughness": 0.75,
+          "metallic": 0.02
+        },
+        "parent": "clock_boss"
+      },
+      {
+        "id": "clock_dot_0",
+        "at": [
+          0.211,
+          0.0,
+          0.017
+        ],
+        "size": [
+          0.026,
+          0.026,
+          0.025
+        ],
+        "primitive": "ellipsoid",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            57,
+            63,
+            55
+          ],
+          "roughness": 0.52,
+          "metallic": 0.32
+        },
+        "parent": "clock_face"
+      },
+      {
+        "id": "clock_dot_1",
+        "at": [
+          0.18273,
+          0.1055,
+          0.017
+        ],
+        "size": [
+          0.026,
+          0.026,
+          0.025
+        ],
+        "primitive": "ellipsoid",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            57,
+            63,
+            55
+          ],
+          "roughness": 0.52,
+          "metallic": 0.32
+        },
+        "parent": "clock_face"
+      },
+      {
+        "id": "clock_dot_2",
+        "at": [
+          0.1055,
+          0.18273,
+          0.017
+        ],
+        "size": [
+          0.026,
+          0.026,
+          0.025
+        ],
+        "primitive": "ellipsoid",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            57,
+            63,
+            55
+          ],
+          "roughness": 0.52,
+          "metallic": 0.32
+        },
+        "parent": "clock_face"
+      },
+      {
+        "id": "clock_dot_3",
+        "at": [
+          0.0,
+          0.211,
+          0.017
+        ],
+        "size": [
+          0.026,
+          0.026,
+          0.025
+        ],
+        "primitive": "ellipsoid",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            57,
+            63,
+            55
+          ],
+          "roughness": 0.52,
+          "metallic": 0.32
+        },
+        "parent": "clock_face"
+      },
+      {
+        "id": "clock_dot_4",
+        "at": [
+          -0.1055,
+          0.18273,
+          0.017
+        ],
+        "size": [
+          0.026,
+          0.026,
+          0.025
+        ],
+        "primitive": "ellipsoid",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            57,
+            63,
+            55
+          ],
+          "roughness": 0.52,
+          "metallic": 0.32
+        },
+        "parent": "clock_face"
+      },
+      {
+        "id": "clock_dot_5",
+        "at": [
+          -0.18273,
+          0.1055,
+          0.017
+        ],
+        "size": [
+          0.026,
+          0.026,
+          0.025
+        ],
+        "primitive": "ellipsoid",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            57,
+            63,
+            55
+          ],
+          "roughness": 0.52,
+          "metallic": 0.32
+        },
+        "parent": "clock_face"
+      },
+      {
+        "id": "clock_dot_6",
+        "at": [
+          -0.211,
+          0.0,
+          0.017
+        ],
+        "size": [
+          0.026,
+          0.026,
+          0.025
+        ],
+        "primitive": "ellipsoid",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            57,
+            63,
+            55
+          ],
+          "roughness": 0.52,
+          "metallic": 0.32
+        },
+        "parent": "clock_face"
+      },
+      {
+        "id": "clock_dot_7",
+        "at": [
+          -0.18273,
+          -0.1055,
+          0.017
+        ],
+        "size": [
+          0.026,
+          0.026,
+          0.025
+        ],
+        "primitive": "ellipsoid",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            57,
+            63,
+            55
+          ],
+          "roughness": 0.52,
+          "metallic": 0.32
+        },
+        "parent": "clock_face"
+      },
+      {
+        "id": "clock_dot_8",
+        "at": [
+          -0.1055,
+          -0.18273,
+          0.017
+        ],
+        "size": [
+          0.026,
+          0.026,
+          0.025
+        ],
+        "primitive": "ellipsoid",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            57,
+            63,
+            55
+          ],
+          "roughness": 0.52,
+          "metallic": 0.32
+        },
+        "parent": "clock_face"
+      },
+      {
+        "id": "clock_dot_9",
+        "at": [
+          -0.0,
+          -0.211,
+          0.017
+        ],
+        "size": [
+          0.026,
+          0.026,
+          0.025
+        ],
+        "primitive": "ellipsoid",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            57,
+            63,
+            55
+          ],
+          "roughness": 0.52,
+          "metallic": 0.32
+        },
+        "parent": "clock_face"
+      },
+      {
+        "id": "clock_dot_10",
+        "at": [
+          0.1055,
+          -0.18273,
+          0.017
+        ],
+        "size": [
+          0.026,
+          0.026,
+          0.025
+        ],
+        "primitive": "ellipsoid",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            57,
+            63,
+            55
+          ],
+          "roughness": 0.52,
+          "metallic": 0.32
+        },
+        "parent": "clock_face"
+      },
+      {
+        "id": "clock_dot_11",
+        "at": [
+          0.18273,
+          -0.1055,
+          0.017
+        ],
+        "size": [
+          0.026,
+          0.026,
+          0.025
+        ],
+        "primitive": "ellipsoid",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            57,
+            63,
+            55
+          ],
+          "roughness": 0.52,
+          "metallic": 0.32
+        },
+        "parent": "clock_face"
+      },
+      {
+        "id": "clock_minute",
+        "at": [
+          0,
+          0.084,
+          0.026
+        ],
+        "size": [
+          0.024,
+          0.164,
+          0.024
+        ],
+        "primitive": "block",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            50,
+            56,
+            49
+          ],
+          "roughness": 0.52,
+          "metallic": 0.31
+        },
+        "parent": "clock_face"
+      },
+      {
+        "id": "clock_hour",
+        "at": [
+          -0.056,
+          0,
+          0.028
+        ],
+        "size": [
+          0.105,
+          0.024,
+          0.024
+        ],
+        "primitive": "block",
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            50,
+            56,
+            49
+          ],
+          "roughness": 0.52,
+          "metallic": 0.31
+        },
+        "parent": "clock_face"
+      }
+    ],
+    "effects": [
+      {
+        "id": "ledger_pool",
+        "at": [
+          0.21,
+          1.69,
+          -0.31
+        ],
+        "start": 8,
+        "peak": 54,
+        "end": 99,
+        "effect": {
+          "kind": "light_pool",
+          "rgb": [
+            255,
+            166,
+            84
+          ],
+          "intensity": 18.0,
+          "range_m": 3.4
+        }
+      },
+      {
+        "id": "window_air",
+        "at": [
+          0.75,
+          1.78,
+          -1.4
+        ],
+        "start": 8,
+        "peak": 54,
+        "end": 99,
+        "effect": {
+          "kind": "motes",
+          "rgb": [
+            223,
+            201,
+            153
+          ],
+          "count": 11,
+          "radius_m": 0.011
+        }
+      }
+    ]
+  }
+}

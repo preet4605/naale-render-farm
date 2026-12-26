@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "text": "Take the spare key.",
+  "provenance": {
+    "source": "original_synthesis",
+    "label": "Carnegie Mellon Flite stock AWB; original pilot test line",
+    "rights_confirmed": true,
+    "alignment_source": "Segment relation from the exact AWB waveform utterance"
+  },
+  "phonemes": [
+    {
+      "phoneme": "pau",
+      "start_sample": 0,
+      "end_sample_exclusive": 10689
+    },
+    {
+      "phoneme": "t",
+      "start_sample": 10689,
+      "end_sample_exclusive": 14124
+    },
+    {
+      "phoneme": "ey",
+      "start_sample": 14124,
+      "end_sample_exclusive": 19269
+    },
+    {
+      "phoneme": "k",
+      "start_sample": 19269,
+      "end_sample_exclusive": 22155
+    },
+    {
+      "phoneme": "dh",
+      "start_sample": 22155,
+      "end_sample_exclusive": 23988
+    },
+    {
+      "phoneme": "ax",
+      "start_sample": 23988,
+      "end_sample_exclusive": 26412
+    },
+    {
+      "phoneme": "s",
+      "start_sample": 26412,
+      "end_sample_exclusive": 33147
+    },
+    {
+      "phoneme": "p",
+      "start_sample": 33147,
+      "end_sample_exclusive": 37251
+    },
+    {
+      "phoneme": "eh",
+      "start_sample": 37251,
+      "end_sample_exclusive": 44886
+    },
+    {
+      "phoneme": "r",
+      "start_sample": 44886,
+      "end_sample_exclusive": 49635
+    },
+    {
+      "phoneme": "k",
+      "start_sample": 49635,
+      "end_sample_exclusive": 55092
+    },
+    {
+      "phoneme": "iy",
+      "start_sample": 55092,
+      "end_sample_exclusive": 64146
+    },
+    {
+      "phoneme": "pau",
+      "start_sample": 64146,
+      "end_sample_exclusive": 67920
+    }
+  ]
+}

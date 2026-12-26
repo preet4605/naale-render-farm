@@ -1,0 +1,29 @@
+# Hand-authored neutral plaza control. No compiler directives or external assets.
+# Z-up metres: wall 4.8 wide, 0.8 deep, 3.65 high. Opening 2.4 wide,
+# 1.95 spring line and 1.2 rise. The semicircle has 20 segments.
+# Keep the camera, light rig, plaza and palette identical in the paired render.
+units("m")
+
+plaza = box(12, 10, 0.22, z0=-0.22)
+  | mat("plaza", color=(0.46,0.47,0.48), metallic=0, roughness=0.90)
+
+# Draw the doorway profile in XY; rotate the extrusion upright into XZ.
+arch = extrude2d([
+  (-2.4,0), (-1.2,0), (-1.2,1.95),
+  (-1.185226,2.137721), (-1.141268,2.320820), (-1.069208,2.494789),
+  (-0.970820,2.655342), (-0.848528,2.798528), (-0.705342,2.920820),
+  (-0.544789,3.019208), (-0.370820,3.091268), (-0.187721,3.135226),
+  (0,3.15),
+  (0.187721,3.135226), (0.370820,3.091268), (0.544789,3.019208),
+  (0.705342,2.920820), (0.848528,2.798528), (0.970820,2.655342),
+  (1.069208,2.494789), (1.141268,2.320820), (1.185226,2.137721),
+  (1.2,1.95), (1.2,0), (2.4,0), (2.4,3.65), (-2.4,3.65)
+], -0.4, 0.4)
+  | rot(90,0,0)
+  | mat("stone", color=(0.72,0.70,0.66), metallic=0, roughness=0.84)
+
+camera(eye=(4.2,-8.3,3.9), target=(0,0,1.55), fov=30, near=0.1, far=50)
+sun(name="daylight", dir=(0.7,0.45,-1), color=(1,0.99,0.97), intensity=2.5)
+spot(name="key", at=(-4,-5,5.8), target=(0,0,1.7), angle=38, inner=28, color=(1,0.97,0.93), intensity=65)
+spot(name="fill", at=(3.5,2.7,4.8), target=(0,0,1.55), angle=42, inner=30, color=(0.92,0.96,1), intensity=40)
+post(exposure=1, tonemap="agx", bloom=0, vignette=0, grain=0, ao=0)

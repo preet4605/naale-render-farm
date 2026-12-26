@@ -1,0 +1,23 @@
+[package]
+name = "sculta-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[features]
+lit-render = ["dep:sculta-render"]
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["float_roundtrip"] }
+thiserror = "2.0"
+smallvec = { version = "1.16", features = ["serde"] }
+sculta-anim = { path = "../../../../studio/crates/sculta-anim" }
+sculta-env = { path = "../../../../studio/crates/sculta-env" }
+sculta-phys = { path = "../../../../studio/crates/sculta-phys" }
+sculta-render = { path = "../../../../studio/crates/sculta-render", optional = true }
+sculta-tex = { path = "../../../../studio/crates/sculta-tex" }
+
+[lints]
+workspace = true

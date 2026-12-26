@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Sculta Viewport</title>
+<style>
+  :root {
+    --bg: #111317;
+    --panel: #1a1d24;
+    --panel-2: #1f232c;
+    --border: #2a2f3a;
+    --text: #e6e8ec;
+    --muted: #9299a8;
+    --accent: #5b9cf6;
+    --accent-dim: rgba(91, 156, 246, 0.16);
+    --green: #3ecf8e;
+    --amber: #f5b942;
+    --red: #f16a6a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    overflow: hidden;
+  }
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+  }
+  /* Top bar */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    z-index: 10;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    margin-right: 4px;
+    white-space: nowrap;
+  }
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--muted);
+    flex-shrink: 0;
+  }
+  .status-dot.ok { background: var(--green); }
+  .status-dot.busy { background: var(--accent); }
+  .status-dot.warn { background: var(--amber); }
+  .status-dot.err { background: var(--red); }
+  .latency {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+    min-width: 48px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .badge.session-ok {
+    color: var(--green);
+    border-color: rgba(62, 207, 142, 0.35);
+    background: rgba(62, 207, 142, 0.1);
+  }
+  .badge.session-off {
+    color: var(--amber);
+    border-color: rgba(245, 185, 66, 0.4);
+    background: rgba(245, 185, 66, 0.12);
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+  }
+  button, select {
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 12px;
+    cursor: pointer;
+    outline: none;
+  }
+  button:hover, select:hover { border-color: #3d4454; }
+  .controls :disabled { opacity: 0.5; cursor: default; }
+  button.active {
+    background: var(--accent-dim);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0b1018;
+    font-weight: 600;
+  }
+  button.primary:hover { filter: brightness(1.08); }
+  .seg {
+    display: inline-flex;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .seg button {
+    border: none;
+    border-radius: 0;
+    padding: 4px 9px;
+  }
+  .seg button + button { border-left: 1px solid var(--border); }
+  label.chk {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  label.chk input { accent-color: var(--accent); }
+  /* Session warning banner */
+  .banner {
+    display: none;
+    background: rgba(245, 185, 66, 0.14);
+    border-bottom: 1px solid rgba(245, 185, 66, 0.4);
+    color: var(--amber);
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    text-align: center;
+  }
+  .banner.show { display: block; }
+  /* Main workspace */
+  .workspace {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    position: relative;
+  }
+  .canvas-wrap {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 45%, #181c24 0%, var(--bg) 75%);
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #frame {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+    display: block;
+  }
+  .canvas-hint {
+    position: absolute;
+    bottom: 8px;
+    left: 10px;
+    font-size: 11px;
+    color: rgba(146, 153, 168, 0.7);
+    pointer-events: none;
+  }
+  .canvas-err {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(241, 106, 106, 0.16);
+    border: 1px solid rgba(241, 106, 106, 0.45);
+    color: #ffb5b5;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    max-width: 90%;
+    display: none;
+    pointer-events: none;
+  }
+  .canvas-err.show { display: block; }
+  /* Drawers */
+  .drawer {
+    background: var(--panel);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
+  }
+  .drawer.hidden { display: none; }
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .drawer-right {
+    width: 280px;
+    border-left: 1px solid var(--border);
+  }
+  .drawer-left {
+    width: 310px;
+    border-right: 1px solid var(--border);
+  }
+  /* Script drawer */
+  #scriptInput {
+    width: 100%;
+    flex: 1;
+    min-height: 180px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.45;
+    resize: none;
+    outline: none;
+  }
+  #scriptInput:focus { border-color: var(--accent); }
+  .script-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .script-err {
+    display: none;
+    background: rgba(241, 106, 106, 0.14);
+    border: 1px solid rgba(241, 106, 106, 0.4);
+    color: #ffb5b5;
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 120px;
+    overflow-y: auto;
+  }
+  .script-err.show { display: block; }
+  /* Inspector */
+  .qa-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    font-size: 12px;
+  }
+  .qa-box.ok {
+    border-color: rgba(62, 207, 142, 0.35);
+    background: rgba(62, 207, 142, 0.08);
+    color: var(--green);
+  }
+  .qa-box.warn {
+    border-color: rgba(245, 185, 66, 0.4);
+    background: rgba(245, 185, 66, 0.1);
+    color: var(--amber);
+  }
+  .sec-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .list { display: flex; flex-direction: column; gap: 6px; }
+  .item {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+  .item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .item-name {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .item-meta {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+  .wt {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .wt.ok { background: rgba(62, 207, 142, 0.16); color: var(--green); }
+  .wt.bad { background: rgba(245, 185, 66, 0.18); color: var(--amber); }
+  .mat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 8px;
+    font-size: 12px;
+  }
+  .mat-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mat-color {
+    width: 24px;
+    height: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 4px;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .ctrl-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .ctrl-row input[type="range"] {
+    flex: 1;
+    accent-color: var(--accent);
+    cursor: pointer;
+    height: 4px;
+  }
+  .ctrl-label { width: 14px; font-weight: 600; color: var(--muted); }
+  .ctrl-val { width: 38px; text-align: right; color: var(--text); }
+  .empty-note { color: var(--muted); font-size: 12px; font-style: italic; }
+  /* Bottom timeline bar */
+  .timeline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+  }
+  #playBtn { min-width: 64px; }
+  #scrub {
+    flex: 1;
+    accent-color: var(--accent);
+    cursor: pointer;
+    height: 6px;
+  }
+  .time-readout, .fps-readout {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  /* Mobile responsive drawers */
+  @media (max-width: 768px) {
+    .drawer-right, .drawer-left {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: min(86vw, 310px);
+      z-index: 20;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+    }
+    .drawer-right { right: 0; }
+    .drawer-left { left: 0; }
+    .controls { margin-left: 0; }
+    .canvas-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span id="statusDot" class="status-dot"></span>
+      <span>Sculta Viewport</span>
+      <span id="latency" class="latency">-- ms</span>
+      <span id="sessionBadge" class="badge">checking...</span>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Render engine">
+        <button id="engRaster" class="active" type="button">Raster</button>
+        <button id="engPt" type="button">PT</button>
+      </div>
+      <select id="viewSelect" title="View mode">
+        <option value="beauty" selected>Beauty</option>
+        <option value="clay">Clay</option>
+        <option value="normals">Normals</option>
+        <option value="albedo">Albedo</option>
+        <option value="depth">Depth</option>
+        <option value="wireframe">Wireframe</option>
+      </select>
+      <select id="samplesSel" title="Path-trace samples">
+        <option value="4">4 spp</option>
+        <option value="16">16 spp</option>
+        <option value="32" selected>32 spp</option>
+        <option value="64">64 spp</option>
+      </select>
+      <label class="chk" title="Denoise path-traced output">
+        <input id="denoiseChk" type="checkbox" checked>
+        Denoise
+      </label>
+      <select id="resSel" title="Resolution">
+        <option value="320x180">320x180</option>
+        <option value="480x270">480x270</option>
+        <option value="640x360" selected>640x360</option>
+        <option value="960x540">960x540</option>
+      </select>
+      <button id="fitBtn" type="button" title="Frame scene bounding box">Fit</button>
+      <button id="referenceBtn" type="button" aria-pressed="false" disabled
+        title="Match sculta render --lit defaults using the scene camera at time zero">CLI Reference</button>
+      <button id="scriptToggle" type="button">Script</button>
+      <button id="inspectorToggle" type="button" class="active">Inspector</button>
+    </div>
+  </header>
+
+  <div id="sessionBanner" class="banner">Start sculta-server with --session to enable live viewport</div>
+
+  <main class="workspace">
+    <aside id="scriptDrawer" class="drawer drawer-left hidden">
+      <div class="drawer-head">
+        <span>Script</span>
+        <button id="scriptClose" type="button">×</button>
+      </div>
+      <div class="drawer-body">
+        <textarea id="scriptInput" spellcheck="false" placeholder="# Write Sculta-Pipe script..."></textarea>
+        <div class="script-actions">
+          <button id="runBtn" class="primary" type="button">Run</button>
+          <button id="resetBtn" type="button">Reset</button>
+        </div>
+        <div id="scriptErr" class="script-err"></div>
+      </div>
+    </aside>
+
+    <section id="canvasWrap" class="canvas-wrap">
+      <img id="frame" alt="Sculta viewport frame">
+      <div id="canvasErr" class="canvas-err"></div>
+      <div id="canvasHint" class="canvas-hint">Drag: orbit · Shift/Right-drag: pan · Wheel/Pinch: zoom</div>
+    </section>
+
+    <aside id="inspectorDrawer" class="drawer drawer-right">
+      <div class="drawer-head">
+        <span>Inspector</span>
+        <button id="inspectorClose" type="button">×</button>
+      </div>
+      <div class="drawer-body">
+        <div id="qaBox" class="qa-box">
+          <span id="qaLabel">No scene</span>
+          <span id="qaCounts">0 V / 0 F</span>
+        </div>
+        <div>
+          <div class="sec-title">Parts</div>
+          <div id="partsList" class="list"><div class="empty-note">No parts</div></div>
+        </div>
+        <div>
+          <div class="sec-title">Materials</div>
+          <div id="matsList" class="list"><div class="empty-note">No materials</div></div>
+        </div>
+        <div>
+          <div class="sec-title">Lighting &amp; Fog</div>
+          <div id="lightsList" class="list"><div class="empty-note">No lights</div></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="timeline">
+    <button id="playBtn" type="button">Play</button>
+    <input id="scrub" type="range" min="0" max="1" step="0.0416667" value="0">
+    <span id="timeReadout" class="time-readout">0.00s / 1.00s</span>
+    <span id="fpsReadout" class="fps-readout">24 fps</span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const el = (id) => document.getElementById(id);
+  const statusDot = el("statusDot");
+  const latencyEl = el("latency");
+  const sessionBadge = el("sessionBadge");
+  const sessionBanner = el("sessionBanner");
+  const engRaster = el("engRaster");
+  const engPt = el("engPt");
+  const viewSelect = el("viewSelect");
+  const samplesSel = el("samplesSel");
+  const denoiseChk = el("denoiseChk");
+  const resSel = el("resSel");
+  const fitBtn = el("fitBtn");
+  const referenceBtn = el("referenceBtn");
+  const scriptToggle = el("scriptToggle");
+  const inspectorToggle = el("inspectorToggle");
+  const scriptDrawer = el("scriptDrawer");
+  const inspectorDrawer = el("inspectorDrawer");
+  const scriptClose = el("scriptClose");
+  const inspectorClose = el("inspectorClose");
+  const scriptInput = el("scriptInput");
+  const runBtn = el("runBtn");
+  const resetBtn = el("resetBtn");
+  const scriptErr = el("scriptErr");
+  const canvasWrap = el("canvasWrap");
+  const frameImg = el("frame");
+  const canvasErr = el("canvasErr");
+  const canvasHint = el("canvasHint");
+  const interactiveHint = canvasHint.textContent;
+  const qaBox = el("qaBox");
+  const qaLabel = el("qaLabel");
+  const qaCounts = el("qaCounts");
+  const partsList = el("partsList");
+  const matsList = el("matsList");
+  const lightsList = el("lightsList");
+  const playBtn = el("playBtn");
+  const scrub = el("scrub");
+  const timeReadout = el("timeReadout");
+  const fpsReadout = el("fpsReadout");
+
+  // On narrow phone screens start with inspector collapsed so canvas has room.
+  if (window.matchMedia && window.matchMedia("(max-width: 768px)").matches) {
+    inspectorDrawer.classList.add("hidden");
+    inspectorToggle.classList.remove("active");
+  }
+
+  const state = {
+    sessionOk: false,
+    engine: "raster",
+    reference: false,
+    inFlight: false,
+    pending: false,
+    pendingDraft: false,
+    prevUrl: null,
+    inspectData: null,
+    animFps: 24,
+    animDuration: 1.0,
+    t: 0,
+    playing: false,
+    playTimer: null,
+    lastPlayMs: 0,
+    cam: {
+      target: [0, 0, 0.5],
+      yaw: 0.785,
+      pitch: 0.52,
+      radius: 6.0,
+      fov: 45.0,
+    },
+  };
+
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const norm3 = (v) => {
+    const l = Math.hypot(v[0], v[1], v[2]);
+    return l > 1e-9 ? [v[0] / l, v[1] / l, v[2] / l] : [0, 0, 0];
+  };
+  const cross3 = (a, b) => [
+    a[1] * b[2] - a[2] * b[1],
+    a[2] * b[0] - a[0] * b[2],
+    a[0] * b[1] - a[1] * b[0],
+  ];
+
+  function getCameraPayload() {
+    const { target, yaw, pitch, radius, fov } = state.cam;
+    const cp = Math.cos(pitch);
+    const eye = [
+      target[0] + radius * cp * Math.cos(yaw),
+      target[1] + radius * cp * Math.sin(yaw),
+      target[2] + radius * Math.sin(pitch),
+    ];
+    return { eye, target: [target[0], target[1], target[2]], fov };
+  }
+
+  function setCameraFromEyeTarget(eye, target, fov) {
+    state.cam.target = [target[0], target[1], target[2]];
+    const dx = eye[0] - target[0];
+    const dy = eye[1] - target[1];
+    const dz = eye[2] - target[2];
+    const r = Math.hypot(dx, dy, dz);
+    if (r > 1e-6) {
+      state.cam.radius = clamp(r, 0.1, 200.0);
+      state.cam.yaw = Math.atan2(dy, dx);
+      state.cam.pitch = clamp(Math.asin(clamp(dz / r, -1, 1)), -1.52, 1.52);
+    }
+    if (typeof fov === "number" && isFinite(fov)) {
+      state.cam.fov = clamp(fov, 5.0, 160.0);
+    }
+  }
+
+  function fitToScene() {
+    const details = (state.inspectData && state.inspectData.part_details) || [];
+    if (!details.length) {
+      state.cam.target = [0, 0, 0];
+      state.cam.radius = 6.0;
+      state.cam.yaw = 0.785;
+      state.cam.pitch = 0.52;
+      return;
+    }
+    const min = [Infinity, Infinity, Infinity];
+    const max = [-Infinity, -Infinity, -Infinity];
+    for (const p of details) {
+      if (!p.bbox || !p.bbox.min || !p.bbox.max) continue;
+      for (let i = 0; i < 3; i++) {
+        min[i] = Math.min(min[i], p.bbox.min[i]);
+        max[i] = Math.max(max[i], p.bbox.max[i]);
+      }
+    }
+    if (!isFinite(min[0])) return;
+    const cx = (min[0] + max[0]) * 0.5;
+    const cy = (min[1] + max[1]) * 0.5;
+    const cz = (min[2] + max[2]) * 0.5;
+    const diag = Math.hypot(max[0] - min[0], max[1] - min[1], max[2] - min[2]);
+    const fovRad = (state.cam.fov * Math.PI) / 180;
+    const dist = (Math.max(diag, 0.2) * 0.5) / Math.tan(fovRad * 0.5) * 1.45;
+    state.cam.target = [cx, cy, cz];
+    state.cam.radius = clamp(dist, 0.1, 200.0);
+  }
+
+  function setStatus(kind, msText) {
+    statusDot.className = "status-dot" + (kind ? " " + kind : "");
+    if (msText !== undefined) latencyEl.textContent = msText;
+  }
+
+  function showCanvasErr(msg) {
+    if (msg) {
+      canvasErr.textContent = msg;
+      canvasErr.classList.add("show");
+    } else {
+      canvasErr.textContent = "";
+      canvasErr.classList.remove("show");
+    }
+  }
+
+  function updateTimelineUI() {
+    const dur = Math.max(state.animDuration, 1.0);
+    const t = state.reference ? 0 : state.t;
+    scrub.max = String(dur);
+    scrub.step = String(1 / Math.max(state.animFps, 1));
+    scrub.value = String(clamp(t, 0, dur));
+    timeReadout.textContent = `${t.toFixed(2)}s / ${dur.toFixed(2)}s`;
+    fpsReadout.textContent = `${Math.round(state.animFps)} fps`;
+  }
+
+  function requestRender(draft = false) {
+    if (!state.sessionOk) return;
+    if (state.inFlight) {
+      state.pending = true;
+      state.pendingDraft = state.pendingDraft && draft;
+      return;
+    }
+    state.inFlight = true;
+    state.pending = false;
+    state.pendingDraft = true;
+    setStatus("busy");
+
+    const reference = state.reference;
+    const endpoint = reference ? "/v1/session/render/reference" : "/v1/session/render";
+    const options = { method: "POST" };
+    if (!reference) {
+      const [rw, rh] = resSel.value.split("x").map(Number);
+      options.headers = { "Content-Type": "application/json" };
+      options.body = JSON.stringify({
+        engine: draft ? "raster" : state.engine,
+        view: viewSelect.value || "beauty",
+        format: "jpeg",
+        quality: draft ? 78 : 92,
+        width: draft ? 320 : rw,
+        height: draft ? 180 : rh,
+        samples: Number(samplesSel.value) || 32,
+        denoise: !!denoiseChk.checked,
+        t: state.t,
+        camera: getCameraPayload(),
+      });
+    }
+
+    const t0 = performance.now();
+    fetch(endpoint, options)
+      .then(async (res) => {
+        if (!res.ok) {
+          let errMsg = `HTTP ${res.status}`;
+          try {
+            const j = await res.json();
+            if (j && j.error) errMsg = j.error;
+          } catch (_) {}
+          throw new Error(errMsg);
+        }
+        return res.blob();
+      })
+      .then((blob) => {
+        if (reference !== state.reference) return;
+        const ms = performance.now() - t0;
+        const url = URL.createObjectURL(blob);
+        const oldUrl = state.prevUrl;
+        state.prevUrl = url;
+        frameImg.onload = () => {
+          if (oldUrl) URL.revokeObjectURL(oldUrl);
+          if (reference === state.reference) frameImg.style.visibility = "";
+        };
+        frameImg.src = url;
+        setStatus("ok", `${Math.round(ms)} ms`);
+        showCanvasErr("");
+      })
+      .catch((err) => {
+        if (reference !== state.reference) return;
+        setStatus("err");
+        showCanvasErr(err.message || "Render failed");
+      })
+      .finally(() => {
+        state.inFlight = false;
+        if (state.pending) {
+          const nextDraft = state.pendingDraft;
+          state.pending = false;
+          requestRender(nextDraft);
+        }
+      });
+  }
+
+  const rgbToHex = (c) => {
+    const ch = (v) => clamp(Math.round((v ?? 0) * 255), 0, 255).toString(16).padStart(2, "0");
+    return `#${ch(c[0])}${ch(c[1])}${ch(c[2])}`;
+  };
+  const hexToRgb = (hex) => {
+    const h = hex.replace("#", "");
+    if (h.length !== 6) return [0.7, 0.7, 0.7];
+    return [
+      parseInt(h.slice(0, 2), 16) / 255,
+      parseInt(h.slice(2, 4), 16) / 255,
+      parseInt(h.slice(4, 6), 16) / 255,
+    ];
+  };
+
+  const tweakTimers = new Map();
+  function scheduleTweak(key, payload, delayMs = 80) {
+    if (!state.sessionOk) return;
+    if (tweakTimers.has(key)) clearTimeout(tweakTimers.get(key));
+    const id = setTimeout(async () => {
+      tweakTimers.delete(key);
+      try {
+        const res = await fetch("/v1/session/tweak", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) {
+          let errMsg = `HTTP ${res.status}`;
+          try {
+            const j = await res.json();
+            if (j && j.error) errMsg = j.error;
+          } catch (_) {}
+          throw new Error(errMsg);
+        }
+        showCanvasErr("");
+        requestRender(false);
+      } catch (err) {
+        showCanvasErr(err.message || "Tweak failed");
+      }
+    }, delayMs);
+    tweakTimers.set(key, id);
+  }
+
+  function renderInspector(data) {
+    const qa = data.qa || { all_watertight: false, total_verts: 0, total_faces: 0 };
+    const details = data.part_details || [];
+    if (!details.length) {
+      qaBox.className = "qa-box";
+      qaLabel.textContent = "Empty scene";
+    } else if (qa.all_watertight) {
+      qaBox.className = "qa-box ok";
+      qaLabel.textContent = "All Watertight";
+    } else {
+      qaBox.className = "qa-box warn";
+      qaLabel.textContent = "Open/Non-Manifold";
+    }
+    qaCounts.textContent = `${qa.total_verts} V / ${qa.total_faces} F`;
+
+    partsList.innerHTML = "";
+    const matEntries = [];
+    if (!details.length) {
+      partsList.innerHTML = '<div class="empty-note">No parts</div>';
+    } else {
+      for (const p of details) {
+        const item = document.createElement("div");
+        item.className = "item";
+        let sizeStr = "";
+        if (p.bbox && p.bbox.min && p.bbox.max) {
+          const sx = (p.bbox.max[0] - p.bbox.min[0]).toFixed(2);
+          const sy = (p.bbox.max[1] - p.bbox.min[1]).toFixed(2);
+          const sz = (p.bbox.max[2] - p.bbox.min[2]).toFixed(2);
+          sizeStr = ` · ${sx}×${sy}×${sz}`;
+        }
+        const row = document.createElement("div");
+        row.className = "item-row";
+        const nameEl = document.createElement("span");
+        nameEl.className = "item-name";
+        nameEl.textContent = p.name;
+        const wt = document.createElement("span");
+        wt.className = "wt " + (p.watertight ? "ok" : "bad");
+        wt.textContent = p.watertight ? "WT" : "OPEN";
+        row.appendChild(nameEl);
+        row.appendChild(wt);
+
+        const meta = document.createElement("div");
+        meta.className = "item-meta";
+        meta.textContent = `${p.verts} V · ${p.faces} F${sizeStr}`;
+        if (!p.watertight && p.non_manifold_edges > 0) {
+          meta.textContent += ` · ${p.non_manifold_edges} nm`;
+        }
+        item.appendChild(row);
+        item.appendChild(meta);
+        partsList.appendChild(item);
+
+        for (const m of p.materials || []) {
+          matEntries.push({ part: p.name, mat: m });
+        }
+      }
+    }
+
+    matsList.innerHTML = "";
+    if (!matEntries.length) {
+      matsList.innerHTML = '<div class="empty-note">No materials</div>';
+    } else {
+      for (const { part, mat: m } of matEntries) {
+        const c = m.color || [0.7, 0.7, 0.7, 1];
+        const alpha = c[3] ?? 1;
+        let curColor = [c[0] ?? 0.7, c[1] ?? 0.7, c[2] ?? 0.7, alpha];
+        let curR = m.roughness ?? 0.5;
+        let curM = m.metallic ?? 0;
+
+        const card = document.createElement("div");
+        card.className = "mat-item";
+
+        const head = document.createElement("div");
+        head.className = "mat-head";
+        const colorInput = document.createElement("input");
+        colorInput.type = "color";
+        colorInput.className = "mat-color";
+        colorInput.value = rgbToHex(curColor);
+        const info = document.createElement("div");
+        info.style.minWidth = "0";
+        const nm = document.createElement("div");
+        nm.className = "item-name";
+        nm.textContent = m.name || "(default)";
+        const psub = document.createElement("div");
+        psub.className = "item-meta";
+        psub.style.marginTop = "0";
+        psub.textContent = part;
+        info.appendChild(nm);
+        info.appendChild(psub);
+        head.appendChild(colorInput);
+        head.appendChild(info);
+
+        const pushMatTweak = () => {
+          scheduleTweak(`mat:${part}:${m.name || ""}`, {
+            part,
+            mat: m.name || undefined,
+            color: curColor,
+            roughness: curR,
+            metallic: curM,
+          });
+        };
+
+        const rRow = document.createElement("div");
+        rRow.className = "ctrl-row";
+        const rLbl = document.createElement("span");
+        rLbl.className = "ctrl-label";
+        rLbl.textContent = "R";
+        const rSlider = document.createElement("input");
+        rSlider.type = "range";
+        rSlider.min = "0";
+        rSlider.max = "1";
+        rSlider.step = "0.01";
+        rSlider.value = String(curR);
+        const rVal = document.createElement("span");
+        rVal.className = "ctrl-val";
+        rVal.textContent = curR.toFixed(2);
+        rRow.appendChild(rLbl);
+        rRow.appendChild(rSlider);
+        rRow.appendChild(rVal);
+
+        const mRow = document.createElement("div");
+        mRow.className = "ctrl-row";
+        const mLbl = document.createElement("span");
+        mLbl.className = "ctrl-label";
+        mLbl.textContent = "M";
+        const mSlider = document.createElement("input");
+        mSlider.type = "range";
+        mSlider.min = "0";
+        mSlider.max = "1";
+        mSlider.step = "0.01";
+        mSlider.value = String(curM);
+        const mVal = document.createElement("span");
+        mVal.className = "ctrl-val";
+        mVal.textContent = curM.toFixed(2);
+        mRow.appendChild(mLbl);
+        mRow.appendChild(mSlider);
+        mRow.appendChild(mVal);
+
+        colorInput.addEventListener("input", () => {
+          const rgb = hexToRgb(colorInput.value);
+          curColor = [rgb[0], rgb[1], rgb[2], alpha];
+          pushMatTweak();
+        });
+        rSlider.addEventListener("input", () => {
+          curR = parseFloat(rSlider.value) || 0;
+          rVal.textContent = curR.toFixed(2);
+          pushMatTweak();
+        });
+        mSlider.addEventListener("input", () => {
+          curM = parseFloat(mSlider.value) || 0;
+          mVal.textContent = curM.toFixed(2);
+          pushMatTweak();
+        });
+
+        card.appendChild(head);
+        card.appendChild(rRow);
+        card.appendChild(mRow);
+        matsList.appendChild(card);
+      }
+    }
+
+    lightsList.innerHTML = "";
+    const lights = data.lights || [];
+    for (const l of lights) {
+      const card = document.createElement("div");
+      card.className = "mat-item";
+      const nm = document.createElement("div");
+      nm.className = "item-name";
+      nm.textContent = l.name || "(light)";
+      const curI = typeof l.intensity === "number" ? l.intensity : 0;
+      const maxI = Math.max(500, curI * 2);
+
+      const row = document.createElement("div");
+      row.className = "ctrl-row";
+      const slider = document.createElement("input");
+      slider.type = "range";
+      slider.min = "0";
+      slider.max = String(maxI);
+      slider.step = maxI > 50 ? "1" : "0.1";
+      slider.value = String(curI);
+      const val = document.createElement("span");
+      val.className = "ctrl-val";
+      val.textContent = curI >= 10 ? curI.toFixed(0) : curI.toFixed(1);
+      slider.addEventListener("input", () => {
+        const nextI = parseFloat(slider.value) || 0;
+        val.textContent = nextI >= 10 ? nextI.toFixed(0) : nextI.toFixed(1);
+        scheduleTweak(`light:${l.name}`, { light: l.name, intensity: nextI });
+      });
+      row.appendChild(slider);
+      row.appendChild(val);
+
+      card.appendChild(nm);
+      card.appendChild(row);
+      lightsList.appendChild(card);
+    }
+
+    const fogCard = document.createElement("div");
+    fogCard.className = "mat-item";
+    const fogTitle = document.createElement("div");
+    fogTitle.className = "item-name";
+    fogTitle.textContent = "Fog Density";
+    const curFog = data.fog && typeof data.fog.density === "number" ? data.fog.density : 0;
+    const fRow = document.createElement("div");
+    fRow.className = "ctrl-row";
+    const fSlider = document.createElement("input");
+    fSlider.type = "range";
+    fSlider.min = "0";
+    fSlider.max = "0.1";
+    fSlider.step = "0.001";
+    fSlider.value = String(clamp(curFog, 0, 0.1));
+    const fVal = document.createElement("span");
+    fVal.className = "ctrl-val";
+    fVal.textContent = curFog.toFixed(3);
+    fSlider.addEventListener("input", () => {
+      const nextD = parseFloat(fSlider.value) || 0;
+      fVal.textContent = nextD.toFixed(3);
+      scheduleTweak("fog:density", { fog_density: nextD });
+    });
+    fRow.appendChild(fSlider);
+    fRow.appendChild(fVal);
+    fogCard.appendChild(fogTitle);
+    fogCard.appendChild(fRow);
+    lightsList.appendChild(fogCard);
+  }
+
+  async function refreshInspect(initCamera = false) {
+    if (!state.sessionOk) return;
+    try {
+      const res = await fetch("/v1/session/inspect");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      state.inspectData = data;
+      state.animFps = data.anim_fps && data.anim_fps > 0 ? data.anim_fps : 24;
+      state.animDuration = Math.max(data.anim_duration || 0, 1.0);
+      if (state.t > state.animDuration) state.t = 0;
+      updateTimelineUI();
+      renderInspector(data);
+      if (initCamera) {
+        if (data.camera && data.camera.eye && data.camera.target) {
+          setCameraFromEyeTarget(data.camera.eye, data.camera.target, data.camera.fov);
+        } else {
+          fitToScene();
+        }
+      }
+    } catch (err) {
+      showCanvasErr(err.message || "Inspect failed");
+    }
+  }
+
+  // Pointer orbit / pan / pinch-zoom
+  const pointers = new Map();
+  let lastPinchDist = null;
+  let dragging = false;
+
+  canvasWrap.addEventListener("contextmenu", (e) => e.preventDefault());
+
+  canvasWrap.addEventListener("pointerdown", (e) => {
+    if (state.reference) return;
+    canvasWrap.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, button: e.button, shift: e.shiftKey });
+    if (pointers.size === 1) {
+      dragging = true;
+      lastPinchDist = null;
+    } else if (pointers.size === 2) {
+      const pts = Array.from(pointers.values());
+      lastPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+    }
+  });
+
+  canvasWrap.addEventListener("pointermove", (e) => {
+    if (state.reference) return;
+    const prev = pointers.get(e.pointerId);
+    if (!prev) return;
+    const dx = e.clientX - prev.x;
+    const dy = e.clientY - prev.y;
+    prev.x = e.clientX;
+    prev.y = e.clientY;
+
+    if (pointers.size === 2) {
+      const pts = Array.from(pointers.values());
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      if (lastPinchDist && dist > 1) {
+        const scale = lastPinchDist / dist;
+        state.cam.radius = clamp(state.cam.radius * scale, 0.1, 200.0);
+        requestRender(true);
+      }
+      lastPinchDist = dist;
+      return;
+    }
+
+    const isPan = prev.button === 2 || prev.button === 1 || e.shiftKey;
+    if (isPan) {
+      const cp = getCameraPayload();
+      const fwd = norm3([
+        cp.target[0] - cp.eye[0],
+        cp.target[1] - cp.eye[1],
+        cp.target[2] - cp.eye[2],
+      ]);
+      const right = norm3(cross3(fwd, [0, 0, 1]));
+      const up = norm3(cross3(right, fwd));
+      const panScale = state.cam.radius * 0.0022;
+      state.cam.target[0] += (-dx * right[0] + dy * up[0]) * panScale;
+      state.cam.target[1] += (-dx * right[1] + dy * up[1]) * panScale;
+      state.cam.target[2] += (-dx * right[2] + dy * up[2]) * panScale;
+    } else {
+      state.cam.yaw -= dx * 0.0075;
+      state.cam.pitch = clamp(state.cam.pitch + dy * 0.0075, -1.52, 1.52);
+    }
+    requestRender(true);
+  });
+
+  function endPointer(e) {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) lastPinchDist = null;
+    if (pointers.size === 0 && dragging) {
+      dragging = false;
+      if (!state.reference) requestRender(false);
+    }
+  }
+  canvasWrap.addEventListener("pointerup", endPointer);
+  canvasWrap.addEventListener("pointercancel", endPointer);
+
+  canvasWrap.addEventListener("wheel", (e) => {
+    if (state.reference) return;
+    e.preventDefault();
+    const factor = Math.exp(e.deltaY * 0.0012);
+    state.cam.radius = clamp(state.cam.radius * factor, 0.1, 200.0);
+    requestRender(false);
+  }, { passive: false });
+
+  // Engine / settings controls
+  engRaster.addEventListener("click", () => {
+    state.engine = "raster";
+    engRaster.classList.add("active");
+    engPt.classList.remove("active");
+    requestRender(false);
+  });
+  engPt.addEventListener("click", () => {
+    state.engine = "pt";
+    engPt.classList.add("active");
+    engRaster.classList.remove("active");
+    requestRender(false);
+  });
+  viewSelect.addEventListener("change", () => requestRender(false));
+  samplesSel.addEventListener("change", () => requestRender(false));
+  denoiseChk.addEventListener("change", () => requestRender(false));
+  resSel.addEventListener("change", () => requestRender(false));
+  fitBtn.addEventListener("click", () => {
+    fitToScene();
+    requestRender(false);
+  });
+  referenceBtn.addEventListener("click", () => {
+    state.reference = !state.reference;
+    if (state.reference) stopPlay();
+    referenceBtn.classList.toggle("active", state.reference);
+    referenceBtn.setAttribute("aria-pressed", String(state.reference));
+    for (const control of [engRaster, engPt, viewSelect, samplesSel, denoiseChk, resSel, fitBtn, playBtn, scrub]) {
+      control.disabled = state.reference;
+    }
+    canvasHint.textContent = state.reference
+      ? "CLI reference · 512×512 PNG · Scene camera or auto framing · 0.00s"
+      : interactiveHint;
+    frameImg.style.visibility = "hidden";
+    updateTimelineUI();
+    requestRender(false);
+  });
+
+  // Drawers
+  function toggleDrawer(drawer, btn) {
+    const hidden = drawer.classList.toggle("hidden");
+    btn.classList.toggle("active", !hidden);
+  }
+  scriptToggle.addEventListener("click", () => toggleDrawer(scriptDrawer, scriptToggle));
+  inspectorToggle.addEventListener("click", () => toggleDrawer(inspectorDrawer, inspectorToggle));
+  scriptClose.addEventListener("click", () => {
+    scriptDrawer.classList.add("hidden");
+    scriptToggle.classList.remove("active");
+  });
+  inspectorClose.addEventListener("click", () => {
+    inspectorDrawer.classList.add("hidden");
+    inspectorToggle.classList.remove("active");
+  });
+
+  // Script eval / reset
+  function showScriptErr(msg) {
+    if (msg) {
+      scriptErr.textContent = msg;
+      scriptErr.classList.add("show");
+    } else {
+      scriptErr.textContent = "";
+      scriptErr.classList.remove("show");
+    }
+  }
+
+  runBtn.addEventListener("click", async () => {
+    if (!state.sessionOk) return;
+    showScriptErr("");
+    try {
+      const res = await fetch("/v1/session/eval", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: scriptInput.value, dialect: "pipe", strict: false }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        const msg = (data.errors && data.errors.length)
+          ? data.errors.join("\n")
+          : (data.error || `HTTP ${res.status}`);
+        showScriptErr(msg);
+        return;
+      }
+      await refreshInspect(false);
+      requestRender(false);
+    } catch (err) {
+      showScriptErr(err.message || "Eval failed");
+    }
+  });
+
+  resetBtn.addEventListener("click", async () => {
+    if (!state.sessionOk) return;
+    showScriptErr("");
+    try {
+      const res = await fetch("/v1/session/reset", { method: "POST" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      await refreshInspect(false);
+      requestRender(false);
+    } catch (err) {
+      showScriptErr(err.message || "Reset failed");
+    }
+  });
+
+  // Timeline playback
+  scrub.addEventListener("input", () => {
+    state.t = parseFloat(scrub.value) || 0;
+    updateTimelineUI();
+    requestRender(true);
+  });
+  scrub.addEventListener("change", () => {
+    state.t = parseFloat(scrub.value) || 0;
+    updateTimelineUI();
+    requestRender(false);
+  });
+
+  function stopPlay() {
+    state.playing = false;
+    playBtn.textContent = "Play";
+    if (state.playTimer) {
+      cancelAnimationFrame(state.playTimer);
+      state.playTimer = null;
+    }
+  }
+
+  function stepPlay(now) {
+    if (!state.playing) return;
+    const dt = (now - state.lastPlayMs) / 1000;
+    state.lastPlayMs = now;
+    const dur = Math.max(state.animDuration, 1.0);
+    state.t = (state.t + dt) % dur;
+    updateTimelineUI();
+    requestRender(true);
+    state.playTimer = requestAnimationFrame(stepPlay);
+  }
+
+  playBtn.addEventListener("click", () => {
+    if (state.playing) {
+      stopPlay();
+      requestRender(false);
+    } else {
+      state.playing = true;
+      playBtn.textContent = "Pause";
+      state.lastPlayMs = performance.now();
+      state.playTimer = requestAnimationFrame(stepPlay);
+    }
+  });
+
+  // Startup
+  async function boot() {
+    try {
+      const res = await fetch("/health");
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const h = await res.json();
+      if (h.session) {
+        state.sessionOk = true;
+        referenceBtn.disabled = false;
+        sessionBadge.textContent = "session";
+        sessionBadge.className = "badge session-ok";
+        sessionBanner.classList.remove("show");
+        setStatus("ok");
+        await refreshInspect(true);
+        requestRender(false);
+      } else {
+        state.sessionOk = false;
+        sessionBadge.textContent = "no session";
+        sessionBadge.className = "badge session-off";
+        sessionBanner.classList.add("show");
+        setStatus("warn");
+      }
+    } catch (err) {
+      state.sessionOk = false;
+      sessionBadge.textContent = "offline";
+      sessionBadge.className = "badge session-off";
+      setStatus("err");
+      showCanvasErr(err.message || "Failed to reach server");
+    }
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "label": "Foliate test coupon: carved lip and pierced hanger",
+  "parts": [
+    {
+      "id": "blank",
+      "shape": {
+        "kind": "loft",
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          1,
+          0
+        ],
+        "segments": 28,
+        "sections": [
+          {
+            "center_mm": [
+              0,
+              0,
+              0
+            ],
+            "radii_mm": [
+              10,
+              9
+            ]
+          },
+          {
+            "center_mm": [
+              0,
+              0,
+              4
+            ],
+            "radii_mm": [
+              16,
+              11
+            ]
+          },
+          {
+            "center_mm": [
+              0,
+              -1,
+              21
+            ],
+            "radii_mm": [
+              18,
+              12
+            ]
+          },
+          {
+            "center_mm": [
+              0,
+              0,
+              35
+            ],
+            "radii_mm": [
+              15,
+              9
+            ]
+          },
+          {
+            "center_mm": [
+              0,
+              0,
+              43
+            ],
+            "radii_mm": [
+              8,
+              7
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "vane",
+      "shape": {
+        "kind": "ribbon",
+        "width_axis": [
+          1,
+          0,
+          0
+        ],
+        "samples": 41,
+        "segments": 32,
+        "sections": [
+          {
+            "center_mm": [
+              0,
+              -10,
+              36
+            ],
+            "width_mm": 5,
+            "thickness_mm": 2.5
+          },
+          {
+            "center_mm": [
+              0,
+              -15,
+              29
+            ],
+            "width_mm": 9,
+            "thickness_mm": 4.8
+          },
+          {
+            "center_mm": [
+              0,
+              -17,
+              20
+            ],
+            "width_mm": 10,
+            "thickness_mm": 5.2
+          },
+          {
+            "center_mm": [
+              0,
+              -16,
+              11
+            ],
+            "width_mm": 7,
+            "thickness_mm": 4.1
+          },
+          {
+            "center_mm": [
+              0,
+              -19,
+              4
+            ],
+            "width_mm": 2.6,
+            "thickness_mm": 1.8
+          },
+          {
+            "center_mm": [
+              0,
+              -22,
+              2.3
+            ],
+            "width_mm": 0.7,
+            "thickness_mm": 1
+          }
+        ],
+        "grooves": [
+          {
+            "id": "crease",
+            "start_row": 8,
+            "end_row": 29,
+            "center_col": 16,
+            "radius_cols": 4,
+            "depth_mm": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "id": "hanger",
+      "shape": {
+        "kind": "ring",
+        "center_mm": [
+          0,
+          58,
+          55
+        ],
+        "u": [
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          0,
+          1
+        ],
+        "radius_mm": 7,
+        "tube_mm": 2.1,
+        "segments": 32,
+        "sides": 16
+      }
+    }
+  ]
+}

@@ -1,0 +1,2357 @@
+{
+  "format": "sculta-rig-retarget-v1",
+  "id": "calibration_actors",
+  "timing": {
+    "fps": 24,
+    "frames": 49
+  },
+  "source": {
+    "id": "copper_compact",
+    "joints": [
+      {
+        "name": "pelvis",
+        "parent": null,
+        "head": [
+          0,
+          0,
+          0.891
+        ],
+        "tail": [
+          0,
+          0,
+          1.073
+        ],
+        "roll": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "spine",
+        "parent": "pelvis",
+        "head": [
+          0,
+          0,
+          1.057
+        ],
+        "tail": [
+          0,
+          0,
+          1.411
+        ],
+        "roll": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "crown",
+        "parent": "spine",
+        "head": [
+          0,
+          -0.006,
+          1.459
+        ],
+        "tail": [
+          0,
+          -0.006,
+          1.687
+        ],
+        "roll": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "upper_a",
+        "parent": "spine",
+        "head": [
+          0.228,
+          0,
+          1.365
+        ],
+        "tail": [
+          0.393,
+          -0.015,
+          1.147
+        ],
+        "roll": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "elbow_a",
+        "parent": "upper_a",
+        "head": [
+          0.393,
+          -0.015,
+          1.147
+        ],
+        "tail": [
+          0.483,
+          -0.022,
+          0.945
+        ],
+        "roll": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "palm_a",
+        "parent": "elbow_a",
+        "head": [
+          0.483,
+          -0.022,
+          0.945
+        ],
+        "tail": [
+          0.513,
+          -0.027,
+          0.854
+        ],
+        "roll": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "upper_b",
+        "parent": "spine",
+        "head": [
+          -0.228,
+          0,
+          1.365
+        ],
+        "tail": [
+          -0.393,
+          -0.015,
+          1.147
+        ],
+        "roll": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "elbow_b",
+        "parent": "upper_b",
+        "head": [
+          -0.393,
+          -0.015,
+          1.147
+        ],
+        "tail": [
+          -0.483,
+          -0.022,
+          0.945
+        ],
+        "roll": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "palm_b",
+        "parent": "elbow_b",
+        "head": [
+          -0.483,
+          -0.022,
+          0.945
+        ],
+        "tail": [
+          -0.513,
+          -0.027,
+          0.854
+        ],
+        "roll": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "thigh_a",
+        "parent": "pelvis",
+        "head": [
+          0.133,
+          0,
+          0.861
+        ],
+        "tail": [
+          0.153,
+          0,
+          0.477
+        ],
+        "roll": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "calf_a",
+        "parent": "thigh_a",
+        "head": [
+          0.153,
+          0,
+          0.477
+        ],
+        "tail": [
+          0.17,
+          -0.008,
+          0.12
+        ],
+        "roll": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "foot_a",
+        "parent": "calf_a",
+        "head": [
+          0.17,
+          -0.008,
+          0.12
+        ],
+        "tail": [
+          0.17,
+          -0.188,
+          0.074
+        ],
+        "roll": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "thigh_b",
+        "parent": "pelvis",
+        "head": [
+          -0.133,
+          0,
+          0.861
+        ],
+        "tail": [
+          -0.153,
+          0,
+          0.477
+        ],
+        "roll": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "calf_b",
+        "parent": "thigh_b",
+        "head": [
+          -0.153,
+          0,
+          0.477
+        ],
+        "tail": [
+          -0.17,
+          -0.008,
+          0.12
+        ],
+        "roll": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "foot_b",
+        "parent": "calf_b",
+        "head": [
+          -0.17,
+          -0.008,
+          0.12
+        ],
+        "tail": [
+          -0.17,
+          -0.188,
+          0.074
+        ],
+        "roll": [
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "parts": [
+      {
+        "name": "cuff_flex_a",
+        "rgb": [
+          220,
+          122,
+          62
+        ],
+        "influences": 3,
+        "shape": {
+          "kind": "tube",
+          "joints": [
+            "upper_a",
+            "elbow_a",
+            "palm_a"
+          ],
+          "radius": 0.047
+        },
+        "bind_joints": [
+          "upper_a",
+          "elbow_a",
+          "palm_a"
+        ]
+      },
+      {
+        "name": "leg_flex_a",
+        "rgb": [
+          84,
+          58,
+          52
+        ],
+        "influences": 2,
+        "shape": {
+          "kind": "tube",
+          "joints": [
+            "thigh_a",
+            "calf_a"
+          ],
+          "radius": 0.065
+        },
+        "bind_joints": [
+          "thigh_a",
+          "calf_a"
+        ]
+      },
+      {
+        "name": "shoulder_cast_a",
+        "rgb": [
+          244,
+          181,
+          118
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "ellipsoid",
+          "center": [
+            0.228,
+            0,
+            1.365
+          ],
+          "radii": [
+            0.077,
+            0.069,
+            0.069
+          ]
+        },
+        "bind_joints": [
+          "upper_a"
+        ]
+      },
+      {
+        "name": "palm_cast_a",
+        "rgb": [
+          220,
+          122,
+          62
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "ellipsoid",
+          "center": [
+            0.513,
+            -0.027,
+            0.854
+          ],
+          "radii": [
+            0.054,
+            0.045,
+            0.066
+          ]
+        },
+        "bind_joints": [
+          "palm_a"
+        ]
+      },
+      {
+        "name": "boot_lock_a",
+        "rgb": [
+          84,
+          58,
+          52
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "box",
+          "center": [
+            0.17,
+            -0.059,
+            0.085
+          ],
+          "size": [
+            0.148,
+            0.253,
+            0.154
+          ]
+        },
+        "lock_probe": true,
+        "bind_joints": [
+          "foot_a"
+        ]
+      },
+      {
+        "name": "sole_lock_a",
+        "rgb": [
+          244,
+          181,
+          118
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "box",
+          "center": [
+            0.17,
+            -0.064,
+            0.028
+          ],
+          "size": [
+            0.151,
+            0.257,
+            0.047
+          ]
+        },
+        "lock_probe": true,
+        "bind_joints": [
+          "foot_a"
+        ]
+      },
+      {
+        "name": "knee_cast_a",
+        "rgb": [
+          220,
+          122,
+          62
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "ellipsoid",
+          "center": [
+            0.153,
+            0,
+            0.477
+          ],
+          "radii": [
+            0.071,
+            0.064,
+            0.056
+          ]
+        },
+        "bind_joints": [
+          "calf_a"
+        ]
+      },
+      {
+        "name": "cuff_flex_b",
+        "rgb": [
+          220,
+          122,
+          62
+        ],
+        "influences": 3,
+        "shape": {
+          "kind": "tube",
+          "joints": [
+            "upper_b",
+            "elbow_b",
+            "palm_b"
+          ],
+          "radius": 0.047
+        },
+        "bind_joints": [
+          "upper_b",
+          "elbow_b",
+          "palm_b"
+        ],
+        "lock_probe": true
+      },
+      {
+        "name": "leg_flex_b",
+        "rgb": [
+          84,
+          58,
+          52
+        ],
+        "influences": 2,
+        "shape": {
+          "kind": "tube",
+          "joints": [
+            "thigh_b",
+            "calf_b"
+          ],
+          "radius": 0.065
+        },
+        "bind_joints": [
+          "thigh_b",
+          "calf_b"
+        ]
+      },
+      {
+        "name": "shoulder_cast_b",
+        "rgb": [
+          244,
+          181,
+          118
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "ellipsoid",
+          "center": [
+            -0.228,
+            0,
+            1.365
+          ],
+          "radii": [
+            0.077,
+            0.069,
+            0.069
+          ]
+        },
+        "bind_joints": [
+          "upper_b"
+        ]
+      },
+      {
+        "name": "palm_cast_b",
+        "rgb": [
+          220,
+          122,
+          62
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "ellipsoid",
+          "center": [
+            -0.513,
+            -0.027,
+            0.854
+          ],
+          "radii": [
+            0.054,
+            0.045,
+            0.066
+          ]
+        },
+        "bind_joints": [
+          "palm_b"
+        ]
+      },
+      {
+        "name": "boot_lock_b",
+        "rgb": [
+          84,
+          58,
+          52
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "box",
+          "center": [
+            -0.17,
+            -0.059,
+            0.085
+          ],
+          "size": [
+            0.148,
+            0.253,
+            0.154
+          ]
+        },
+        "lock_probe": true,
+        "bind_joints": [
+          "foot_b"
+        ]
+      },
+      {
+        "name": "sole_lock_b",
+        "rgb": [
+          244,
+          181,
+          118
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "box",
+          "center": [
+            -0.17,
+            -0.064,
+            0.028
+          ],
+          "size": [
+            0.151,
+            0.257,
+            0.047
+          ]
+        },
+        "lock_probe": true,
+        "bind_joints": [
+          "foot_b"
+        ]
+      },
+      {
+        "name": "knee_cast_b",
+        "rgb": [
+          220,
+          122,
+          62
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "ellipsoid",
+          "center": [
+            -0.153,
+            0,
+            0.477
+          ],
+          "radii": [
+            0.071,
+            0.064,
+            0.056
+          ]
+        },
+        "bind_joints": [
+          "calf_b"
+        ]
+      },
+      {
+        "name": "ceramic_torso",
+        "rgb": [
+          220,
+          122,
+          62
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "ellipsoid",
+          "center": [
+            0,
+            0,
+            1.166
+          ],
+          "radii": [
+            0.201,
+            0.112,
+            0.235
+          ]
+        },
+        "bind_joints": [
+          "spine"
+        ],
+        "lock_probe": true
+      },
+      {
+        "name": "collar_inset",
+        "rgb": [
+          244,
+          181,
+          118
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "box",
+          "center": [
+            0,
+            -0.12,
+            1.248
+          ],
+          "size": [
+            0.172,
+            0.034,
+            0.061
+          ]
+        },
+        "bind_joints": [
+          "spine"
+        ]
+      },
+      {
+        "name": "hip_core",
+        "rgb": [
+          84,
+          58,
+          52
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "box",
+          "center": [
+            0,
+            0.014,
+            0.891
+          ],
+          "size": [
+            0.262,
+            0.155,
+            0.142
+          ]
+        },
+        "bind_joints": [
+          "pelvis"
+        ]
+      },
+      {
+        "name": "ceramic_visage",
+        "rgb": [
+          220,
+          122,
+          62
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "ellipsoid",
+          "center": [
+            0,
+            -0.02,
+            1.548
+          ],
+          "radii": [
+            0.137,
+            0.115,
+            0.137
+          ]
+        },
+        "bind_joints": [
+          "crown"
+        ]
+      },
+      {
+        "name": "contrast_lens",
+        "rgb": [
+          84,
+          58,
+          52
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "ellipsoid",
+          "center": [
+            0,
+            -0.116,
+            1.56
+          ],
+          "radii": [
+            0.113,
+            0.037,
+            0.049
+          ]
+        },
+        "bind_joints": [
+          "crown"
+        ]
+      },
+      {
+        "name": "illum_left",
+        "rgb": [
+          253,
+          215,
+          142
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "box",
+          "center": [
+            -0.048,
+            -0.149,
+            1.562
+          ],
+          "size": [
+            0.043,
+            0.016,
+            0.019
+          ]
+        },
+        "bind_joints": [
+          "crown"
+        ]
+      },
+      {
+        "name": "illum_right",
+        "rgb": [
+          253,
+          215,
+          142
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "box",
+          "center": [
+            0.048,
+            -0.149,
+            1.562
+          ],
+          "size": [
+            0.043,
+            0.016,
+            0.019
+          ]
+        },
+        "bind_joints": [
+          "crown"
+        ]
+      }
+    ]
+  },
+  "target": {
+    "id": "tidal_longline",
+    "joints": [
+      {
+        "name": "anchor",
+        "parent": null,
+        "head": [
+          0,
+          0,
+          1.025
+        ],
+        "tail": [
+          0,
+          0,
+          1.232
+        ],
+        "roll": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "chassis",
+        "parent": "anchor",
+        "head": [
+          0,
+          0,
+          1.224
+        ],
+        "tail": [
+          0,
+          0,
+          1.613
+        ],
+        "roll": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "dome",
+        "parent": "chassis",
+        "head": [
+          0,
+          -0.017,
+          1.676
+        ],
+        "tail": [
+          0,
+          -0.017,
+          1.919
+        ],
+        "roll": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "wing",
+        "parent": "chassis",
+        "head": [
+          0.251,
+          0.046,
+          1.548
+        ],
+        "tail": [
+          0.463,
+          0.093,
+          1.318
+        ],
+        "roll": [
+          0.22,
+          1,
+          0.11
+        ]
+      },
+      {
+        "name": "elink",
+        "parent": "wing",
+        "head": [
+          0.463,
+          0.093,
+          1.318
+        ],
+        "tail": [
+          0.635,
+          -0.022,
+          1.061
+        ],
+        "roll": [
+          0.22,
+          1,
+          0.11
+        ]
+      },
+      {
+        "name": "glove",
+        "parent": "elink",
+        "head": [
+          0.635,
+          -0.022,
+          1.061
+        ],
+        "tail": [
+          0.701,
+          -0.057,
+          0.955
+        ],
+        "roll": [
+          0.22,
+          1,
+          0.11
+        ]
+      },
+      {
+        "name": "spar",
+        "parent": "chassis",
+        "head": [
+          -0.251,
+          0.046,
+          1.548
+        ],
+        "tail": [
+          -0.439,
+          0.086,
+          1.294
+        ],
+        "roll": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "slink",
+        "parent": "spar",
+        "head": [
+          -0.439,
+          0.086,
+          1.294
+        ],
+        "tail": [
+          -0.615,
+          -0.025,
+          1.05
+        ],
+        "roll": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "mitt",
+        "parent": "slink",
+        "head": [
+          -0.615,
+          -0.025,
+          1.05
+        ],
+        "tail": [
+          -0.662,
+          -0.069,
+          0.942
+        ],
+        "roll": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "stride_a",
+        "parent": "anchor",
+        "head": [
+          0.153,
+          0.004,
+          0.991
+        ],
+        "tail": [
+          0.208,
+          0.039,
+          0.546
+        ],
+        "roll": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "shin_a",
+        "parent": "stride_a",
+        "head": [
+          0.208,
+          0.039,
+          0.546
+        ],
+        "tail": [
+          0.216,
+          -0.017,
+          0.121
+        ],
+        "roll": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "sole_a",
+        "parent": "shin_a",
+        "head": [
+          0.216,
+          -0.017,
+          0.121
+        ],
+        "tail": [
+          0.216,
+          -0.232,
+          0.07
+        ],
+        "roll": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "name": "stride_b",
+        "parent": "anchor",
+        "head": [
+          -0.153,
+          0.004,
+          0.991
+        ],
+        "tail": [
+          -0.208,
+          0.039,
+          0.546
+        ],
+        "roll": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "shin_b",
+        "parent": "stride_b",
+        "head": [
+          -0.208,
+          0.039,
+          0.546
+        ],
+        "tail": [
+          -0.216,
+          -0.017,
+          0.121
+        ],
+        "roll": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "sole_b",
+        "parent": "shin_b",
+        "head": [
+          -0.216,
+          -0.017,
+          0.121
+        ],
+        "tail": [
+          -0.216,
+          -0.232,
+          0.07
+        ],
+        "roll": [
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "parts": [
+      {
+        "name": "cuff_flex_a",
+        "rgb": [
+          52,
+          154,
+          171
+        ],
+        "influences": 3,
+        "shape": {
+          "kind": "tube",
+          "joints": [
+            "wing",
+            "elink",
+            "glove"
+          ],
+          "radius": 0.056
+        },
+        "bind_joints": [
+          "wing",
+          "elink",
+          "glove"
+        ]
+      },
+      {
+        "name": "leg_flex_a",
+        "rgb": [
+          40,
+          62,
+          77
+        ],
+        "influences": 2,
+        "shape": {
+          "kind": "tube",
+          "joints": [
+            "stride_a",
+            "shin_a"
+          ],
+          "radius": 0.075
+        },
+        "bind_joints": [
+          "stride_a",
+          "shin_a"
+        ]
+      },
+      {
+        "name": "shoulder_cast_a",
+        "rgb": [
+          140,
+          218,
+          229
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "ellipsoid",
+          "center": [
+            0.251,
+            0.046,
+            1.548
+          ],
+          "radii": [
+            0.095,
+            0.083,
+            0.076
+          ]
+        },
+        "bind_joints": [
+          "wing"
+        ]
+      },
+      {
+        "name": "palm_cast_a",
+        "rgb": [
+          52,
+          154,
+          171
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "ellipsoid",
+          "center": [
+            0.701,
+            -0.057,
+            0.955
+          ],
+          "radii": [
+            0.069,
+            0.051,
+            0.084
+          ]
+        },
+        "bind_joints": [
+          "glove"
+        ]
+      },
+      {
+        "name": "boot_lock_a",
+        "rgb": [
+          40,
+          62,
+          77
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "box",
+          "center": [
+            0.216,
+            -0.083,
+            0.085
+          ],
+          "size": [
+            0.168,
+            0.301,
+            0.154
+          ]
+        },
+        "lock_probe": true,
+        "bind_joints": [
+          "sole_a"
+        ]
+      },
+      {
+        "name": "sole_lock_a",
+        "rgb": [
+          140,
+          218,
+          229
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "box",
+          "center": [
+            0.216,
+            -0.09,
+            0.028
+          ],
+          "size": [
+            0.171,
+            0.306,
+            0.047
+          ]
+        },
+        "lock_probe": true,
+        "bind_joints": [
+          "sole_a"
+        ]
+      },
+      {
+        "name": "knee_cast_a",
+        "rgb": [
+          52,
+          154,
+          171
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "ellipsoid",
+          "center": [
+            0.208,
+            0.039,
+            0.546
+          ],
+          "radii": [
+            0.083,
+            0.076,
+            0.068
+          ]
+        },
+        "bind_joints": [
+          "shin_a"
+        ]
+      },
+      {
+        "name": "cuff_flex_b",
+        "rgb": [
+          52,
+          154,
+          171
+        ],
+        "influences": 3,
+        "shape": {
+          "kind": "tube",
+          "joints": [
+            "spar",
+            "slink",
+            "mitt"
+          ],
+          "radius": 0.056
+        },
+        "bind_joints": [
+          "spar",
+          "slink",
+          "mitt"
+        ],
+        "lock_probe": true
+      },
+      {
+        "name": "leg_flex_b",
+        "rgb": [
+          40,
+          62,
+          77
+        ],
+        "influences": 2,
+        "shape": {
+          "kind": "tube",
+          "joints": [
+            "stride_b",
+            "shin_b"
+          ],
+          "radius": 0.075
+        },
+        "bind_joints": [
+          "stride_b",
+          "shin_b"
+        ]
+      },
+      {
+        "name": "shoulder_cast_b",
+        "rgb": [
+          140,
+          218,
+          229
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "ellipsoid",
+          "center": [
+            -0.251,
+            0.046,
+            1.548
+          ],
+          "radii": [
+            0.095,
+            0.083,
+            0.076
+          ]
+        },
+        "bind_joints": [
+          "spar"
+        ]
+      },
+      {
+        "name": "palm_cast_b",
+        "rgb": [
+          52,
+          154,
+          171
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "ellipsoid",
+          "center": [
+            -0.662,
+            -0.069,
+            0.942
+          ],
+          "radii": [
+            0.069,
+            0.051,
+            0.084
+          ]
+        },
+        "bind_joints": [
+          "mitt"
+        ]
+      },
+      {
+        "name": "boot_lock_b",
+        "rgb": [
+          40,
+          62,
+          77
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "box",
+          "center": [
+            -0.216,
+            -0.083,
+            0.085
+          ],
+          "size": [
+            0.168,
+            0.301,
+            0.154
+          ]
+        },
+        "lock_probe": true,
+        "bind_joints": [
+          "sole_b"
+        ]
+      },
+      {
+        "name": "sole_lock_b",
+        "rgb": [
+          140,
+          218,
+          229
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "box",
+          "center": [
+            -0.216,
+            -0.09,
+            0.028
+          ],
+          "size": [
+            0.171,
+            0.306,
+            0.047
+          ]
+        },
+        "lock_probe": true,
+        "bind_joints": [
+          "sole_b"
+        ]
+      },
+      {
+        "name": "knee_cast_b",
+        "rgb": [
+          52,
+          154,
+          171
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "ellipsoid",
+          "center": [
+            -0.208,
+            0.039,
+            0.546
+          ],
+          "radii": [
+            0.083,
+            0.076,
+            0.068
+          ]
+        },
+        "bind_joints": [
+          "shin_b"
+        ]
+      },
+      {
+        "name": "ceramic_torso",
+        "rgb": [
+          52,
+          154,
+          171
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "ellipsoid",
+          "center": [
+            0,
+            0,
+            1.368
+          ],
+          "radii": [
+            0.237,
+            0.123,
+            0.272
+          ]
+        },
+        "bind_joints": [
+          "chassis"
+        ],
+        "lock_probe": true
+      },
+      {
+        "name": "collar_inset",
+        "rgb": [
+          140,
+          218,
+          229
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "box",
+          "center": [
+            0,
+            -0.12,
+            1.4500000000000002
+          ],
+          "size": [
+            0.194,
+            0.035,
+            0.073
+          ]
+        },
+        "bind_joints": [
+          "chassis"
+        ]
+      },
+      {
+        "name": "hip_core",
+        "rgb": [
+          40,
+          62,
+          77
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "box",
+          "center": [
+            0,
+            0.014,
+            1.025
+          ],
+          "size": [
+            0.287,
+            0.172,
+            0.167
+          ]
+        },
+        "bind_joints": [
+          "anchor"
+        ]
+      },
+      {
+        "name": "ceramic_visage",
+        "rgb": [
+          52,
+          154,
+          171
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "ellipsoid",
+          "center": [
+            0,
+            -0.02,
+            1.772
+          ],
+          "radii": [
+            0.156,
+            0.121,
+            0.158
+          ]
+        },
+        "bind_joints": [
+          "dome"
+        ]
+      },
+      {
+        "name": "contrast_lens",
+        "rgb": [
+          40,
+          62,
+          77
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "ellipsoid",
+          "center": [
+            0,
+            -0.116,
+            1.784
+          ],
+          "radii": [
+            0.131,
+            0.036,
+            0.054
+          ]
+        },
+        "bind_joints": [
+          "dome"
+        ]
+      },
+      {
+        "name": "illum_left",
+        "rgb": [
+          244,
+          220,
+          163
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "box",
+          "center": [
+            -0.048,
+            -0.149,
+            1.786
+          ],
+          "size": [
+            0.043,
+            0.016,
+            0.019
+          ]
+        },
+        "bind_joints": [
+          "dome"
+        ]
+      },
+      {
+        "name": "illum_right",
+        "rgb": [
+          244,
+          220,
+          163
+        ],
+        "influences": 1,
+        "shape": {
+          "kind": "box",
+          "center": [
+            0.048,
+            -0.149,
+            1.786
+          ],
+          "size": [
+            0.043,
+            0.016,
+            0.019
+          ]
+        },
+        "bind_joints": [
+          "dome"
+        ]
+      }
+    ]
+  },
+  "semantic_map": [
+    {
+      "semantic": "root",
+      "source": "pelvis",
+      "target": "anchor"
+    },
+    {
+      "semantic": "chest",
+      "source": "spine",
+      "target": "chassis"
+    },
+    {
+      "semantic": "head",
+      "source": "crown",
+      "target": "dome"
+    },
+    {
+      "semantic": "gesture_shoulder",
+      "source": "upper_a",
+      "target": "wing"
+    },
+    {
+      "semantic": "gesture_elbow",
+      "source": "elbow_a",
+      "target": "elink"
+    },
+    {
+      "semantic": "gesture_hand",
+      "source": "palm_a",
+      "target": "glove"
+    },
+    {
+      "semantic": "support_shoulder",
+      "source": "upper_b",
+      "target": "spar"
+    },
+    {
+      "semantic": "support_elbow",
+      "source": "elbow_b",
+      "target": "slink"
+    },
+    {
+      "semantic": "support_hand",
+      "source": "palm_b",
+      "target": "mitt"
+    },
+    {
+      "semantic": "near_thigh",
+      "source": "thigh_a",
+      "target": "stride_a"
+    },
+    {
+      "semantic": "near_shin",
+      "source": "calf_a",
+      "target": "shin_a"
+    },
+    {
+      "semantic": "near_foot",
+      "source": "foot_a",
+      "target": "sole_a"
+    },
+    {
+      "semantic": "far_thigh",
+      "source": "thigh_b",
+      "target": "stride_b"
+    },
+    {
+      "semantic": "far_shin",
+      "source": "calf_b",
+      "target": "shin_b"
+    },
+    {
+      "semantic": "far_foot",
+      "source": "foot_b",
+      "target": "sole_b"
+    }
+  ],
+  "root_motion_scale": 1.18,
+  "base": {
+    "id": "calibration_stride",
+    "tracks": [
+      {
+        "joint": "pelvis",
+        "rotation": [
+          {
+            "frame": 0,
+            "xyzw": [
+              -0.0,
+              -0.0,
+              -0.0348994967025,
+              0.9993908270191
+            ]
+          },
+          {
+            "frame": 12,
+            "xyzw": [
+              0.0,
+              0.0,
+              0.02617694830787,
+              0.99965732497556
+            ]
+          },
+          {
+            "frame": 24,
+            "xyzw": [
+              0.0,
+              0.0,
+              0.0348994967025,
+              0.9993908270191
+            ]
+          },
+          {
+            "frame": 36,
+            "xyzw": [
+              -0.0,
+              -0.0,
+              -0.02617694830787,
+              0.99965732497556
+            ]
+          },
+          {
+            "frame": 48,
+            "xyzw": [
+              -0.0,
+              -0.0,
+              -0.0348994967025,
+              0.9993908270191
+            ]
+          }
+        ],
+        "translation": [
+          {
+            "frame": 0,
+            "metres": [
+              -0.24,
+              0,
+              0
+            ]
+          },
+          {
+            "frame": 12,
+            "metres": [
+              -0.12,
+              0,
+              0.014
+            ]
+          },
+          {
+            "frame": 24,
+            "metres": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "frame": 36,
+            "metres": [
+              0.13,
+              0,
+              0.014
+            ]
+          },
+          {
+            "frame": 48,
+            "metres": [
+              0.25,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "joint": "thigh_a",
+        "rotation": [
+          {
+            "frame": 0,
+            "xyzw": [
+              -0.06975647374413,
+              -0.0,
+              -0.0,
+              0.99756405025982
+            ]
+          },
+          {
+            "frame": 12,
+            "xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "frame": 24,
+            "xyzw": [
+              0.06975647374413,
+              0.0,
+              0.0,
+              0.99756405025982
+            ]
+          },
+          {
+            "frame": 36,
+            "xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "frame": 48,
+            "xyzw": [
+              -0.06975647374413,
+              -0.0,
+              -0.0,
+              0.99756405025982
+            ]
+          }
+        ]
+      },
+      {
+        "joint": "thigh_b",
+        "rotation": [
+          {
+            "frame": 0,
+            "xyzw": [
+              0.06975647374413,
+              0.0,
+              0.0,
+              0.99756405025982
+            ]
+          },
+          {
+            "frame": 12,
+            "xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "frame": 24,
+            "xyzw": [
+              -0.06975647374413,
+              -0.0,
+              -0.0,
+              0.99756405025982
+            ]
+          },
+          {
+            "frame": 36,
+            "xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "frame": 48,
+            "xyzw": [
+              0.06975647374413,
+              0.0,
+              0.0,
+              0.99756405025982
+            ]
+          }
+        ]
+      },
+      {
+        "joint": "calf_a",
+        "rotation": [
+          {
+            "frame": 0,
+            "xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "frame": 12,
+            "xyzw": [
+              -0.07845909572784,
+              -0.0,
+              -0.0,
+              0.99691733373313
+            ]
+          },
+          {
+            "frame": 24,
+            "xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "frame": 36,
+            "xyzw": [
+              0.02617694830787,
+              0.0,
+              0.0,
+              0.99965732497556
+            ]
+          },
+          {
+            "frame": 48,
+            "xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        ]
+      },
+      {
+        "joint": "calf_b",
+        "rotation": [
+          {
+            "frame": 0,
+            "xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "frame": 12,
+            "xyzw": [
+              0.02617694830787,
+              0.0,
+              0.0,
+              0.99965732497556
+            ]
+          },
+          {
+            "frame": 24,
+            "xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "frame": 36,
+            "xyzw": [
+              -0.07845909572784,
+              -0.0,
+              -0.0,
+              0.99691733373313
+            ]
+          },
+          {
+            "frame": 48,
+            "xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          }
+        ]
+      },
+      {
+        "joint": "upper_a",
+        "rotation": [
+          {
+            "frame": 0,
+            "xyzw": [
+              0.07845909572784,
+              0.0,
+              0.0,
+              0.99691733373313
+            ]
+          },
+          {
+            "frame": 12,
+            "xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "frame": 24,
+            "xyzw": [
+              -0.07845909572784,
+              -0.0,
+              -0.0,
+              0.99691733373313
+            ]
+          },
+          {
+            "frame": 36,
+            "xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "frame": 48,
+            "xyzw": [
+              0.07845909572784,
+              0.0,
+              0.0,
+              0.99691733373313
+            ]
+          }
+        ]
+      },
+      {
+        "joint": "upper_b",
+        "rotation": [
+          {
+            "frame": 0,
+            "xyzw": [
+              -0.07845909572784,
+              -0.0,
+              -0.0,
+              0.99691733373313
+            ]
+          },
+          {
+            "frame": 12,
+            "xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "frame": 24,
+            "xyzw": [
+              0.07845909572784,
+              0.0,
+              0.0,
+              0.99691733373313
+            ]
+          },
+          {
+            "frame": 36,
+            "xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "frame": 48,
+            "xyzw": [
+              -0.07845909572784,
+              -0.0,
+              -0.0,
+              0.99691733373313
+            ]
+          }
+        ]
+      },
+      {
+        "joint": "crown",
+        "rotation": [
+          {
+            "frame": 0,
+            "xyzw": [
+              -0.0,
+              -0.0,
+              -0.0348994967025,
+              0.9993908270191
+            ]
+          },
+          {
+            "frame": 12,
+            "xyzw": [
+              -0.0,
+              -0.0,
+              -0.01745240643728,
+              0.99984769515639
+            ]
+          },
+          {
+            "frame": 24,
+            "xyzw": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          {
+            "frame": 36,
+            "xyzw": [
+              0.0,
+              0.0,
+              0.01745240643728,
+              0.99984769515639
+            ]
+          },
+          {
+            "frame": 48,
+            "xyzw": [
+              0.0,
+              0.0,
+              0.0348994967025,
+              0.9993908270191
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "layers": [
+    {
+      "id": "single_arm_signal",
+      "start": 6,
+      "end": 41,
+      "fade_in": 6,
+      "fade_out": 7,
+      "weight": 0.88,
+      "mode": "additive",
+      "mask": [
+        "gesture_shoulder",
+        "gesture_elbow",
+        "gesture_hand"
+      ],
+      "clip": {
+        "id": "signal_on_stride",
+        "tracks": [
+          {
+            "joint": "upper_a",
+            "rotation": [
+              {
+                "frame": 0,
+                "xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              {
+                "frame": 7,
+                "xyzw": [
+                  -0.0,
+                  -0.38268343236509,
+                  -0.0,
+                  0.92387953251129
+                ]
+              },
+              {
+                "frame": 14,
+                "xyzw": [
+                  -0.0,
+                  -0.58778525229247,
+                  -0.0,
+                  0.80901699437495
+                ]
+              },
+              {
+                "frame": 24,
+                "xyzw": [
+                  -0.0,
+                  -0.53729960834682,
+                  -0.0,
+                  0.84339144581289
+                ]
+              },
+              {
+                "frame": 35,
+                "xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              }
+            ]
+          },
+          {
+            "joint": "elbow_a",
+            "rotation": [
+              {
+                "frame": 0,
+                "xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              {
+                "frame": 8,
+                "xyzw": [
+                  -0.0,
+                  -0.25038000405444,
+                  -0.0,
+                  0.96814764037811
+                ]
+              },
+              {
+                "frame": 14,
+                "xyzw": [
+                  -0.0,
+                  -0.5299192642332,
+                  -0.0,
+                  0.84804809615643
+                ]
+              },
+              {
+                "frame": 22,
+                "xyzw": [
+                  -0.0,
+                  -0.4067366430758,
+                  -0.0,
+                  0.9135454576426
+                ]
+              },
+              {
+                "frame": 27,
+                "xyzw": [
+                  -0.0,
+                  -0.55193698531206,
+                  -0.0,
+                  0.83388582206717
+                ]
+              },
+              {
+                "frame": 35,
+                "xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              }
+            ]
+          },
+          {
+            "joint": "palm_a",
+            "rotation": [
+              {
+                "frame": 0,
+                "xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              {
+                "frame": 6,
+                "xyzw": [
+                  -0.0,
+                  -0.0,
+                  -0.09584575252022,
+                  0.99539619836718
+                ]
+              },
+              {
+                "frame": 14,
+                "xyzw": [
+                  0.0,
+                  0.0,
+                  0.23344536385591,
+                  0.97236992039768
+                ]
+              },
+              {
+                "frame": 20,
+                "xyzw": [
+                  -0.0,
+                  -0.0,
+                  -0.15643446504023,
+                  0.98768834059514
+                ]
+              },
+              {
+                "frame": 27,
+                "xyzw": [
+                  0.0,
+                  0.0,
+                  0.1993679344172,
+                  0.97992470462083
+                ]
+              },
+              {
+                "frame": 35,
+                "xyzw": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "view": {
+    "eye": [
+      1.58,
+      -5.12,
+      2.15
+    ],
+    "target": [
+      0.07,
+      0,
+      1.02
+    ],
+    "fov": 28.0
+  }
+}

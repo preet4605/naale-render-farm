@@ -1,0 +1,2242 @@
+{
+  "schema": 1,
+  "revision": 1,
+  "title": "Afterlight Relay / an optical instrument in one take",
+  "frame_count": 168,
+  "view": {
+    "eye": [
+      -0.6,
+      2.09,
+      6.38
+    ],
+    "target": [
+      0.01,
+      1.32,
+      -0.065
+    ],
+    "fov": 33.0
+  },
+  "sun": {
+    "direction": [
+      0.39,
+      -0.76,
+      -0.51
+    ],
+    "rgb": [
+      241,
+      226,
+      194
+    ],
+    "intensity": 1.85
+  },
+  "fills": [
+    {
+      "id": "cyan_wall",
+      "at": [
+        -1.45,
+        2.58,
+        -0.6
+      ],
+      "rgb": [
+        155,
+        206,
+        208
+      ],
+      "intensity": 8.7,
+      "range_m": 4.8
+    },
+    {
+      "id": "pearl_key",
+      "at": [
+        -2.65,
+        2.83,
+        2.32
+      ],
+      "rgb": [
+        242,
+        218,
+        175
+      ],
+      "intensity": 10.0,
+      "range_m": 5.2
+    },
+    {
+      "id": "face_bounce",
+      "at": [
+        0.15,
+        2.2,
+        3.93
+      ],
+      "rgb": [
+        187,
+        218,
+        219
+      ],
+      "intensity": 9.0,
+      "range_m": 6.0
+    },
+    {
+      "id": "fork_rim",
+      "at": [
+        2.48,
+        2.2,
+        0.32
+      ],
+      "rgb": [
+        247,
+        189,
+        121
+      ],
+      "intensity": 5.3,
+      "range_m": 2.7
+    }
+  ],
+  "design": {
+    "parts": [
+      {
+        "id": "ground_0",
+        "primitive": "block",
+        "at": [
+          -3.16,
+          0.08,
+          0
+        ],
+        "size": [
+          3.17,
+          0.16,
+          3.18
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            51,
+            69,
+            71
+          ],
+          "roughness": 0.68,
+          "metallic": 0.08
+        }
+      },
+      {
+        "id": "gallery_0_0",
+        "primitive": "block",
+        "at": [
+          -3.16,
+          1.59,
+          -1.73
+        ],
+        "size": [
+          3.16,
+          3.18,
+          0.14
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            36,
+            59,
+            67
+          ],
+          "roughness": 0.88,
+          "metallic": 0.025
+        }
+      },
+      {
+        "id": "gallery_0_1",
+        "primitive": "block",
+        "at": [
+          -3.16,
+          4.76,
+          -1.73
+        ],
+        "size": [
+          3.16,
+          3.18,
+          0.14
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            36,
+            59,
+            67
+          ],
+          "roughness": 0.88,
+          "metallic": 0.025
+        }
+      },
+      {
+        "id": "skirt_0",
+        "primitive": "block",
+        "at": [
+          -3.16,
+          0.29,
+          -1.61
+        ],
+        "size": [
+          3.16,
+          0.28,
+          0.1
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            25,
+            42,
+            48
+          ],
+          "roughness": 0.58,
+          "metallic": 0.17
+        }
+      },
+      {
+        "id": "wall_inlay_0",
+        "primitive": "block",
+        "at": [
+          -3.16,
+          0.46,
+          -1.55
+        ],
+        "size": [
+          3.16,
+          0.03,
+          0.06
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            98,
+            82,
+            61
+          ],
+          "roughness": 0.53,
+          "metallic": 0.44
+        }
+      },
+      {
+        "id": "ground_1",
+        "primitive": "block",
+        "at": [
+          0,
+          0.08,
+          0
+        ],
+        "size": [
+          3.17,
+          0.16,
+          3.18
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            51,
+            69,
+            71
+          ],
+          "roughness": 0.68,
+          "metallic": 0.08
+        }
+      },
+      {
+        "id": "gallery_1_0",
+        "primitive": "block",
+        "at": [
+          0,
+          1.59,
+          -1.73
+        ],
+        "size": [
+          3.16,
+          3.18,
+          0.14
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            39,
+            64,
+            72
+          ],
+          "roughness": 0.87,
+          "metallic": 0.025
+        }
+      },
+      {
+        "id": "gallery_1_1",
+        "primitive": "block",
+        "at": [
+          0,
+          4.76,
+          -1.73
+        ],
+        "size": [
+          3.16,
+          3.18,
+          0.14
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            39,
+            64,
+            72
+          ],
+          "roughness": 0.87,
+          "metallic": 0.025
+        }
+      },
+      {
+        "id": "skirt_1",
+        "primitive": "block",
+        "at": [
+          0,
+          0.29,
+          -1.61
+        ],
+        "size": [
+          3.16,
+          0.28,
+          0.1
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            25,
+            42,
+            48
+          ],
+          "roughness": 0.58,
+          "metallic": 0.17
+        }
+      },
+      {
+        "id": "wall_inlay_1",
+        "primitive": "block",
+        "at": [
+          0,
+          0.46,
+          -1.55
+        ],
+        "size": [
+          3.16,
+          0.03,
+          0.06
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            98,
+            82,
+            61
+          ],
+          "roughness": 0.53,
+          "metallic": 0.44
+        }
+      },
+      {
+        "id": "ground_2",
+        "primitive": "block",
+        "at": [
+          3.16,
+          0.08,
+          0
+        ],
+        "size": [
+          3.17,
+          0.16,
+          3.18
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            51,
+            69,
+            71
+          ],
+          "roughness": 0.68,
+          "metallic": 0.08
+        }
+      },
+      {
+        "id": "gallery_2_0",
+        "primitive": "block",
+        "at": [
+          3.16,
+          1.59,
+          -1.73
+        ],
+        "size": [
+          3.16,
+          3.18,
+          0.14
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            36,
+            59,
+            67
+          ],
+          "roughness": 0.88,
+          "metallic": 0.025
+        }
+      },
+      {
+        "id": "gallery_2_1",
+        "primitive": "block",
+        "at": [
+          3.16,
+          4.76,
+          -1.73
+        ],
+        "size": [
+          3.16,
+          3.18,
+          0.14
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            36,
+            59,
+            67
+          ],
+          "roughness": 0.88,
+          "metallic": 0.025
+        }
+      },
+      {
+        "id": "skirt_2",
+        "primitive": "block",
+        "at": [
+          3.16,
+          0.29,
+          -1.61
+        ],
+        "size": [
+          3.16,
+          0.28,
+          0.1
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            25,
+            42,
+            48
+          ],
+          "roughness": 0.58,
+          "metallic": 0.17
+        }
+      },
+      {
+        "id": "wall_inlay_2",
+        "primitive": "block",
+        "at": [
+          3.16,
+          0.46,
+          -1.55
+        ],
+        "size": [
+          3.16,
+          0.03,
+          0.06
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            98,
+            82,
+            61
+          ],
+          "roughness": 0.53,
+          "metallic": 0.44
+        }
+      },
+      {
+        "id": "cornice_0",
+        "primitive": "block",
+        "at": [
+          -3.16,
+          2.9,
+          -1.59
+        ],
+        "size": [
+          3.16,
+          0.074,
+          0.12
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            52,
+            80,
+            86
+          ],
+          "roughness": 0.75,
+          "metallic": 0.04
+        }
+      },
+      {
+        "id": "cornice_key_0",
+        "primitive": "block",
+        "at": [
+          -3.16,
+          2.97,
+          -1.58
+        ],
+        "size": [
+          3.16,
+          0.025,
+          0.12
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            98,
+            82,
+            61
+          ],
+          "roughness": 0.53,
+          "metallic": 0.44
+        }
+      },
+      {
+        "id": "cornice_1",
+        "primitive": "block",
+        "at": [
+          0,
+          2.9,
+          -1.59
+        ],
+        "size": [
+          3.16,
+          0.074,
+          0.12
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            52,
+            80,
+            86
+          ],
+          "roughness": 0.75,
+          "metallic": 0.04
+        }
+      },
+      {
+        "id": "cornice_key_1",
+        "primitive": "block",
+        "at": [
+          0,
+          2.97,
+          -1.58
+        ],
+        "size": [
+          3.16,
+          0.025,
+          0.12
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            98,
+            82,
+            61
+          ],
+          "roughness": 0.53,
+          "metallic": 0.44
+        }
+      },
+      {
+        "id": "cornice_2",
+        "primitive": "block",
+        "at": [
+          3.16,
+          2.9,
+          -1.59
+        ],
+        "size": [
+          3.16,
+          0.074,
+          0.12
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            52,
+            80,
+            86
+          ],
+          "roughness": 0.75,
+          "metallic": 0.04
+        }
+      },
+      {
+        "id": "cornice_key_2",
+        "primitive": "block",
+        "at": [
+          3.16,
+          2.97,
+          -1.58
+        ],
+        "size": [
+          3.16,
+          0.025,
+          0.12
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            98,
+            82,
+            61
+          ],
+          "roughness": 0.53,
+          "metallic": 0.44
+        }
+      },
+      {
+        "id": "fluting_0",
+        "primitive": "block",
+        "at": [
+          -2.87,
+          1.64,
+          -1.613
+        ],
+        "size": [
+          0.031,
+          2.46,
+          0.091
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            52,
+            80,
+            86
+          ],
+          "roughness": 0.75,
+          "metallic": 0.04
+        }
+      },
+      {
+        "id": "fluting_1",
+        "primitive": "block",
+        "at": [
+          -2.72,
+          1.64,
+          -1.613
+        ],
+        "size": [
+          0.031,
+          2.46,
+          0.091
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            52,
+            80,
+            86
+          ],
+          "roughness": 0.75,
+          "metallic": 0.04
+        }
+      },
+      {
+        "id": "fluting_2",
+        "primitive": "block",
+        "at": [
+          -1.51,
+          1.64,
+          -1.613
+        ],
+        "size": [
+          0.031,
+          2.46,
+          0.091
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            52,
+            80,
+            86
+          ],
+          "roughness": 0.75,
+          "metallic": 0.04
+        }
+      },
+      {
+        "id": "fluting_3",
+        "primitive": "block",
+        "at": [
+          1.03,
+          1.64,
+          -1.613
+        ],
+        "size": [
+          0.031,
+          2.46,
+          0.091
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            52,
+            80,
+            86
+          ],
+          "roughness": 0.75,
+          "metallic": 0.04
+        }
+      },
+      {
+        "id": "fluting_4",
+        "primitive": "block",
+        "at": [
+          1.16,
+          1.64,
+          -1.613
+        ],
+        "size": [
+          0.031,
+          2.46,
+          0.091
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            52,
+            80,
+            86
+          ],
+          "roughness": 0.75,
+          "metallic": 0.04
+        }
+      },
+      {
+        "id": "fluting_5",
+        "primitive": "block",
+        "at": [
+          2.78,
+          1.64,
+          -1.613
+        ],
+        "size": [
+          0.031,
+          2.46,
+          0.091
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            52,
+            80,
+            86
+          ],
+          "roughness": 0.75,
+          "metallic": 0.04
+        }
+      },
+      {
+        "id": "bed_0",
+        "primitive": "block",
+        "at": [
+          -1.55,
+          0.245,
+          0.1
+        ],
+        "size": [
+          3.1,
+          0.18,
+          1.3
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            33,
+            52,
+            58
+          ],
+          "roughness": 0.43,
+          "metallic": 0.17
+        }
+      },
+      {
+        "id": "bed_lip_0",
+        "primitive": "block",
+        "at": [
+          -1.55,
+          0.3,
+          0.75
+        ],
+        "size": [
+          3.1,
+          0.042,
+          0.06
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            98,
+            82,
+            61
+          ],
+          "roughness": 0.53,
+          "metallic": 0.44
+        }
+      },
+      {
+        "id": "bed_1",
+        "primitive": "block",
+        "at": [
+          1.55,
+          0.245,
+          0.1
+        ],
+        "size": [
+          3.1,
+          0.18,
+          1.3
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            33,
+            52,
+            58
+          ],
+          "roughness": 0.43,
+          "metallic": 0.17
+        }
+      },
+      {
+        "id": "bed_lip_1",
+        "primitive": "block",
+        "at": [
+          1.55,
+          0.3,
+          0.75
+        ],
+        "size": [
+          3.1,
+          0.042,
+          0.06
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            98,
+            82,
+            61
+          ],
+          "roughness": 0.53,
+          "metallic": 0.44
+        }
+      },
+      {
+        "id": "scale_0",
+        "primitive": "block",
+        "at": [
+          -2.55,
+          0.345,
+          0.58
+        ],
+        "size": [
+          0.039,
+          0.024,
+          0.2
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            181,
+            142,
+            84
+          ],
+          "roughness": 0.41,
+          "metallic": 0.55
+        }
+      },
+      {
+        "id": "scale_2",
+        "primitive": "block",
+        "at": [
+          -1.95,
+          0.345,
+          0.58
+        ],
+        "size": [
+          0.039,
+          0.024,
+          0.115
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            181,
+            142,
+            84
+          ],
+          "roughness": 0.41,
+          "metallic": 0.55
+        }
+      },
+      {
+        "id": "scale_4",
+        "primitive": "block",
+        "at": [
+          -1.34,
+          0.345,
+          0.58
+        ],
+        "size": [
+          0.039,
+          0.024,
+          0.115
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            181,
+            142,
+            84
+          ],
+          "roughness": 0.41,
+          "metallic": 0.55
+        }
+      },
+      {
+        "id": "scale_6",
+        "primitive": "block",
+        "at": [
+          -0.74,
+          0.345,
+          0.58
+        ],
+        "size": [
+          0.039,
+          0.024,
+          0.115
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            181,
+            142,
+            84
+          ],
+          "roughness": 0.41,
+          "metallic": 0.55
+        }
+      },
+      {
+        "id": "scale_7",
+        "primitive": "block",
+        "at": [
+          0.73,
+          0.345,
+          0.58
+        ],
+        "size": [
+          0.039,
+          0.024,
+          0.115
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            181,
+            142,
+            84
+          ],
+          "roughness": 0.41,
+          "metallic": 0.55
+        }
+      },
+      {
+        "id": "scale_9",
+        "primitive": "block",
+        "at": [
+          1.33,
+          0.345,
+          0.58
+        ],
+        "size": [
+          0.039,
+          0.024,
+          0.115
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            181,
+            142,
+            84
+          ],
+          "roughness": 0.41,
+          "metallic": 0.55
+        }
+      },
+      {
+        "id": "scale_11",
+        "primitive": "block",
+        "at": [
+          1.93,
+          0.345,
+          0.58
+        ],
+        "size": [
+          0.039,
+          0.024,
+          0.115
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            181,
+            142,
+            84
+          ],
+          "roughness": 0.41,
+          "metallic": 0.55
+        }
+      },
+      {
+        "id": "scale_13",
+        "primitive": "block",
+        "at": [
+          2.53,
+          0.345,
+          0.58
+        ],
+        "size": [
+          0.039,
+          0.024,
+          0.2
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            181,
+            142,
+            84
+          ],
+          "roughness": 0.41,
+          "metallic": 0.55
+        }
+      },
+      {
+        "id": "launch_sole",
+        "primitive": "block",
+        "at": [
+          -2.25,
+          0.39,
+          -0.03
+        ],
+        "size": [
+          1.0,
+          0.16,
+          0.79
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            98,
+            82,
+            61
+          ],
+          "roughness": 0.53,
+          "metallic": 0.44
+        }
+      },
+      {
+        "id": "launch_plinth",
+        "primitive": "column",
+        "at": [
+          -2.26,
+          0.59,
+          -0.045
+        ],
+        "size": [
+          0.78,
+          0.29,
+          0.65
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            75,
+            136,
+            133
+          ],
+          "roughness": 0.45,
+          "metallic": 0.24
+        }
+      },
+      {
+        "id": "launch_shoulder",
+        "primitive": "column",
+        "at": [
+          -2.25,
+          0.79,
+          -0.045
+        ],
+        "size": [
+          0.86,
+          0.12,
+          0.7
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            183,
+            201,
+            192
+          ],
+          "roughness": 0.36,
+          "metallic": 0.06
+        }
+      },
+      {
+        "id": "launch_cup",
+        "primitive": "ellipsoid",
+        "at": [
+          -2.26,
+          0.9,
+          -0.035
+        ],
+        "size": [
+          0.54,
+          0.14,
+          0.53
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            33,
+            52,
+            58
+          ],
+          "roughness": 0.43,
+          "metallic": 0.17
+        }
+      },
+      {
+        "id": "launch_cuff",
+        "primitive": "column",
+        "at": [
+          -2.26,
+          0.688,
+          -0.045
+        ],
+        "size": [
+          0.792,
+          0.044,
+          0.661
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            181,
+            142,
+            84
+          ],
+          "roughness": 0.41,
+          "metallic": 0.55
+        }
+      },
+      {
+        "id": "launch_pin",
+        "primitive": "column",
+        "at": [
+          -2.26,
+          1.008,
+          -0.035
+        ],
+        "size": [
+          0.11,
+          0.159,
+          0.11
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            181,
+            142,
+            84
+          ],
+          "roughness": 0.41,
+          "metallic": 0.55
+        }
+      },
+      {
+        "id": "vent_foot",
+        "primitive": "block",
+        "at": [
+          -1.22,
+          0.39,
+          -0.4
+        ],
+        "size": [
+          0.57,
+          0.13,
+          0.42
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            98,
+            82,
+            61
+          ],
+          "roughness": 0.53,
+          "metallic": 0.44
+        }
+      },
+      {
+        "id": "vent_jacket",
+        "primitive": "block",
+        "at": [
+          -1.22,
+          0.54,
+          -0.4
+        ],
+        "size": [
+          0.43,
+          0.23,
+          0.32
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            79,
+            111,
+            109
+          ],
+          "roughness": 0.49,
+          "metallic": 0.21
+        }
+      },
+      {
+        "id": "vent_mouth",
+        "primitive": "block",
+        "at": [
+          -1.22,
+          0.69,
+          -0.4
+        ],
+        "size": [
+          0.34,
+          0.092,
+          0.255
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            33,
+            52,
+            58
+          ],
+          "roughness": 0.43,
+          "metallic": 0.17
+        }
+      },
+      {
+        "id": "vent_slot",
+        "primitive": "block",
+        "at": [
+          -1.22,
+          0.748,
+          -0.4
+        ],
+        "size": [
+          0.22,
+          0.031,
+          0.15
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            20,
+            37,
+            43
+          ],
+          "roughness": 0.49,
+          "metallic": 0.14
+        }
+      },
+      {
+        "id": "gate_step",
+        "primitive": "block",
+        "at": [
+          -0.087,
+          0.415,
+          0.68
+        ],
+        "size": [
+          0.77,
+          0.174,
+          0.51
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            98,
+            82,
+            61
+          ],
+          "roughness": 0.53,
+          "metallic": 0.44
+        }
+      },
+      {
+        "id": "gate_base",
+        "primitive": "block",
+        "at": [
+          -0.087,
+          0.575,
+          0.68
+        ],
+        "size": [
+          0.64,
+          0.18,
+          0.43
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            33,
+            52,
+            58
+          ],
+          "roughness": 0.43,
+          "metallic": 0.17
+        }
+      },
+      {
+        "id": "gate_pier",
+        "primitive": "block",
+        "at": [
+          -0.087,
+          1.5,
+          0.68
+        ],
+        "size": [
+          0.45,
+          1.71,
+          0.35
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            20,
+            37,
+            43
+          ],
+          "roughness": 0.49,
+          "metallic": 0.14
+        }
+      },
+      {
+        "id": "gate_cap",
+        "primitive": "block",
+        "at": [
+          -0.087,
+          2.38,
+          0.68
+        ],
+        "size": [
+          0.61,
+          0.12,
+          0.42
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            98,
+            82,
+            61
+          ],
+          "roughness": 0.53,
+          "metallic": 0.44
+        }
+      },
+      {
+        "id": "gate_lintel",
+        "primitive": "block",
+        "at": [
+          -0.087,
+          2.49,
+          -0.02
+        ],
+        "size": [
+          0.62,
+          0.14,
+          1.76
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            33,
+            52,
+            58
+          ],
+          "roughness": 0.43,
+          "metallic": 0.17
+        }
+      },
+      {
+        "id": "gate_lintel_tracer",
+        "primitive": "block",
+        "at": [
+          -0.087,
+          2.585,
+          -0.02
+        ],
+        "size": [
+          0.45,
+          0.047,
+          1.73
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            181,
+            142,
+            84
+          ],
+          "roughness": 0.41,
+          "metallic": 0.55
+        }
+      },
+      {
+        "id": "gate_rear",
+        "primitive": "block",
+        "at": [
+          -0.087,
+          1.39,
+          -0.77
+        ],
+        "size": [
+          0.32,
+          2.13,
+          0.31
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            79,
+            111,
+            109
+          ],
+          "roughness": 0.49,
+          "metallic": 0.21
+        }
+      },
+      {
+        "id": "fork_sole",
+        "primitive": "block",
+        "at": [
+          2.35,
+          0.41,
+          -0.035
+        ],
+        "size": [
+          1.15,
+          0.175,
+          0.81
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            98,
+            82,
+            61
+          ],
+          "roughness": 0.53,
+          "metallic": 0.44
+        }
+      },
+      {
+        "id": "fork_base",
+        "primitive": "block",
+        "at": [
+          2.39,
+          0.625,
+          -0.05
+        ],
+        "size": [
+          0.97,
+          0.26,
+          0.69
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            75,
+            136,
+            133
+          ],
+          "roughness": 0.45,
+          "metallic": 0.24
+        }
+      },
+      {
+        "id": "fork_bezel",
+        "primitive": "block",
+        "at": [
+          2.39,
+          0.699,
+          -0.05
+        ],
+        "size": [
+          1.003,
+          0.046,
+          0.715
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            183,
+            111,
+            64
+          ],
+          "roughness": 0.38,
+          "metallic": 0.6
+        }
+      },
+      {
+        "id": "fork_spine",
+        "primitive": "block",
+        "at": [
+          2.7,
+          1.16,
+          -0.04
+        ],
+        "size": [
+          0.21,
+          0.84,
+          0.52
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            98,
+            82,
+            61
+          ],
+          "roughness": 0.53,
+          "metallic": 0.44
+        }
+      },
+      {
+        "id": "fork_lower",
+        "primitive": "block",
+        "at": [
+          2.28,
+          0.835,
+          -0.045
+        ],
+        "size": [
+          0.98,
+          0.15,
+          0.57
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            183,
+            201,
+            192
+          ],
+          "roughness": 0.36,
+          "metallic": 0.06
+        }
+      },
+      {
+        "id": "fork_upper",
+        "primitive": "block",
+        "at": [
+          2.4,
+          1.56,
+          -0.045
+        ],
+        "size": [
+          0.76,
+          0.13,
+          0.54
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            183,
+            201,
+            192
+          ],
+          "roughness": 0.36,
+          "metallic": 0.06
+        }
+      },
+      {
+        "id": "fork_tip_top",
+        "primitive": "block",
+        "at": [
+          2.03,
+          1.535,
+          -0.045
+        ],
+        "size": [
+          0.13,
+          0.194,
+          0.575
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            181,
+            142,
+            84
+          ],
+          "roughness": 0.41,
+          "metallic": 0.55
+        }
+      },
+      {
+        "id": "fork_tip_bottom",
+        "primitive": "block",
+        "at": [
+          1.83,
+          0.852,
+          -0.045
+        ],
+        "size": [
+          0.14,
+          0.182,
+          0.613
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            181,
+            142,
+            84
+          ],
+          "roughness": 0.41,
+          "metallic": 0.55
+        }
+      },
+      {
+        "id": "fork_contact",
+        "primitive": "ellipsoid",
+        "at": [
+          2.55,
+          1.205,
+          -0.02
+        ],
+        "size": [
+          0.12,
+          0.325,
+          0.41
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            183,
+            111,
+            64
+          ],
+          "roughness": 0.38,
+          "metallic": 0.6
+        }
+      },
+      {
+        "id": "gate_inset",
+        "primitive": "block",
+        "at": [
+          -0.087,
+          2.205,
+          0.865
+        ],
+        "size": [
+          0.265,
+          0.036,
+          0.032
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            98,
+            82,
+            61
+          ],
+          "roughness": 0.53,
+          "metallic": 0.44
+        }
+      },
+      {
+        "id": "gate_pin_a",
+        "primitive": "ellipsoid",
+        "at": [
+          -0.215,
+          2.1,
+          0.864
+        ],
+        "size": [
+          0.038,
+          0.039,
+          0.032
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            181,
+            142,
+            84
+          ],
+          "roughness": 0.41,
+          "metallic": 0.55
+        }
+      },
+      {
+        "id": "gate_pin_b",
+        "primitive": "ellipsoid",
+        "at": [
+          -0.215,
+          2.031,
+          0.864
+        ],
+        "size": [
+          0.038,
+          0.039,
+          0.032
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            181,
+            142,
+            84
+          ],
+          "roughness": 0.41,
+          "metallic": 0.55
+        }
+      },
+      {
+        "id": "courier",
+        "primitive": "ellipsoid",
+        "at": [
+          -2.26,
+          1.205,
+          -0.035
+        ],
+        "size": [
+          0.394,
+          0.281,
+          0.296
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            250,
+            170,
+            65
+          ],
+          "roughness": 0.28,
+          "metallic": 0.2
+        }
+      },
+      {
+        "id": "courier_lens",
+        "primitive": "ellipsoid",
+        "at": [
+          0.025,
+          0.003,
+          0.106
+        ],
+        "size": [
+          0.253,
+          0.18,
+          0.098
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            235,
+            223,
+            179
+          ],
+          "roughness": 0.31,
+          "metallic": 0.12
+        },
+        "parent": "courier"
+      },
+      {
+        "id": "courier_collar",
+        "primitive": "ellipsoid",
+        "at": [
+          -0.037,
+          0,
+          -0.002
+        ],
+        "size": [
+          0.236,
+          0.303,
+          0.22
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            181,
+            142,
+            84
+          ],
+          "roughness": 0.41,
+          "metallic": 0.55
+        },
+        "parent": "courier"
+      },
+      {
+        "id": "courier_nib",
+        "primitive": "ellipsoid",
+        "at": [
+          0.157,
+          0,
+          0.0
+        ],
+        "size": [
+          0.104,
+          0.105,
+          0.1
+        ],
+        "yaw_deg": 0,
+        "surface": {
+          "rgb": [
+            183,
+            111,
+            64
+          ],
+          "roughness": 0.38,
+          "metallic": 0.6
+        },
+        "parent": "courier"
+      }
+    ]
+  },
+  "motion": [
+    {
+      "part": "courier",
+      "interpolation": "linear",
+      "keys": [
+        {
+          "frame": 0,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": 0
+        },
+        {
+          "frame": 12,
+          "offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": 0
+        },
+        {
+          "frame": 16,
+          "offset": [
+            0.01973,
+            7e-05,
+            -3e-05
+          ],
+          "yaw_deg": -0.489
+        },
+        {
+          "frame": 20,
+          "offset": [
+            0.07683,
+            0.0011,
+            -0.00043
+          ],
+          "yaw_deg": -1.901
+        },
+        {
+          "frame": 24,
+          "offset": [
+            0.16819,
+            0.00528,
+            -0.00207
+          ],
+          "yaw_deg": -4.133
+        },
+        {
+          "frame": 28,
+          "offset": [
+            0.29071,
+            0.01562,
+            -0.00613
+          ],
+          "yaw_deg": -7.016
+        },
+        {
+          "frame": 32,
+          "offset": [
+            0.44125,
+            0.03536,
+            -0.01388
+          ],
+          "yaw_deg": -10.278
+        },
+        {
+          "frame": 36,
+          "offset": [
+            0.61671,
+            0.06706,
+            -0.02632
+          ],
+          "yaw_deg": -13.516
+        },
+        {
+          "frame": 40,
+          "offset": [
+            0.81398,
+            0.11164,
+            -0.04381
+          ],
+          "yaw_deg": -16.21
+        },
+        {
+          "frame": 44,
+          "offset": [
+            1.02993,
+            0.16754,
+            -0.06574
+          ],
+          "yaw_deg": -17.792
+        },
+        {
+          "frame": 48,
+          "offset": [
+            1.26145,
+            0.23025,
+            -0.09035
+          ],
+          "yaw_deg": -17.751
+        },
+        {
+          "frame": 52,
+          "offset": [
+            1.50544,
+            0.29264,
+            -0.11483
+          ],
+          "yaw_deg": -15.774
+        },
+        {
+          "frame": 56,
+          "offset": [
+            1.75877,
+            0.34608,
+            -0.1358
+          ],
+          "yaw_deg": -11.859
+        },
+        {
+          "frame": 60,
+          "offset": [
+            2.01833,
+            0.38222,
+            -0.14998
+          ],
+          "yaw_deg": -6.371
+        },
+        {
+          "frame": 64,
+          "offset": [
+            2.281,
+            0.395,
+            -0.155
+          ],
+          "yaw_deg": -0.0
+        },
+        {
+          "frame": 68,
+          "offset": [
+            2.54367,
+            0.38222,
+            -0.14998
+          ],
+          "yaw_deg": 6.371
+        },
+        {
+          "frame": 72,
+          "offset": [
+            2.80323,
+            0.34608,
+            -0.1358
+          ],
+          "yaw_deg": 11.859
+        },
+        {
+          "frame": 76,
+          "offset": [
+            3.05656,
+            0.29264,
+            -0.11483
+          ],
+          "yaw_deg": 15.774
+        },
+        {
+          "frame": 80,
+          "offset": [
+            3.30055,
+            0.23025,
+            -0.09035
+          ],
+          "yaw_deg": 17.751
+        },
+        {
+          "frame": 84,
+          "offset": [
+            3.53207,
+            0.16754,
+            -0.06574
+          ],
+          "yaw_deg": 17.792
+        },
+        {
+          "frame": 88,
+          "offset": [
+            3.74802,
+            0.11164,
+            -0.04381
+          ],
+          "yaw_deg": 16.21
+        },
+        {
+          "frame": 92,
+          "offset": [
+            3.94529,
+            0.06706,
+            -0.02632
+          ],
+          "yaw_deg": 13.516
+        },
+        {
+          "frame": 96,
+          "offset": [
+            4.12075,
+            0.03536,
+            -0.01388
+          ],
+          "yaw_deg": 10.278
+        },
+        {
+          "frame": 100,
+          "offset": [
+            4.27129,
+            0.01562,
+            -0.00613
+          ],
+          "yaw_deg": 7.016
+        },
+        {
+          "frame": 104,
+          "offset": [
+            4.39381,
+            0.00528,
+            -0.00207
+          ],
+          "yaw_deg": 4.133
+        },
+        {
+          "frame": 108,
+          "offset": [
+            4.427,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": 0
+        },
+        {
+          "frame": 112,
+          "offset": [
+            4.442,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": 0
+        },
+        {
+          "frame": 115,
+          "offset": [
+            4.474,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": 0
+        },
+        {
+          "frame": 116,
+          "offset": [
+            4.55,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": 0
+        },
+        {
+          "frame": 167,
+          "offset": [
+            4.55,
+            0.0,
+            0.0
+          ],
+          "yaw_deg": 0
+        }
+      ]
+    }
+  ],
+  "visual_fx": [
+    {
+      "id": "vent_haze",
+      "start": 0,
+      "end": 168,
+      "anchor": {
+        "kind": "world",
+        "at": [
+          -1.22,
+          0.76,
+          -0.4
+        ]
+      },
+      "seed": 77,
+      "intensity": 1,
+      "style": {
+        "color": [
+          0.41,
+          0.57,
+          0.6
+        ],
+        "scale": 1
+      },
+      "effect": {
+        "kind": "smoke",
+        "puffs": 9,
+        "life_frames": 55,
+        "radius_m": 0.24,
+        "drift_m_s": [
+          0.27,
+          0.6,
+          -0.026
+        ],
+        "density": 2.6
+      }
+    },
+    {
+      "id": "filament",
+      "start": 13,
+      "end": 119,
+      "anchor": {
+        "kind": "part",
+        "id": "courier",
+        "offset": [
+          -0.145,
+          0.0,
+          -0.01
+        ]
+      },
+      "seed": 12,
+      "intensity": 1.15,
+      "style": {
+        "color": [
+          0.09,
+          0.85,
+          0.69
+        ],
+        "scale": 1
+      },
+      "effect": {
+        "kind": "trail",
+        "history_frames": 15,
+        "step_frames": 1,
+        "radius_m": 0.043
+      }
+    },
+    {
+      "id": "dock_sparks",
+      "start": 116,
+      "end": 157,
+      "anchor": {
+        "kind": "world",
+        "at": [
+          2.477,
+          1.215,
+          0.072
+        ]
+      },
+      "seed": 1727,
+      "intensity": 1.45,
+      "style": {
+        "color": [
+          1,
+          0.56,
+          0.11
+        ],
+        "scale": 1
+      },
+      "effect": {
+        "kind": "particles",
+        "count": 46,
+        "emit_frames": 7,
+        "life_frames": 29,
+        "radius_m": 0.025,
+        "speed_m_s": 1.32,
+        "spread_m": 0.046,
+        "gravity_m_s2": 2.7,
+        "space": "world"
+      }
+    },
+    {
+      "id": "dock_mark",
+      "start": 116,
+      "end": 123,
+      "anchor": {
+        "kind": "part",
+        "id": "courier",
+        "offset": [
+          0.19,
+          0,
+          0.099
+        ]
+      },
+      "seed": 71,
+      "intensity": 1.75,
+      "style": {
+        "color": [
+          1,
+          0.235,
+          0.045
+        ],
+        "scale": 1
+      },
+      "effect": {
+        "kind": "impact",
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "radius_m": 0.58,
+        "rays": 10
+      }
+    }
+  ]
+}

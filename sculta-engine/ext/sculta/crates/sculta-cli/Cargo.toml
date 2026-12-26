@@ -1,0 +1,24 @@
+[package]
+name = "sculta-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "sculta"
+path = "src/main.rs"
+
+[features]
+world-physics = ["dep:rapier3d"]
+
+[dependencies]
+rapier3d = { version = "=0.26.1", default-features = false, features = ["dim3", "f32", "enhanced-determinism"], optional = true }
+sculta-core = { path = "../sculta-core", features = ["lit-render"] }
+sculta-lang = { path = "../sculta-lang" }
+sculta-tex = { path = "../../../../studio/crates/sculta-tex" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["float_roundtrip"] }
+
+[lints]
+workspace = true

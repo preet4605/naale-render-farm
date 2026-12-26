@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "generator": "Carnegie Mellon Flite, bundled US English RMS and SLT synthetic voices",
+  "timing_source": "Segment relation on the same Flite utterance as WAV, not inferred from playback",
+  "sample_rate": 48000,
+  "lines": [
+    {
+      "id": "kept_it",
+      "speaker": "giver",
+      "voice": "rms",
+      "text": "I kept it for you.",
+      "wav": "kept_it.wav",
+      "source_sample_rate": 16000,
+      "source_sample_frames": 27600,
+      "sample_frames": 82800,
+      "peak_abs_pcm16": 17328,
+      "phones": [
+        {
+          "phoneme": "pau",
+          "start_sample": 0,
+          "end_sample_exclusive": 8487,
+          "source_end_seconds": 0.17681920528411865
+        },
+        {
+          "phoneme": "ay",
+          "start_sample": 8487,
+          "end_sample_exclusive": 15060,
+          "source_end_seconds": 0.31374579668045044
+        },
+        {
+          "phoneme": "k",
+          "start_sample": 15060,
+          "end_sample_exclusive": 21714,
+          "source_end_seconds": 0.4523901343345642
+        },
+        {
+          "phoneme": "eh",
+          "start_sample": 21714,
+          "end_sample_exclusive": 26808,
+          "source_end_seconds": 0.5585212111473083
+        },
+        {
+          "phoneme": "p",
+          "start_sample": 26808,
+          "end_sample_exclusive": 30102,
+          "source_end_seconds": 0.6270951628684998
+        },
+        {
+          "phoneme": "t",
+          "start_sample": 30102,
+          "end_sample_exclusive": 35898,
+          "source_end_seconds": 0.7478682398796082
+        },
+        {
+          "phoneme": "ih",
+          "start_sample": 35898,
+          "end_sample_exclusive": 40056,
+          "source_end_seconds": 0.8345015645027161
+        },
+        {
+          "phoneme": "t",
+          "start_sample": 40056,
+          "end_sample_exclusive": 43626,
+          "source_end_seconds": 0.9088954329490662
+        },
+        {
+          "phoneme": "f",
+          "start_sample": 43626,
+          "end_sample_exclusive": 50799,
+          "source_end_seconds": 1.05829656124115
+        },
+        {
+          "phoneme": "ao",
+          "start_sample": 50799,
+          "end_sample_exclusive": 52770,
+          "source_end_seconds": 1.0993784666061401
+        },
+        {
+          "phoneme": "r",
+          "start_sample": 52770,
+          "end_sample_exclusive": 56823,
+          "source_end_seconds": 1.1838098764419556
+        },
+        {
+          "phoneme": "y",
+          "start_sample": 56823,
+          "end_sample_exclusive": 64425,
+          "source_end_seconds": 1.342201590538025
+        },
+        {
+          "phoneme": "uw",
+          "start_sample": 64425,
+          "end_sample_exclusive": 71745,
+          "source_end_seconds": 1.4946686029434204
+        },
+        {
+          "phoneme": "pau",
+          "start_sample": 71745,
+          "end_sample_exclusive": 82800,
+          "source_end_seconds": 1.728400468826294
+        }
+      ]
+    },
+    {
+      "id": "lock_up",
+      "speaker": "receiver",
+      "voice": "slt",
+      "text": "Thank you. I'll lock up.",
+      "wav": "lock_up.wav",
+      "source_sample_rate": 16000,
+      "source_sample_frames": 32160,
+      "sample_frames": 96480,
+      "peak_abs_pcm16": 21974,
+      "phones": [
+        {
+          "phoneme": "pau",
+          "start_sample": 0,
+          "end_sample_exclusive": 9354,
+          "source_end_seconds": 0.19485227763652802
+        },
+        {
+          "phoneme": "th",
+          "start_sample": 9354,
+          "end_sample_exclusive": 13440,
+          "source_end_seconds": 0.280002623796463
+        },
+        {
+          "phoneme": "ae",
+          "start_sample": 13440,
+          "end_sample_exclusive": 20523,
+          "source_end_seconds": 0.427579402923584
+        },
+        {
+          "phoneme": "ng",
+          "start_sample": 20523,
+          "end_sample_exclusive": 25170,
+          "source_end_seconds": 0.5243965983390808
+        },
+        {
+          "phoneme": "k",
+          "start_sample": 25170,
+          "end_sample_exclusive": 26625,
+          "source_end_seconds": 0.5546924471855164
+        },
+        {
+          "phoneme": "y",
+          "start_sample": 26625,
+          "end_sample_exclusive": 32910,
+          "source_end_seconds": 0.6856489181518555
+        },
+        {
+          "phoneme": "uw",
+          "start_sample": 32910,
+          "end_sample_exclusive": 36972,
+          "source_end_seconds": 0.770251452922821
+        },
+        {
+          "phoneme": "pau",
+          "start_sample": 36972,
+          "end_sample_exclusive": 47547,
+          "source_end_seconds": 0.990566074848175
+        },
+        {
+          "phoneme": "ay",
+          "start_sample": 47547,
+          "end_sample_exclusive": 55410,
+          "source_end_seconds": 1.1543912887573242
+        },
+        {
+          "phoneme": "l",
+          "start_sample": 55410,
+          "end_sample_exclusive": 59676,
+          "source_end_seconds": 1.243236780166626
+        },
+        {
+          "phoneme": "l",
+          "start_sample": 59676,
+          "end_sample_exclusive": 63780,
+          "source_end_seconds": 1.3287410736083984
+        },
+        {
+          "phoneme": "aa",
+          "start_sample": 63780,
+          "end_sample_exclusive": 71601,
+          "source_end_seconds": 1.491713523864746
+        },
+        {
+          "phoneme": "k",
+          "start_sample": 71601,
+          "end_sample_exclusive": 75789,
+          "source_end_seconds": 1.5789601802825928
+        },
+        {
+          "phoneme": "ah",
+          "start_sample": 75789,
+          "end_sample_exclusive": 83487,
+          "source_end_seconds": 1.7393083572387695
+        },
+        {
+          "phoneme": "p",
+          "start_sample": 83487,
+          "end_sample_exclusive": 89679,
+          "source_end_seconds": 1.8682820796966553
+        },
+        {
+          "phoneme": "pau",
+          "start_sample": 89679,
+          "end_sample_exclusive": 96480,
+          "source_end_seconds": 2.0105979442596436
+        }
+      ]
+    }
+  ]
+}

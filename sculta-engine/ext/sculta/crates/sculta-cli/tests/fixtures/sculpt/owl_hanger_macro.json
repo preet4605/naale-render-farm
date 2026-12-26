@@ -1,0 +1,14 @@
+{
+  "id": "hanger_profile_macro",
+  "eye_mm": [
+    105,
+    45.5,
+    109
+  ],
+  "target_mm": [
+    0,
+    45.5,
+    109
+  ],
+  "fov_deg": 22.5
+}

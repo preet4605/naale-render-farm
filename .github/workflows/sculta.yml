@@ -1,0 +1,103 @@
+name: sculta
+run-name: sculta ${{ inputs.tag }}
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Unique run tag
+        required: true
+        type: string
+      shot:
+        description: Shot folder under shots/
+        required: true
+        type: string
+      start:
+        description: First frame (inclusive)
+        default: '0'
+        type: string
+      end:
+        description: End frame (exclusive)
+        required: true
+        type: string
+      width:
+        description: Frame width in pixels
+        default: '1080'
+        type: string
+      height:
+        description: Frame height in pixels
+        default: '1920'
+        type: string
+      engine:
+        description: Render engine
+        type: choice
+        options:
+          - pt
+          - raster
+        default: pt
+      samples:
+        description: Path-tracing samples per pixel
+        default: '32'
+        type: string
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            sculta-engine/ext/sculta/target
+          key: sculta-cargo-${{ runner.os }}-${{ hashFiles('sculta-engine/**/*.rs', 'sculta-engine/**/Cargo.lock') }}
+      - name: Build Sculta CLI
+        run: cargo build --release --locked --manifest-path sculta-engine/ext/sculta/Cargo.toml -p sculta-cli --features world-physics
+        env:
+          RUSTFLAGS: '-C target-cpu=x86-64-v3'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sculta-bin
+          path: sculta-engine/ext/sculta/target/release/sculta
+          retention-days: 1
+  render:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: sculta-bin
+          path: bin
+      - name: Make sculta executable
+        run: chmod +x bin/sculta
+      - name: Render shard
+        run: python3 sculta_shard.py "$SHARD" 20 "$SHOT" "$START" "$END" "$WIDTH" "$HEIGHT" "$ENGINE" "$SAMPLES"
+        env:
+          SCULTA: ${{ github.workspace }}/bin/sculta
+          SHARD: ${{ matrix.shard }}
+          SHOT: ${{ inputs.shot }}
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+          WIDTH: ${{ inputs.width }}
+          HEIGHT: ${{ inputs.height }}
+          ENGINE: ${{ inputs.engine }}
+          SAMPLES: ${{ inputs.samples }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: frames-${{ matrix.shard }}
+          path: out/frames/*.png
+          if-no-files-found: ignore
+          retention-days: 3
+          compression-level: 0

@@ -1,0 +1,14 @@
+{
+  "expected_revision": 1,
+  "cue": "dock_mark",
+  "style": {
+    "color": [
+      0.23,
+      0.67,
+      1.0
+    ],
+    "scale": 1.32
+  },
+  "intensity": 1.72,
+  "seed": 1049
+}

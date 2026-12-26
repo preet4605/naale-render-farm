@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "crest_shift": 0.14,
+  "gate": {
+    "wall_width": 4.8,
+    "wall_height": 3.65,
+    "depth": 0.8,
+    "opening_width": 2.88,
+    "spring": 1.95,
+    "rise": 1.2,
+    "trim_width": 0.18,
+    "segments": 20
+  }
+}

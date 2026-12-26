@@ -1,0 +1,27 @@
+# Studio workspace: new opt-in crates for the Sculta fork. Kept outside ext/sculta
+# (an embedded upstream repo) so upstream stays untouched. GPL-3.0-or-later like Sculta.
+[workspace]
+resolver = "2"
+members = ["crates/sculta-tex", "crates/sculta-anim", "crates/sculta-render", "crates/sculta-env", "crates/sculta-phys"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+license = "GPL-3.0-or-later"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+dbg_macro = "warn"
+todo = "warn"
+wildcard_imports = "warn"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

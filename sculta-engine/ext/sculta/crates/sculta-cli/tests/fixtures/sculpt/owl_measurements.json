@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "fixture": "Moorwatch, an original weather-worn owl finial",
+  "units": "mm",
+  "space": {
+    "front": "-Y",
+    "up": "+Z",
+    "anatomical_right": "-X"
+  },
+  "authoring_status": "Author-registered anatomical landmarks, rays and cameras; not independent evidence or a grade.",
+  "brief": {
+    "nominal_height_mm": 180.0,
+    "datum_z_mm": 0.0,
+    "mass": "weighted chest on a low chamfered stone plinth; high asymmetrical ear tufts and facial dishes",
+    "groups": [
+      "scapular mantle",
+      "greater coverts",
+      "five fluted flight feathers per wing",
+      "rectrices",
+      "nape lancets",
+      "breast planes"
+    ],
+    "weather_witness": "The plinth has an interrupted astragal; the left facial border has a second true, oblique interruption. The shorter right greater covert exposes the registered upper flute end without removing the other layered coverts."
+  },
+  "retake": {
+    "part": "right-wing-middle-flight",
+    "feature": "axial-flute",
+    "baseline_mm": 0.8,
+    "revised_mm": 1.8,
+    "tolerance_mm": 0.2,
+    "row_col_witnesses": [
+      [
+        15,
+        0
+      ],
+      [
+        19,
+        0
+      ],
+      [
+        23,
+        0
+      ]
+    ],
+    "native_vertex_ids": [
+      960,
+      1216,
+      1472
+    ],
+    "macro_file": "owl_macro.json",
+    "fixed_lip_cols": [
+      61,
+      3
+    ],
+    "fixed_lip_offset_degrees": 16.875,
+    "readout": "Perpendicular central channel depth below fixed shoulder-to-shoulder chord, measured independently on the actual mesh; scaffold cap is not the measurement.",
+    "context_macro_file": "owl_context_macro.json",
+    "context_endpoint_rows": [
+      8,
+      31
+    ],
+    "endpoint_col": 0,
+    "context_view_requirement": "Both ends, groove floor and unchanged neighbouring vanes should be on sensor from the same pose in A and B. Visibility should be checked from the true cameras, not taken from this design request."
+  },
+  "feather_return_rays": [
+    {
+      "id": "wing-return-slice-1",
+      "part": "right-wing-middle-flight",
+      "row": 32,
+      "col": 32,
+      "point_on_return_mm": [
+        -33.9815,
+        -3.6226,
+        39.0056
+      ],
+      "origin_mm": [
+        -33.959468,
+        -3.613504,
+        39.013143
+      ],
+      "direction": [
+        0.88126,
+        0.36382,
+        0.30171
+      ],
+      "origin_inset_into_gap_mm": 0.025,
+      "expect_next_hit": "thoracic-keel-and-haunches",
+      "min_clearance_mm": 1.5
+    },
+    {
+      "id": "wing-return-slice-2",
+      "part": "right-wing-middle-flight",
+      "row": 34,
+      "col": 32,
+      "point_on_return_mm": [
+        -33.0016,
+        -3.0498,
+        35.0994
+      ],
+      "origin_mm": [
+        -32.981532,
+        -3.041515,
+        35.111794
+      ],
+      "direction": [
+        0.80274,
+        0.3314,
+        0.49576
+      ],
+      "origin_inset_into_gap_mm": 0.025,
+      "expect_next_hit": "thoracic-keel-and-haunches",
+      "min_clearance_mm": 1.5
+    },
+    {
+      "id": "wing-return-slice-3",
+      "part": "right-wing-middle-flight",
+      "row": 36,
+      "col": 32,
+      "point_on_return_mm": [
+        -31.207,
+        -2.6329,
+        31.5336
+      ],
+      "origin_mm": [
+        -31.188463,
+        -2.625247,
+        31.548527
+      ],
+      "direction": [
+        0.74149,
+        0.30612,
+        0.59706
+      ],
+      "origin_inset_into_gap_mm": 0.025,
+      "expect_next_hit": "thoracic-keel-and-haunches",
+      "min_clearance_mm": 1.5
+    }
+  ],
+  "hanger": {
+    "part": "rear-pierced-hanger",
+    "macro_file": "owl_hanger_macro.json",
+    "center_mm": [
+      0,
+      45.5,
+      109
+    ],
+    "axis": [
+      1,
+      0,
+      0
+    ],
+    "start_mm": [
+      -65.0,
+      45.5,
+      109.0
+    ],
+    "end_mm": [
+      65.0,
+      45.5,
+      109.0
+    ],
+    "probe_diameter_mm": 3.0,
+    "probe_radius_mm": 1.5,
+    "finite_cylinder": "All triangles of whole assembly, not just the torus, must stay outside this axial cylinder segment. Point rays alone do not prove a finite bore.",
+    "solid_control_ray": {
+      "origin_mm": [
+        -65.0,
+        55.3,
+        109.0
+      ],
+      "direction": [
+        1,
+        0,
+        0
+      ],
+      "expect_first_hit": "rear-pierced-hanger"
+    }
+  },
+  "landmarks_mm": [
+    {
+      "id": "right-tuft-tip",
+      "part": "right-swept-auricular-tuft",
+      "point": [
+        -46.0,
+        8.2,
+        180.0
+      ]
+    },
+    {
+      "id": "left-worn-tuft-tip",
+      "part": "left-swept-auricular-tuft",
+      "point": [
+        44.7,
+        9.2,
+        176.6
+      ]
+    },
+    {
+      "id": "beak-lowest-tip",
+      "part": "hooked-beak-cutwater",
+      "point": [
+        -0.1,
+        -31.9,
+        116.6
+      ]
+    },
+    {
+      "id": "right-primary-distal-guide",
+      "part": "right-wing-middle-flight",
+      "point": [
+        -26.50265,
+        -3.28528,
+        25.7
+      ]
+    },
+    {
+      "id": "pierced-lug-through-axis",
+      "part": "rear-pierced-hanger",
+      "point": [
+        0,
+        45.5,
+        109.0
+      ]
+    },
+    {
+      "id": "plinth-datum-centre",
+      "part": "stone-plinth",
+      "point": [
+        0,
+        2.5,
+        0
+      ]
+    }
+  ]
+}
