@@ -1,0 +1,7 @@
+# Lead-approved light for fast mode (raster). Include AFTER axia_light_v2.sculta; same names replace the old lights.
+post(exposure=1.3, tonemap="aces", bloom=0, vignette=0.12, grain=0, ao=0.4, ao_radius=0.35)
+spot(name="fill_front", at=(-3.2,-4.2,3.0), target=(0,0.3,1.2), angle=50, inner=25, color=(0.46,0.56,1.0), intensity=95)
+spot(name="rim_scott", at=(-2.4,2.2,3.1), target=(0,0,1.3), angle=26, inner=14, color=(0.62,0.80,1.0), intensity=300)
+spot(name="warm_side", at=(3.0,-1.2,1.0), target=(0,0,1.25), angle=30, inner=15, color=(1.0,0.42,0.16), intensity=38)
+spot(name="ant_face", at=(-3.0,-1.5,0.5), target=(0.3,3,2.8), angle=40, inner=20, color=(0.60,0.50,1.0), intensity=500)
+spot(name="ant_top", at=(-2.5,-1.0,7.5), target=(0.4,3.4,3.0), angle=38, inner=18, color=(0.45,0.55,1.0), intensity=900)

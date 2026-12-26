@@ -1,0 +1,11 @@
+# BROKEN CRYSTAL BRIDGE - Lighting, Sky, Post v2 (NO fog, NO camera/anim/key)
+# KEY: shadow-casting moon/storm-tear spot behind chasm throwing long shadow toward -Y
+spot(name="key_moon", at=(3,24,17), target=(0,0,1), angle=42, inner=22, color=(0.80,0.74,1.0), intensity=9000)
+# FILL: cool light from front left so a dark suit at the origin still shows its shape
+spot(name="fill_front", at=(-4.5,-6,3.2), target=(0,0.5,0.9), angle=55, inner=28, color=(0.56,0.70,1.0), intensity=350)
+# KICK: magenta point light low at the right behind the edge crystals
+light(name="kick_magenta", at=(4.3,2.60,0.90), color=(0.96,0.18,0.74), intensity=220)
+# Minimal sky so storm dome dominates
+sky(elevation=28, azimuth=10, turbidity=3.5, strength=0.0)
+# Post: aces, bloom 0.12, vignette 0.20, ao 0.4, NO grain
+post(exposure=1.0, tonemap="aces", bloom=0.12, vignette=0.20, grain=0, ao=0.4, ao_radius=0.35)

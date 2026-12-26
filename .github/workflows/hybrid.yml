@@ -1,0 +1,202 @@
+name: hybrid
+run-name: hybrid ${{ inputs.tag }}
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Unique run tag
+        required: true
+        type: string
+      shot:
+        description: Shot folder under shots/
+        required: true
+        type: string
+      start:
+        description: First frame (inclusive)
+        default: '0'
+        type: string
+      end:
+        description: End frame (exclusive)
+        required: true
+        type: string
+      width:
+        description: Frame width in pixels
+        default: '1080'
+        type: string
+      height:
+        description: Frame height in pixels
+        default: '1920'
+        type: string
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            sculta-engine/ext/sculta/target
+          key: sculta-cargo-${{ runner.os }}-${{ hashFiles('sculta-engine/**/*.rs', 'sculta-engine/**/Cargo.lock') }}
+      - name: Build Sculta CLI
+        run: cargo build --release --locked --manifest-path sculta-engine/ext/sculta/Cargo.toml -p sculta-cli --features world-physics
+        env:
+          RUSTFLAGS: '-C target-cpu=x86-64-v3'
+      - name: Build storm binary
+        run: cargo build --release --locked --manifest-path hybrid/storm/Cargo.toml
+        env:
+          RUSTFLAGS: '-C target-cpu=x86-64-v3'
+      - name: Stage binaries
+        run: |
+          mkdir -p dist-bin
+          cp sculta-engine/ext/sculta/target/release/sculta dist-bin/sculta
+          cp hybrid/storm/target/release/storm dist-bin/storm
+      - uses: actions/upload-artifact@v7
+        with:
+          name: hybrid-bin
+          path: dist-bin/*
+          retention-days: 1
+  render:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: hybrid-bin
+          path: bin
+      - name: Make binaries executable
+        run: chmod +x bin/sculta bin/storm
+      - name: Install Python deps
+        run: python3 -m pip install numpy==2.2.6 opencv-python-headless==4.12.0.88
+      - name: Render shard
+        run: python3 hybrid_shard.py "$SHARD" 20 "$SHOT" "$START" "$END" "$WIDTH" "$HEIGHT"
+        env:
+          SCULTA: ${{ github.workspace }}/bin/sculta
+          STORM: ${{ github.workspace }}/bin/storm
+          SHARD: ${{ matrix.shard }}
+          SHOT: ${{ inputs.shot }}
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+          WIDTH: ${{ inputs.width }}
+          HEIGHT: ${{ inputs.height }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: frames-${{ matrix.shard }}
+          path: out/frames/*.png
+          if-no-files-found: ignore
+          retention-days: 3
+          compression-level: 0
+  film:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: frames-*
+          path: frames
+          merge-multiple: true
+      - name: Install Python deps
+        run: python3 -m pip install numpy==2.2.6 opencv-python-headless==4.12.0.88
+      - name: Verify frames
+        env:
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+          WIDTH: ${{ inputs.width }}
+          HEIGHT: ${{ inputs.height }}
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          import cv2
+
+          start = int(os.environ["START"])
+          end = int(os.environ["END"])
+          width = int(os.environ["WIDTH"])
+          height = int(os.environ["HEIGHT"])
+
+          missing = []
+          bad = []
+          for f in range(start, end):
+              p = os.path.join("frames", f"frame_{f:04d}.png")
+              if not os.path.isfile(p):
+                  missing.append(f)
+                  continue
+              img = cv2.imread(p, cv2.IMREAD_COLOR)
+              if img is None or img.shape[1] != width or img.shape[0] != height:
+                  bad.append((f, None if img is None else f"{img.shape[1]}x{img.shape[0]}"))
+
+          if missing or bad:
+              print(f"MISSING ({len(missing)}): {missing[:20]}", file=sys.stderr)
+              print(f"BAD ({len(bad)}): {bad[:20]}", file=sys.stderr)
+              sys.exit(1)
+          print(f"Verified {end - start} frames at {width}x{height}")
+          PY
+      - name: Install ffmpeg if missing
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+      - name: Encode silent.mp4
+        env:
+          START: ${{ inputs.start }}
+        run: |
+          ffmpeg -y -framerate 24 -start_number "$START" -i "frames/frame_%04d.png" \
+            -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p \
+            -color_primaries bt709 -color_trc bt709 -colorspace bt709 \
+            -movflags +faststart silent.mp4
+      - name: Build contact sheet
+        env:
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import cv2
+          import numpy as np
+
+          start = int(os.environ["START"])
+          end = int(os.environ["END"])
+          picks = [f for f in [12, 45, 62, 64, 79, 88, 95, 115] if start <= f < end]
+          tw = 360
+          tiles = []
+          th = None
+          for f in picks:
+              img = cv2.imread(os.path.join("frames", f"frame_{f:04d}.png"))
+              if th is None:
+                  th = int(round(img.shape[0] * (tw / img.shape[1])))
+              tile = cv2.resize(img, (tw, th), interpolation=cv2.INTER_AREA)
+              cv2.putText(tile, f"f{f}", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 0), 4, cv2.LINE_AA)
+              cv2.putText(tile, f"f{f}", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 255, 255), 2, cv2.LINE_AA)
+              tiles.append(tile)
+          if th is None:
+              raise SystemExit("No frames selected for sheet.png")
+          while len(tiles) < 8:
+              tiles.append(np.zeros((th, tw, 3), dtype=np.uint8))
+          row1 = np.hstack(tiles[:4])
+          row2 = np.hstack(tiles[4:8])
+          sheet = np.vstack([row1, row2])
+          cv2.imwrite("sheet.png", sheet)
+          print(f"Wrote sheet.png ({sheet.shape[1]}x{sheet.shape[0]}) with frames {picks}")
+          PY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: film
+          path: |
+            silent.mp4
+            sheet.png
+          retention-days: 7

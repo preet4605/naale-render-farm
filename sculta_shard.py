@@ -61,7 +61,7 @@ def build_command(
     if engine == "pt":
         cmd.extend(["--engine", "pt", "--samples", str(samples), "--denoise"])
     else:
-        cmd.extend(["--engine", "raster", "--quality", "cinematic", "--aa", "2"])
+        cmd.extend(["--engine", "raster", "--aa", "2"])
     cmd.extend(
         [
             "--frames",
