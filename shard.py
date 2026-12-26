@@ -16,7 +16,7 @@ if __name__=='__main__':
     for a in mine(i,n,s,e):
         z=min(a+SEG,N);t0=time.time();part=O/f'{a:04d}.part.mp4'
         p=subprocess.Popen([str(B),str(a),str(z),str(W),str(HH),'1'],stdout=subprocess.PIPE,cwd=H)
-        x=subprocess.Popen([FF,'-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','24','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:v','libx264','-preset','medium','-crf','19','-maxrate','7M','-bufsize','7M','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-video_track_timescale','12288',str(part)],stdin=subprocess.PIPE)
+        x=subprocess.Popen([FF,'-y','-v','error','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','24','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:v','libx264','-preset','medium','-crf','19','-maxrate','11M','-bufsize','11M','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-video_track_timescale','12288',str(part)],stdin=subprocess.PIPE)
         for f in range(a,z):
             b=p.stdout.read(W*HH*3)
             if len(b)!=W*HH*3: raise SystemExit(f'renderer stopped at frame {f}')
