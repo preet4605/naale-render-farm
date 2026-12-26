@@ -150,6 +150,9 @@ jobs:
           merge-multiple: true
           path: frames
 
+      - name: Install Pillow
+        run: python3 -m pip install --no-cache-dir pillow==11.3.0
+
       - name: Verify frames
         env:
           SHOTS: ${{ inputs.shots }}
