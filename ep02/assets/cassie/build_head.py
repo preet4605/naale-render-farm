@@ -13,7 +13,9 @@ def hairstyle(mat,loft,line,section,depth,rng,patch,tied=False,full=False):
     # The hairline is the zero crossing of the scalp offset. The crown
     # blends into a raised copy of the skull and closes at a tiny pole.
     def hairline(t):
-        return 244-34*abs(sin(t))**2.4-1.15*(1-cos(9*t+1.62))
+        angle=abs((t+pi)%(2*pi)-pi)
+        blend=max(0,min(1,(angle-.68)/.22,(1.85-angle)/.25)) if tied else 0
+        return 244-14*blend*blend*(3-2*blend)-34*abs(sin(t))**2.4-1.15*(1-cos(9*t+1.62))
     def scalp(t,z):
         co=cos(t)
         rise=max(0,min(1,(z-hairline(t))/12)) if co>0 else 1
@@ -25,7 +27,7 @@ def hairstyle(mat,loft,line,section,depth,rng,patch,tied=False,full=False):
         if co>0:
             offset=max(-6,min(offset,.85*(z-hairline(t))))
             offset+=(3.5-offset)*max(0,1-5*co)
-        if .9<abs((t+pi)%(2*pi)-pi)<1.5 and z<hairline(t)+4: offset-=2
+        if not tied and .9<abs((t+pi)%(2*pi)-pi)<1.5 and z<hairline(t)+4: offset-=2
         return x+offset*sin(t),-d-offset*co
     rings=[]
     for z in [122,139,161,185,207]+list(range(212,264,2))+[266,270,274,278,282,286,289,292,294,296,297,298]:
@@ -96,21 +98,6 @@ def hairstyle(mat,loft,line,section,depth,rng,patch,tied=False,full=False):
                     row.append((x+lift*sin(angle),y-lift*cos(angle),height))
                 rows.append(row)
             patch('sweep_'+h+str(j),rows,'umber'+str((j*3+1)%5),th=.24)
-        for j in range(2):
-            rows=[]
-            for i in range(14):
-                u=i/13
-                z=hairline(1.04)+(118-hairline(1.04))*u
-                a=1.04+.13*j+.17*u+.07*sin(2*pi*u)
-                r=section(z)[0]
-                row=[]
-                for q in (-.5,0,.5):
-                    t=a+q*(5-4.4*u)/r
-                    x=r*sin(t)
-                    d=1.5+2.5*u
-                    row.append((s*(x+d*sin(t)),-depth(x,z)-d*cos(t),z))
-                rows.append(row)
-            patch('wisp_'+h+str(j),rows,'umber2',th=.35)
 
 params=dict(prefix='cs',hair_style=waves,freckles=.68,eye_size=1.10,lip_fullness=.85)
 talk=dict(jaw_open=.34,mouth_wide=.35,brow_worry=.9,sad=.35,tear=1)

@@ -26,5 +26,5 @@ spot(name="s309_holo_key", at=(0.0, 0.0, 12.0), target=(-3.9, -13.0, 0.92), angl
 spot(name="s309_clock_fill", at=(-4.15, -13.65, 1.30), target=(-3.88, -12.78, 1.02), angle=52, inner=24, color=(0.76, 0.86, 1.0), intensity=1.6)
 
 # Second hand turning backwards across 53 frames (2.2s)
-key(node="pr_clock_second", t=0.0, rot=(0, 0, 0))
-key(node="pr_clock_second", t=2.2, rot=(0, -34, 0))
+key(node="p1_pr_clock_second", t=0.0, rot=(0, 0, 0))
+key(node="p1_pr_clock_second", t=2.2, rot=(0, -34, 0))

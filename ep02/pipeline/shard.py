@@ -57,12 +57,22 @@ def main(argv: list[str] | None = None) -> int:
         outdir = Path(args.outdir)
         outdir.mkdir(parents=True, exist_ok=True)
         loaded: dict[int, dict] = {}
+        failed: list[tuple[int, int]] = []
         for sn, f in mine:
             if sn not in loaded:
                 loaded[sn] = load_shot(sn)
             out_path = outdir / f"frame_{f:04d}.png"
-            dt = render_frame(loaded[sn], f, args.w, args.h, out_path, shot_start=starts[sn])
+            try:
+                dt = render_frame(loaded[sn], f, args.w, args.h, out_path, shot_start=starts[sn])
+            except ShotError as exc:
+                # Keep the other shots; the run still ends as failed.
+                failed.append((sn, f))
+                print(f"error: shot {sn} frame {f:04d}: {exc}", file=sys.stderr)
+                continue
             print(f"shard {args.shard}/{args.count}: shot {sn} frame {f:04d} -> {out_path} ({dt:.2f}s)")
+        if failed:
+            print(f"error: {len(failed)} frame(s) failed: {failed}", file=sys.stderr)
+            return 2
         return 0
     except ShotError as exc:
         print(f"error: {exc}", file=sys.stderr)

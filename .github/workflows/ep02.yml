@@ -131,6 +131,7 @@ jobs:
           python3 ep02/pipeline/shard.py "$SHARD" 20 "$W" "$H" --shots "$SHOTS" --outdir out/frames
 
       - uses: actions/upload-artifact@v7
+        if: always()
         with:
           name: frames-${{ matrix.shard }}
           path: out/frames/*.png

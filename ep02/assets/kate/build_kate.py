@@ -11,22 +11,6 @@ from human_head import build_head
 
 def ponytail(mat,loft,line,section,depth,rng,patch):
     hairstyle(mat,loft,line,section,depth,rng,patch,True)
-    for s,h in SIDES:
-        for i in range(12):
-            u=i/11
-            path=[
-                (74-34*u,-19,207+65*u),(76-32*u,12,201+81*u),
-                (69-27*u,49,204+72*u),(48-17*u,77,218+40*u),
-                (12,95,232+8*u)]
-            x,y,z=path[0]
-            path[0]=(section(z)[0]-6,y,z)
-            length=sum((b-a)**2 for a,b in zip(path[0],path[1]))**.5
-            path.insert(1,tuple(a+(b-a)*15/length for a,b in zip(path[0],path[1])))
-            rows=[]
-            for j,(x,y,z) in enumerate(path):
-                r=4 if j else 1
-                rows.append([(s*(x+r*cos(t*pi/6)),y,z+r*sin(t*pi/6)) for t in range(-3,4)])
-            patch('pull'+h+str(i),rows,'umber'+str(i%5),th=.35)
     mat('tie',(.018,.014,.019),.78)
     line('tie',[(0,86,235),(0,106,235)],22,'tie')
     for j in range(14):

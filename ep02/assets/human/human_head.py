@@ -93,7 +93,7 @@ def build_head(params):
         part(name,'sheet(['+data+'],t='+num(th*.001*k)+') | smooth(angle=65)',material,parent)
     def line(name,path,r,material,parent='head'):
         part(name,'tube(['+','.join(pt(*v) for v in path)+'],r='+num(r*.001*k)+',segs=8) | smooth(angle=75)',material,parent)
-    mat('skin',skin,.58,',skin_pores=0.16,noise_scale=380,noise_color=0.045,sss=0.22,sss_color=(0.86,0.42,0.30)')
+    mat('skin',skin,.68,',skin_pores=0.16,noise_scale=380,noise_color=0.045,sss=0.22,sss_color=(0.86,0.42,0.30)')
     mat('flush',tuple(t*f for t,f in zip(skin,(.99,.81,.81))))
     mat('shade',tuple(t*f for t,f in zip(skin,(.82,.74,.7))))
     mat('nostril',tuple(t*f for t,f in zip(skin,(.46,.36,.34))),.62)
@@ -118,7 +118,7 @@ def build_head(params):
         a,f,b=curve(profile,z)
         return a*(1+(jaw/w-1)*g(z-97,25)),f,b
     def seam(u):
-        return 111+0.51*g(abs(u)-.32,.23)+(5*smile-4*sad-1)*u*u
+        return 111+0.51*g(abs(u)-.32,.23)+(5*smile*(1+p('smile_bias',0)*u)-4*sad-1)*u*u
     def depth(x,z,sec=None):
         x=abs(x)
         a,f,b=sec or section(z)
@@ -136,7 +136,7 @@ def build_head(params):
         d-=3.1*g(n-7.65,3.5)*g(v-136-.13*(n-7.65),1.55)
         d+=.78*g(x-3,1.9)*g(z-127,7)
         d+=3.3*g(x,23)*g(z-114,15)
-        d-=1.45*g(x,17)*g(z-98,6)
+        d-=.8*g(x,17)*g(z-98,6)
         return d
     def recess(x,z):
         if drop<.5 or abs(x)>=half or not 88<z<119:
@@ -162,7 +162,7 @@ def build_head(params):
             x=a*sin(t)
             d=depth(x,z,sec) if cos(t)>0 else (f-b)/2+(f+b)*cos(t)/2
             if z<110 and cos(t)>0:
-                d-=(f-40)*.32*(1-g(x,25))*g(z-73,14)*cos(t)
+                d-=(f-40)*.10*(1-g(x,25))*g(z-73,14)*cos(t)
             if cos(t)>0:
                 d-=drop*.10*g(z-87,16)*g(x,29)
                 d-=recess(x,z-drop*.65*g(z-78,18))
@@ -233,7 +233,7 @@ def build_head(params):
             z=182+(-46+.42*u+.96*t*sqrt(1-u*u))*p('nose_length',1)
             return x,-depth(x,z)-.16,z
         patch('naris_'+h,[[nostril(i/8.1,t) for i in range(-8,9)] for t in (-1,0,1)],'nostril',th=.14)
-    tint=tuple(v*f for v,f in zip(skin,(.86,.66,.70)))
+    tint=p('lip_colour',tuple(v*f for v,f in zip(skin,(.86,.66,.70))))
     mat('upper',tint,.6)
     mat('lower',tuple(v*1.05 for v in tint),.6)
     mat('inside',(.059,.009,.012),.68)
