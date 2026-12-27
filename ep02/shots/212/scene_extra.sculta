@@ -1,4 +1,4 @@
 # Shot 212 extra: warm rim highlighting Scott's burnt open glove on the back of Cassie's head
 spot(name="s212_warm_rim", at=(-0.4, 1.2, 1.85), target=(0.30, -0.04, 1.24), angle=42, inner=22, color=(1.0, 0.72, 0.45), intensity=18)
-spot(name="s212_warm_key", at=(1.1, -1.6, 1.65), target=(0.30, -0.04, 1.24), angle=46, inner=24, color=(1.0, 0.82, 0.62), intensity=16)
+spot(name="s212_warm_key", at=(1.1, -1.6, 1.65), target=(0.15, 0.0, 1.50), angle=46, inner=24, color=(1.0, 0.82, 0.62), intensity=16)
 light(name="s212_glove_fill", at=(0.45, -0.55, 1.32), color=(1.0, 0.76, 0.50), intensity=0.65)

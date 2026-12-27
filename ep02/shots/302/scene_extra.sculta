@@ -6,9 +6,9 @@ spot(name="s302_forge_fill", at=(7.0, -24.0, 5.2), target=(0.0, -14.0, 1.1), ang
 
 # Readable close-up lighting on Quaz and Scott crouching beside him
 spot(name="s302_quaz_key", at=(2.2, -16.8, 1.95), target=(1.75, -14.8, 1.40), angle=52, inner=26, color=(0.82, 0.90, 1.0), intensity=30)
-light(name="s302_quaz_fill", at=(1.55, -15.45, 1.50), color=(0.82, 0.90, 1.0), intensity=1.15)
+light(name="s302_quaz_fill", at=(1.55, -15.45, 1.50), color=(0.82, 0.90, 1.0), intensity=0.7)
 spot(name="s302_quaz_rim", at=(2.8, -13.4, 2.2), target=(1.75, -14.8, 1.42), angle=48, inner=22, color=(0.68, 0.56, 1.0), intensity=44)
-spot(name="s302_scott_key", at=(0.45, -16.5, 1.85), target=(1.15, -14.9, 1.40), angle=52, inner=26, color=(0.90, 0.92, 1.0), intensity=12)
+spot(name="s302_scott_key", at=(0.45, -16.5, 1.85), target=(1.15, -14.9, 1.40), angle=52, inner=26, color=(0.90, 0.92, 1.0), intensity=2)
 
 # Hide forge cloth
 key(node="p0_pr_forge_cloth", t=0.0, scale=(0.001, 0.001, 0.001))

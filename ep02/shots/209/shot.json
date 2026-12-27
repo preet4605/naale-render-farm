@@ -21,10 +21,10 @@
         {"f": 2312, "ease": "hold", "bones": {"spine": [-2.0, 0.0, 0.0], "head": [0.0, 0.0, 0.0], "upperarm_r": [0.0, 0.0, 0.0], "forearm_r": [0.0, 0.0, 0.0]}}
       ],
       "face": [
-        {"f": 2252, "ease": "smooth", "visor": 0.0, "lens_broken": 0.0, "hand_l": 0.0, "hand_r": 1.0, "armour": 0.0, "veins": 0.0, "brow_worry": 0.8, "brow_up": 0.4, "sad": 0.35, "tear": 0.5, "smile": 0.0, "look_left": 0.0, "look_right": 0.0},
-        {"f": 2254, "ease": "out", "visor": 0.0},
-        {"f": 2264, "ease": "hold", "visor": 1.0},
-        {"f": 2312, "ease": "hold", "visor": 1.0, "lens_broken": 0.0, "hand_l": 0.0, "hand_r": 1.0, "armour": 0.0, "veins": 0.0, "brow_worry": 0.8, "brow_up": 0.4, "sad": 0.35, "tear": 0.5, "smile": 0.0}
+        {"f": 2252, "ease": "smooth", "visor": 0.0, "lens_broken": 1.0, "hand_l": 0.0, "hand_r": 1.0, "armour": 0.0, "veins": 0.0, "brow_worry": 0.8, "brow_up": 0.4, "sad": 0.35, "tear": 0.5, "smile": 0.0, "look_left": 0.0, "look_right": 0.0},
+        {"f": 2254, "ease": "out", "visor": 0.0, "lens_broken": 1.0},
+        {"f": 2264, "ease": "hold", "visor": 1.0, "lens_broken": 1.0},
+        {"f": 2312, "ease": "hold", "visor": 1.0, "lens_broken": 1.0, "hand_l": 0.0, "hand_r": 1.0, "armour": 0.0, "veins": 0.0, "brow_worry": 0.8, "brow_up": 0.4, "sad": 0.35, "tear": 0.5, "smile": 0.0}
       ],
       "blinks": [2274],
       "speech": ["S02"]
