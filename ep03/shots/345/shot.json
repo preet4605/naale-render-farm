@@ -1,0 +1,969 @@
+{
+  "shot": 345,
+  "sets": [
+    "ep03/assets/cellar/cellar.sculta",
+    "ep03/assets/cellar/cellar_far.sculta"
+  ],
+  "lights": [
+    "ep03/assets/cellar/light_fight.sculta"
+  ],
+  "layers": [
+    {
+      "sculta": "main"
+    }
+  ],
+  "technique": "Locked medium-wide shot with shallow f/2 focus on the splitting Scotts and Kang soft in depth.",
+  "why": "Keeps the frame rock steady so the split from one body into two reads instantaneously.",
+  "camera": [
+    {
+      "f": 2976,
+      "eye": [
+        0.0,
+        -6.0,
+        1.2
+      ],
+      "target": [
+        0.0,
+        0.0,
+        1.12
+      ],
+      "fov": 36.0,
+      "roll": 0.0,
+      "ease": "hold"
+    },
+    {
+      "f": 3004,
+      "eye": [
+        0.0,
+        -6.0,
+        1.2
+      ],
+      "target": [
+        0.0,
+        0.0,
+        1.12
+      ],
+      "fov": 36.0,
+      "roll": 0.0,
+      "ease": "hold"
+    }
+  ],
+  "kicks": [
+    {
+      "f": 2982,
+      "amp": 0.03,
+      "roll": 0.0,
+      "push": 0.0,
+      "frames": 6,
+      "dir": [
+        1.0,
+        0.0
+      ]
+    }
+  ],
+  "dof": [
+    {
+      "f": 2976,
+      "focus_m": 6.005,
+      "fstop": 2.0,
+      "max_radius_px": 9.0,
+      "ease": "hold"
+    },
+    {
+      "f": 3004,
+      "focus_m": 6.005,
+      "fstop": 2.0,
+      "max_radius_px": 9.0,
+      "ease": "hold"
+    }
+  ],
+  "motion_blur": [
+    {
+      "from": 2982,
+      "to": 2990,
+      "samples": 16,
+      "shutter": 0.35
+    }
+  ],
+  "characters": [
+    {
+      "name": "scott",
+      "id": "scott",
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot_z": 0.0,
+      "alive": 1,
+      "natural": true,
+      "move": [
+        {
+          "f": 2976,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rot_z": 0.0,
+          "ease": "hold"
+        },
+        {
+          "f": 2982,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rot_z": 0.0,
+          "ease": "out"
+        },
+        {
+          "f": 2990,
+          "at": [
+            -0.42,
+            0.0,
+            0.0
+          ],
+          "rot_z": -80.0,
+          "ease": "hold"
+        },
+        {
+          "f": 3004,
+          "at": [
+            -0.42,
+            0.0,
+            0.0
+          ],
+          "rot_z": -80.0,
+          "ease": "hold"
+        }
+      ],
+      "clips": [
+        {
+          "clip": "split_reach",
+          "at": 2976,
+          "from": 0,
+          "speed": 1.0,
+          "loops": 1,
+          "weight": 1.0,
+          "blend_in": 0,
+          "blend_out": 0
+        }
+      ],
+      "pose": [
+        {
+          "f": 2976,
+          "bones": {
+            "pelvis_pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "head": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "chest": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 2988,
+          "bones": {
+            "pelvis_pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "head": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "chest": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 2990,
+          "bones": {
+            "pelvis_pos": [
+              0.0,
+              0.0,
+              -0.1105
+            ],
+            "thigh_l": [
+              -12.0,
+              0.0,
+              0.0
+            ],
+            "shin_l": [
+              22.0,
+              0.0,
+              0.0
+            ],
+            "thigh_r": [
+              -12.0,
+              0.0,
+              0.0
+            ],
+            "shin_r": [
+              22.0,
+              0.0,
+              0.0
+            ],
+            "chest": [
+              2.0,
+              0.0,
+              0.0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 2992,
+          "bones": {
+            "pelvis_pos": [
+              0.0,
+              0.0,
+              -0.1149
+            ],
+            "thigh_l": [
+              -18.0,
+              0.0,
+              0.0
+            ],
+            "shin_l": [
+              34.0,
+              0.0,
+              0.0
+            ],
+            "thigh_r": [
+              -18.0,
+              0.0,
+              0.0
+            ],
+            "shin_r": [
+              34.0,
+              0.0,
+              0.0
+            ],
+            "chest": [
+              4.0,
+              0.0,
+              0.0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 2994,
+          "bones": {
+            "pelvis_pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "thigh_l": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "shin_l": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "thigh_r": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "shin_r": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "chest": [
+              1.0,
+              -1.5,
+              0.0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 2997,
+          "bones": {
+            "chest": [
+              5.0,
+              -2.0,
+              0.0
+            ],
+            "head": [
+              1.0,
+              -3.0,
+              -4.0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 3001,
+          "bones": {
+            "chest": [
+              0.0,
+              -2.0,
+              0.0
+            ],
+            "head": [
+              2.0,
+              -3.0,
+              -4.0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 3004,
+          "bones": {
+            "chest": [
+              2.0,
+              -2.0,
+              0.0
+            ],
+            "head": [
+              2.0,
+              -3.0,
+              -4.0
+            ]
+          },
+          "ease": "smooth"
+        }
+      ],
+      "face": [
+        {
+          "f": 2976,
+          "lens_broken": 1.0,
+          "visor": 0.0,
+          "armour": 7.0,
+          "ease": "hold"
+        },
+        {
+          "f": 2984,
+          "visor": 0.0,
+          "ease": "smooth"
+        },
+        {
+          "f": 2992,
+          "visor": 1.0,
+          "brow_up": 0.3,
+          "jaw_open": 0.08,
+          "ease": "smooth"
+        },
+        {
+          "f": 3004,
+          "visor": 1.0,
+          "brow_up": 0.3,
+          "jaw_open": 0.08,
+          "ease": "hold"
+        }
+      ]
+    },
+    {
+      "name": "scott",
+      "id": "scott_b",
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot_z": 0.0,
+      "alive": 1,
+      "natural": true,
+      "move": [
+        {
+          "f": 2976,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rot_z": 0.0,
+          "ease": "hold"
+        },
+        {
+          "f": 2981,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rot_z": 0.0,
+          "ease": "hold"
+        },
+        {
+          "f": 2982,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rot_z": 0.0,
+          "ease": "out"
+        },
+        {
+          "f": 2990,
+          "at": [
+            0.42,
+            0.0,
+            0.0
+          ],
+          "rot_z": 80.0,
+          "ease": "hold"
+        },
+        {
+          "f": 3004,
+          "at": [
+            0.42,
+            0.0,
+            0.0
+          ],
+          "rot_z": 80.0,
+          "ease": "hold"
+        }
+      ],
+      "size": [
+        {
+          "f": 2976,
+          "v": 0.002,
+          "ease": "hold"
+        },
+        {
+          "f": 2981,
+          "v": 0.002,
+          "ease": "hold"
+        },
+        {
+          "f": 2982,
+          "v": 1.0,
+          "ease": "hold"
+        },
+        {
+          "f": 3004,
+          "v": 1.0,
+          "ease": "hold"
+        }
+      ],
+      "clips": [
+        {
+          "clip": "split_reach",
+          "at": 2976,
+          "from": 0,
+          "speed": 1.0,
+          "loops": 1,
+          "mirror": false,
+          "weight": 1.0,
+          "blend_in": 0,
+          "blend_out": 3
+        },
+        {
+          "clip": "split_reach",
+          "at": 2984,
+          "from": 8,
+          "speed": 1.0,
+          "loops": 1,
+          "mirror": true,
+          "weight": 1.0,
+          "blend_in": 3,
+          "blend_out": 0
+        }
+      ],
+      "pose": [
+        {
+          "f": 2982,
+          "bones": {
+            "pelvis_pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "spine": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "head": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "chest": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 2988,
+          "bones": {
+            "pelvis_pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "spine": [
+              2.0,
+              2.0,
+              3.0
+            ],
+            "head": [
+              2.0,
+              2.0,
+              3.0
+            ],
+            "chest": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 2990,
+          "bones": {
+            "pelvis_pos": [
+              0.0,
+              0.0,
+              -0.1105
+            ],
+            "thigh_l": [
+              -12.0,
+              0.0,
+              0.0
+            ],
+            "shin_l": [
+              22.0,
+              0.0,
+              0.0
+            ],
+            "thigh_r": [
+              -12.0,
+              0.0,
+              0.0
+            ],
+            "shin_r": [
+              22.0,
+              0.0,
+              0.0
+            ],
+            "spine": [
+              4.0,
+              3.0,
+              4.0
+            ],
+            "head": [
+              6.0,
+              4.0,
+              6.0
+            ],
+            "chest": [
+              2.0,
+              0.0,
+              0.0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 2992,
+          "bones": {
+            "pelvis_pos": [
+              0.0,
+              0.0,
+              -0.1149
+            ],
+            "thigh_l": [
+              -18.0,
+              0.0,
+              0.0
+            ],
+            "shin_l": [
+              34.0,
+              0.0,
+              0.0
+            ],
+            "thigh_r": [
+              -18.0,
+              0.0,
+              0.0
+            ],
+            "shin_r": [
+              34.0,
+              0.0,
+              0.0
+            ],
+            "spine": [
+              4.0,
+              3.0,
+              4.0
+            ],
+            "head": [
+              8.0,
+              4.0,
+              6.0
+            ],
+            "chest": [
+              3.0,
+              0.0,
+              0.0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 2994,
+          "bones": {
+            "pelvis_pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "thigh_l": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "shin_l": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "thigh_r": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "shin_r": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "spine": [
+              4.0,
+              3.0,
+              4.0
+            ],
+            "head": [
+              9.0,
+              4.0,
+              6.0
+            ],
+            "chest": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "upperarm_l": [
+              -22.0,
+              14.0,
+              0.0
+            ],
+            "forearm_l": [
+              45.0,
+              0.0,
+              0.0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 2997,
+          "bones": {
+            "chest": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "head": [
+              9.0,
+              4.0,
+              6.0
+            ],
+            "upperarm_l": [
+              -24.0,
+              14.0,
+              0.0
+            ],
+            "forearm_l": [
+              42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 3001,
+          "bones": {
+            "chest": [
+              5.0,
+              0.0,
+              0.0
+            ],
+            "head": [
+              10.0,
+              4.0,
+              6.0
+            ],
+            "upperarm_l": [
+              -24.0,
+              14.0,
+              0.0
+            ],
+            "forearm_l": [
+              42.0,
+              0.0,
+              0.0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 3004,
+          "bones": {
+            "chest": [
+              2.0,
+              0.0,
+              0.0
+            ],
+            "head": [
+              10.0,
+              4.0,
+              6.0
+            ],
+            "upperarm_l": [
+              -22.0,
+              14.0,
+              0.0
+            ],
+            "forearm_l": [
+              45.0,
+              0.0,
+              0.0
+            ]
+          },
+          "ease": "smooth"
+        }
+      ],
+      "face": [
+        {
+          "f": 2976,
+          "lens_broken": 1.0,
+          "visor": 0.0,
+          "armour": 7.0,
+          "ease": "hold"
+        },
+        {
+          "f": 2984,
+          "visor": 0.0,
+          "ease": "smooth"
+        },
+        {
+          "f": 2992,
+          "visor": 1.0,
+          "brow_up": 0.35,
+          "jaw_open": 0.1,
+          "ease": "smooth"
+        },
+        {
+          "f": 3004,
+          "visor": 1.0,
+          "brow_up": 0.35,
+          "jaw_open": 0.1,
+          "ease": "hold"
+        }
+      ]
+    },
+    {
+      "name": "kang",
+      "id": "kang",
+      "at": [
+        0.3,
+        3.4,
+        0.0
+      ],
+      "rot_z": 0.0,
+      "alive": 1,
+      "natural": true,
+      "pose": [
+        {
+          "f": 2976,
+          "bones": {
+            "upperarm_l": [
+              6.0,
+              8.0,
+              0.0
+            ],
+            "forearm_l": [
+              -22.0,
+              -10.0,
+              0.0
+            ],
+            "upperarm_r": [
+              -24.0,
+              -14.0,
+              0.0
+            ],
+            "forearm_r": [
+              -64.0,
+              18.0,
+              0.0
+            ],
+            "head": [
+              -8.0,
+              -2.0,
+              10.0
+            ],
+            "chest": [
+              -4.0,
+              0.0,
+              4.0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 3004,
+          "bones": {
+            "upperarm_l": [
+              6.0,
+              8.0,
+              0.0
+            ],
+            "forearm_l": [
+              -22.0,
+              -10.0,
+              0.0
+            ],
+            "upperarm_r": [
+              -42.0,
+              -10.0,
+              0.0
+            ],
+            "forearm_r": [
+              -78.0,
+              14.0,
+              0.0
+            ],
+            "head": [
+              -4.0,
+              -1.0,
+              5.0
+            ],
+            "chest": [
+              -2.0,
+              0.0,
+              2.0
+            ]
+          },
+          "ease": "smooth"
+        }
+      ],
+      "face": [
+        {
+          "f": 2976,
+          "visor_crack": 1.0,
+          "core": 0.8,
+          "brow_up": 0.3,
+          "ease": "hold"
+        }
+      ]
+    }
+  ],
+  "overlays": [
+    {
+      "kind": "arcs",
+      "character": "scott",
+      "chain": [
+        "hand_r",
+        "forearm_r",
+        "upperarm_r",
+        "chest"
+      ],
+      "from": 2976,
+      "to": 2990,
+      "grow": 6,
+      "strength": 1.0,
+      "color": [
+        0.18,
+        0.55,
+        1.0
+      ]
+    },
+    {
+      "kind": "tear",
+      "a": "scott",
+      "b": "scott_b",
+      "from": 2982,
+      "to": 2992,
+      "strength": 1.0,
+      "color": [
+        0.18,
+        0.55,
+        1.0
+      ]
+    },
+    {
+      "kind": "arcs",
+      "character": "scott",
+      "chain": [
+        "hand_r",
+        "forearm_r",
+        "upperarm_r",
+        "chest"
+      ],
+      "from": 2990,
+      "to": 2998,
+      "grow": 2,
+      "strength": 0.35,
+      "color": [
+        0.18,
+        0.55,
+        1.0
+      ]
+    },
+    {
+      "kind": "arcs",
+      "character": "scott_b",
+      "chain": [
+        "hand_l",
+        "forearm_l",
+        "upperarm_l",
+        "chest"
+      ],
+      "from": 2990,
+      "to": 2998,
+      "grow": 2,
+      "strength": 0.35,
+      "color": [
+        0.18,
+        0.55,
+        1.0
+      ]
+    }
+  ]
+}

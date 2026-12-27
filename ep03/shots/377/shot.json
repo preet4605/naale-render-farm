@@ -1,0 +1,341 @@
+{
+ "shot": 377,
+ "sets": [
+  "ep03/assets/cellar/cellar.sculta",
+  "ep03/assets/cellar/cellar_far.sculta"
+ ],
+ "lights": [
+  "ep03/assets/cellar/light_fight.sculta"
+ ],
+ "layers": [
+  {
+   "sculta": "main"
+  }
+ ],
+ "technique": "Tight front three-quarter handheld close-up with f/1.8 focus and slow push.",
+ "why": "Shows both eye openings and the broken lens while Scott spots the pipe and clenches his fist.",
+ "camera": [
+  {
+   "f": 2850,
+   "eye": [
+    -2.0267,
+    -0.5991,
+    1.4819
+   ],
+   "target": [
+    -3.1192,
+    0.0909,
+    1.3919
+   ],
+   "fov": 40.0,
+   "roll": 0,
+   "ease": "smooth"
+  },
+  {
+   "f": 2879,
+   "eye": [
+    -2.1067,
+    -0.5491,
+    1.4819
+   ],
+   "target": [
+    -3.1192,
+    0.0909,
+    1.3719
+   ],
+   "fov": 40.0,
+   "roll": 0,
+   "ease": "smooth"
+  }
+ ],
+ "shake": {
+  "amp": 0.004,
+  "freq": 3.5
+ },
+ "dof": [
+  {
+   "f": 2850,
+   "focus_m": 1.293,
+   "fstop": 1.8,
+   "max_radius_px": 10.0,
+   "ease": "smooth"
+  },
+  {
+   "f": 2879,
+   "focus_m": 1.199,
+   "fstop": 1.8,
+   "max_radius_px": 10.0,
+   "ease": "smooth"
+  }
+ ],
+ "characters": [
+  {
+   "name": "scott",
+   "id": "scott",
+   "at": [
+    -3.3,
+    0.0,
+    0.0
+   ],
+   "rot_z": 90,
+   "alive": 1,
+   "natural": true,
+   "clips": [
+    {
+     "clip": "breath_fist",
+     "at": 2850,
+     "speed": 1,
+     "blend_in": 0,
+     "blend_out": 0
+    }
+   ],
+   "pose": [
+    {
+     "f": 2850,
+     "ease": "smooth",
+     "bones": {
+      "neck": [
+       0.0,
+       0.0,
+       -10.0
+      ],
+      "head": [
+       -4.0,
+       0.0,
+       -12.0
+      ],
+      "upperarm_r": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "forearm_r": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "f": 2865,
+     "ease": "smooth",
+     "bones": {
+      "neck": [
+       0.0,
+       0.0,
+       -14.0
+      ],
+      "head": [
+       -4.0,
+       0.0,
+       -24.0
+      ],
+      "upperarm_r": [
+       -10.0,
+       0.0,
+       0.0
+      ],
+      "forearm_r": [
+       -12.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "f": 2868,
+     "ease": "smooth",
+     "bones": {
+      "neck": [
+       0.0,
+       0.0,
+       -10.0
+      ],
+      "head": [
+       -6.0,
+       0.0,
+       -14.0
+      ],
+      "upperarm_r": [
+       -42.0,
+       6.0,
+       0.0
+      ],
+      "forearm_r": [
+       -48.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "f": 2874,
+     "ease": "smooth",
+     "bones": {
+      "neck": [
+       0.0,
+       0.0,
+       -10.0
+      ],
+      "head": [
+       -6.0,
+       0.0,
+       -14.0
+      ],
+      "upperarm_r": [
+       -48.0,
+       6.0,
+       0.0
+      ],
+      "forearm_r": [
+       -52.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "f": 2879,
+     "ease": "hold",
+     "bones": {
+      "neck": [
+       0.0,
+       0.0,
+       -10.0
+      ],
+      "head": [
+       -6.0,
+       0.0,
+       -14.0
+      ],
+      "upperarm_r": [
+       -48.0,
+       6.0,
+       0.0
+      ],
+      "forearm_r": [
+       -52.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "face": [
+    {
+     "f": 2850,
+     "lens_broken": 1,
+     "visor": 0,
+     "armour": 7,
+     "brow_worry": 0.5,
+     "blink_l": 0.0,
+     "blink_r": 0.0,
+     "look_left": 0.0,
+     "look_right": 0.0,
+     "ease": "smooth"
+    },
+    {
+     "f": 2861,
+     "lens_broken": 1,
+     "visor": 0,
+     "armour": 7,
+     "brow_worry": 0.5,
+     "blink_l": 0.1,
+     "blink_r": 0.1,
+     "look_left": 0.0,
+     "look_right": 0.0,
+     "ease": "smooth"
+    },
+    {
+     "f": 2862,
+     "lens_broken": 1,
+     "visor": 0,
+     "armour": 7,
+     "brow_worry": 0.35,
+     "blink_l": 0.25,
+     "blink_r": 0.25,
+     "look_right": 0.7,
+     "look_left": 0.0,
+     "ease": "smooth"
+    },
+    {
+     "f": 2866,
+     "lens_broken": 1,
+     "visor": 0,
+     "armour": 7,
+     "brow_worry": 0.2,
+     "blink_l": 0.25,
+     "blink_r": 0.25,
+     "look_right": 0.7,
+     "look_left": 0.0,
+     "ease": "smooth"
+    },
+    {
+     "f": 2868,
+     "lens_broken": 1,
+     "visor": 0,
+     "armour": 7,
+     "brow_worry": 0.0,
+     "blink_l": 0.25,
+     "blink_r": 0.25,
+     "look_right": 0.0,
+     "look_left": 0.0,
+     "ease": "smooth"
+    },
+    {
+     "f": 2879,
+     "lens_broken": 1,
+     "visor": 0,
+     "armour": 7,
+     "brow_worry": 0.0,
+     "blink_l": 0.25,
+     "blink_r": 0.25,
+     "look_right": 0.0,
+     "look_left": 0.0,
+     "ease": "hold"
+    }
+   ],
+   "blinks": [
+    2856
+   ],
+   "ik": [
+    {
+     "limb": "leg_l",
+     "from": 2850,
+     "to": 2880,
+     "blend_in": 0,
+     "blend_out": 0,
+     "target": "lock",
+     "flat": true
+    },
+    {
+     "limb": "leg_r",
+     "from": 2850,
+     "to": 2880,
+     "blend_in": 0,
+     "blend_out": 0,
+     "target": "lock",
+     "flat": true
+    },
+    {
+     "limb": "arm_r",
+     "from": 2865,
+     "to": 2880,
+     "blend_in": 3,
+     "blend_out": 0,
+     "target": [
+      -2.9592,
+      0.0709,
+      1.1819
+     ],
+     "pole": [
+      -2.8691940103691005,
+      0.6409074552201253,
+      1.0819168012393332
+     ],
+     "flat": false
+    }
+   ]
+  }
+ ]
+}

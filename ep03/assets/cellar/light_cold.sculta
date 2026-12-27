@@ -1,0 +1,23 @@
+# KANG'S CELLAR - Cold Confrontation Lighting (light_cold.sculta)
+# Key: large soft cold blue from high +Y slightly right (behind Kang, rim lighting figures).
+# Fill: low neutral from -Y so faces facing the camera stay clearly readable.
+# Weak warm orange bounce from left (-X). Dark blue ambient, not black.
+# Base exposure/tonemap started from ep02/assets/crater/hall_light.sculta.
+
+# Key: soft cold blue behind Kang (+Y, slightly +X)
+spot(name="cl_cold_key", at=(4.8, 13.5, 13.0), target=(0.0, 1.2, 1.3), angle=78, inner=42, color=(0.46, 0.72, 1.0), intensity=1350)
+# Front fill: low neutral from -Y for readable faces
+spot(name="cl_cold_fill", at=(-1.6, -10.5, 2.8), target=(0.0, 1.5, 1.35), angle=82, inner=46, color=(0.86, 0.90, 0.98), intensity=640)
+# Weak warm orange bounce from left (-X)
+light(name="cl_cold_bounce_warm", at=(-8.5, 1.2, 2.2), color=(0.95, 0.44, 0.16), intensity=260)
+# Dark blue ambient lift so shadows are deep blue, never flat black
+light(name="cl_cold_ambient_blue", at=(0.0, -1.5, 9.5), color=(0.18, 0.30, 0.62), intensity=340)
+# Background grazing light on pit walls & enormous far gears
+spot(name="cl_cold_bg_gears", at=(-4.0, 6.0, 16.0), target=(6.0, 28.0, 19.0), angle=86, inner=54, color=(0.30, 0.56, 1.0), intensity=2400)
+# Faint cold light from far opening 60 m above
+spot(name="cl_cold_top_hole", at=(0.0, 4.0, 56.0), target=(0.0, 2.0, 0.0), angle=54, inner=22, color=(0.36, 0.62, 1.0), intensity=1800)
+# Weak red glow deep inside the +X pipe mouth
+light(name="cl_cold_pipe_red", at=(21.2, 0.0, 2.2), color=(0.95, 0.14, 0.06), intensity=220)
+
+fog(density=0.011, height_falloff=0.024, color=(0.04, 0.075, 0.15), start=5.5)
+post(exposure=0.90, tonemap="aces", bloom=0, vignette=0.12, grain=0, ao=0.38, ao_radius=0.65)

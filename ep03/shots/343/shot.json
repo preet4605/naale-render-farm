@@ -1,0 +1,355 @@
+{
+  "shot": 343,
+  "sets": [
+    "ep03/assets/cellar/cellar.sculta",
+    "ep03/assets/cellar/cellar_far.sculta"
+  ],
+  "lights": [
+    "ep03/assets/cellar/light_fight.sculta"
+  ],
+  "layers": [
+    {
+      "sculta": "main"
+    }
+  ],
+  "technique": "Tight close-up with slow 6 cm push and shallow f/1.6 focus on Kang's eyes, holding dead still from 2944.",
+  "why": "Fills the frame with Kang's confidence turning to shock as tiny Scott closes in on his visor.",
+  "camera": [
+    {
+      "f": 2918,
+      "eye": [
+        -0.52,
+        -0.17,
+        1.65
+      ],
+      "target": [
+        0.45,
+        -0.02,
+        1.71
+      ],
+      "fov": 24.0,
+      "roll": 0.0,
+      "ease": "smooth"
+    },
+    {
+      "f": 2944,
+      "eye": [
+        -0.46,
+        -0.16,
+        1.66
+      ],
+      "target": [
+        0.45,
+        -0.02,
+        1.71
+      ],
+      "fov": 24.0,
+      "roll": 0.0,
+      "ease": "hold"
+    },
+    {
+      "f": 2946,
+      "eye": [
+        -0.46,
+        -0.16,
+        1.66
+      ],
+      "target": [
+        0.45,
+        -0.02,
+        1.71
+      ],
+      "fov": 24.0,
+      "roll": 0.0,
+      "ease": "hold"
+    }
+  ],
+  "dof": [
+    {
+      "f": 2918,
+      "focus_m": 0.915,
+      "fstop": 1.6,
+      "max_radius_px": 10.0,
+      "ease": "smooth"
+    },
+    {
+      "f": 2946,
+      "focus_m": 0.854,
+      "fstop": 1.6,
+      "max_radius_px": 10.0,
+      "ease": "hold"
+    }
+  ],
+  "characters": [
+    {
+      "name": "kang",
+      "id": "kang",
+      "at": [
+        0.45,
+        0.0,
+        0.0
+      ],
+      "rot_z": -90.0,
+      "alive": 1,
+      "natural": true,
+      "pose": [
+        {
+          "f": 2918,
+          "bones": {
+            "head": [
+              -4.0,
+              0.0,
+              2.0
+            ],
+            "upperarm_l": [
+              26.0,
+              0.0,
+              0.0
+            ],
+            "upperarm_r": [
+              26.0,
+              0.0,
+              0.0
+            ],
+            "forearm_l": [
+              4.0,
+              -77.0,
+              0.0
+            ],
+            "forearm_r": [
+              0.0,
+              64.0,
+              0.0
+            ],
+            "hand_r": [
+              0.0,
+              21.0,
+              0.0
+            ],
+            "hand_l": [
+              0.0,
+              -14.0,
+              0.0
+            ],
+            "index_l": [
+              0.0,
+              -26.0,
+              0.0
+            ],
+            "index2_l": [
+              0.0,
+              -48.0,
+              0.0
+            ],
+            "middle_l": [
+              0.0,
+              -26.0,
+              0.0
+            ],
+            "middle2_l": [
+              0.0,
+              -48.0,
+              0.0
+            ],
+            "ring_l": [
+              0.0,
+              -26.0,
+              0.0
+            ],
+            "ring2_l": [
+              0.0,
+              -48.0,
+              0.0
+            ],
+            "little_l": [
+              0.0,
+              -26.0,
+              0.0
+            ],
+            "little2_l": [
+              0.0,
+              -48.0,
+              0.0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 2932,
+          "bones": {
+            "head": [
+              -2.0,
+              0.0,
+              5.0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 2943,
+          "bones": {
+            "head": [
+              0.0,
+              -1.0,
+              9.0
+            ]
+          },
+          "ease": "hold"
+        },
+        {
+          "f": 2946,
+          "bones": {
+            "head": [
+              0.0,
+              -1.0,
+              9.0
+            ]
+          },
+          "ease": "hold"
+        }
+      ],
+      "face": [
+        {
+          "f": 2918,
+          "core": 0.5,
+          "visor_crack": 0.0,
+          "visor_open": 0.0,
+          "smile": 0.22,
+          "brow_up": 0.0,
+          "jaw_open": 0.0,
+          "ease": "smooth"
+        },
+        {
+          "f": 2936,
+          "smile": 0.22,
+          "brow_up": 0.15,
+          "ease": "smooth"
+        },
+        {
+          "f": 2940,
+          "smile": 0.0,
+          "brow_up": 0.45,
+          "ease": "smooth"
+        },
+        {
+          "f": 2943,
+          "smile": 0.0,
+          "brow_up": 0.65,
+          "jaw_open": 0.06,
+          "ease": "hold"
+        },
+        {
+          "f": 2946,
+          "smile": 0.0,
+          "brow_up": 0.65,
+          "jaw_open": 0.06,
+          "ease": "hold"
+        }
+      ]
+    },
+    {
+      "name": "scott",
+      "id": "scott",
+      "at": [
+        0.06,
+        -0.14,
+        1.5
+      ],
+      "rot_z": 78.0,
+      "alive": 1,
+      "natural": true,
+      "move": [
+        {
+          "f": 2918,
+          "at": [
+            0.06,
+            -0.14,
+            1.5
+          ],
+          "rot_z": 80,
+          "ease": "smooth"
+        },
+        {
+          "f": 2930,
+          "at": [
+            0.12,
+            -0.11,
+            1.54
+          ],
+          "rot_z": 84,
+          "ease": "smooth"
+        },
+        {
+          "f": 2942,
+          "at": [
+            0.2078,
+            -0.0991,
+            1.5433
+          ],
+          "rot_z": 88,
+          "ease": "smooth"
+        },
+        {
+          "f": 2946,
+          "at": [
+            0.263,
+            -0.0918,
+            1.5322
+          ],
+          "rot_z": 90,
+          "ease": "hold"
+        }
+      ],
+      "size": [
+        {
+          "f": 2918,
+          "v": 0.03,
+          "ease": "smooth"
+        },
+        {
+          "f": 2946,
+          "v": 0.07,
+          "ease": "smooth"
+        }
+      ],
+      "clips": [
+        {
+          "clip": "launch_leap",
+          "at": 2918,
+          "from": 18,
+          "speed": 0.25,
+          "loops": 1,
+          "weight": 1.0,
+          "blend_in": 0,
+          "blend_out": 0
+        }
+      ],
+      "face": [
+        {
+          "f": 2918,
+          "lens_broken": 1.0,
+          "visor": 0.0,
+          "armour": 7.0,
+          "ease": "hold"
+        }
+      ]
+    }
+  ],
+  "overlays": [
+    {
+      "kind": "trail",
+      "character": "scott",
+      "bone": "hand_r",
+      "from": 2918,
+      "to": 2946,
+      "length": 5,
+      "width": 5,
+      "strength": 0.4,
+      "color": [
+        1.0,
+        0.32,
+        0.08
+      ]
+    }
+  ]
+}

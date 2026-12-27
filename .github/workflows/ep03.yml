@@ -1,0 +1,358 @@
+name: ep03
+run-name: "ep03 ${{ inputs.tag }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Unique run tag
+        required: true
+        type: string
+      shots:
+        description: Comma-separated shot numbers (e.g. 301,302,375)
+        required: true
+        type: string
+      width:
+        description: Frame width in pixels
+        required: false
+        default: "540"
+        type: string
+      height:
+        description: Frame height in pixels
+        required: false
+        default: "960"
+        type: string
+      variant:
+        description: Optional variant label ([a-z0-9]{0,12}) passed as EP03_VARIANT
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            sculta-engine/ext/sculta/target
+          key: sculta-ep02-1024-${{ runner.os }}-${{ hashFiles('sculta-engine/**/*.rs', 'sculta-engine/**/Cargo.lock') }}
+
+      - name: Raise engine limits for multi-character scenes
+        run: bash ep03/farm/patch_engine.sh sculta-engine/ext/sculta
+
+      - name: Build Sculta CLI
+        env:
+          RUSTFLAGS: "-C target-cpu=x86-64-v3"
+        run: |
+          cargo build --release --locked --manifest-path sculta-engine/ext/sculta/Cargo.toml -p sculta-cli --features world-physics
+
+      - name: Build ep02fx and storm
+        run: |
+          cargo build --release --locked --manifest-path ep03/fx/Cargo.toml
+          cargo build --release --locked --manifest-path ep03/pipeline/storm/Cargo.toml
+
+      - name: Stage binaries
+        run: |
+          mkdir -p dist-bin
+          cp sculta-engine/ext/sculta/target/release/sculta dist-bin/sculta
+          cp ep03/fx/target/release/ep02fx dist-bin/ep02fx
+          cp ep03/pipeline/storm/target/release/storm dist-bin/storm
+          chmod +x dist-bin/sculta dist-bin/ep02fx dist-bin/storm
+          ls -lh dist-bin/
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ep03-bin
+          path: dist-bin/
+          retention-days: 1
+
+  render:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - name: Validate inputs
+        env:
+          SHOTS: ${{ inputs.shots }}
+          W: ${{ inputs.width }}
+          H: ${{ inputs.height }}
+          VARIANT: ${{ inputs.variant }}
+        run: |
+          if [[ ! "$SHOTS" =~ ^[0-9]+(,[0-9]+)*$ ]]; then
+            echo "::error::Invalid shots list (expected comma-separated digits)"
+            exit 1
+          fi
+          if [[ ! "$W" =~ ^[0-9]+$ ]] || [[ "$W" -le 0 ]]; then
+            echo "::error::Invalid width (expected positive integer)"
+            exit 1
+          fi
+          if [[ ! "$H" =~ ^[0-9]+$ ]] || [[ "$H" -le 0 ]]; then
+            echo "::error::Invalid height (expected positive integer)"
+            exit 1
+          fi
+          if [[ ! "$VARIANT" =~ ^[a-z0-9]{0,12}$ ]]; then
+            echo "::error::Invalid variant (expected [a-z0-9]{0,12})"
+            exit 1
+          fi
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: ep03-bin
+          path: bin
+
+      - name: Prepare binaries and Python packages
+        run: |
+          chmod +x bin/sculta bin/ep02fx bin/storm
+          python3 -m pip install --no-cache-dir \
+            numpy==2.2.6 \
+            opencv-python-headless==4.12.0.88 \
+            pillow==11.3.0
+
+      - name: Render shard
+        env:
+          SHARD: ${{ matrix.shard }}
+          W: ${{ inputs.width }}
+          H: ${{ inputs.height }}
+          SHOTS: ${{ inputs.shots }}
+          VARIANT: ${{ inputs.variant }}
+          BIN_DIR: ${{ github.workspace }}/bin
+          SCULTA: ${{ github.workspace }}/bin/sculta
+          EP02FX: ${{ github.workspace }}/bin/ep02fx
+          STORM: ${{ github.workspace }}/bin/storm
+        run: |
+          export PATH="$BIN_DIR:$PATH"
+          if [ -n "$VARIANT" ]; then
+            export EP03_VARIANT="$VARIANT"
+          fi
+          mkdir -p out/frames
+          t0=$(date +%s)
+          rc=0
+          python3 ep03/pipeline/shard.py "$SHARD" 20 "$W" "$H" --shots "$SHOTS" --outdir out/frames || rc=$?
+          t1=$(date +%s)
+          echo $((t1 - t0)) > "out/timing_${SHARD}.txt"
+          exit "$rc"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: frames-${{ matrix.shard }}
+          path: |
+            out/frames/*.png
+            out/timing_*.txt
+          if-no-files-found: ignore
+          retention-days: 3
+          compression-level: 0
+
+  film:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: frames
+
+      - name: Install Pillow
+        run: python3 -m pip install --no-cache-dir pillow==11.3.0
+
+      - name: Verify frames
+        env:
+          SHOTS: ${{ inputs.shots }}
+          W: ${{ inputs.width }}
+          H: ${{ inputs.height }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+          from pathlib import Path
+          from PIL import Image, ImageStat
+
+          shots_req = [int(x) for x in os.environ["SHOTS"].split(",") if x]
+          w = int(os.environ["W"])
+          h = int(os.environ["H"])
+          shotlist = {
+              int(e["shot"]): (int(e["start"]), int(e["end"]))
+              for e in json.loads(Path("ep03/shotlist.json").read_text(encoding="utf-8"))
+          }
+          # Order requested shots by start frame, never by number
+          ordered_shots = sorted(
+              [sn for sn in shots_req if sn in shotlist],
+              key=lambda sn: shotlist[sn][0],
+          )
+          missing_shots = [sn for sn in shots_req if sn not in shotlist]
+
+          frames_dir = Path("frames")
+          bad = [f"shot {sn}: not in shotlist.json" for sn in missing_shots]
+          for sn in ordered_shots:
+              s, e = shotlist[sn]
+              for f in range(s, e):
+                  p = frames_dir / f"frame_{f:04d}.png"
+                  if not p.is_file():
+                      bad.append(f"shot {sn} frame {f:04d}: missing")
+                      continue
+                  try:
+                      with Image.open(p) as im:
+                          if im.size != (w, h):
+                              bad.append(f"shot {sn} frame {f:04d}: size {im.size}, expected {(w, h)}")
+                              continue
+                          if sn != 357:
+                              std = max(ImageStat.Stat(im.convert("RGB")).stddev)
+                              if std < 0.5:
+                                  bad.append(f"shot {sn} frame {f:04d}: flat/black (stddev={std:.3f})")
+                  except Exception as exc:
+                      bad.append(f"shot {sn} frame {f:04d}: unreadable ({exc})")
+          if bad:
+              print("Verification failed:")
+              for line in bad:
+                  print(" ", line)
+              sys.exit(1)
+          print(f"Verified all frames for shots {ordered_shots} at {w}x{h}.")
+          PY
+
+      - name: Ensure ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+
+      - name: Encode shot videos and contact sheet
+        env:
+          SHOTS: ${{ inputs.shots }}
+        run: |
+          mkdir -p out
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+          from PIL import Image, ImageDraw
+
+          shots_req = [int(x) for x in os.environ["SHOTS"].split(",") if x]
+          shotlist = {
+              int(e["shot"]): (int(e["start"]), int(e["end"]))
+              for e in json.loads(Path("ep03/shotlist.json").read_text(encoding="utf-8"))
+          }
+          # Order requested shots by start frame, never by number
+          ordered_shots = sorted(shots_req, key=lambda sn: shotlist[sn][0])
+
+          frames_dir = Path("frames")
+          out_dir = Path("out")
+
+          def x264_cmd(start: int, count: int, mp4_path: Path) -> list[str]:
+              return [
+                  "ffmpeg", "-y",
+                  "-framerate", "24",
+                  "-start_number", str(start),
+                  "-i", str(frames_dir / "frame_%04d.png"),
+                  "-frames:v", str(count),
+                  "-c:v", "libx264",
+                  "-preset", "slow",
+                  "-crf", "18", "-maxrate", "14M", "-bufsize", "28M",
+                  "-pix_fmt", "yuv420p",
+                  "-color_primaries", "bt709",
+                  "-color_trc", "bt709",
+                  "-colorspace", "bt709",
+                  "-movflags", "+faststart",
+                  str(mp4_path),
+              ]
+
+          tile_w = 270
+          pad = 8
+          label_h = 22
+          rows = []
+          total_frames = 0
+
+          for sn in ordered_shots:
+              s, e = shotlist[sn]
+              count = e - s
+              total_frames += count
+              mp4_path = out_dir / f"shot_{sn:03d}.mp4"
+              subprocess.run(x264_cmd(s, count, mp4_path), check=True)
+
+              if count <= 1:
+                  picks = [s] * 6
+              else:
+                  picks = [s + round(i * (count - 1) / 5) for i in range(6)]
+              tiles = []
+              for f in picks:
+                  with Image.open(frames_dir / f"frame_{f:04d}.png") as im:
+                      im = im.convert("RGB")
+                      th = max(1, round(im.height * (tile_w / im.width)))
+                      tiles.append((f, im.resize((tile_w, th), Image.Resampling.LANCZOS)))
+              rows.append((sn, tiles))
+
+          continuous = (
+              len(ordered_shots) > 0
+              and all(
+                  shotlist[ordered_shots[i]][1] == shotlist[ordered_shots[i + 1]][0]
+                  for i in range(len(ordered_shots) - 1)
+              )
+          )
+          if continuous:
+              first_start = shotlist[ordered_shots[0]][0]
+              subprocess.run(x264_cmd(first_start, total_frames, out_dir / "film.mp4"), check=True)
+
+          if rows:
+              max_h = max(t[1].height for _, tiles in rows for t in tiles)
+              sheet_w = pad + 6 * (tile_w + pad)
+              sheet_h = pad + len(rows) * (max_h + label_h + pad)
+              sheet = Image.new("RGB", (sheet_w, sheet_h), (18, 18, 22))
+              draw = ImageDraw.Draw(sheet)
+              for r_idx, (sn, tiles) in enumerate(rows):
+                  y = pad + r_idx * (max_h + label_h + pad)
+                  for c_idx, (f, im) in enumerate(tiles):
+                      x = pad + c_idx * (tile_w + pad)
+                      sheet.paste(im, (x, y + label_h))
+                      draw.text((x + 4, y + 4), f"shot {sn:03d}  f{f:04d}", fill=(235, 235, 240))
+              sheet.save(out_dir / "sheet.png")
+
+          # Summary table: frames per shot and total render seconds
+          total_render_s = 0
+          timing_files = sorted(frames_dir.glob("timing_*.txt"))
+          for tf in timing_files:
+              try:
+                  total_render_s += int(tf.read_text(encoding="utf-8").strip())
+              except (OSError, ValueError):
+                  pass
+          print("=== Render summary ===")
+          print(f"{'Shot':>6}  {'Start':>6}  {'End':>6}  {'Frames':>6}")
+          for sn in ordered_shots:
+              s, e = shotlist[sn]
+              print(f"{sn:>6}  {s:>6}  {e:>6}  {e - s:>6}")
+          print(f"Total frames: {total_frames}")
+          print(f"Continuous film.mp4: {'yes' if continuous else 'no'}")
+          print(f"Total render seconds (sum across shards): {total_render_s}")
+          PY
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: film
+          path: out/
+          retention-days: 7
