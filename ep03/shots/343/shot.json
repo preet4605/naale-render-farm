@@ -96,11 +96,6 @@
         {
           "f": 2918,
           "bones": {
-            "head": [
-              -4.0,
-              0.0,
-              2.0
-            ],
             "upperarm_l": [
               26.0,
               0.0,
@@ -170,17 +165,55 @@
               0.0,
               -48.0,
               0.0
+            ],
+            "head": [
+              5.5537,
+              0.0,
+              8.6702
             ]
           },
           "ease": "smooth"
         },
         {
-          "f": 2932,
+          "f": 2924,
           "bones": {
             "head": [
-              -2.0,
+              5.4363,
               0.0,
-              5.0
+              8.5916
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 2930,
+          "bones": {
+            "head": [
+              4.2462,
+              0.0,
+              8.1091
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 2936,
+          "bones": {
+            "head": [
+              2.9808,
+              0.0,
+              7.8908
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 2939,
+          "bones": {
+            "head": [
+              2.5091,
+              0.0,
+              8.2146
             ]
           },
           "ease": "smooth"
@@ -189,9 +222,20 @@
           "f": 2943,
           "bones": {
             "head": [
-              0.0,
+              -0.4909,
               -1.0,
-              9.0
+              8.2146
+            ]
+          },
+          "ease": "hold"
+        },
+        {
+          "f": 2944,
+          "bones": {
+            "head": [
+              -0.4909,
+              -1.0,
+              8.2146
             ]
           },
           "ease": "hold"
@@ -200,9 +244,9 @@
           "f": 2946,
           "bones": {
             "head": [
-              0.0,
+              -0.4909,
               -1.0,
-              9.0
+              8.2146
             ]
           },
           "ease": "hold"
@@ -214,35 +258,118 @@
           "core": 0.5,
           "visor_crack": 0.0,
           "visor_open": 0.0,
-          "smile": 0.22,
-          "brow_up": 0.0,
           "jaw_open": 0.0,
+          "mouth_wide": 0.0,
+          "mouth_round": 0.0,
+          "lips_closed": 0.0,
+          "smile": 0.7,
+          "sad": 0.0,
+          "brow_up": 0.25,
+          "brow_worry": 0.0,
+          "brow_raise_l": 0.0,
+          "brow_raise_r": 0.0,
+          "brow_angry": 0.0,
+          "squint_l": 0.62,
+          "squint_r": 0.62,
+          "wide_eyes": 0.0,
+          "smirk_l": 1.0,
+          "smirk_r": 0.0,
+          "sneer_l": 0.0,
+          "sneer_r": 0.0,
+          "lip_press": 0.0,
+          "blink_l": 0.42,
+          "blink_r": 0.42,
+          "look_left": 0.0,
+          "look_right": 0.0,
+          "look_up": 0.0,
+          "look_down": 0.0,
+          "ease": "hold"
+        },
+        {
+          "f": 2932,
+          "smirk_l": 1.0,
+          "smile": 0.7,
+          "blink_l": 0.42,
+          "blink_r": 0.42,
+          "squint_l": 0.62,
+          "squint_r": 0.62,
+          "brow_up": 0.25,
+          "brow_raise_l": 0.0,
+          "ease": "smooth"
+        },
+        {
+          "f": 2934,
+          "smirk_l": 1.0,
+          "smile": 0.7,
           "ease": "smooth"
         },
         {
           "f": 2936,
-          "smile": 0.22,
-          "brow_up": 0.15,
+          "brow_raise_l": 1.0,
+          "brow_up": 0.0,
+          "blink_l": 0.12,
+          "blink_r": 0.12,
+          "squint_l": 0.2,
+          "squint_r": 0.2,
+          "ease": "hold"
+        },
+        {
+          "f": 2937,
+          "smirk_l": 0.85,
+          "smile": 0.55,
+          "ease": "hold"
+        },
+        {
+          "f": 2939,
+          "brow_raise_l": 1.0,
+          "squint_l": 0.2,
+          "squint_r": 0.2,
+          "blink_l": 0.12,
+          "blink_r": 0.12,
+          "brow_up": 0.0,
+          "wide_eyes": 0.0,
           "ease": "smooth"
         },
         {
           "f": 2940,
-          "smile": 0.0,
-          "brow_up": 0.45,
+          "smirk_l": 0.85,
+          "smile": 0.55,
+          "jaw_open": 0.0,
+          "mouth_round": 0.0,
           "ease": "smooth"
         },
         {
+          "f": 2942,
+          "brow_raise_l": 0.0,
+          "squint_l": 0.0,
+          "squint_r": 0.0,
+          "blink_l": 0.0,
+          "blink_r": 0.0,
+          "brow_up": 0.85,
+          "wide_eyes": 1.0,
+          "ease": "hold"
+        },
+        {
           "f": 2943,
+          "smirk_l": 0.0,
           "smile": 0.0,
-          "brow_up": 0.65,
-          "jaw_open": 0.06,
+          "jaw_open": 0.18,
+          "mouth_round": 0.2,
           "ease": "hold"
         },
         {
           "f": 2946,
+          "brow_raise_l": 0.0,
+          "squint_l": 0.0,
+          "squint_r": 0.0,
+          "blink_l": 0.0,
+          "blink_r": 0.0,
+          "brow_up": 0.85,
+          "wide_eyes": 1.0,
+          "smirk_l": 0.0,
           "smile": 0.0,
-          "brow_up": 0.65,
-          "jaw_open": 0.06,
+          "jaw_open": 0.18,
+          "mouth_round": 0.2,
           "ease": "hold"
         }
       ]

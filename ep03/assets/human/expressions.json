@@ -1,0 +1,10 @@
+{
+  "sarcastic": {"brow_raise_l": 0.9, "squint_r": 0.55, "smirk_r": 0.7, "blink_l": 0.14, "blink_r": 0.14},
+  "are_you_serious": {"lip_press": 0.5, "blink_l": 0.5, "blink_r": 0.5, "brow_raise_r": 0.5, "mouth_wide": 0.24},
+  "shocked": {"wide_eyes": 1, "brow_up": 1, "brow_worry": 0.28, "jaw_open": 0.8, "mouth_round": 0.55},
+  "suspicious": {"squint_l": 0.98, "squint_r": 0.72, "brow_angry": 0.58, "look_left": 0.9, "lip_press": 0.92, "brow_raise_r": 0.25},
+  "angry": {"brow_angry": 1, "squint_l": 0.25, "squint_r": 0.25, "sneer_l": 1, "sneer_r": 0.75, "mouth_wide": 1, "jaw_open": 0.34, "sad": 1},
+  "smug": {"smirk_l": 1, "smile": 0.83, "blink_l": 0.42, "blink_r": 0.42, "squint_l": 0.62, "squint_r": 0.62, "brow_up": 0.32},
+  "hurt": {"brow_worry": 1, "sad": 1, "jaw_open": 0.15, "look_down": 0.6, "blink_l": 0.23, "blink_r": 0.23, "tear": 0.55},
+  "forced_smile": {"smile": 1, "smirk_l": 0.73, "smirk_r": 0.73, "mouth_wide": 1, "jaw_open": 0.37, "wide_eyes": 0.7, "brow_worry": 0.43}
+}

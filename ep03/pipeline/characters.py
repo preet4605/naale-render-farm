@@ -5,6 +5,8 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import shutil
+import sys
+from functools import lru_cache
 import json
 import math
 import re
@@ -42,9 +44,22 @@ def load_lipsync(path: Path = LIPSYNC_PATH) -> dict[str, dict[str, Any]]:
     return data
 
 
+@lru_cache(maxsize=1)
+def _load_episode_head() -> None:
+    path = Path(__file__).resolve().parents[1] / "assets/human/human_head.py"
+    if path.is_file():
+        spec = importlib.util.spec_from_file_location("human_head", path)
+        if spec is None or spec.loader is None:
+            raise ShotError(f"failed to load portrait module: {path}")
+        head = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(head)
+        sys.modules["human_head"] = head
+
+
 def load_character_module(name: str) -> Any:
     if name in _CHAR_MODULES:
         return _CHAR_MODULES[name]
+    _load_episode_head()
     mod_path = find_character_module(name)
     spec = importlib.util.spec_from_file_location(f"ep03_char_{name}", str(mod_path))
     if spec is None or spec.loader is None:
