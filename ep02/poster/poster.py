@@ -49,8 +49,9 @@ def text_layer(rows):
 SH = dict(shadow_blur=16, shadow_alpha=.95)
 TITLE = text_layer([('BENEATH', 58, 1340, 24, ((255, 255, 255), (170, 198, 220)), SH),
     ('BATTLEWORLD', 122, 1457, 3, ((240, 250, 255), (110, 200, 255), (24, 100, 215)), dict(shadow_blur=20, shadow_alpha=.95, glow_color=(50, 140, 255), glow_blur=24, glow_alpha=.5, brushed=True))])
-TAG = text_layer([('HE WAS ALWAYS HERE', 31, 1578, 12, ((246, 206, 112),) * 2, SH)])
-TOP = text_layer([('A FAN FILM SERIES', 28, 326, 13, ((226, 238, 246),) * 2, SH)])
+SOON = text_layer([('PART 2 COMING SOON', 44, 1548, 9, ((255, 240, 205), (255, 176, 70)), dict(shadow_blur=16, shadow_alpha=.95, glow_color=(255, 120, 30), glow_blur=22, glow_alpha=.5))])
+FAN = text_layer([('A FAN FILM SERIES', 23, 1602, 9, ((200, 216, 228),) * 2, SH)])
+TOP = text_layer([('HE WAS ALWAYS HERE', 31, 326, 12, ((226, 238, 246),) * 2, SH)])
 EMB = [(rng.uniform(0, W), rng.uniform(0, 1500), rng.uniform(1, 2.9), rng.uniform(.3, .95), rng.uniform(1.2, 4.2), rng.uniform(0, 6.28), i % 4 != 0) for i in range(90)]
 def eyes(op):
     core = np.zeros((H, W), np.float32)
@@ -65,7 +66,7 @@ def frame(i):
     hold = 1 - S(178, 186, i) if not after else 1.0                                 # everything but the eyes goes dark in the song's gap
     hit = np.exp(-d / 7.0) if after else 0.0
     beat = np.exp(-(d % BEAT) / 3.5) * .16 if after else 0.0
-    op = S(20, 50, i) * (1 - (S(100, 103, i) - S(103, 108, i)))                      # open, then one blink
+    op = S(2, 16, i) * (1 - (S(100, 103, i) - S(103, 108, i)))                      # open, then one blink
     pw = (op * (.5 + .3 * S(50, 170, i)) * (.35 + .65 * hold)) if not after else 1 + .9 * hit + beat
     z = 1.10 - .05 * S(40, 186, i) if not after else 1.0 + .045 * d / (N - DROP) + .05 * hit
     zb = 1 + (z - 1) * .4
@@ -102,14 +103,15 @@ def frame(i):
         r = 90 + d * 95; ring = np.exp(-((np.hypot(xx - 540, yy - 800) - r) / (40 + d * 5)) ** 2)
         img += (ring * .5 * np.exp(-d / 5))[..., None] * ICE + .55 * np.exp(-d / 1.8) * WHITE
     img *= ((1 - .55 * ss(1500, 1900, yy)) * (1 - .3 * np.clip(((xx - 540) / 700) ** 2 + ((yy - 900) / 1250) ** 2, 0, 1)))[..., None]
-    img *= S(0, 10, i) * (1 - S(462, 479, i))
+    img *= S(-3, 4, i) * (1 - S(462, 479, i))
     out = srgb(np.where(img > .8, .8 + .2 * np.tanh((img - .8) / .2), img))
     end = 1 - S(462, 479, i)
-    for (c, m), t, grow in ((TITLE, S(0, 5, d), .16), (TOP, S(46, 66, d), 0), (TAG, S(92, 116, d), 0)):
+    for (c, m), t, grow in ((TITLE, S(0, 5, d), .16), (TOP, S(46, 66, d), 0), (SOON, S(92, 97, d), .10), (FAN, S(110, 130, d), 0)):
         t *= end
         if not after or t <= 0: continue
-        if grow and hit > .004: q = 1 + grow * hit; c, m = zoom(c, q, 1420), zoom(m, q, 1420)[..., None]
-        out = out * (1 - m * t) + c * t * (1 + (.6 * hit if grow else 0))
+        h = np.exp(-(d - 92) / 6.0) if c is SOON[0] else hit                          # second stamp, two bars after the drop
+        if grow and h > .004: q = 1 + grow * h; c, m = zoom(c, q, 1420), zoom(m, q, 1420)[..., None]
+        out = out * (1 - m * t) + c * t * (1 + (.6 * h if grow else 0))
     out = out + np.random.default_rng(1000 + i).normal(0, .010, (H, W, 1)).astype(np.float32)
     return (np.clip(out, 0, 1) * 255 + .5).astype(np.uint8)
 if __name__ == '__main__':
