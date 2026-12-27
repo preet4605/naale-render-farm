@@ -1,0 +1,55 @@
+name: outro
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Unique run tag
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  film:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Prepare tools
+        run: |
+          python3 -m pip install --no-cache-dir numpy==2.2.6 opencv-python-headless==4.12.0.88 pillow==11.3.0
+          command -v ffmpeg >/dev/null || { sudo apt-get update; sudo apt-get install -y ffmpeg; }
+
+      - name: Render 51 frames
+        env:
+          OUTRO_FONTS: ${{ github.workspace }}/render-farm-fonts
+        run: |
+          cp -r fonts render-farm-fonts
+          for a in 0 13 26 39; do
+            b=$((a + 13)); [ "$b" -gt 51 ] && b=51
+            python3 ep02/outro/outro.py "$a" "$b" 1080 1920 frames &
+          done
+          wait
+          test "$(ls frames/*.png | wc -l)" = 51
+
+      - name: Encode
+        run: |
+          mkdir -p out
+          ffmpeg -v error -y -framerate 24 -i frames/frame_%04d.png \
+            -vf "scale=in_range=pc:out_range=tv:out_color_matrix=bt709:flags=accurate_rnd+full_chroma_int,format=yuv420p" \
+            -c:v libx264 -threads 3 -preset medium -crf 19 -maxrate 10M -bufsize 12M -profile:v high \
+            -color_range tv -color_primaries bt709 -color_trc bt709 -colorspace bt709 \
+            -video_track_timescale 12288 out/outro.mp4
+          ffmpeg -v error -y -i out/outro.mp4 -vf "scale=180:-1,tile=9x6" -frames:v 1 out/sheet.png
+          test "$(ffprobe -v error -count_packets -select_streams v -show_entries stream=width,height,nb_read_packets -of csv=p=0 out/outro.mp4)" = "1080,1920,51"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: film
+          path: out/
+          retention-days: 7
