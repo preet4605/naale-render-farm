@@ -1,0 +1,86 @@
+# Shot 116 macro: open vial case on floor, jump disc in front (55% width), 2 vials fly 12 cm into sockets (ease "in"),
+# ring lights switch on at f1100 and f1104, 4-frame red flash at f1104..1107, Cassie's gloved right hand entering from lower right.
+
+# Soft neutral lighting from upper left so steel, black foam and hand are clearly readable; red ONLY from vials
+area_light("s116_key", at=(-0.45, -0.45, 0.72), target=(0.0, -0.12, 0.04), color=(0.98, 0.96, 0.94), intensity=2.4, radius=0.55, spread=105)
+area_light("s116_fill", at=(0.55, -0.40, 0.50), target=(0.0, -0.12, 0.04), color=(0.82, 0.88, 1.0), intensity=0.9, radius=0.60, spread=115)
+area_light("s116_rim", at=(0.0, 0.45, 0.58), target=(0.0, -0.14, 0.03), color=(0.92, 0.92, 0.96), intensity=1.1, radius=0.45, spread=95)
+
+# Vial case lid open (prop 0 is vial_case.sculta -> p0_pr_case_lid*)
+key(node="p0_pr_case_lid", t=0.0, rot=(-110, 0, 0))
+key(node="p0_pr_case_lid_rib1", t=0.0, rot=(-110, 0, 0))
+key(node="p0_pr_case_lid_rib2", t=0.0, rot=(-110, 0, 0))
+key(node="p0_pr_case_hinge_l", t=0.0, rot=(-110, 0, 0))
+key(node="p0_pr_case_hinge_r", t=0.0, rot=(-110, 0, 0))
+
+# Materials for flying vials, ring lights, red flash halo, and Cassie's gloved right hand
+mat_def("s116_steel", color=(0.74, 0.77, 0.81), metallic=0.92, roughness=0.22)
+mat_def("s116_liquid", color=(1.0, 0.06, 0.02), metallic=0.0, roughness=0.08, clearcoat=1.0, emissive=(1.0, 0.08, 0.02), emissive_strength=2.8)
+mat_def("s116_ring_on", color=(1.0, 0.14, 0.08), metallic=0.0, roughness=0.18, emissive=(1.0, 0.12, 0.06), emissive_strength=5.5)
+mat_def("s116_flash_red", color=(1.0, 0.16, 0.08), metallic=0.0, roughness=0.2, emissive=(1.0, 0.14, 0.06), emissive_strength=8.0)
+mat_def("s116_glove", color=(0.14, 0.13, 0.16), metallic=0.25, roughness=0.45)
+mat_def("s116_armor_purple", color=(0.36, 0.14, 0.56), metallic=0.45, roughness=0.35)
+mat_def("s116_armor_silver", color=(0.72, 0.74, 0.78), metallic=0.88, roughness=0.26)
+
+# Vial 1 (horizontal along X) flies 12 cm from slot 2 toward socket 1 (-0.042, -0.175, 0.015), lands at f1100 (t=0.0417)
+s116_v1_liq = cyl(0.0062, 0.025, segs=18, axis=x) | move(-0.042, -0.175, 0.015) | mat("s116_liquid") | pivot((-0.042, -0.175, 0.015))
+s116_v1_c1 = cyl(0.0072, 0.0075, segs=18, axis=x) | move(-0.029, -0.175, 0.015) | mat("s116_steel") | pivot((-0.042, -0.175, 0.015))
+s116_v1_c2 = cyl(0.0072, 0.0085, segs=18, axis=x) | move(-0.055, -0.175, 0.015) | mat("s116_steel") | pivot((-0.042, -0.175, 0.015))
+
+key(node="s116_v1_liq", t=0.0, pos=(0.010, 0.120, 0.055))
+key(node="s116_v1_liq", t=0.0417, pos=(0.0, 0.0, 0.0))
+key(node="s116_v1_c1", t=0.0, pos=(0.010, 0.120, 0.055))
+key(node="s116_v1_c1", t=0.0417, pos=(0.0, 0.0, 0.0))
+key(node="s116_v1_c2", t=0.0, pos=(0.010, 0.120, 0.055))
+key(node="s116_v1_c2", t=0.0417, pos=(0.0, 0.0, 0.0))
+
+# Vial 2 (horizontal along X) flies 12 cm from slot 3 toward socket 2 (+0.042, -0.175, 0.015), lands at f1104 (t=0.2083) with ease-in
+s116_v2_liq = cyl(0.0062, 0.025, segs=18, axis=x) | move(0.042, -0.175, 0.015) | mat("s116_liquid") | pivot((0.042, -0.175, 0.015))
+s116_v2_c1 = cyl(0.0072, 0.0075, segs=18, axis=x) | move(0.029, -0.175, 0.015) | mat("s116_steel") | pivot((0.042, -0.175, 0.015))
+s116_v2_c2 = cyl(0.0072, 0.0085, segs=18, axis=x) | move(0.055, -0.175, 0.015) | mat("s116_steel") | pivot((0.042, -0.175, 0.015))
+
+# Ease-in samples: t_norm = 0, 0.25, 0.5, 0.75, 1.0 -> rem = (1 - t_norm^2)
+key(node="s116_v2_liq", t=0.0, pos=(-0.010, 0.120, 0.055))
+key(node="s116_v2_liq", t=0.1042, pos=(-0.0075, 0.090, 0.041))
+key(node="s116_v2_liq", t=0.1563, pos=(-0.0044, 0.0525, 0.024))
+key(node="s116_v2_liq", t=0.2083, pos=(0.0, 0.0, 0.0))
+
+key(node="s116_v2_c1", t=0.0, pos=(-0.010, 0.120, 0.055))
+key(node="s116_v2_c1", t=0.1042, pos=(-0.0075, 0.090, 0.041))
+key(node="s116_v2_c1", t=0.1563, pos=(-0.0044, 0.0525, 0.024))
+key(node="s116_v2_c1", t=0.2083, pos=(0.0, 0.0, 0.0))
+
+key(node="s116_v2_c2", t=0.0, pos=(-0.010, 0.120, 0.055))
+key(node="s116_v2_c2", t=0.1042, pos=(-0.0075, 0.090, 0.041))
+key(node="s116_v2_c2", t=0.1563, pos=(-0.0044, 0.0525, 0.024))
+key(node="s116_v2_c2", t=0.2083, pos=(0.0, 0.0, 0.0))
+
+# Ring light 1 switches on at f1100 (t=0.0417), ring light 2 at f1104 (t=0.2083)
+s116_ring1 = box(0.016, 0.005, 0.004, z0=0.0162) | bevel("all", 0.001, 1) | rot(0, 0, 225) | move(-0.01308, -0.16192, 0.0) | mat("s116_ring_on") | pivot((-0.01308, -0.16192, 0.018))
+key(node="s116_ring1", t=0.0, scale=(0.001, 0.001, 0.001))
+key(node="s116_ring1", t=0.040, scale=(0.001, 0.001, 0.001))
+key(node="s116_ring1", t=0.0417, scale=(1.0, 1.0, 1.0))
+
+s116_ring2 = box(0.016, 0.005, 0.004, z0=0.0162) | bevel("all", 0.001, 1) | rot(0, 0, 135) | move(0.01308, -0.16192, 0.0) | mat("s116_ring_on") | pivot((0.01308, -0.16192, 0.018))
+key(node="s116_ring2", t=0.0, scale=(0.001, 0.001, 0.001))
+key(node="s116_ring2", t=0.205, scale=(0.001, 0.001, 0.001))
+key(node="s116_ring2", t=0.2083, scale=(1.0, 1.0, 1.0))
+
+# Small red flash glow at vial 2 socket for 4 frames (f1104..1107, t=0.2083..0.333)
+s116_flash = sphere(0.016, segs=16, rings=10) | move(0.042, -0.175, 0.022) | mat("s116_flash_red") | pivot((0.042, -0.175, 0.022))
+key(node="s116_flash", t=0.0, scale=(0.001, 0.001, 0.001))
+key(node="s116_flash", t=0.205, scale=(0.001, 0.001, 0.001))
+key(node="s116_flash", t=0.2083, scale=(1.0, 1.0, 1.0))
+key(node="s116_flash", t=0.333, scale=(0.75, 0.75, 0.75))
+key(node="s116_flash", t=0.375, scale=(0.001, 0.001, 0.001))
+
+# Cassie's gloved right hand entering from lower right; thumb and index near vial 2 (+0.042, -0.175, 0.015)
+s116_wrist = box(0.056, 0.095, 0.036) | bevel("all", 0.010, 2) | rot(-18, 12, 34) | move(0.115, -0.265, 0.028) | mat("s116_armor_purple")
+s116_cuff = box(0.058, 0.016, 0.038) | bevel("all", 0.005, 1) | rot(-18, 12, 34) | move(0.096, -0.236, 0.033) | mat("s116_armor_silver")
+s116_palm = box(0.054, 0.062, 0.028) | bevel("all", 0.010, 2) | rot(-16, 10, 32) | move(0.082, -0.215, 0.034) | mat("s116_glove")
+s116_index = cyl(0.0085, 0.052, segs=12) | rot(72, -18, 28) | move(0.054, -0.184, 0.031) | mat("s116_glove")
+s116_index_tip = sphere(0.0085, segs=10, rings=8) | move(0.045, -0.165, 0.026) | mat("s116_glove")
+s116_thumb = cyl(0.0095, 0.044, segs=12) | rot(68, 22, 48) | move(0.068, -0.194, 0.024) | mat("s116_glove")
+s116_thumb_tip = sphere(0.0095, segs=10, rings=8) | move(0.056, -0.180, 0.019) | mat("s116_glove")
+s116_mid = cyl(0.0082, 0.040, segs=12) | rot(52, -12, 18) | move(0.072, -0.206, 0.036) | mat("s116_glove")
+s116_ring_f = cyl(0.0076, 0.036, segs=12) | rot(46, -10, 12) | move(0.086, -0.214, 0.036) | mat("s116_glove")

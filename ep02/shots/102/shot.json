@@ -1,0 +1,128 @@
+{
+  "shot": 102,
+  "sets": [
+    "ep02/assets/kitchen/kitchen.sculta",
+    "ep02/assets/kitchen/hillroad.sculta"
+  ],
+  "lights": [
+    "ep02/assets/kitchen/kitchen_light.sculta"
+  ],
+  "extra": "scene_extra.sculta",
+  "characters": [
+    {
+      "name": "cassie",
+      "at": [0.05, 1.15, 0.0],
+      "rot_z": 165.0,
+      "alive": 0.5,
+      "pose": [
+        {
+          "f": 83,
+          "ease": "smooth",
+          "bones": {
+            "head": [2.0, 0.0, 8.0]
+          }
+        }
+      ],
+      "face": [
+        {
+          "f": 83,
+          "ease": "smooth",
+          "brow_worry": 0.6,
+          "sad": 0.3,
+          "look_left": 0.1
+        }
+      ],
+      "blinks": []
+    },
+    {
+      "name": "kate",
+      "at": [2.45, -0.95, 0.0],
+      "rot_z": 90.0,
+      "alive": 0.3,
+      "pose": [
+        {
+          "f": 83,
+          "ease": "smooth",
+          "bones": {
+            "spine": [6.0, 0.0, 0.0]
+          }
+        }
+      ],
+      "face": [
+        {
+          "f": 83,
+          "ease": "smooth",
+          "brow_worry": 0.4
+        }
+      ],
+      "blinks": []
+    },
+    {
+      "name": "kamala",
+      "at": [2.58, -1.25, 0.0],
+      "rot_z": 90.0,
+      "alive": 0.3,
+      "pose": [
+        {
+          "f": 83,
+          "ease": "smooth",
+          "bones": {}
+        }
+      ],
+      "face": [
+        {
+          "f": 83,
+          "ease": "smooth",
+          "brow_worry": 0.4
+        }
+      ],
+      "blinks": []
+    }
+  ],
+  "camera": [
+    {
+      "f": 83,
+      "eye": [-0.92, 1.78, 1.30],
+      "target": [0.20, 1.05, 1.48],
+      "fov": 32,
+      "roll": 0.0,
+      "ease": "smooth"
+    },
+    {
+      "f": 139,
+      "eye": [-0.74, 1.66, 1.35],
+      "target": [0.18, 1.08, 1.50],
+      "fov": 26,
+      "roll": 0.0,
+      "ease": "smooth"
+    }
+  ],
+  "shake": {
+    "amp": 0.0,
+    "freq": 7.0
+  },
+  "focus": [
+    {
+      "f": 83,
+      "dist": 1.15,
+      "blur": 0.0
+    }
+  ],
+  "layers": [
+    {
+      "fx": "crimson_sky",
+      "params": "sky.txt",
+      "place": "back"
+    },
+    {
+      "sculta": "main"
+    }
+  ],
+  "grade": {
+    "exposure": 1.0,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [1.0, 1.0, 1.0],
+    "bloom": 0.12,
+    "vignette": 0.18
+  }
+}

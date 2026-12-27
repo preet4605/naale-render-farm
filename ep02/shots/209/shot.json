@@ -1,0 +1,54 @@
+{
+  "shot": 209,
+  "sets": [
+    "ep02/assets/axia/axia.sculta"
+  ],
+  "lights": [
+    "ep02/assets/axia/axia_light.sculta"
+  ],
+  "extra": "scene_extra.sculta",
+  "characters": [
+    {
+      "name": "scott",
+      "at": [-11.0, 0.0, 0.28],
+      "rot_z": 90.0,
+      "alive": 1.0,
+      "pose": [
+        {"f": 2252, "ease": "smooth", "bones": {"spine": [-2.0, 0.0, 0.0], "head": [0.0, 0.0, 0.0], "upperarm_r": [0.0, 0.0, 0.0], "forearm_r": [0.0, 0.0, 0.0]}},
+        {"f": 2258, "ease": "out", "bones": {"upperarm_r": [-108.0, -8.0, 0.0], "forearm_r": [-68.0, 0.0, 26.0]}},
+        {"f": 2266, "ease": "smooth", "bones": {"upperarm_r": [-116.0, -8.0, 0.0], "forearm_r": [-64.0, 0.0, 24.0]}},
+        {"f": 2282, "ease": "smooth", "bones": {"upperarm_r": [0.0, 0.0, 0.0], "forearm_r": [0.0, 0.0, 0.0]}},
+        {"f": 2312, "ease": "hold", "bones": {"spine": [-2.0, 0.0, 0.0], "head": [0.0, 0.0, 0.0], "upperarm_r": [0.0, 0.0, 0.0], "forearm_r": [0.0, 0.0, 0.0]}}
+      ],
+      "face": [
+        {"f": 2252, "ease": "smooth", "visor": 0.0, "lens_broken": 0.0, "hand_l": 0.0, "hand_r": 1.0, "armour": 0.0, "veins": 0.0, "brow_worry": 0.8, "brow_up": 0.4, "sad": 0.35, "tear": 0.5, "smile": 0.0, "look_left": 0.0, "look_right": 0.0},
+        {"f": 2254, "ease": "out", "visor": 0.0},
+        {"f": 2264, "ease": "hold", "visor": 1.0},
+        {"f": 2312, "ease": "hold", "visor": 1.0, "lens_broken": 0.0, "hand_l": 0.0, "hand_r": 1.0, "armour": 0.0, "veins": 0.0, "brow_worry": 0.8, "brow_up": 0.4, "sad": 0.35, "tear": 0.5, "smile": 0.0}
+      ],
+      "blinks": [2274],
+      "speech": ["S02"]
+    }
+  ],
+  "camera": [
+    {"f": 2252, "eye": [-9.45, -1.25, 1.88], "target": [-10.91, 0.0, 1.82], "fov": 25, "roll": 0, "ease": "smooth"},
+    {"f": 2312, "eye": [-9.45, -1.25, 1.88], "target": [-10.91, 0.0, 1.82], "fov": 25, "roll": 0, "ease": "smooth"}
+  ],
+  "shake": {"amp": 0.0, "freq": 7.0},
+  "focus": [
+    {"f": 2252, "dist": 1.9, "blur": 0.0},
+    {"f": 2312, "dist": 1.9, "blur": 0.0}
+  ],
+  "layers": [
+    {"storm": "back", "place": "back"},
+    {"sculta": "main"},
+    {"storm": "fx", "place": "front"}
+  ],
+  "grade": {
+    "exposure": 1.05,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [1.0, 1.0, 1.0],
+    "bloom": 0.14,
+    "vignette": 0.18
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "shot": 120,
+  "sets": [
+    "ep02/assets/kitchen/hillroad.sculta"
+  ],
+  "lights": [
+    "ep02/assets/kitchen/kitchen_light.sculta"
+  ],
+  "extra": "scene_extra.sculta",
+  "props": [
+    {
+      "file": "ep02/assets/props/van.sculta",
+      "at": [-6.0, 62.0, -11.2],
+      "rot_z": -12.0,
+      "scale": 1.0,
+      "keys": [
+        {"f": 1264, "at": [-6.0, 62.0, -11.2], "rot_z": -12.0, "ease": "linear"},
+        {"f": 1293, "at": [-5.9, 61.3, -11.2], "rot_z": -12.0, "ease": "linear"}
+      ]
+    }
+  ],
+  "camera": [
+    {"f": 1264, "eye": [10.0, 58.0, -8.8], "target": [-5.3, 60.9, -10.05], "fov": 11.0, "roll": 0.0, "ease": "smooth"},
+    {"f": 1293, "eye": [10.1, 57.6, -8.8], "target": [-5.2, 60.5, -10.05], "fov": 11.0, "roll": 0.0, "ease": "smooth"}
+  ],
+  "shake": {"amp": 0.0, "freq": 7.0},
+  "focus": [{"f": 1264, "dist": 16.0, "blur": 0.0}],
+  "layers": [
+    {"fx": "crimson_sky", "params": "sky.txt", "place": "back"},
+    {"sculta": "main"}
+  ],
+  "grade": {
+    "exposure": 1.0,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [1.0, 1.0, 1.0],
+    "bloom": 0.14,
+    "vignette": 0.18
+  }
+}

@@ -1,0 +1,17 @@
+# Shot 113 extra: sink doors open (left 80 deg so it doesn't hide Cassie's profile, right 110 deg) at f985-989 (t=2.2917..2.4583), side key on Cassie profile, small red glint on vial case at f1000
+key(node="ki_sinkdoor_l", t=0.0, rot=(0, 0, 0))
+key(node="ki_sinkdoor_l", t=2.2917, rot=(0, 0, 0))
+key(node="ki_sinkdoor_l", t=2.4583, rot=(0, 0, -140))
+key(node="ki_sinkdoor_l_knob", t=0.0, rot=(0, 0, 0))
+key(node="ki_sinkdoor_l_knob", t=2.2917, rot=(0, 0, 0))
+key(node="ki_sinkdoor_l_knob", t=2.4583, rot=(0, 0, -140))
+key(node="ki_sinkdoor_r", t=0.0, rot=(0, 0, 0))
+key(node="ki_sinkdoor_r", t=2.2917, rot=(0, 0, 0))
+key(node="ki_sinkdoor_r", t=2.4583, rot=(0, 0, 110))
+key(node="ki_sinkdoor_r_knob", t=0.0, rot=(0, 0, 0))
+key(node="ki_sinkdoor_r_knob", t=2.2917, rot=(0, 0, 0))
+key(node="ki_sinkdoor_r_knob", t=2.4583, rot=(0, 0, 110))
+
+area_light("s113_side_key", at=(-1.15, 0.35, 1.35), target=(0.0, 1.05, 0.72), color=(1.0, 0.89, 0.76), intensity=3.4, radius=0.42, spread=100)
+area_light("s113_cool_fill", at=(0.85, 0.45, 0.95), target=(0.0, 1.05, 0.65), color=(0.76, 0.85, 1.0), intensity=1.2, radius=0.45, spread=110)
+area_light("s113_case_glint", at=(-0.06, 1.62, 0.24), target=(0.0, 1.82, 0.14), color=(1.0, 0.12, 0.08), intensity=1.8, radius=0.06, spread=75)

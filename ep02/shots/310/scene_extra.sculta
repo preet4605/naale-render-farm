@@ -1,0 +1,13 @@
+# Shot 310 extra: cold blue hologram key, weak neutral camera fill, rim, contact shadow
+spot(name="s310_holo_key", at=(-0.2, -14.0, 13.0), target=(-0.45, -21.0, 12.18), angle=42, inner=22, color=(0.30, 0.66, 1.0), intensity=340)
+spot(name="s310_cam_fill", at=(-0.6, -18.5, 12.35), target=(-0.45, -21.0, 12.18), angle=48, inner=26, color=(0.94, 0.94, 0.98), intensity=10)
+spot(name="s310_rim_back", at=(-0.45, -23.0, 12.75), target=(-0.45, -21.0, 12.12), angle=48, inner=24, color=(0.48, 0.72, 1.0), intensity=24)
+
+# Contact shadow under Scott (3 opaque stacked ellipses)
+mat_def("s310_sh_outer", color=(0.085, 0.098, 0.119), metallic=0.0, roughness=0.95)
+mat_def("s310_sh_mid", color=(0.062, 0.071, 0.087), metallic=0.0, roughness=0.95)
+mat_def("s310_sh_inner", color=(0.042, 0.048, 0.059), metallic=0.0, roughness=0.95)
+
+s310_sc_sh1 = cyl(1.0, 0.001, segs=24) | scale(0.30, 0.22, 1.0) | move(-0.45, -21.0, 10.5605) | mat("s310_sh_outer")
+s310_sc_sh2 = cyl(1.0, 0.001, segs=24) | scale(0.216, 0.1584, 1.0) | move(-0.45, -21.0, 10.5615) | mat("s310_sh_mid")
+s310_sc_sh3 = cyl(1.0, 0.001, segs=24) | scale(0.135, 0.099, 1.0) | move(-0.45, -21.0, 10.5625) | mat("s310_sh_inner")

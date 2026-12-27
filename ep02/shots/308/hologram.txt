@@ -1,0 +1,5 @@
+# Shot 308 hologram sphere centered in Kang's cathedral hall (same params as 307)
+center 0 0 12
+radius 7.5
+power 1.0
+seed 308.0

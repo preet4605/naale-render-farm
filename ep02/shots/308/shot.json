@@ -1,0 +1,149 @@
+{
+  "shot": 308,
+  "sets": [
+    "ep02/assets/crater/hall.sculta"
+  ],
+  "lights": [
+    "ep02/assets/crater/hall_light.sculta"
+  ],
+  "extra": "scene_extra.sculta",
+  "characters": [
+    {
+      "name": "scott",
+      "at": [-0.45, -21.0, 10.56],
+      "rot_z": 145.0,
+      "alive": 0.4,
+      "pose": [
+        {
+          "f": 3725,
+          "ease": "smooth",
+          "bones": {
+            "spine": [-3.0, 0.0, 0.0],
+            "head": [-16.0, 0.0, -8.0]
+          }
+        },
+        {
+          "f": 3762,
+          "ease": "smooth",
+          "bones": {
+            "spine": [-3.0, 0.0, 0.0],
+            "head": [-14.0, 0.0, -8.0]
+          }
+        },
+        {
+          "f": 3774,
+          "ease": "smooth",
+          "bones": {
+            "spine": [-1.0, 0.0, 0.0],
+            "head": [-2.0, 0.0, -28.0]
+          }
+        },
+        {
+          "f": 3790,
+          "ease": "hold",
+          "bones": {
+            "spine": [-1.0, 0.0, 0.0],
+            "head": [-2.0, 0.0, -28.0]
+          }
+        }
+      ],
+      "face": [
+        {
+          "f": 3725,
+          "ease": "smooth",
+          "visor": 1.0,
+          "lens_broken": 0.0,
+          "hand_l": 1.0,
+          "hand_r": 1.0,
+          "armour": 7.0,
+          "veins": 0.0,
+          "brow_up": 0.25,
+          "brow_worry": 0.35,
+          "look_up": 0.55
+        },
+        {
+          "f": 3765,
+          "ease": "smooth",
+          "brow_up": 0.2,
+          "brow_worry": 0.45,
+          "look_up": 0.45,
+          "look_left": 0.0
+        },
+        {
+          "f": 3776,
+          "ease": "hold",
+          "visor": 1.0,
+          "hand_l": 1.0,
+          "hand_r": 1.0,
+          "armour": 7.0,
+          "brow_up": 0.15,
+          "brow_worry": 0.5,
+          "look_up": 0.0,
+          "look_left": 0.35
+        }
+      ],
+      "blinks": [3752],
+      "speech": ["S06"]
+    },
+    {
+      "name": "cassie",
+      "at": [0.45, -21.0, 10.56],
+      "rot_z": 215.0,
+      "alive": 0.35,
+      "pose": [
+        {
+          "f": 3725,
+          "ease": "smooth",
+          "bones": {
+            "spine": [-2.0, 0.0, 0.0],
+            "head": [-16.0, 0.0, 8.0]
+          }
+        },
+        {
+          "f": 3790,
+          "ease": "hold",
+          "bones": {
+            "spine": [-2.0, 0.0, 0.0],
+            "head": [-16.0, 0.0, 8.0]
+          }
+        }
+      ],
+      "face": [
+        {
+          "f": 3725,
+          "ease": "hold",
+          "jaw_open": 0.14,
+          "brow_up": 0.35,
+          "brow_worry": 0.25,
+          "look_up": 0.65
+        },
+        {
+          "f": 3790,
+          "ease": "hold",
+          "jaw_open": 0.14,
+          "brow_up": 0.35,
+          "brow_worry": 0.25,
+          "look_up": 0.65
+        }
+      ],
+      "blinks": [3760]
+    }
+  ],
+  "camera": [
+    {"f": 3725, "eye": [-2.6, -18.6, 12.1], "target": [0.0, -21.0, 12.15], "fov": 34, "roll": 0, "ease": "smooth"},
+    {"f": 3790, "eye": [0.6, -18.0, 12.1], "target": [0.0, -21.0, 12.15], "fov": 34, "roll": 0, "ease": "smooth"}
+  ],
+  "shake": {"amp": 0.0, "freq": 7.0},
+  "focus": [{"f": 3725, "dist": 3.2, "blur": 0.0}],
+  "layers": [
+    {"sculta": "main"},
+    {"fx": "hologram", "params": "hologram.txt", "place": "back"}
+  ],
+  "grade": {
+    "exposure": 1.04,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [1.0, 1.0, 1.0],
+    "bloom": 0.18,
+    "vignette": 0.16
+  }
+}

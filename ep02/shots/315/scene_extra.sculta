@@ -1,0 +1,20 @@
+# Shot 315 extra: blue rim along both outlines from Kang's eyes side (+Y), subtle rear fill so balcony stays moody
+spot(name="s315_blue_rim", at=(0.0, -10.0, 12.9), target=(0.05, -21.0, 12.25), angle=22, inner=10, color=(0.22, 0.66, 1.0), intensity=240)
+spot(name="s315_blue_rim_l", at=(-1.8, -17.0, 12.6), target=(-0.35, -21.0, 12.0), angle=30, inner=14, color=(0.26, 0.70, 1.0), intensity=95)
+spot(name="s315_blue_rim_r", at=(1.8, -17.0, 12.6), target=(0.45, -21.0, 11.95), angle=30, inner=14, color=(0.26, 0.70, 1.0), intensity=95)
+
+# Very weak neutral fill behind them so balcony and outlines remain legible without blowing out floor
+spot(name="s315_rear_fill", at=(0.0, -24.8, 12.6), target=(0.05, -21.0, 11.95), angle=52, inner=26, color=(0.68, 0.76, 0.94), intensity=2.5)
+
+# Contact shadows under Scott (-0.35) and Cassie (+0.45)
+mat_def("s315_sh_outer", color=(0.085, 0.098, 0.119), metallic=0.0, roughness=0.95)
+mat_def("s315_sh_mid", color=(0.062, 0.071, 0.087), metallic=0.0, roughness=0.95)
+mat_def("s315_sh_inner", color=(0.042, 0.048, 0.059), metallic=0.0, roughness=0.95)
+
+s315_sc_sh1 = cyl(1.0, 0.001, segs=24) | scale(0.30, 0.22, 1.0) | move(-0.35, -21.0, 10.5605) | mat("s315_sh_outer")
+s315_sc_sh2 = cyl(1.0, 0.001, segs=24) | scale(0.216, 0.1584, 1.0) | move(-0.35, -21.0, 10.5615) | mat("s315_sh_mid")
+s315_sc_sh3 = cyl(1.0, 0.001, segs=24) | scale(0.135, 0.099, 1.0) | move(-0.35, -21.0, 10.5625) | mat("s315_sh_inner")
+
+s315_cs_sh1 = cyl(1.0, 0.001, segs=24) | scale(0.30, 0.22, 1.0) | move(0.45, -21.0, 10.5605) | mat("s315_sh_outer")
+s315_cs_sh2 = cyl(1.0, 0.001, segs=24) | scale(0.216, 0.1584, 1.0) | move(0.45, -21.0, 10.5615) | mat("s315_sh_mid")
+s315_cs_sh3 = cyl(1.0, 0.001, segs=24) | scale(0.135, 0.099, 1.0) | move(0.45, -21.0, 10.5625) | mat("s315_sh_inner")

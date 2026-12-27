@@ -1,0 +1,5 @@
+# Shot 124 sky: white 0.93 outside by f1525
+tear 0.2
+white 1467:0.75 1525:1.0 1530:1.0
+speed 0.2
+seed 124.0

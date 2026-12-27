@@ -1,0 +1,11 @@
+# Shot 106 extra: doorway bursts open (ki_door 95 deg inward f445-449), close missing south wall, warm-white key + cool fill + crimson rim on Kate
+key(node="ki_door", t=0.0, rot=(0, 0, 0))
+key(node="ki_door", t=0.1667, rot=(0, 0, 95))
+
+# Close open south wall (y=-2.60) so no red sky leaks at top right beside the door
+s106_south_wall = box(4.64, 0.12, 2.70) | move(0.0, -2.66, 1.35) | uv_project(mode="planar", axis=y, scale=0.45, offset=(0.0, 0.0)) | mat("ki_mat_plaster")
+
+area_light("s106_kate_key", at=(0.55, 0.25, 1.95), target=(1.42, -0.78, 1.52), color=(1.0, 0.89, 0.76), intensity=2.6, radius=0.45, spread=95)
+area_light("s106_kate_fill", at=(1.85, 0.55, 1.55), target=(1.42, -0.78, 1.50), color=(0.76, 0.85, 1.0), intensity=1.4, radius=0.48, spread=105)
+area_light("s106_crimson_rim", at=(0.25, 1.85, 1.92), target=(1.42, -0.78, 1.56), color=(1.0, 0.24, 0.16), intensity=3.2, radius=0.35, spread=90)
+area_light("s106_door_back", at=(2.65, -1.05, 1.75), target=(1.65, -0.88, 1.48), color=(1.0, 0.30, 0.20), intensity=4.5, radius=0.42, spread=95)

@@ -1,0 +1,5 @@
+# Shot 109 extra: warm-white key camera left 45 deg, cool fill, crimson rim from window on both Kamala and Cassie
+area_light("s109_km_key", at=(0.35, 0.45, 1.92), target=(1.15, -0.35, 1.48), color=(1.0, 0.89, 0.76), intensity=3.8, radius=0.42, spread=95)
+area_light("s109_km_fill", at=(1.85, 0.55, 1.55), target=(1.15, -0.35, 1.46), color=(0.76, 0.85, 1.0), intensity=1.2, radius=0.45, spread=105)
+area_light("s109_cs_key", at=(-0.78, 0.28, 1.90), target=(0.05, 1.15, 1.54), color=(1.0, 0.89, 0.76), intensity=3.2, radius=0.38, spread=95)
+area_light("s109_crimson_rim", at=(0.22, 1.98, 1.88), target=(0.05, 1.12, 1.56), color=(1.0, 0.22, 0.16), intensity=3.8, radius=0.32, spread=88)

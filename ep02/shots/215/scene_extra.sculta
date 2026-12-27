@@ -1,0 +1,5 @@
+# Shot 215 extra: warm key near the hug fading into cool violet key on Jentorra kneeling
+spot(name="s215_rim_violet", at=(3.0, 2.8, 2.6), target=(1.7, 1.1, 1.3), angle=50, inner=24, color=(0.70, 0.56, 1.0), intensity=32)
+spot(name="s215_jentorra_key", at=(0.4, -0.6, 2.1), target=(1.7, 1.1, 1.32), angle=52, inner=28, color=(1.0, 0.88, 0.74), intensity=26)
+light(name="s215_jentorra_fill", at=(1.35, 0.35, 1.45), color=(0.98, 0.86, 0.74), intensity=0.95)
+light(name="s215_hug_warm", at=(0.18, -0.55, 1.18), color=(1.0, 0.72, 0.45), intensity=1.2)

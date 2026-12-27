@@ -1,0 +1,85 @@
+{
+  "shot": 119,
+  "sets": [
+    "ep02/assets/kitchen/kitchen.sculta"
+  ],
+  "lights": [
+    "ep02/assets/kitchen/kitchen_light.sculta"
+  ],
+  "extra": "scene_extra.sculta",
+  "props": [
+    {
+      "file": "ep02/assets/props/phone.sculta",
+      "at": [-0.10, 0.55, 0.93],
+      "rot_z": 12.0,
+      "scale": 1.0
+    },
+    {
+      "file": "ep02/assets/props/phone_screen_dark.sculta",
+      "at": [-0.10, 0.55, 0.93],
+      "rot_z": 12.0,
+      "scale": 1.0,
+      "from": 1236,
+      "to": 1238
+    },
+    {
+      "file": "ep02/assets/props/phone_screen_hope.sculta",
+      "at": [-0.10, 0.55, 0.93],
+      "rot_z": 12.0,
+      "scale": 1.0,
+      "from": 1238,
+      "to": 1264
+    }
+  ],
+  "characters": [
+    {
+      "name": "cassie",
+      "at": [0.0, 1.05, 0.0],
+      "rot_z": 0.0,
+      "alive": [
+        {"f": 1236, "v": 0.0, "ease": "hold"},
+        {"f": 1246, "v": 0.0, "ease": "hold"},
+        {"f": 1247, "v": 1.0, "ease": "hold"}
+      ],
+      "pose": [
+        {
+          "f": 1236,
+          "ease": "smooth",
+          "bones": {
+            "pelvis_pos": [0.0, 0.0, -0.417],
+            "spine": [-6.0, 0.0, 0.0],
+            "thigh_l": [-5.0, 0.0, 0.0],
+            "shin_l": [115.0, 0.0, 0.0],
+            "foot_l": [-20.0, 0.0, 0.0],
+            "thigh_r": [-5.0, 0.0, 0.0],
+            "shin_r": [115.0, 0.0, 0.0],
+            "foot_r": [-20.0, 0.0, 0.0],
+            "head": [8.0, 0.0, 0.0]
+          }
+        }
+      ],
+      "face": [
+        {"f": 1236, "ease": "smooth", "brow_worry": 0.75, "sad": 0.45, "look_down": 0.45},
+        {"f": 1240, "ease": "smooth", "brow_up": 0.4, "brow_worry": 0.65}
+      ],
+      "blinks": []
+    }
+  ],
+  "camera": [
+    {"f": 1236, "eye": [-0.14, -0.05, 1.08], "target": [-0.02, 1.02, 1.02], "fov": 28, "roll": 0.0, "ease": "smooth"},
+    {"f": 1264, "eye": [-0.12, 0.02, 1.08], "target": [-0.02, 1.02, 1.02], "fov": 26, "roll": 0.0, "ease": "smooth"}
+  ],
+  "shake": {"amp": 0.0, "freq": 7.0},
+  "focus": [{"f": 1236, "dist": 1.05, "blur": 0.0}],
+  "layers": [
+    {"fx": "crimson_sky", "params": "sky.txt", "place": "back"},
+    {"sculta": "main"}
+  ],
+  "grade": {
+    "exposure": 1.0,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [1.0, 1.0, 1.0],
+    "bloom": 0.14,
+    "vignette": 0.18
+  }
+}

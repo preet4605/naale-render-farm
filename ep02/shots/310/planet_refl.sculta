@@ -1,0 +1,8 @@
+# Planet reflection decal on raised visor/helmet front: opaque emissive blue disc + 2 rings, 5 cm wide
+mat_def("pr_disc", color=(0.22, 0.62, 1.0), metallic=0.0, roughness=0.25, emissive=(0.22, 0.68, 1.0), emissive_strength=3.2)
+mat_def("pr_ring", color=(0.55, 0.85, 1.0), metallic=0.0, roughness=0.2, emissive=(0.50, 0.86, 1.0), emissive_strength=4.0)
+
+# Faces -Y (character local forward)
+disc = cyl(0.014, 0.002, segs=24) | rot(90, 0, 0) | mat("pr_disc")
+ring1 = torus(0.0195, 0.0014, segs=28, rings=10) | rot(90, 18, 0) | mat("pr_ring")
+ring2 = torus(0.025, 0.0012, segs=32, rings=10) | rot(90, -14, 0) | mat("pr_ring")

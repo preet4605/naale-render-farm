@@ -1,0 +1,17 @@
+# Shot 314 extra: blue key from eyes' direction (+Y), weak neutral camera fill, rim, contact shadows
+spot(name="s314_eyes_key", at=(0.0, -10.0, 12.7), target=(0.2, -20.6, 12.12), angle=36, inner=18, color=(0.28, 0.68, 1.0), intensity=640)
+spot(name="s314_cam_fill", at=(-0.7, -17.6, 12.3), target=(0.2, -20.7, 12.1), angle=56, inner=30, color=(0.90, 0.92, 0.98), intensity=20)
+spot(name="s314_rim_back", at=(0.3, -23.2, 12.8), target=(0.2, -20.7, 12.05), angle=54, inner=28, color=(0.42, 0.70, 1.0), intensity=28)
+
+# Contact shadows (Scott lands at [0.20, -20.45], Cassie at [0.45, -21.0])
+mat_def("s314_sh_outer", color=(0.085, 0.098, 0.119), metallic=0.0, roughness=0.95)
+mat_def("s314_sh_mid", color=(0.062, 0.071, 0.087), metallic=0.0, roughness=0.95)
+mat_def("s314_sh_inner", color=(0.042, 0.048, 0.059), metallic=0.0, roughness=0.95)
+
+s314_sc_sh1 = cyl(1.0, 0.001, segs=24) | scale(0.30, 0.22, 1.0) | move(0.02, -20.45, 10.5605) | mat("s314_sh_outer")
+s314_sc_sh2 = cyl(1.0, 0.001, segs=24) | scale(0.216, 0.1584, 1.0) | move(0.02, -20.45, 10.5615) | mat("s314_sh_mid")
+s314_sc_sh3 = cyl(1.0, 0.001, segs=24) | scale(0.135, 0.099, 1.0) | move(0.02, -20.45, 10.5625) | mat("s314_sh_inner")
+
+s314_cs_sh1 = cyl(1.0, 0.001, segs=24) | scale(0.30, 0.22, 1.0) | move(0.45, -21.0, 10.5605) | mat("s314_sh_outer")
+s314_cs_sh2 = cyl(1.0, 0.001, segs=24) | scale(0.216, 0.1584, 1.0) | move(0.45, -21.0, 10.5615) | mat("s314_sh_mid")
+s314_cs_sh3 = cyl(1.0, 0.001, segs=24) | scale(0.135, 0.099, 1.0) | move(0.45, -21.0, 10.5625) | mat("s314_sh_inner")

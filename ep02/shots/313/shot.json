@@ -1,0 +1,207 @@
+{
+  "shot": 313,
+  "sets": [
+    "ep02/assets/crater/hall.sculta"
+  ],
+  "lights": [
+    "ep02/assets/crater/hall_dark_light.sculta"
+  ],
+  "extra": "scene_extra.sculta",
+  "characters": [
+    {
+      "name": "scott",
+      "at": [-0.8, -21.0, 10.56],
+      "rot_z": 195.0,
+      "alive": 0.25,
+      "pose": [
+        {
+          "f": 3993,
+          "ease": "smooth",
+          "bones": {
+            "spine": [-2.0, 0.0, 0.0],
+            "head": [-3.0, 0.0, 0.0]
+          }
+        },
+        {
+          "f": 4040,
+          "ease": "smooth",
+          "bones": {
+            "spine": [-2.0, 0.0, 0.0],
+            "head": [-3.0, 0.0, -4.0]
+          }
+        },
+        {
+          "f": 4064,
+          "ease": "hold",
+          "bones": {
+            "spine": [-2.0, 0.0, 0.0],
+            "head": [-3.0, 0.0, -14.0]
+          }
+        }
+      ],
+      "face": [
+        {
+          "f": 3993,
+          "ease": "smooth",
+          "visor": 1.0,
+          "lens_broken": 0.0,
+          "hand_l": 1.0,
+          "hand_r": 1.0,
+          "armour": 7.0,
+          "veins": 0.0,
+          "lips_closed": 0.85,
+          "brow_worry": 0.55,
+          "brow_up": 0.1,
+          "look_left": 0.0,
+          "look_right": 0.0
+        },
+        {
+          "f": 4040,
+          "ease": "smooth",
+          "lips_closed": 0.85,
+          "brow_worry": 0.65,
+          "look_left": 0.0,
+          "look_right": 0.0
+        },
+        {
+          "f": 4064,
+          "ease": "hold",
+          "visor": 1.0,
+          "hand_l": 1.0,
+          "hand_r": 1.0,
+          "armour": 7.0,
+          "lips_closed": 0.9,
+          "brow_worry": 0.7,
+          "look_left": 0.45,
+          "look_right": 0.0
+        }
+      ],
+      "blinks": [4028]
+    },
+    {
+      "name": "cassie",
+      "at": [0.8, -21.0, 10.56],
+      "rot_z": 165.0,
+      "alive": 0.25,
+      "pose": [
+        {
+          "f": 3993,
+          "ease": "smooth",
+          "bones": {
+            "spine": [-1.0, 0.0, 0.0],
+            "head": [-3.0, 0.0, 4.0]
+          }
+        },
+        {
+          "f": 4064,
+          "ease": "smooth",
+          "bones": {
+            "spine": [-2.0, 0.0, 0.0],
+            "head": [-2.0, 0.0, 0.0]
+          }
+        },
+        {
+          "f": 4072,
+          "ease": "smooth",
+          "bones": {
+            "spine": [-3.5, 0.0, 0.0],
+            "head": [-2.0, 0.0, 0.0]
+          }
+        },
+        {
+          "f": 4095,
+          "ease": "smooth",
+          "bones": {
+            "spine": [-2.0, 0.0, 0.0],
+            "head": [16.0, 0.0, 4.0]
+          }
+        },
+        {
+          "f": 4110,
+          "ease": "smooth",
+          "bones": {
+            "spine": [-1.0, 0.0, 0.0],
+            "head": [-2.0, 0.0, 0.0]
+          }
+        },
+        {
+          "f": 4123,
+          "ease": "hold",
+          "bones": {
+            "spine": [-1.0, 0.0, 0.0],
+            "head": [-2.0, 0.0, 0.0]
+          }
+        }
+      ],
+      "face": [
+        {
+          "f": 3993,
+          "ease": "smooth",
+          "brow_up": 0.2,
+          "brow_worry": 0.4,
+          "jaw_open": 0.0,
+          "look_down": 0.0
+        },
+        {
+          "f": 4062,
+          "ease": "smooth",
+          "brow_up": 0.25,
+          "brow_worry": 0.45,
+          "jaw_open": 0.02,
+          "look_down": 0.0
+        },
+        {
+          "f": 4070,
+          "ease": "smooth",
+          "brow_up": 0.8,
+          "brow_worry": 0.7,
+          "jaw_open": 0.14,
+          "look_down": 0.0
+        },
+        {
+          "f": 4088,
+          "ease": "smooth",
+          "brow_up": 0.65,
+          "brow_worry": 0.7,
+          "jaw_open": 0.08,
+          "look_down": 0.1
+        },
+        {
+          "f": 4095,
+          "ease": "smooth",
+          "brow_up": 0.55,
+          "brow_worry": 0.7,
+          "jaw_open": 0.04,
+          "look_down": 0.85
+        },
+        {
+          "f": 4110,
+          "ease": "hold",
+          "brow_up": 0.65,
+          "brow_worry": 0.7,
+          "jaw_open": 0.04,
+          "look_down": 0.0
+        }
+      ],
+      "blinks": [4055]
+    }
+  ],
+  "camera": [
+    {"f": 3993, "eye": [-0.8, -18.6, 12.2], "target": [-0.8, -21.0, 12.2], "fov": 28, "roll": 0, "ease": "smooth"},
+    {"f": 4040, "eye": [-0.8, -18.6, 12.2], "target": [-0.8, -21.0, 12.2], "fov": 28, "roll": 0, "ease": "smooth"},
+    {"f": 4064, "eye": [0.8, -18.6, 12.15], "target": [0.8, -21.0, 12.1], "fov": 28, "roll": 0, "ease": "smooth"},
+    {"f": 4123, "eye": [0.8, -18.6, 12.15], "target": [0.8, -21.0, 12.1], "fov": 24, "roll": 0, "ease": "smooth"}
+  ],
+  "shake": {"amp": 0.0, "freq": 7.0},
+  "focus": [{"f": 3993, "dist": 2.4, "blur": 0.0}],
+  "layers": [
+    {"sculta": "main"}
+  ],
+  "grade": {
+    "exposure": 1.0,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [1.0, 1.0, 1.0],
+    "bloom": 0.16,
+    "vignette": 0.22
+  }
+}

@@ -338,7 +338,8 @@ def _expand_includes_text(
     out: list[str] = []
     for raw in src_path.read_text(encoding="utf-8").splitlines():
         ls = raw.strip()
-        if ls.startswith("units("):
+        # Drop comments: the word "include" inside one would trigger Sculta's 2 MiB include limit
+        if ls.startswith("units(") or ls.startswith("#"):
             continue
         m = re.match(r'^include\s+["\']([^"\']+)["\']', ls)
         if m:

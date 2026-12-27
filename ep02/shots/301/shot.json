@@ -1,0 +1,139 @@
+{
+  "shot": 301,
+  "sets": [
+    "ep02/assets/axia/axia.sculta",
+    "ep02/assets/axia/axia_forge.sculta"
+  ],
+  "lights": [
+    "ep02/assets/axia/axia_light.sculta"
+  ],
+  "props": [
+    {
+      "file": "ep02/assets/props/forge.sculta",
+      "at": [0.0, -13.2, 0.275],
+      "rot_z": 0.0,
+      "scale": 1.0
+    }
+  ],
+  "extra": "scene_extra.sculta",
+  "characters": [
+    {
+      "name": "kate",
+      "at": [-1.5, -14.8, 0.275],
+      "rot_z": 0.0,
+      "alive": 1.0,
+      "pose": [
+        {"f": 3215, "ease": "smooth", "bones": {"spine": [2.0, 0.0, -4.0], "head": [-4.0, 0.0, 8.0], "upperarm_l": [0.0, 8.0, 0.0], "upperarm_r": [0.0, -8.0, 0.0]}},
+        {"f": 3230, "ease": "smooth", "bones": {"spine": [-3.0, 0.0, 3.0], "head": [-8.0, 0.0, 12.0], "upperarm_l": [0.0, 12.0, 0.0], "upperarm_r": [0.0, -12.0, 0.0]}},
+        {"f": 3246, "ease": "smooth", "bones": {"spine": [1.0, 0.0, -2.0], "head": [-3.0, 0.0, 6.0], "upperarm_l": [0.0, 8.0, 0.0], "upperarm_r": [0.0, -8.0, 0.0]}},
+        {"f": 3274, "ease": "hold", "bones": {"spine": [0.0, 0.0, 0.0], "head": [0.0, 0.0, 10.0]}}
+      ],
+      "face": [
+        {"f": 3215, "ease": "hold", "smile": 0.7, "brow_up": 0.25},
+        {"f": 3230, "ease": "smooth", "smile": 0.85, "jaw_open": 0.18, "brow_up": 0.35},
+        {"f": 3250, "ease": "hold", "smile": 0.7, "jaw_open": 0.0, "brow_up": 0.2},
+        {"f": 3274, "ease": "hold", "smile": 0.7, "jaw_open": 0.0, "brow_up": 0.2}
+      ],
+      "blinks": [3238]
+    },
+    {
+      "name": "kamala",
+      "at": [-0.75, -14.8, 0.275],
+      "rot_z": 0.0,
+      "alive": 1.0,
+      "pose": [
+        {"f": 3215, "ease": "smooth", "bones": {"spine": [-2.0, 0.0, 4.0], "head": [-5.0, 0.0, -6.0], "upperarm_l": [0.0, 10.0, 0.0], "upperarm_r": [0.0, -10.0, 0.0]}},
+        {"f": 3234, "ease": "smooth", "bones": {"spine": [3.0, 0.0, -3.0], "head": [-9.0, 0.0, 5.0], "upperarm_l": [0.0, 14.0, 0.0], "upperarm_r": [0.0, -14.0, 0.0]}},
+        {"f": 3254, "ease": "smooth", "bones": {"spine": [0.0, 0.0, 2.0], "head": [-3.0, 0.0, -4.0]}},
+        {"f": 3274, "ease": "hold", "bones": {"spine": [0.0, 0.0, 0.0], "head": [0.0, 0.0, -4.0]}}
+      ],
+      "face": [
+        {"f": 3215, "ease": "hold", "smile": 0.7, "brow_up": 0.2},
+        {"f": 3234, "ease": "smooth", "smile": 0.85, "jaw_open": 0.2, "brow_up": 0.3},
+        {"f": 3254, "ease": "hold", "smile": 0.7, "jaw_open": 0.0, "brow_up": 0.2},
+        {"f": 3274, "ease": "hold", "smile": 0.7}
+      ],
+      "blinks": [3248]
+    },
+    {
+      "name": "cassie",
+      "at": [0.0, -14.8, 0.275],
+      "rot_z": 0.0,
+      "alive": 1.0,
+      "pose": [
+        {"f": 3215, "ease": "smooth", "bones": {"spine": [1.0, 0.0, -2.0], "head": [-4.0, 0.0, 6.0], "upperarm_l": [0.0, 8.0, 0.0], "upperarm_r": [0.0, -8.0, 0.0]}},
+        {"f": 3232, "ease": "smooth", "bones": {"spine": [-3.0, 0.0, 4.0], "head": [-7.0, 0.0, -6.0], "upperarm_l": [0.0, 12.0, 0.0], "upperarm_r": [0.0, -12.0, 0.0]}},
+        {"f": 3252, "ease": "smooth", "bones": {"spine": [1.0, 0.0, 0.0], "head": [-2.0, 0.0, 4.0]}},
+        {"f": 3274, "ease": "hold", "bones": {"spine": [0.0, 0.0, 0.0], "head": [0.0, 0.0, 4.0]}}
+      ],
+      "face": [
+        {"f": 3215, "ease": "hold", "smile": 0.7, "brow_up": 0.2},
+        {"f": 3232, "ease": "smooth", "smile": 0.8, "jaw_open": 0.15},
+        {"f": 3254, "ease": "hold", "smile": 0.7, "jaw_open": 0.0},
+        {"f": 3274, "ease": "hold", "smile": 0.7}
+      ],
+      "blinks": [3242]
+    },
+    {
+      "name": "scott",
+      "at": [0.75, -14.8, 0.275],
+      "rot_z": 0.0,
+      "alive": 1.0,
+      "pose": [
+        {"f": 3215, "ease": "smooth", "bones": {"spine": [-2.0, 0.0, 2.0], "head": [-3.0, 0.0, -8.0], "upperarm_l": [0.0, 8.0, 0.0], "upperarm_r": [0.0, -8.0, 0.0]}},
+        {"f": 3236, "ease": "smooth", "bones": {"spine": [2.0, 0.0, -2.0], "head": [-6.0, 0.0, 6.0], "upperarm_l": [0.0, 12.0, 0.0], "upperarm_r": [0.0, -12.0, 0.0]}},
+        {"f": 3256, "ease": "smooth", "bones": {"spine": [0.0, 0.0, 0.0], "head": [0.0, 0.0, 8.0]}},
+        {"f": 3274, "ease": "hold", "bones": {"spine": [0.0, 0.0, 0.0], "head": [4.0, 0.0, 16.0]}}
+      ],
+      "face": [
+        {"f": 3215, "ease": "hold", "visor": 1.0, "lens_broken": 0.0, "hand_l": 1.0, "hand_r": 1.0, "armour": 7.0, "veins": 0.3, "smile": 0.7, "brow_up": 0.15},
+        {"f": 3254, "ease": "smooth", "visor": 1.0, "lens_broken": 0.0, "hand_l": 1.0, "hand_r": 1.0, "armour": 7.0, "veins": 0.3, "smile": 0.7, "brow_up": 0.15},
+        {"f": 3274, "ease": "hold", "visor": 1.0, "lens_broken": 0.0, "hand_l": 1.0, "hand_r": 1.0, "armour": 7.0, "veins": 0.3, "smile": 0.2, "brow_worry": 0.4}
+      ],
+      "blinks": [3246]
+    },
+    {
+      "name": "quaz",
+      "at": [1.75, -14.8, 0.275],
+      "rot_z": 0.0,
+      "alive": 1.0,
+      "pose": [
+        {"f": 3215, "ease": "smooth", "bones": {"pelvis_pos": [0.0, 0.0, 0.0], "spine": [2.0, 0.0, 0.0], "head": [4.0, 0.0, 0.0], "thigh_l": [0.0, 0.0, 0.0], "shin_l": [0.0, 0.0, 0.0], "foot_l": [0.0, 0.0, 0.0], "thigh_r": [0.0, 0.0, 0.0], "shin_r": [0.0, 0.0, 0.0], "foot_r": [0.0, 0.0, 0.0], "upperarm_l": [0.0, 6.0, 0.0], "upperarm_r": [0.0, -6.0, 0.0]}},
+        {"f": 3240, "ease": "smooth", "bones": {"spine": [5.0, 0.0, 0.0], "head": [8.0, 4.0, 0.0]}},
+        {"f": 3261, "ease": "smooth", "bones": {"pelvis_pos": [0.0, 0.0, 0.0], "spine": [8.0, 0.0, 0.0], "head": [10.0, 6.0, 0.0], "thigh_l": [0.0, 0.0, 0.0], "shin_l": [0.0, 0.0, 0.0], "foot_l": [0.0, 0.0, 0.0], "thigh_r": [0.0, 0.0, 0.0], "shin_r": [0.0, 0.0, 0.0], "foot_r": [0.0, 0.0, 0.0]}},
+        {"f": 3274, "ease": "hold", "bones": {"pelvis_pos": [0.0, 0.0, -0.44], "spine": [14.0, 0.0, 0.0], "head": [10.0, 4.0, 0.0], "thigh_l": [-85.0, 0.0, 0.0], "shin_l": [85.0, 0.0, 0.0], "foot_l": [0.0, 0.0, 0.0], "thigh_r": [-5.0, 0.0, 0.0], "shin_r": [95.0, 0.0, 0.0], "foot_r": [45.0, 0.0, 0.0], "upperarm_l": [-18.0, 12.0, 0.0], "forearm_l": [-35.0, 0.0, 0.0], "upperarm_r": [-18.0, -12.0, 0.0], "forearm_r": [-35.0, 0.0, 0.0]}}
+      ],
+      "face": [
+        {"f": 3215, "ease": "smooth", "brow_worry": 0.8, "sad": 0.4, "smile": 0.0, "nose_blood": 0.0, "mind": 0.3},
+        {"f": 3240, "ease": "smooth", "brow_worry": 0.8, "sad": 0.4, "smile": 0.0, "nose_blood": 0.0, "mind": 0.35},
+        {"f": 3256, "ease": "smooth", "brow_worry": 0.85, "sad": 0.45, "smile": 0.0, "nose_blood": 1.0, "mind": 0.7, "jaw_open": 0.1},
+        {"f": 3274, "ease": "hold", "brow_worry": 0.9, "sad": 0.5, "smile": 0.0, "nose_blood": 1.0, "mind": 0.75, "jaw_open": 0.15, "blink_l": 0.3, "blink_r": 0.3}
+      ],
+      "blinks": [3232]
+    }
+  ],
+  "camera": [
+    {"f": 3215, "eye": [-1.2, -17.0, 1.62], "target": [-1.1, -14.8, 1.55], "fov": 36, "roll": 0, "ease": "smooth"},
+    {"f": 3254, "eye": [1.6, -16.6, 1.60], "target": [1.75, -14.8, 1.52], "fov": 36, "roll": 0, "ease": "hold"},
+    {"f": 3261, "eye": [1.6, -16.6, 1.60], "target": [1.75, -14.8, 1.52], "fov": 36, "roll": 0, "ease": "smooth"},
+    {"f": 3274, "eye": [1.6, -16.6, 1.48], "target": [1.75, -14.8, 1.18], "fov": 36, "roll": 0, "ease": "hold"}
+  ],
+  "shake": {"amp": 0.0, "freq": 7.0},
+  "focus": [
+    {"f": 3215, "dist": 2.2, "blur": 0.0},
+    {"f": 3254, "dist": 1.9, "blur": 0.0},
+    {"f": 3274, "dist": 1.9, "blur": 0.0}
+  ],
+  "layers": [
+    {"storm": "back", "place": "back"},
+    {"sculta": "main"},
+    {"storm": "fx", "place": "front"}
+  ],
+  "grade": {
+    "exposure": 1.06,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [0.98, 0.97, 0.99],
+    "bloom": 0.14,
+    "vignette": 0.18
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "shot": 210,
+  "sets": [
+    "ep02/assets/axia/axia.sculta"
+  ],
+  "lights": [
+    "ep02/assets/axia/axia_light.sculta"
+  ],
+  "extra": "scene_extra.sculta",
+  "characters": [
+    {
+      "name": "cassie",
+      "at": [11.0, 0.0, 0.28],
+      "rot_z": -90.0,
+      "alive": 1.0,
+      "pose": [
+        {"f": 2312, "ease": "smooth", "bones": {"spine": [-2.0, 0.0, 0.0], "head": [0.0, 0.0, 0.0]}},
+        {"f": 2340, "ease": "smooth", "bones": {"head": [-3.0, 0.0, 0.0]}},
+        {"f": 2366, "ease": "hold", "bones": {"spine": [-2.0, 0.0, 0.0], "head": [-3.0, 0.0, 0.0]}}
+      ],
+      "face": [
+        {"f": 2312, "ease": "smooth", "tear": 0.9, "sad": 0.4, "smile": 0.0, "brow_worry": 0.7, "brow_up": 0.15},
+        {"f": 2328, "ease": "smooth", "sad": 0.3, "smile": 0.15, "brow_worry": 0.7},
+        {"f": 2340, "ease": "smooth", "sad": 0.05, "smile": 0.75, "brow_worry": 0.7, "tear": 0.9},
+        {"f": 2366, "ease": "hold", "sad": 0.05, "smile": 0.75, "brow_worry": 0.7, "tear": 0.9}
+      ],
+      "blinks": [2326, 2356],
+      "speech": ["C08"]
+    }
+  ],
+  "camera": [
+    {"f": 2312, "eye": [9.45, -1.25, 1.82], "target": [10.94, 0.0, 1.75], "fov": 25, "roll": 0, "ease": "smooth"},
+    {"f": 2366, "eye": [9.52, -1.16, 1.82], "target": [10.94, 0.0, 1.75], "fov": 23, "roll": 0, "ease": "smooth"}
+  ],
+  "shake": {"amp": 0.0, "freq": 7.0},
+  "focus": [
+    {"f": 2312, "dist": 1.9, "blur": 0.0},
+    {"f": 2366, "dist": 1.8, "blur": 0.0}
+  ],
+  "layers": [
+    {"storm": "back", "place": "back"},
+    {"sculta": "main"},
+    {"storm": "fx", "place": "front"}
+  ],
+  "grade": {
+    "exposure": 1.06,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [1.0, 0.97, 0.93],
+    "bloom": 0.15,
+    "vignette": 0.18
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "shot": 118,
+  "sets": [
+    "ep02/assets/kitchen/kitchen.sculta",
+    "ep02/assets/kitchen/hillroad.sculta"
+  ],
+  "lights": [
+    "ep02/assets/kitchen/kitchen_light.sculta"
+  ],
+  "extra": "scene_extra.sculta",
+  "props": [
+    {
+      "file": "ep02/assets/props/fridge.sculta",
+      "at": [-1.82, 0.80, 0.0],
+      "rot_z": 90.0,
+      "scale": 1.0
+    },
+    {
+      "file": "ep02/assets/props/van.sculta",
+      "at": [-4.0, 60.0, -11.0],
+      "rot_z": 10.0,
+      "scale": 1.0
+    },
+    {
+      "file": "ep02/assets/props/jump_disc_loaded.sculta",
+      "attach": {
+        "character": "cassie",
+        "bone": "hand_l",
+        "at": [0.025, -0.015, -0.068],
+        "rot": [0.0, -75.0, 0.0]
+      },
+      "scale": 1.0
+    }
+  ],
+  "characters": [
+    {
+      "name": "cassie",
+      "at": [-0.25, 0.75, 0.0],
+      "rot_z": -85.0,
+      "alive": 1.0,
+      "pose": [
+        {
+          "f": 1167,
+          "ease": "smooth",
+          "bones": {
+            "pelvis_pos": [0.0, 0.0, -0.417],
+            "spine": [-6.0, 0.0, 0.0],
+            "thigh_l": [-5.0, 0.0, 0.0],
+            "shin_l": [115.0, 0.0, 0.0],
+            "foot_l": [-20.0, 0.0, 0.0],
+            "thigh_r": [-5.0, 0.0, 0.0],
+            "shin_r": [115.0, 0.0, 0.0],
+            "foot_r": [-20.0, 0.0, 0.0],
+            "upperarm_l": [-48.0, 12.0, 0.0],
+            "forearm_l": [-52.0, -24.0, 0.0],
+            "head": [4.0, 0.0, -14.0]
+          }
+        },
+        {
+          "f": 1175,
+          "ease": "smooth",
+          "bones": {
+            "head": [-4.0, 0.0, -8.0]
+          }
+        },
+        {
+          "f": 1200,
+          "ease": "smooth",
+          "bones": {
+            "head": [2.0, 0.0, -28.0]
+          }
+        }
+      ],
+      "face": [
+        {"f": 1167, "ease": "smooth", "brow_worry": 0.7, "look_right": 0.2},
+        {"f": 1175, "ease": "smooth", "brow_up": 0.5, "brow_worry": 0.85, "look_up": 0.25}
+      ],
+      "blinks": [1192],
+      "speech": ["C04"]
+    },
+    {
+      "name": "kamala",
+      "at": [0.75, 0.35, 0.0],
+      "rot_z": -105.0,
+      "alive": 1.0,
+      "pose": [
+        {
+          "f": 1167,
+          "ease": "smooth",
+          "bones": {
+            "pelvis_pos": [0.0, 0.0, -0.417],
+            "spine": [-6.0, 0.0, 0.0],
+            "thigh_l": [-5.0, 0.0, 0.0],
+            "shin_l": [115.0, 0.0, 0.0],
+            "foot_l": [-20.0, 0.0, 0.0],
+            "thigh_r": [-5.0, 0.0, 0.0],
+            "shin_r": [115.0, 0.0, 0.0],
+            "foot_r": [-20.0, 0.0, 0.0],
+            "upperarm_l": [-34.0, 12.0, 0.0],
+            "forearm_l": [-56.0, -24.0, 0.0],
+            "hand_l": [0.0, -20.0, -90.0],
+            "upperarm_r": [-34.0, -12.0, 0.0],
+            "forearm_r": [-56.0, 24.0, 0.0],
+            "hand_r": [0.0, 20.0, 90.0],
+            "head": [4.0, 0.0, 0.0]
+          }
+        },
+        {
+          "f": 1200,
+          "ease": "smooth",
+          "bones": {"head": [4.0, 0.0, 0.0]}
+        },
+        {
+          "f": 1205,
+          "ease": "smooth",
+          "bones": {"head": [4.0, 0.0, -14.0]}
+        },
+        {
+          "f": 1211,
+          "ease": "smooth",
+          "bones": {"head": [4.0, 0.0, 14.0]}
+        },
+        {
+          "f": 1216,
+          "ease": "smooth",
+          "bones": {"head": [4.0, 0.0, -14.0]}
+        },
+        {
+          "f": 1222,
+          "ease": "smooth",
+          "bones": {"head": [4.0, 0.0, 0.0]}
+        }
+      ],
+      "face": [
+        {"f": 1167, "ease": "smooth", "brow_worry": 0.7, "sad": 0.4}
+      ],
+      "blinks": [1214],
+      "speech": ["KM03"]
+    }
+  ],
+  "camera": [
+    {"f": 1167, "eye": [-1.35, 0.35, 1.28], "target": [0.14, 0.62, 1.02], "fov": 54, "roll": 0.0, "ease": "hold"},
+    {"f": 1175, "eye": [0.25, 0.95, 1.45], "target": [-4.0, 60.0, -9.5], "fov": 14, "roll": 0.0, "ease": "hold"},
+    {"f": 1193, "eye": [-1.35, 0.35, 1.28], "target": [0.14, 0.62, 1.02], "fov": 54, "roll": 0.0, "ease": "smooth"},
+    {"f": 1236, "eye": [-1.32, 0.33, 1.28], "target": [0.14, 0.62, 1.02], "fov": 54, "roll": 0.0, "ease": "smooth"}
+  ],
+  "shake": {"amp": 0.0, "freq": 7.0},
+  "focus": [{"f": 1167, "dist": 1.65, "blur": 0.0}],
+  "layers": [
+    {"fx": "crimson_sky", "params": "sky.txt", "place": "back"},
+    {"sculta": "main"}
+  ],
+  "grade": {
+    "exposure": 1.0,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [1.0, 1.0, 1.0],
+    "bloom": 0.18,
+    "vignette": 0.18
+  }
+}

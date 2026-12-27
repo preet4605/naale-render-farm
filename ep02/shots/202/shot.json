@@ -1,0 +1,66 @@
+{
+  "shot": 202,
+  "sets": [
+    "ep02/assets/axia/axia.sculta"
+  ],
+  "lights": [
+    "ep02/assets/axia/axia_light.sculta"
+  ],
+  "extra": "scene_extra.sculta",
+  "characters": [
+    {
+      "name": "scott",
+      "at": [-13.6, 0.0, 0.28],
+      "rot_z": 90.0,
+      "alive": 1.0,
+      "move": [
+        {"f": 1803, "at": [-13.6, 0.0, 0.28], "rot_z": 90.0, "ease": "linear"},
+        {"f": 1829, "at": [-12.09, 0.0, 0.28], "rot_z": 90.0, "ease": "linear"},
+        {"f": 1855, "at": [-11.32, 0.0, 0.28], "rot_z": 90.0, "ease": "linear"},
+        {"f": 1878, "at": [-11.0, 0.0, 0.28], "rot_z": 90.0, "ease": "hold"},
+        {"f": 1907, "at": [-11.0, 0.0, 0.28], "rot_z": 90.0, "ease": "hold"}
+      ],
+      "pose": [
+        {"f": 1803, "ease": "smooth", "bones": {"pelvis_pos": [0.0, 0.0, -0.04], "pelvis": [0.0, -2.0, 0.0], "spine": [-6.0, 0.0, 0.0], "head": [10.0, 0.0, -6.0], "thigh_l": [-18.0, 0.0, 0.0], "shin_l": [24.0, 0.0, 0.0], "thigh_r": [14.0, 0.0, 0.0], "shin_r": [18.0, 0.0, 0.0]}},
+        {"f": 1816, "ease": "smooth", "bones": {"pelvis_pos": [0.0, 0.0, 0.0], "pelvis": [0.0, 0.5, 0.0], "spine": [-4.0, 0.0, 0.0], "head": [9.0, 0.0, 4.0], "thigh_l": [12.0, 0.0, 0.0], "shin_l": [16.0, 0.0, 0.0], "thigh_r": [-16.0, 0.0, 0.0], "shin_r": [22.0, 0.0, 0.0]}},
+        {"f": 1829, "ease": "smooth", "bones": {"pelvis_pos": [0.0, 0.0, -0.04], "pelvis": [0.0, -2.0, 0.0], "spine": [-6.0, 0.0, 0.0], "head": [10.0, 0.0, -5.0], "thigh_l": [-18.0, 0.0, 0.0], "shin_l": [24.0, 0.0, 0.0], "thigh_r": [14.0, 0.0, 0.0], "shin_r": [18.0, 0.0, 0.0]}},
+        {"f": 1842, "ease": "smooth", "bones": {"pelvis_pos": [0.0, 0.0, 0.0], "pelvis": [0.0, 0.5, 0.0], "spine": [-4.0, 0.0, 0.0], "head": [9.0, 0.0, 3.0], "thigh_l": [12.0, 0.0, 0.0], "shin_l": [16.0, 0.0, 0.0], "thigh_r": [-16.0, 0.0, 0.0], "shin_r": [22.0, 0.0, 0.0]}},
+        {"f": 1855, "ease": "smooth", "bones": {"pelvis_pos": [0.0, 0.0, -0.04], "pelvis": [0.0, -2.0, 0.0], "spine": [-6.0, 0.0, 0.0], "head": [11.0, 0.0, -4.0], "thigh_l": [-18.0, 0.0, 0.0], "shin_l": [24.0, 0.0, 0.0], "thigh_r": [14.0, 0.0, 0.0], "shin_r": [18.0, 0.0, 0.0]}},
+        {"f": 1868, "ease": "smooth", "bones": {"pelvis_pos": [0.0, 0.0, -0.01], "pelvis": [0.0, -0.5, 0.0], "spine": [-4.0, 0.0, 0.0], "head": [8.0, 0.0, 2.0], "thigh_l": [6.0, 0.0, 0.0], "shin_l": [8.0, 0.0, 0.0], "thigh_r": [-6.0, 0.0, 0.0], "shin_r": [8.0, 0.0, 0.0]}},
+        {"f": 1878, "ease": "smooth", "bones": {"pelvis_pos": [0.0, 0.0, 0.0], "pelvis": [0.0, 0.0, 0.0], "spine": [-2.0, 0.0, 0.0], "head": [6.0, 0.0, 0.0], "thigh_l": [0.0, 0.0, 0.0], "shin_l": [0.0, 0.0, 0.0], "thigh_r": [0.0, 0.0, 0.0], "shin_r": [0.0, 0.0, 0.0]}},
+        {"f": 1883, "ease": "smooth", "bones": {"head": [0.0, 0.0, 0.0]}},
+        {"f": 1907, "ease": "hold", "bones": {"head": [0.0, 0.0, 0.0]}}
+      ],
+      "face": [
+        {"f": 1803, "ease": "smooth", "visor": 0.0, "lens_broken": 1.0, "hand_l": 0.0, "hand_r": 0.0, "armour": 0.0, "veins": 0.0, "brow_worry": 0.0, "brow_up": 0.1, "tear": 0.0, "look_down": 0.65, "look_left": 0.35, "look_right": 0.0},
+        {"f": 1835, "ease": "smooth", "look_down": 0.7, "look_left": 0.0, "look_right": 0.35, "brow_worry": 0.25},
+        {"f": 1865, "ease": "smooth", "look_down": 0.55, "look_left": 0.3, "look_right": 0.0, "brow_worry": 0.5},
+        {"f": 1883, "ease": "smooth", "look_down": 0.0, "look_left": 0.0, "look_right": 0.0, "brow_worry": 0.75, "brow_up": 0.35},
+        {"f": 1900, "ease": "smooth", "brow_worry": 0.9, "tear": 0.3},
+        {"f": 1907, "ease": "hold", "visor": 0.0, "lens_broken": 1.0, "hand_l": 0.0, "hand_r": 0.0, "armour": 0.0, "veins": 0.0, "brow_worry": 0.9, "tear": 0.3}
+      ],
+      "blinks": [1822, 1858]
+    }
+  ],
+  "camera": [
+    {"f": 1803, "eye": [-11.95, -1.55, 1.88], "target": [-13.51, -0.03, 1.79], "fov": 24, "roll": 0, "ease": "out"},
+    {"f": 1907, "eye": [-9.35, -1.45, 1.88], "target": [-10.91, -0.03, 1.81], "fov": 21, "roll": 0, "ease": "out"}
+  ],
+  "shake": {"amp": 0.0, "freq": 7.0},
+  "focus": [
+    {"f": 1803, "dist": 1.9, "blur": 0.0},
+    {"f": 1907, "dist": 1.5, "blur": 0.0}
+  ],
+  "layers": [
+    {"storm": "back", "place": "back"},
+    {"sculta": "main"},
+    {"storm": "fx", "place": "front"}
+  ],
+  "grade": {
+    "exposure": 1.05,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [1.0, 1.0, 1.0],
+    "bloom": 0.14,
+    "vignette": 0.18
+  }
+}

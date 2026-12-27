@@ -1,0 +1,7 @@
+# Shot 124 dome_glow params: closes floor to top f1467-1481
+center 0.25 0.70 0.0
+radius 1.55
+grow 1467:0.05 1481:1.0 1530:1.0
+hit 1481:0.35 1530:0.15
+hit_dir 0 -1 0.45
+seed 124.0

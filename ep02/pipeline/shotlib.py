@@ -11,7 +11,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SHOTLIST_PATH = PROJECT_ROOT / "ep02" / "shotlist.json"
 SHOTS_DIR = PROJECT_ROOT / "ep02" / "shots"
 
-VALID_EASES = {"linear", "smooth", "hold"}
+VALID_EASES = {"linear", "smooth", "hold", "in", "out"}
 VALID_PLACES = {"back", "front"}
 VALID_FX_EFFECTS = {
     "crimson_sky",
@@ -262,6 +262,10 @@ def validate_shot(data: dict[str, Any], shot_dir: Path, check_files: bool = True
     shake_norm = {
         "amp": float(shake.get("amp", 0.0)),
         "freq": float(shake.get("freq", 7.0)),
+        # Optional amplitude envelope: [{"f": frame, "v": 0..1}, ...], linear between keys
+        "env": sorted(
+            ((int(k["f"]), float(k["v"])) for k in (shake.get("env") or [])), key=lambda kv: kv[0]
+        ),
     }
 
     focus_raw = data.get("focus", [])
@@ -564,6 +568,10 @@ def _interp_ease(ease: str, t: float) -> float:
         return t * t * (3.0 - 2.0 * t)
     if ease == "hold":
         return 0.0
+    if ease == "out":
+        return 1.0 - (1.0 - t) ** 3
+    if ease == "in":
+        return t ** 3
     raise ShotError(f"unknown ease '{ease}'")
 
 
@@ -658,6 +666,14 @@ def camera_at(shot: dict[str, Any], frame: int, apply_shake: bool = True) -> dic
         sh = shot.get("shake") or {}
         amp = float(sh.get("amp", 0.0))
         freq = float(sh.get("freq", 7.0))
+        env = sh.get("env") or []
+        if env:
+            level = env[0][1] if f <= env[0][0] else env[-1][1]
+            for (fa, va), (fb, vb) in zip(env, env[1:]):
+                if fa <= f <= fb and fb > fa:
+                    level = va + (vb - va) * (f - fa) / float(fb - fa)
+                    break
+            amp *= max(0.0, level)
         if amp > 0.0 and freq > 0.0:
             t_sec = f / 24.0
             nx = (

@@ -1,0 +1,80 @@
+{
+  "shot": 303,
+  "sets": [
+    "ep02/assets/axia/axia.sculta",
+    "ep02/assets/axia/axia_forge.sculta"
+  ],
+  "lights": [
+    "ep02/assets/axia/axia_light.sculta"
+  ],
+  "props": [
+    {
+      "file": "ep02/assets/props/forge.sculta",
+      "at": [0.0, -13.2, 0.275],
+      "rot_z": 0.0,
+      "scale": 1.0
+    }
+  ],
+  "extra": "scene_extra.sculta",
+  "characters": [
+    {
+      "name": "quaz",
+      "at": [1.75, -14.8, 0.275],
+      "rot_z": 0.0,
+      "alive": 0.8,
+      "pose": [
+        {"f": 3375, "ease": "hold", "bones": {"pelvis_pos": [0.0, 0.0, -0.44], "spine": [0.0, 0.0, 0.0], "head": [0.0, 0.0, 0.0], "thigh_l": [-85.0, 0.0, 0.0], "shin_l": [85.0, 0.0, 0.0], "foot_l": [0.0, 0.0, 0.0], "thigh_r": [-5.0, 0.0, 0.0], "shin_r": [95.0, 0.0, 0.0], "foot_r": [45.0, 0.0, 0.0]}},
+        {"f": 3488, "ease": "hold", "bones": {"pelvis_pos": [0.0, 0.0, -0.44], "spine": [0.0, 0.0, 0.0], "head": [0.0, 0.0, 0.0]}}
+      ],
+      "face": [
+        {"f": 3375, "ease": "hold", "brow_worry": 0.9, "sad": 0.5, "smile": 0.0, "blink_l": 0.35, "blink_r": 0.35, "nose_blood": 1.0, "mind": 1.0},
+        {"f": 3392, "ease": "smooth", "blink_l": 0.35, "blink_r": 0.35, "mind": 1.0, "brow_up": 0.0},
+        {"f": 3395, "ease": "hold", "blink_l": 0.0, "blink_r": 0.0, "mind": 1.0, "brow_up": 0.65, "brow_worry": 0.85, "nose_blood": 1.0},
+        {"f": 3488, "ease": "hold", "blink_l": 0.0, "blink_r": 0.0, "mind": 1.0, "brow_up": 0.65, "brow_worry": 0.85, "nose_blood": 1.0}
+      ],
+      "speech": ["Q02"]
+    }
+  ],
+  "camera": [
+    {"f": 3375, "eye": [1.55, -15.45, 1.47], "target": [1.718, -14.87, 1.477], "fov": 20.0, "roll": 0, "ease": "hold"},
+    {"f": 3450, "eye": [1.55, -15.45, 1.47], "target": [1.718, -14.87, 1.477], "fov": 20.0, "roll": 0, "ease": "smooth"},
+    {"f": 3462, "eye": [1.55, -15.45, 1.47], "target": [1.75, -15.20, 0.28], "fov": 30.0, "roll": 0, "ease": "hold"},
+    {"f": 3488, "eye": [1.55, -15.45, 1.47], "target": [1.75, -15.20, 0.28], "fov": 30.0, "roll": 0, "ease": "hold"}
+  ],
+  "shake": {
+    "amp": 0.012,
+    "freq": 12.0,
+    "env": [
+      {"f": 3375, "v": 0.0},
+      {"f": 3409, "v": 0.0},
+      {"f": 3410, "v": 1.0},
+      {"f": 3417, "v": 0.0},
+      {"f": 3454, "v": 0.0},
+      {"f": 3455, "v": 1.0},
+      {"f": 3462, "v": 0.0},
+      {"f": 3469, "v": 0.0},
+      {"f": 3470, "v": 1.0},
+      {"f": 3477, "v": 0.0},
+      {"f": 3483, "v": 0.0},
+      {"f": 3484, "v": 1.0},
+      {"f": 3488, "v": 0.5}
+    ]
+  },
+  "focus": [
+    {"f": 3375, "dist": 0.6, "blur": 0.0},
+    {"f": 3450, "dist": 0.6, "blur": 0.0},
+    {"f": 3462, "dist": 1.25, "blur": 0.0}
+  ],
+  "layers": [
+    {"storm": "back", "place": "back"},
+    {"sculta": "main"},
+    {"storm": "fx", "place": "front"}
+  ],
+  "grade": {
+    "exposure": 1.06,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [0.88, 0.94, 1.08],
+    "bloom": 0.14,
+    "vignette": 0.22
+  }
+}

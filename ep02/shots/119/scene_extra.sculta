@@ -1,0 +1,6 @@
+# Shot 119 extra: violet + crimson soften, cool phone glow comes on at f1238 (t=0.0833s)
+area_light("s119_key", at=(-0.78, 0.20, 1.38), target=(0.0, 1.05, 1.08), color=(1.0, 0.90, 0.82), intensity=2.6, radius=0.42, spread=95)
+area_light("s119_fill", at=(0.82, 0.30, 1.12), target=(0.0, 1.05, 1.08), color=(0.76, 0.86, 1.0), intensity=1.2, radius=0.45, spread=105)
+area_light("s119_crimson_rim", at=(0.20, 1.98, 1.48), target=(0.0, 1.08, 1.12), color=(1.0, 0.26, 0.20), intensity=2.8, radius=0.35, spread=90)
+area_light("s119_violet_hint", at=(0.75, 0.75, 1.14), target=(0.0, 1.05, 1.08), color=(0.72, 0.32, 1.0), intensity=1.5, radius=0.25, spread=110)
+area_light("s119_hope_glow", at=(-0.10, 0.56, 0.92), target=(0.0, 1.05, 1.08), color=(0.55, 0.82, 1.0), intensity=3.2, radius=0.14, spread=120)

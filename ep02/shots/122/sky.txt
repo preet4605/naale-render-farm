@@ -1,0 +1,5 @@
+# Shot 122 sky: mostly white wall behind the van
+tear 0.45
+white 0.85
+speed 0.2
+seed 122.0

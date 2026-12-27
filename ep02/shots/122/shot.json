@@ -1,0 +1,172 @@
+{
+ "shot": 122,
+ "sets": [
+  "ep02/assets/kitchen/hillroad.sculta"
+ ],
+ "lights": [
+  "ep02/assets/kitchen/kitchen_light.sculta"
+ ],
+ "extra": "scene_extra.sculta",
+ "props": [
+  {
+   "file": "ep02/assets/props/van.sculta",
+   "at": [
+    -6.0,
+    62.0,
+    -11.2
+   ],
+   "rot_z": 0.0,
+   "scale": 1.0
+  }
+ ],
+ "camera": [
+  {
+   "f": 1330,
+   "eye": [
+    1.4,
+    61.25,
+    -9.8
+   ],
+   "target": [
+    -5.12,
+    61.25,
+    -9.8
+   ],
+   "fov": 7.0,
+   "roll": 0.0,
+   "ease": "smooth"
+  },
+  {
+   "f": 1411,
+   "eye": [
+    1.4,
+    61.25,
+    -9.8
+   ],
+   "target": [
+    -5.12,
+    61.25,
+    -9.8
+   ],
+   "fov": 6.2,
+   "roll": 0.0,
+   "ease": "smooth"
+  }
+ ],
+ "shake": {
+  "amp": 0.0,
+  "freq": 7.0
+ },
+ "focus": [
+  {
+   "f": 1330,
+   "dist": 6.52,
+   "blur": 0.0
+  },
+  {
+   "f": 1365,
+   "dist": 6.52,
+   "blur": 0.0
+  },
+  {
+   "f": 1378,
+   "dist": 7.1,
+   "blur": 4.0
+  },
+  {
+   "f": 1411,
+   "dist": 7.1,
+   "blur": 4.0
+  }
+ ],
+ "layers": [
+  {
+   "fx": "crimson_sky",
+   "params": "sky.txt",
+   "place": "back"
+  },
+  {
+   "sculta": "main"
+  }
+ ],
+ "grade": {
+  "exposure": 1.0,
+  "lift": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tint": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "bloom": 0.16,
+  "vignette": 0.18
+ },
+ "characters": [
+  {
+   "name": "hope_hand",
+   "at": [
+    -5.155,
+    61.22,
+    -9.835
+   ],
+   "rot_z": 90.0,
+   "alive": 0.0,
+   "move": [
+    {
+     "f": 1330,
+     "at": [
+      -5.155,
+      61.22,
+      -9.835
+     ],
+     "rot_z": 90.0,
+     "ease": "hold"
+    },
+    {
+     "f": 1388,
+     "at": [
+      -5.155,
+      61.22,
+      -9.835
+     ],
+     "rot_z": 90.0,
+     "ease": "smooth"
+    },
+    {
+     "f": 1408,
+     "at": [
+      -5.175,
+      61.22,
+      -9.955
+     ],
+     "rot_z": 90.0,
+     "ease": "hold"
+    }
+   ],
+   "pose": [],
+   "face": [
+    {
+     "f": 1330,
+     "ease": "hold",
+     "press": 1.0,
+     "curl": 0.0
+    },
+    {
+     "f": 1388,
+     "ease": "smooth",
+     "press": 1.0,
+     "curl": 0.0
+    },
+    {
+     "f": 1408,
+     "ease": "hold",
+     "press": 0.0,
+     "curl": 0.8
+    }
+   ]
+  }
+ ]
+}

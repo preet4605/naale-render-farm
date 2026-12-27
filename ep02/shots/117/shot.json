@@ -1,0 +1,69 @@
+{
+  "shot": 117,
+  "sets": [
+    "ep02/assets/kitchen/kitchen.sculta"
+  ],
+  "lights": [],
+  "extra": "scene_extra.sculta",
+  "props": [
+    {
+      "file": "ep02/assets/props/fridge.sculta",
+      "at": [-1.82, 0.80, 0.0],
+      "rot_z": 90.0,
+      "scale": 1.0
+    }
+  ],
+  "characters": [
+    {
+      "name": "kamala",
+      "at": [0.75, 0.75, 0.0],
+      "rot_z": -112.0,
+      "alive": 1.0,
+      "pose": [
+        {
+          "f": 1118,
+          "ease": "smooth",
+          "bones": {
+            "upperarm_l": [-42.0, -10.0, 0.0],
+            "forearm_l": [-52.0, 32.0, 0.0],
+            "hand_l": [0.0, -20.0, -90.0],
+            "index_l": [-6.0, 0.0, 0.0],
+            "middle_l": [-2.0, 0.0, 0.0],
+            "ring_l": [2.0, 0.0, 0.0],
+            "little_l": [6.0, 0.0, 0.0],
+            "upperarm_r": [-42.0, 10.0, 0.0],
+            "forearm_r": [-52.0, -32.0, 0.0],
+            "hand_r": [0.0, 20.0, 90.0],
+            "index_r": [-6.0, 0.0, 0.0],
+            "middle_r": [-2.0, 0.0, 0.0],
+            "ring_r": [2.0, 0.0, 0.0],
+            "little_r": [6.0, 0.0, 0.0],
+            "head": [10.0, 0.0, 0.0]
+          }
+        }
+      ],
+      "face": [
+        {"f": 1118, "ease": "smooth", "brow_worry": 0.55, "look_down": 0.35}
+      ],
+      "blinks": [1148],
+      "speech": ["KM02"]
+    }
+  ],
+  "camera": [
+    {"f": 1118, "eye": [-0.96, 1.28, 1.38], "target": [0.59, 0.81, 1.26], "fov": 38, "roll": 0.0, "ease": "smooth"},
+    {"f": 1167, "eye": [-0.59, -0.29, 1.38], "target": [0.59, 0.81, 1.26], "fov": 38, "roll": 0.0, "ease": "smooth"}
+  ],
+  "shake": {"amp": 0.0, "freq": 7.0},
+  "focus": [{"f": 1118, "dist": 1.62, "blur": 0.0}],
+  "layers": [
+    {"fx": "crimson_sky", "params": "sky.txt", "place": "back"},
+    {"sculta": "main"}
+  ],
+  "grade": {
+    "exposure": 1.0,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [1.0, 1.0, 1.0],
+    "bloom": 0.22,
+    "vignette": 0.16
+  }
+}

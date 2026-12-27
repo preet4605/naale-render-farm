@@ -1,0 +1,4 @@
+# Shot 102 extra: strong crimson light from window side on Cassie, subtle cool/warm fill so face reads, doorway kept dark for silhouettes
+area_light("s102_crimson_key", at=(-0.45, 2.05, 1.72), target=(0.05, 1.15, 1.52), color=(1.0, 0.18, 0.12), intensity=8.5, radius=0.45, spread=90)
+area_light("s102_face_fill", at=(-0.90, 1.45, 1.46), target=(0.05, 1.15, 1.52), color=(1.0, 0.72, 0.62), intensity=0.85, radius=0.40, spread=90)
+area_light("s102_cool_fill", at=(0.85, 1.55, 1.58), target=(0.05, 1.15, 1.52), color=(0.68, 0.82, 1.0), intensity=0.65, radius=0.45, spread=100)

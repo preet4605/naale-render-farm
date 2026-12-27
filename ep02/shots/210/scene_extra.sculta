@@ -1,0 +1,4 @@
+# Shot 210 extra: violet rim behind Cassie + growing warm reunion key (1.0, 0.72, 0.45)
+spot(name="s210_rim_violet", at=(12.6, 1.6, 2.5), target=(10.94, 0.0, 1.78), angle=46, inner=22, color=(0.68, 0.56, 1.0), intensity=22)
+spot(name="s210_face_key", at=(9.3, -1.7, 2.08), target=(10.94, 0.0, 1.78), angle=52, inner=28, color=(1.0, 0.80, 0.58), intensity=24)
+light(name="s210_warm_reunion", at=(10.35, -0.58, 1.86), color=(1.0, 0.72, 0.45), intensity=1.15)

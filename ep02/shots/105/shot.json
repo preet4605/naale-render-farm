@@ -27,9 +27,9 @@
   ],
   "extra": "scene_extra.sculta",
   "camera": [
-    {"f": 343, "eye": [1.5, 63.5, -4.5], "target": [6.2, 76.662, -11.8], "fov": 42, "roll": 0, "ease": "smooth"},
-    {"f": 395, "eye": [0.2, 54.5, -8.8], "target": [-6.0, 62.0, -10.0], "fov": 42, "roll": 0, "ease": "smooth"},
-    {"f": 445, "eye": [10.8, 40.5, -6.8], "target": [4.856, 47.252, -7.9], "fov": 42, "roll": 0, "ease": "smooth"}
+    {"f": 343, "eye": [-5.0, 72.8, -9.48], "target": [6.2, 76.662, -11.775], "fov": 40, "roll": 0, "ease": "linear"},
+    {"f": 395, "eye": [-12.8, 52.8, -7.9], "target": [-6.0, 62.0, -9.9], "fov": 37, "roll": 0, "ease": "linear"},
+    {"f": 445, "eye": [-2.0, 38.4, -5.39], "target": [4.856, 47.252, -7.694], "fov": 34, "roll": 0, "ease": "linear"}
   ],
   "shake": {"amp": 0.0, "freq": 7.0},
   "focus": [{"f": 343, "dist": 12.0, "blur": 0.0}, {"f": 395, "dist": 7.2, "blur": 0.0}],

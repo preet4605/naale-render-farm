@@ -1,0 +1,18 @@
+# Shot 122 extra: close-up of gloved hand flat against open passenger window (+X) from inside, filling ~32% width,
+# slightly left of centre (y=61.22), upper half (z=-9.68). Warm soft key from left front, growing white wall behind (f1365-1378),
+# breath-like pale halo around hand, slides down 14 cm and fingers close 25 deg from f1388 (t=2.417) to f1408 (t=3.25).
+
+area_light("s122_hand_key", at=(-3.2, 60.2, -9.3), target=(-5.14, 61.22, -9.68), color=(1.0, 0.90, 0.78), intensity=18.0, radius=1.2, spread=95)
+area_light("s122_fill", at=(-3.2, 62.2, -10.0), target=(-5.14, 61.22, -9.68), color=(0.76, 0.84, 0.96), intensity=5.5, radius=1.4, spread=110)
+
+# White wall behind the hand inside the cab — slides up / grows into view at f1365-1378 (t=1.458..2.000) so interior turns bright white
+mat_def("s122_white_wall", color=(0.97, 0.97, 0.99), metallic=0.0, roughness=1.0, emissive=(0.97, 0.97, 0.99), emissive_strength=2.4)
+s122_white_bg = box(0.05, 1.40, 1.10, at=(-5.62, 61.28, -9.82)) | mat("s122_white_wall") | pivot((-5.62, 61.28, -9.82))
+key(node="s122_white_bg", t=0.0, scale=(0.001, 0.001, 0.001))
+key(node="s122_white_bg", t=1.458, scale=(0.001, 0.001, 0.001))
+key(node="s122_white_bg", t=2.000, scale=(1.0, 1.0, 1.0))
+
+# Soft misty blue interior behind the glove so the dark hand reads before the white arrives
+mat_def("s122_mist", color=(0.30, 0.38, 0.50), metallic=0.0, roughness=1.0, emissive=(0.30, 0.38, 0.50), emissive_strength=0.55)
+s122_mist_bg = box(0.04, 1.40, 1.10, at=(-5.72, 61.28, -9.82)) | mat("s122_mist")
+# Hope's hand is the character asset hope_hand (see shot.json)

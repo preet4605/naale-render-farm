@@ -1,0 +1,15 @@
+# Shot 126 extra: inside the violet dome, white outside, red impact ring at f1604 (t=1.958s), white flash f1606-1609
+mat_def("s126_white_bg", color=(0.93,0.93,0.93), metallic=0, roughness=1, emissive=(0.93,0.93,0.93), emissive_strength=1.5)
+s126_bg = box(14,0.05,10,at=(0,3.2,2.2)) | mat("s126_white_bg")
+
+area_light("s126_key", at=(-0.95, -0.35, 1.55), target=(0.0, 1.05, 1.02), color=(1.0, 0.90, 0.85), intensity=3.2, radius=0.45, spread=100)
+area_light("s126_violet_dome", at=(0.25, 0.70, 1.50), target=(0.0, 0.95, 1.05), color=(0.76, 0.30, 1.0), intensity=4.8, radius=0.55, spread=140)
+area_light("s126_red_disc", at=(0.0, 1.05, 0.85), target=(0.0, 1.05, 1.08), color=(1.0, 0.14, 0.08), intensity=2.8, radius=0.18, spread=120)
+
+# Red impact ring expands across the floor at f1604 (t=1.958s)
+mat_def("s126_red_ring_mat", color=(1.0, 0.16, 0.08), metallic=0, roughness=0.2, emissive=(1.0, 0.16, 0.08), emissive_strength=6.0)
+s126_ring = pipe(0.45, 0.38, 0.024, segs=36) | move(0.0, 1.25, 0.015) | mat("s126_red_ring_mat")
+key(node="s126_ring", t=0.0, scale=(0.01,0.01,0.01))
+key(node="s126_ring", t=1.916, scale=(0.01,0.01,0.01))
+key(node="s126_ring", t=1.958, scale=(1.0,1.0,1.0))
+key(node="s126_ring", t=2.167, scale=(2.8,2.8,1.0))

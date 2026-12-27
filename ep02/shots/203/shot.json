@@ -1,0 +1,81 @@
+{
+  "shot": 203,
+  "sets": [
+    "ep02/assets/axia/axia.sculta"
+  ],
+  "lights": [
+    "ep02/assets/axia/axia_light.sculta"
+  ],
+  "extra": "scene_extra.sculta",
+  "characters": [
+    {
+      "name": "scott",
+      "at": [-10.9, 0.0, 0.28],
+      "rot_z": 90.0,
+      "alive": 1.0,
+      "move": [
+        {"f": 1907, "at": [-10.9, 0.0, 0.28], "rot_z": 90.0, "ease": "hold"},
+        {"f": 1922, "at": [-10.9, 0.0, 0.28], "rot_z": 90.0, "ease": "smooth"},
+        {"f": 1929, "at": [-10.9, 0.0, 0.28], "rot_z": -90.0, "ease": "hold"},
+        {"f": 1939, "at": [-10.9, 0.0, 0.28], "rot_z": -90.0, "ease": "hold"}
+      ],
+      "pose": [
+        {"f": 1907, "ease": "smooth", "bones": {"spine": [-2.0, 0.0, 0.0], "head": [0.0, 0.0, 0.0], "upperarm_l": [0.0, 0.0, 0.0], "forearm_l": [0.0, 0.0, 0.0], "upperarm_r": [0.0, 0.0, 0.0], "forearm_r": [0.0, 0.0, 0.0]}},
+        {"f": 1921, "ease": "smooth", "bones": {"spine": [-1.0, 0.0, 0.0], "head": [-4.0, 0.0, 0.0]}},
+        {"f": 1929, "ease": "out", "bones": {"spine": [4.0, 0.0, 0.0], "head": [-10.0, 0.0, 0.0], "upperarm_l": [-76.0, 16.0, 0.0], "forearm_l": [-82.0, 0.0, 0.0], "upperarm_r": [-76.0, -16.0, 0.0], "forearm_r": [-82.0, 0.0, 0.0], "thigh_l": [-10.0, 0.0, 0.0], "shin_l": [12.0, 0.0, 0.0], "thigh_r": [10.0, 0.0, 0.0], "shin_r": [10.0, 0.0, 0.0]}},
+        {"f": 1933, "ease": "smooth", "bones": {"spine": [4.0, 0.0, 0.0]}},
+        {"f": 1934, "ease": "out", "bones": {"spine": [-4.0, 0.0, 0.0], "head": [-6.0, 0.0, 0.0]}},
+        {"f": 1939, "ease": "hold", "bones": {"spine": [-4.0, 0.0, 0.0], "head": [-6.0, 0.0, 0.0], "upperarm_l": [-76.0, 16.0, 0.0], "forearm_l": [-82.0, 0.0, 0.0], "upperarm_r": [-76.0, -16.0, 0.0], "forearm_r": [-82.0, 0.0, 0.0]}}
+      ],
+      "face": [
+        {"f": 1907, "ease": "hold", "visor": 0.0, "lens_broken": 1.0, "hand_l": 1.0, "hand_r": 1.0, "armour": 0.0, "veins": 0.0, "brow_worry": 0.7, "brow_up": 0.2},
+        {"f": 1921, "ease": "hold", "visor": 0.0, "lens_broken": 1.0, "hand_l": 1.0, "hand_r": 1.0, "armour": 0.0, "veins": 0.0, "brow_worry": 0.8, "brow_up": 0.35},
+        {"f": 1922, "ease": "hold", "visor": 0.0, "lens_broken": 1.0, "hand_l": 0.0, "hand_r": 0.0, "armour": 0.0, "veins": 0.0, "brow_worry": 0.9, "brow_up": 0.55},
+        {"f": 1939, "ease": "hold", "visor": 0.0, "lens_broken": 1.0, "hand_l": 0.0, "hand_r": 0.0, "armour": 0.0, "veins": 0.0, "brow_worry": 0.9, "brow_up": 0.55}
+      ],
+      "blinks": [1917]
+    },
+    {
+      "name": "ant",
+      "at": [-17.5, 0.0, 0.28],
+      "rot_z": 90.0,
+      "alive": 0.0,
+      "move": [
+        {"f": 1907, "at": [-17.5, 0.0, 0.28], "rot_z": 90.0, "ease": "linear"},
+        {"f": 1930, "at": [-14.20, 0.0, 0.28], "rot_z": 90.0, "ease": "out"},
+        {"f": 1939, "at": [-14.20, 0.0, 0.28], "rot_z": 90.0, "ease": "hold"}
+      ],
+      "pose": [
+        {"f": 1907, "ease": "smooth", "bones": {"pelvis_pos": [0.0, 0.0, 0.0], "neck": [0.0, 0.0, 0.0], "antenna_l": [-6.0, 0.0, 0.0], "antenna_r": [-4.0, 0.0, 0.0], "leg1_l": [0.0, 0.0, 0.0], "leg2_r": [0.0, 0.0, 0.0], "leg3_l": [0.0, 0.0, 0.0], "leg1_r": [0.0, 0.0, 0.0], "leg2_l": [0.0, 0.0, 0.0], "leg3_r": [0.0, 0.0, 0.0]}},
+        {"f": 1912, "ease": "smooth", "bones": {"pelvis_pos": [0.0, 0.0, 0.05], "leg1_l": [-12.0, 0.0, 12.0], "leg2_r": [-10.0, 0.0, -10.0], "leg3_l": [-12.0, 0.0, 10.0], "leg1_r": [6.0, 0.0, -6.0], "leg2_l": [6.0, 0.0, 6.0], "leg3_r": [6.0, 0.0, -6.0]}},
+        {"f": 1916, "ease": "smooth", "bones": {"pelvis_pos": [0.0, 0.0, 0.0], "leg1_l": [0.0, 0.0, 0.0], "leg2_r": [0.0, 0.0, 0.0], "leg3_l": [0.0, 0.0, 0.0], "leg1_r": [0.0, 0.0, 0.0], "leg2_l": [0.0, 0.0, 0.0], "leg3_r": [0.0, 0.0, 0.0]}},
+        {"f": 1921, "ease": "smooth", "bones": {"pelvis_pos": [0.0, 0.0, 0.05], "leg1_r": [-12.0, 0.0, -12.0], "leg2_l": [-10.0, 0.0, 10.0], "leg3_r": [-12.0, 0.0, -10.0], "leg1_l": [6.0, 0.0, 6.0], "leg2_r": [6.0, 0.0, -6.0], "leg3_l": [6.0, 0.0, 6.0]}},
+        {"f": 1926, "ease": "smooth", "bones": {"pelvis_pos": [0.0, 0.0, 0.0], "leg1_l": [0.0, 0.0, 0.0], "leg2_r": [0.0, 0.0, 0.0], "leg3_l": [0.0, 0.0, 0.0], "leg1_r": [0.0, 0.0, 0.0], "leg2_l": [0.0, 0.0, 0.0], "leg3_r": [0.0, 0.0, 0.0]}},
+        {"f": 1928, "ease": "smooth", "bones": {"neck": [0.0, 0.0, 0.0], "antenna_l": [-4.0, 0.0, 0.0], "antenna_r": [-4.0, 0.0, 0.0]}},
+        {"f": 1934, "ease": "out", "bones": {"neck": [25.0, 0.0, 0.0], "antenna_l": [8.0, 4.0, 0.0], "antenna_r": [8.0, -4.0, 0.0]}},
+        {"f": 1939, "ease": "hold", "bones": {"neck": [25.0, 0.0, 0.0], "antenna_l": [8.0, 4.0, 0.0], "antenna_r": [8.0, -4.0, 0.0]}}
+      ]
+    }
+  ],
+  "camera": [
+    {"f": 1907, "eye": [-8.2, -2.3, 0.75], "target": [-11.6, 0.0, 1.75], "fov": 50, "roll": 0, "ease": "hold"},
+    {"f": 1939, "eye": [-8.2, -2.3, 0.75], "target": [-11.6, 0.0, 1.75], "fov": 50, "roll": 0, "ease": "hold"}
+  ],
+  "shake": {"amp": 0.02, "freq": 7.0},
+  "focus": [
+    {"f": 1907, "dist": 3.8, "blur": 0.0},
+    {"f": 1939, "dist": 3.8, "blur": 0.0}
+  ],
+  "layers": [
+    {"storm": "back", "place": "back"},
+    {"sculta": "main"},
+    {"storm": "fx", "place": "front"}
+  ],
+  "grade": {
+    "exposure": 1.08,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [1.0, 1.0, 1.0],
+    "bloom": 0.14,
+    "vignette": 0.18
+  }
+}

@@ -1,0 +1,5 @@
+# Crimson sky for Shot 119
+tear 0.78
+white 0.18
+speed 0.2
+seed 119.0

@@ -1,0 +1,36 @@
+# Shot 117 extra: 7 faceted violet emissive crystals with bright core between Kamala's palms at (0.435, 0.877, 1.18)
+# Pivot set to crystal centre so scaling 0.125 -> 1.0 (2 -> 16 cm) grows strictly in place!
+# Soft area lights replace kitchen_light.sculta to eliminate the hard diagonal shadow edge on the left wall.
+
+area_light("s117_key", at=(-0.65, 0.35, 1.75), target=(0.68, 0.78, 1.36), color=(1.0, 0.90, 0.82), intensity=2.0, radius=0.65, spread=110)
+area_light("s117_fill", at=(0.45, -0.65, 1.55), target=(0.68, 0.78, 1.32), color=(0.82, 0.88, 1.0), intensity=1.1, radius=0.75, spread=120)
+area_light("s117_room_soft", at=(-0.80, 0.80, 2.20), target=(0.20, 1.40, 1.20), color=(0.90, 0.82, 0.78), intensity=1.8, radius=1.10, spread=140)
+area_light("s117_crimson_rim", at=(0.55, 2.02, 1.85), target=(0.72, 0.75, 1.44), color=(1.0, 0.22, 0.16), intensity=2.4, radius=0.45, spread=95)
+area_light("s117_violet_chin", at=(0.435, 0.877, 1.18), target=(0.75, 0.75, 1.46), color=(0.76, 0.32, 1.0), intensity=1.6, radius=0.14, spread=140)
+area_light("s117_violet_hands", at=(0.435, 0.877, 1.24), target=(0.435, 0.877, 1.12), color=(0.78, 0.34, 1.0), intensity=1.4, radius=0.12, spread=140)
+
+mat_def("s117_violet_core", color=(0.94, 0.82, 1.0), metallic=0.05, roughness=0.08, emissive=(0.95, 0.78, 1.0), emissive_strength=7.5)
+mat_def("s117_violet_shard", color=(0.66, 0.24, 1.0), metallic=0.10, roughness=0.12, emissive=(0.74, 0.26, 1.0), emissive_strength=5.2)
+
+s117_cryst_1 = add(cone(0.044, 0.0, 0.072, segs=6), cone(0.044, 0.0, 0.072, segs=6) | rot(180,0,0)) | move(0.435, 0.877, 1.18) | mat("s117_violet_core") | pivot((0.435, 0.877, 1.18))
+s117_cryst_2 = add(cone(0.032, 0.0, 0.078, segs=6), cone(0.032, 0.0, 0.078, segs=6) | rot(180,0,0)) | rot(24, 18, 10) | move(0.435, 0.877, 1.18) | mat("s117_violet_shard") | pivot((0.435, 0.877, 1.18))
+s117_cryst_3 = add(cone(0.028, 0.0, 0.072, segs=6), cone(0.028, 0.0, 0.072, segs=6) | rot(180,0,0)) | rot(-32, 26, -15) | move(0.435, 0.877, 1.18) | mat("s117_violet_shard") | pivot((0.435, 0.877, 1.18))
+s117_cryst_4 = add(cone(0.026, 0.0, 0.068, segs=6), cone(0.026, 0.0, 0.068, segs=6) | rot(180,0,0)) | rot(18, -36, 40) | move(0.435, 0.877, 1.18) | mat("s117_violet_shard") | pivot((0.435, 0.877, 1.18))
+s117_cryst_5 = add(cone(0.025, 0.0, 0.064, segs=6), cone(0.025, 0.0, 0.064, segs=6) | rot(180,0,0)) | rot(-16, -28, -50) | move(0.435, 0.877, 1.18) | mat("s117_violet_shard") | pivot((0.435, 0.877, 1.18))
+s117_cryst_6 = add(cone(0.022, 0.0, 0.060, segs=6), cone(0.022, 0.0, 0.060, segs=6) | rot(180,0,0)) | rot(42, -12, 28) | move(0.435, 0.877, 1.18) | mat("s117_violet_shard") | pivot((0.435, 0.877, 1.18))
+s117_cryst_7 = add(cone(0.022, 0.0, 0.058, segs=6), cone(0.022, 0.0, 0.058, segs=6) | rot(180,0,0)) | rot(-40, 14, -32) | move(0.435, 0.877, 1.18) | mat("s117_violet_shard") | pivot((0.435, 0.877, 1.18))
+
+key(node="s117_cryst_1", t=0.0, scale=(0.125,0.125,0.125), rot=(0,0,0))
+key(node="s117_cryst_1", t=2.0417, scale=(1.0,1.0,1.0), rot=(0,0,48))
+key(node="s117_cryst_2", t=0.0, scale=(0.125,0.125,0.125), rot=(0,0,0))
+key(node="s117_cryst_2", t=2.0417, scale=(1.0,1.0,1.0), rot=(10,0,-35))
+key(node="s117_cryst_3", t=0.0, scale=(0.125,0.125,0.125), rot=(0,0,0))
+key(node="s117_cryst_3", t=2.0417, scale=(1.0,1.0,1.0), rot=(-12,8,42))
+key(node="s117_cryst_4", t=0.0, scale=(0.125,0.125,0.125), rot=(0,0,0))
+key(node="s117_cryst_4", t=2.0417, scale=(1.0,1.0,1.0), rot=(8,-14,-28))
+key(node="s117_cryst_5", t=0.0, scale=(0.125,0.125,0.125), rot=(0,0,0))
+key(node="s117_cryst_5", t=2.0417, scale=(1.0,1.0,1.0), rot=(-10,12,38))
+key(node="s117_cryst_6", t=0.0, scale=(0.125,0.125,0.125), rot=(0,0,0))
+key(node="s117_cryst_6", t=2.0417, scale=(1.0,1.0,1.0), rot=(14,6,-44))
+key(node="s117_cryst_7", t=0.0, scale=(0.125,0.125,0.125), rot=(0,0,0))
+key(node="s117_cryst_7", t=2.0417, scale=(1.0,1.0,1.0), rot=(-14,-10,30))

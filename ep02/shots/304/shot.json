@@ -1,0 +1,69 @@
+{
+  "shot": 304,
+  "sets": [
+    "ep02/assets/axia/axia.sculta",
+    "ep02/assets/axia/axia_forge.sculta"
+  ],
+  "lights": [
+    "ep02/assets/axia/axia_light.sculta"
+  ],
+  "props": [
+    {
+      "file": "ep02/assets/props/forge.sculta",
+      "at": [0.0, -13.2, 0.275],
+      "rot_z": 0.0,
+      "scale": 1.0
+    }
+  ],
+  "extra": "scene_extra.sculta",
+  "characters": [
+    {
+      "name": "jentorra",
+      "at": [0.9, -14.6, 0.275],
+      "rot_z": 0.0,
+      "alive": 1.0,
+      "move": [
+        {"f": 3488, "at": [0.9, -14.6, 0.275], "rot_z": 0.0, "ease": "hold"},
+        {"f": 3508, "at": [0.9, -14.6, 0.275], "rot_z": 0.0, "ease": "smooth"},
+        {"f": 3520, "at": [0.9, -14.32, 0.275], "rot_z": 0.0, "ease": "hold"},
+        {"f": 3559, "at": [0.9, -14.32, 0.275], "rot_z": 0.0, "ease": "hold"}
+      ],
+      "pose": [
+        {"f": 3488, "ease": "smooth", "bones": {"spine": [-2.0, 0.0, 0.0], "head": [2.0, 0.0, 0.0], "thigh_l": [0.0, 0.0, 0.0], "shin_l": [0.0, 0.0, 0.0], "thigh_r": [0.0, 0.0, 0.0], "shin_r": [0.0, 0.0, 0.0], "upperarm_l": [-4.0, 6.0, 0.0], "forearm_l": [-12.0, 0.0, 0.0], "upperarm_r": [-4.0, -6.0, 0.0], "forearm_r": [-12.0, 0.0, 0.0]}},
+        {"f": 3508, "ease": "smooth", "bones": {"spine": [-3.0, 0.0, 0.0], "head": [3.0, 0.0, 0.0], "thigh_l": [0.0, 0.0, 0.0], "shin_l": [0.0, 0.0, 0.0], "thigh_r": [0.0, 0.0, 0.0], "shin_r": [0.0, 0.0, 0.0]}},
+        {"f": 3514, "ease": "smooth", "bones": {"spine": [-5.0, 0.0, 0.0], "head": [4.0, 0.0, 0.0], "thigh_l": [12.0, 0.0, 0.0], "shin_l": [8.0, 0.0, 0.0], "thigh_r": [-14.0, 0.0, 0.0], "shin_r": [16.0, 0.0, 0.0], "upperarm_l": [-14.0, 12.0, 0.0], "forearm_l": [-28.0, 0.0, 0.0], "upperarm_r": [-14.0, -12.0, 0.0], "forearm_r": [-28.0, 0.0, 0.0]}},
+        {"f": 3522, "ease": "hold", "bones": {"spine": [-4.0, 0.0, 0.0], "head": [4.0, 0.0, 0.0], "thigh_l": [0.0, 0.0, 0.0], "shin_l": [0.0, 0.0, 0.0], "thigh_r": [0.0, 0.0, 0.0], "shin_r": [0.0, 0.0, 0.0], "upperarm_l": [-12.0, 10.0, 0.0], "forearm_l": [-26.0, 0.0, 0.0], "upperarm_r": [-12.0, -10.0, 0.0], "forearm_r": [-26.0, 0.0, 0.0]}},
+        {"f": 3559, "ease": "hold", "bones": {"spine": [-4.0, 0.0, 0.0], "head": [4.0, 0.0, 0.0]}}
+      ],
+      "face": [
+        {"f": 3488, "ease": "smooth", "brow_worry": 0.9, "brow_up": 0.5, "jaw_open": 0.14, "smile": 0.0, "sad": 0.2},
+        {"f": 3559, "ease": "hold", "brow_worry": 0.95, "brow_up": 0.55, "jaw_open": 0.16, "smile": 0.0, "sad": 0.25}
+      ],
+      "blinks": [3502, 3542],
+      "speech": ["J06"]
+    }
+  ],
+  "camera": [
+    {"f": 3488, "eye": [0.9, -18.4, 1.82], "target": [0.9, -14.6, 1.82], "fov": 20.0, "roll": 0, "ease": "hold"},
+    {"f": 3490, "eye": [0.9, -18.4, 1.82], "target": [0.9, -14.6, 1.82], "fov": 20.0, "roll": 0, "ease": "linear"},
+    {"f": 3550, "eye": [0.9, -16.0, 1.82], "target": [0.9, -14.32, 1.82], "fov": 43.5, "roll": 0, "ease": "hold"},
+    {"f": 3559, "eye": [0.9, -16.0, 1.82], "target": [0.9, -14.32, 1.82], "fov": 43.5, "roll": 0, "ease": "hold"}
+  ],
+  "shake": {"amp": 0.0, "freq": 7.0},
+  "focus": [
+    {"f": 3488, "dist": 3.8, "blur": 0.0},
+    {"f": 3550, "dist": 1.68, "blur": 0.0}
+  ],
+  "layers": [
+    {"storm": "back", "place": "back"},
+    {"sculta": "main"},
+    {"storm": "fx", "place": "front"}
+  ],
+  "grade": {
+    "exposure": 1.04,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [0.88, 0.94, 1.08],
+    "bloom": 0.14,
+    "vignette": 0.22
+  }
+}

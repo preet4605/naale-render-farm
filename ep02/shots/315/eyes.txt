@@ -1,0 +1,7 @@
+# Shot 315 giant Kang eyes raised above both actors so they stand cleanly below the eyes
+center 0 24 23
+gap 5.0
+scale 13.0
+open 4148:1.0 4215:1.0 4235:0.55 4264:0.55
+look 0.0
+seed 315.0

@@ -1,0 +1,21 @@
+# Shot 213 extra: warm reunion key on Scott's face over Cassie's shoulder + violet rim behind
+spot(name="s213_rim_violet", at=(-1.2, 1.5, 2.0), target=(0.15, 0.0, 1.36), angle=46, inner=22, color=(0.68, 0.56, 1.0), intensity=24)
+spot(name="s213_warm_key", at=(1.5, -1.6, 1.85), target=(0.15, 0.0, 1.36), angle=52, inner=28, color=(1.0, 0.80, 0.56), intensity=22)
+light(name="s213_face_fill", at=(0.55, -0.55, 1.45), color=(1.0, 0.84, 0.66), intensity=0.95)
+
+# Contact shadows (3 stacked opaque flat ellipses: 0.85 / 0.62 / 0.42 of ax_mat_basalt_mid (0.19, 0.16, 0.28))
+mat_def("s213_cs_m1", color=(0.162, 0.136, 0.238), metallic=0.0, roughness=1.0)
+mat_def("s213_cs_m2", color=(0.118, 0.099, 0.174), metallic=0.0, roughness=1.0)
+mat_def("s213_cs_m3", color=(0.080, 0.067, 0.118), metallic=0.0, roughness=1.0)
+
+s213_cs_sc_1 = cyl(1.0, 0.002, segs=24) | scale(0.31, 0.14, 1.0) | move(-0.232, 0.0, 0.2805) | mat("s213_cs_m1")
+s213_cs_sc_2 = cyl(1.0, 0.002, segs=24) | scale(0.223, 0.101, 1.0) | move(-0.232, 0.0, 0.2815) | mat("s213_cs_m2")
+s213_cs_sc_3 = cyl(1.0, 0.002, segs=24) | scale(0.140, 0.063, 1.0) | move(-0.232, 0.0, 0.2825) | mat("s213_cs_m3")
+
+s213_cs_cs_1 = cyl(1.0, 0.002, segs=24) | scale(0.31, 0.14, 1.0) | move(0.550, 0.0, 0.2805) | mat("s213_cs_m1")
+s213_cs_cs_2 = cyl(1.0, 0.002, segs=24) | scale(0.223, 0.101, 1.0) | move(0.550, 0.0, 0.2815) | mat("s213_cs_m2")
+s213_cs_cs_3 = cyl(1.0, 0.002, segs=24) | scale(0.140, 0.063, 1.0) | move(0.550, 0.0, 0.2825) | mat("s213_cs_m3")
+
+s213_cs_kn_1 = cyl(1.0, 0.002, segs=24) | scale(0.15, 0.13, 1.0) | move(0.170, 0.0, 0.2805) | mat("s213_cs_m1")
+s213_cs_kn_2 = cyl(1.0, 0.002, segs=24) | scale(0.108, 0.094, 1.0) | move(0.170, 0.0, 0.2815) | mat("s213_cs_m2")
+s213_cs_kn_3 = cyl(1.0, 0.002, segs=24) | scale(0.068, 0.059, 1.0) | move(0.170, 0.0, 0.2825) | mat("s213_cs_m3")

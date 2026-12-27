@@ -1,0 +1,7 @@
+# Shot 126 dome_glow params: inside the violet dome
+center 0.25 0.70 0.0
+radius 1.55
+grow 1.0
+hit 1604:0.8 1609:1.0
+hit_dir 0 0 -1
+seed 126.0

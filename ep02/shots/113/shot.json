@@ -1,0 +1,132 @@
+{
+  "shot": 113,
+  "sets": [
+    "ep02/assets/kitchen/kitchen.sculta",
+    "ep02/assets/kitchen/hillroad.sculta"
+  ],
+  "lights": [
+    "ep02/assets/kitchen/kitchen_light.sculta"
+  ],
+  "extra": "scene_extra.sculta",
+  "props": [
+    {
+      "file": "ep02/assets/props/vial_case.sculta",
+      "at": [0.0, 1.82, 0.10],
+      "rot_z": 0.0,
+      "scale": 1.0
+    }
+  ],
+  "characters": [
+    {
+      "name": "cassie",
+      "at": [-0.95, 0.80, 0.0],
+      "rot_z": 115.0,
+      "move": [
+        {"f": 930, "at": [-0.95, 0.80, 0.0], "rot_z": 115.0, "ease": "smooth"},
+        {"f": 952, "at": [-0.08, 1.02, 0.0], "rot_z": 205.0, "ease": "smooth"}
+      ],
+      "alive": 1.0,
+      "pose": [
+        {
+          "f": 930,
+          "ease": "smooth",
+          "bones": {
+            "spine": [-12.0, 0.0, 0.0],
+            "neck": [12.0, 0.0, 0.0],
+            "thigh_r": [-48.0, 0.0, 0.0],
+            "shin_r": [70.0, 0.0, 0.0],
+            "thigh_l": [22.0, 0.0, 0.0],
+            "shin_l": [28.0, 0.0, 0.0],
+            "upperarm_l": [-38.0, 0.0, 0.0],
+            "forearm_l": [-62.0, 0.0, 0.0],
+            "upperarm_r": [34.0, 0.0, 0.0],
+            "forearm_r": [-80.0, 0.0, 0.0]
+          }
+        },
+        {
+          "f": 962,
+          "ease": "smooth",
+          "bones": {
+            "pelvis_pos": [0.0, 0.0, -0.45],
+            "spine": [8.0, 0.0, 0.0],
+            "chest": [0.0, 0.0, 15.0],
+            "neck": [-4.0, 0.0, 0.0],
+            "head": [0.0, 0.0, 10.0],
+            "thigh_l": [-5.0, 0.0, 0.0],
+            "shin_l": [115.0, 0.0, 0.0],
+            "foot_l": [-20.0, 0.0, 0.0],
+            "thigh_r": [-5.0, 0.0, 0.0],
+            "shin_r": [115.0, 0.0, 0.0],
+            "foot_r": [-20.0, 0.0, 0.0],
+            "upperarm_l": [-62.0, 12.0, 0.0],
+            "forearm_l": [-24.0, -40.0, 0.0],
+            "upperarm_r": [-62.0, -12.0, 0.0],
+            "forearm_r": [-24.0, 40.0, 0.0]
+          }
+        },
+        {
+          "f": 985,
+          "ease": "smooth",
+          "bones": {
+            "pelvis_pos": [0.0, 0.0, -0.45],
+            "spine": [10.0, 0.0, 0.0],
+            "chest": [0.0, 0.0, 15.0],
+            "head": [0.0, 0.0, 10.0],
+            "upperarm_l": [-72.0, 10.0, 0.0],
+            "forearm_l": [-18.0, -18.0, 0.0],
+            "upperarm_r": [-72.0, -10.0, 0.0],
+            "forearm_r": [-18.0, 18.0, 0.0]
+          }
+        }
+      ],
+      "face": [
+        {"f": 930, "ease": "smooth", "brow_worry": 0.6},
+        {"f": 985, "ease": "smooth", "brow_worry": 0.7, "brow_up": 0.3}
+      ],
+      "blinks": [970]
+    }
+  ],
+  "camera": [
+    {
+      "f": 930,
+      "eye": [-1.35, -0.35, 1.35],
+      "target": [-0.35, 1.05, 1.05],
+      "fov": 50,
+      "roll": 0.0,
+      "ease": "smooth"
+    },
+    {
+      "f": 1019,
+      "eye": [-1.15, 0.10, 0.62],
+      "target": [0.0, 1.45, 0.48],
+      "fov": 50,
+      "roll": 0.0,
+      "ease": "smooth"
+    }
+  ],
+  "shake": {
+    "amp": 0.0,
+    "freq": 7.0
+  },
+  "focus": [
+    {"f": 930, "dist": 1.65, "blur": 0.0},
+    {"f": 1000, "dist": 1.55, "blur": 0.0}
+  ],
+  "layers": [
+    {
+      "fx": "crimson_sky",
+      "params": "sky.txt",
+      "place": "back"
+    },
+    {
+      "sculta": "main"
+    }
+  ],
+  "grade": {
+    "exposure": 1.0,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [1.0, 1.0, 1.0],
+    "bloom": 0.12,
+    "vignette": 0.18
+  }
+}

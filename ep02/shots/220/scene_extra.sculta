@@ -1,0 +1,26 @@
+# Shot 220 extra: forge camp preview lights (s220_*) + hide forge cloth + contact shadows
+light(name="s220_forge_fire", at=(0.0, -14.0, 1.65), color=(1.0, 0.52, 0.16), intensity=65)
+spot(name="s220_forge_pool", at=(0.0, -14.0, 5.4), target=(0.0, -14.0, 0.2), angle=80, inner=44, color=(1.0, 0.58, 0.22), intensity=95)
+spot(name="s220_forge_rim", at=(-6.0, -4.0, 8.5), target=(0.0, -14.0, 1.4), angle=74, inner=40, color=(0.68, 0.46, 1.0), intensity=520)
+spot(name="s220_forge_fill", at=(7.0, -24.0, 5.2), target=(0.0, -14.0, 1.1), angle=82, inner=48, color=(0.76, 0.84, 1.0), intensity=420)
+
+# Readable two-shot lighting: warm forge behind/side, cool soft fill front, violet rim
+spot(name="s220_key_cool", at=(-0.4, -18.2, 2.2), target=(-0.4, -15.0, 1.45), angle=62, inner=34, color=(0.82, 0.88, 1.0), intensity=34)
+light(name="s220_warm_side", at=(-0.2, -13.9, 1.45), color=(1.0, 0.58, 0.26), intensity=10.0)
+spot(name="s220_rim_v", at=(-0.4, -13.2, 2.6), target=(-0.4, -15.0, 1.45), angle=64, inner=36, color=(0.72, 0.52, 1.0), intensity=54)
+
+# Hide forge cloth
+key(node="p0_pr_forge_cloth", t=0.0, scale=(0.001, 0.001, 0.001))
+
+# Contact shadows (opaque stepped ellipses)
+mat_def("s220_sh_outer", color=(0.119, 0.102, 0.170), metallic=0.0, roughness=0.95)
+mat_def("s220_sh_mid", color=(0.087, 0.074, 0.124), metallic=0.0, roughness=0.95)
+mat_def("s220_sh_inner", color=(0.059, 0.050, 0.084), metallic=0.0, roughness=0.95)
+
+s220_sc_sh1 = cyl(1.0, 0.0005, segs=24) | scale(0.30, 0.22, 1.0) | move(-0.75, -15.0, 0.276) | mat("s220_sh_outer")
+s220_sc_sh2 = cyl(1.0, 0.0005, segs=24) | scale(0.216, 0.1584, 1.0) | move(-0.75, -15.0, 0.277) | mat("s220_sh_mid")
+s220_sc_sh3 = cyl(1.0, 0.0005, segs=24) | scale(0.135, 0.099, 1.0) | move(-0.75, -15.0, 0.278) | mat("s220_sh_inner")
+
+s220_jt_sh1 = cyl(1.0, 0.0005, segs=24) | scale(0.30, 0.22, 1.0) | move(-0.05, -15.0, 0.276) | mat("s220_sh_outer")
+s220_jt_sh2 = cyl(1.0, 0.0005, segs=24) | scale(0.216, 0.1584, 1.0) | move(-0.05, -15.0, 0.277) | mat("s220_sh_mid")
+s220_jt_sh3 = cyl(1.0, 0.0005, segs=24) | scale(0.135, 0.099, 1.0) | move(-0.05, -15.0, 0.278) | mat("s220_sh_inner")

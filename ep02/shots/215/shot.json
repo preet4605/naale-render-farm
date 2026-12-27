@@ -1,0 +1,82 @@
+{
+  "shot": 215,
+  "sets": [
+    "ep02/assets/axia/axia.sculta"
+  ],
+  "lights": [
+    "ep02/assets/axia/axia_light.sculta"
+  ],
+  "extra": "scene_extra.sculta",
+  "characters": [
+    {
+      "name": "scott",
+      "at": [0.0, 0.0, 0.28],
+      "rot_z": 90.0,
+      "alive": 0.6,
+      "pose": [
+        {"f": 2535, "ease": "hold", "bones": {"pelvis_pos": [0.0, 0.0, -0.46], "spine": [14.0, 0.0, 0.0], "head": [6.0, -8.0, 10.0], "thigh_l": [-5.0, 0.0, 0.0], "shin_l": [115.0, 0.0, 0.0], "foot_l": [-20.0, 0.0, 0.0], "thigh_r": [-5.0, 0.0, 0.0], "shin_r": [115.0, 0.0, 0.0], "foot_r": [-20.0, 0.0, 0.0], "upperarm_l": [-46.0, 34.0, 0.0], "forearm_l": [-50.0, -55.0, 0.0], "upperarm_r": [-46.0, -34.0, 0.0], "forearm_r": [-50.0, 55.0, 0.0]}}
+      ],
+      "face": [
+        {"f": 2535, "ease": "hold", "visor": 1.0, "lens_broken": 0.0, "hand_l": 1.0, "hand_r": 1.0, "armour": 0.0, "veins": 0.0}
+      ]
+    },
+    {
+      "name": "cassie",
+      "at": [0.32, 0.0, 0.28],
+      "rot_z": -90.0,
+      "alive": 0.6,
+      "pose": [
+        {"f": 2535, "ease": "hold", "bones": {"pelvis_pos": [0.0, 0.0, -0.46], "spine": [14.0, 0.0, 0.0], "neck": [0.0, 0.0, -10.0], "head": [4.0, 10.0, -18.0], "thigh_l": [-5.0, 0.0, 0.0], "shin_l": [115.0, 0.0, 0.0], "foot_l": [-20.0, 0.0, 0.0], "thigh_r": [-5.0, 0.0, 0.0], "shin_r": [115.0, 0.0, 0.0], "foot_r": [-20.0, 0.0, 0.0], "upperarm_l": [-62.0, 22.0, 0.0], "forearm_l": [-48.0, -40.0, 0.0], "upperarm_r": [-62.0, -22.0, 0.0], "forearm_r": [-48.0, 40.0, 0.0]}}
+      ],
+      "face": [
+        {"f": 2535, "ease": "hold", "blink_l": 1.0, "blink_r": 1.0, "tear": 1.0}
+      ]
+    },
+    {
+      "name": "jentorra",
+      "at": [1.7, 1.1, 0.28],
+      "rot_z": -54.0,
+      "alive": 1.0,
+      "pose": [
+        {"f": 2535, "ease": "smooth", "bones": {"pelvis_pos": [0.0, 0.0, 0.0], "spine": [0.0, 0.0, 0.0], "head": [0.0, 0.0, 0.0], "thigh_l": [0.0, 0.0, 0.0], "shin_l": [0.0, 0.0, 0.0], "foot_l": [0.0, 0.0, 0.0], "thigh_r": [0.0, 0.0, 0.0], "shin_r": [0.0, 0.0, 0.0], "foot_r": [0.0, 0.0, 0.0]}},
+        {"f": 2540, "ease": "smooth", "bones": {"pelvis_pos": [0.0, 0.0, 0.0], "thigh_l": [0.0, 0.0, 0.0], "shin_l": [0.0, 0.0, 0.0], "thigh_r": [0.0, 0.0, 0.0], "shin_r": [0.0, 0.0, 0.0]}},
+        {"f": 2556, "ease": "hold", "bones": {"pelvis_pos": [0.0, 0.0, -0.43], "spine": [6.0, 0.0, 0.0], "head": [2.0, 0.0, 0.0], "thigh_l": [-5.0, 0.0, 0.0], "shin_l": [115.0, 0.0, 0.0], "foot_l": [-20.0, 0.0, 0.0], "thigh_r": [-5.0, 0.0, 0.0], "shin_r": [115.0, 0.0, 0.0], "foot_r": [-20.0, 0.0, 0.0]}},
+        {"f": 2580, "ease": "smooth", "bones": {"head": [2.0, 0.0, 0.0]}},
+        {"f": 2588, "ease": "smooth", "bones": {"head": [-12.0, 0.0, 0.0]}},
+        {"f": 2612, "ease": "smooth", "bones": {"head": [-10.0, 0.0, 0.0]}},
+        {"f": 2626, "ease": "smooth", "bones": {"head": [2.0, 0.0, 0.0]}},
+        {"f": 2647, "ease": "hold", "bones": {"head": [2.0, 0.0, 0.0]}}
+      ],
+      "face": [
+        {"f": 2535, "ease": "smooth", "brow_worry": 0.3, "sad": 0.25, "smile": 0.0, "look_up": 0.0},
+        {"f": 2582, "ease": "smooth", "look_up": 0.0},
+        {"f": 2588, "ease": "smooth", "look_up": 0.8},
+        {"f": 2616, "ease": "smooth", "look_up": 0.75},
+        {"f": 2628, "ease": "hold", "look_up": 0.0, "brow_worry": 0.3, "sad": 0.25}
+      ],
+      "blinks": [2572, 2630],
+      "speech": ["J02"]
+    }
+  ],
+  "camera": [
+    {"f": 2535, "eye": [-0.35, -2.15, 1.38], "target": [1.35, 0.90, 1.24], "fov": 36, "roll": 0, "ease": "smooth"},
+    {"f": 2647, "eye": [0.25, -1.65, 1.36], "target": [1.58, 1.02, 1.28], "fov": 28, "roll": 0, "ease": "smooth"}
+  ],
+  "shake": {"amp": 0.0, "freq": 7.0},
+  "focus": [
+    {"f": 2535, "dist": 1.9, "blur": 0.0},
+    {"f": 2560, "dist": 3.1, "blur": 0.0}
+  ],
+  "layers": [
+    {"storm": "back", "place": "back"},
+    {"sculta": "main"},
+    {"storm": "fx", "place": "front"}
+  ],
+  "grade": {
+    "exposure": 1.06,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [1.0, 0.96, 0.92],
+    "bloom": 0.14,
+    "vignette": 0.18
+  }
+}

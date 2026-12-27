@@ -1,0 +1,161 @@
+{
+  "shot": 107,
+  "sets": [
+    "ep02/assets/kitchen/kitchen.sculta",
+    "ep02/assets/kitchen/hillroad.sculta"
+  ],
+  "lights": [
+    "ep02/assets/kitchen/kitchen_light.sculta"
+  ],
+  "extra": "scene_extra.sculta",
+  "props": [
+    {
+      "file": "ep02/assets/props/phone.sculta",
+      "attach": {
+        "character": "cassie",
+        "bone": "hand_r",
+        "at": [-0.042, -0.048, -0.095],
+        "rot": [-105.0, 0.0, 180.0]
+      },
+      "scale": 1.0
+    },
+    {
+      "file": "ep02/assets/props/phone_screen_ended.sculta",
+      "attach": {
+        "character": "cassie",
+        "bone": "hand_r",
+        "at": [-0.042, -0.048, -0.095],
+        "rot": [-105.0, 0.0, 180.0]
+      },
+      "scale": 1.0
+    }
+  ],
+  "characters": [
+    {
+      "name": "cassie",
+      "at": [0.05, 1.15, 0.0],
+      "rot_z": 18.0,
+      "alive": 0.6,
+      "pose": [
+        {
+          "f": 504,
+          "ease": "smooth",
+          "bones": {
+            "head": [0.0, 0.0, -8.0],
+            "upperarm_r": [-28.0, 0.0, 8.0],
+            "forearm_r": [-82.0, 0.0, 0.0],
+            "index_r": [0.0, 45.0, 0.0],
+            "index2_r": [0.0, 50.0, 0.0],
+            "middle_r": [0.0, 45.0, 0.0],
+            "middle2_r": [0.0, 50.0, 0.0],
+            "ring_r": [0.0, 45.0, 0.0],
+            "ring2_r": [0.0, 50.0, 0.0],
+            "little_r": [0.0, 45.0, 0.0],
+            "little2_r": [0.0, 50.0, 0.0],
+            "thumb_r": [0.0, -22.0, 0.0],
+            "thumb2_r": [0.0, -10.0, 0.0]
+          }
+        }
+      ],
+      "face": [
+        {
+          "f": 504,
+          "ease": "smooth",
+          "brow_worry": 0.55,
+          "brow_up": 0.0,
+          "look_right": 0.45,
+          "look_left": 0.0
+        },
+        {
+          "f": 575,
+          "ease": "smooth",
+          "look_right": 0.45,
+          "brow_up": 0.0
+        },
+        {
+          "f": 598,
+          "ease": "smooth",
+          "look_right": 0.0,
+          "look_left": 0.15,
+          "brow_up": 0.6
+        },
+        {
+          "f": 611,
+          "ease": "smooth",
+          "look_right": 0.0,
+          "look_left": 0.15,
+          "brow_up": 0.6
+        }
+      ],
+      "blinks": [562]
+    },
+    {
+      "name": "kate",
+      "at": [0.85, 1.48, 0.0],
+      "rot_z": 90.0,
+      "alive": 0.4,
+      "pose": [{"f": 504, "ease": "smooth", "bones": {}}],
+      "face": [{"f": 504, "ease": "smooth", "brow_worry": 0.4}],
+      "blinks": []
+    },
+    {
+      "name": "kamala",
+      "at": [1.22, 1.42, 0.0],
+      "rot_z": 90.0,
+      "alive": 0.4,
+      "pose": [{"f": 504, "ease": "smooth", "bones": {}}],
+      "face": [{"f": 504, "ease": "smooth", "brow_worry": 0.5}],
+      "blinks": []
+    }
+  ],
+  "camera": [
+    {
+      "f": 504,
+      "eye": [-0.68, 0.32, 1.54],
+      "target": [0.12, 1.15, 1.49],
+      "fov": 30,
+      "roll": 0.0,
+      "ease": "smooth"
+    },
+    {
+      "f": 611,
+      "eye": [-0.54, 0.42, 1.54],
+      "target": [0.08, 1.15, 1.50],
+      "fov": 22,
+      "roll": 0.0,
+      "ease": "smooth"
+    }
+  ],
+  "shake": {
+    "amp": 0.008,
+    "freq": 7.0,
+    "env": [
+      {"f": 504, "v": 1},
+      {"f": 540, "v": 0}
+    ]
+  },
+  "focus": [
+    {
+      "f": 504,
+      "dist": 1.18,
+      "blur": 7.0
+    }
+  ],
+  "layers": [
+    {
+      "fx": "crimson_sky",
+      "params": "sky.txt",
+      "place": "back"
+    },
+    {
+      "sculta": "main"
+    }
+  ],
+  "grade": {
+    "exposure": 1.0,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [1.0, 1.0, 1.0],
+    "bloom": 0.12,
+    "vignette": 0.18
+  }
+}

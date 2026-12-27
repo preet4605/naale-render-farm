@@ -763,5 +763,38 @@ class TestShotPipeline(unittest.TestCase):
             disp = sum((hand_posed_head[j] - hand_rest_head[j]) ** 2 for j in range(3)) ** 0.5
             self.assertGreater(disp, 0.1, f"expected raised arm to move hand_r > 0.1 m, got {disp:.3f} m")
 
+
+class LeadFixesTest(unittest.TestCase):
+    def test_shake_envelope_and_easing(self) -> None:
+        from shotlib import _interp_ease, camera_at
+
+        key = {"eye": [0.0, 0.0, 0.0], "target": [0.0, 1.0, 0.0], "fov": 40.0, "roll": 0.0, "ease": "linear"}
+        shot = {"camera": [{**key, "f": 0}, {**key, "f": 40}],
+                "shake": {"amp": 0.1, "freq": 7.0, "env": [(0, 1.0), (20, 0.0)]}}
+        self.assertNotEqual(camera_at(shot, 3)["target"], key["target"])
+        self.assertEqual(camera_at(shot, 20)["target"], key["target"])
+        self.assertEqual(camera_at(shot, 35)["target"], key["target"])
+        for ease in ("in", "out"):
+            self.assertEqual((_interp_ease(ease, 0.0), _interp_ease(ease, 1.0)), (0.0, 1.0))
+        self.assertGreater(_interp_ease("out", 0.3), 0.6)
+
+    def test_armour_runs_to_seven(self) -> None:
+        from characters import evaluate_character
+
+        char = {"name": "scott", "at": [0, 0, 0], "face": [{"f": 0, "ease": "hold", "armour": 6.6, "smile": 3.0}]}
+        controls = evaluate_character(char, 0)["controls"]
+        self.assertAlmostEqual(controls["armour"], 6.6)
+        self.assertAlmostEqual(controls["smile"], 1.0)
+
+    def test_comments_are_dropped(self) -> None:
+        import tempfile
+        from build_scene import _expand_includes_text
+
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "a.sculta"
+            f.write_text("# Include one of these\nunits(\"m\")\na = box(1,1,1)\n", encoding="utf-8")
+            self.assertEqual(_expand_includes_text(f, Path(d)), ["a = box(1,1,1)"])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

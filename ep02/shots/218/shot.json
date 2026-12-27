@@ -1,0 +1,383 @@
+{
+ "shot": 218,
+ "sets": [
+  "ep02/assets/axia/axia.sculta",
+  "ep02/assets/axia/axia_forge.sculta"
+ ],
+ "lights": [
+  "ep02/assets/axia/axia_light.sculta"
+ ],
+ "props": [
+  {
+   "file": "ep02/assets/props/forge.sculta",
+   "at": [
+    0.0,
+    -13.2,
+    0.275
+   ],
+   "rot_z": 0.0,
+   "scale": 1.0
+  }
+ ],
+ "extra": "scene_extra.sculta",
+ "characters": [
+  {
+   "name": "scott",
+   "at": [
+    -0.75,
+    -15.0,
+    0.275
+   ],
+   "rot_z": 90.0,
+   "alive": 0.4,
+   "pose": [
+    {
+     "f": 2818,
+     "ease": "hold",
+     "bones": {
+      "spine": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "head": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "upperarm_l": [
+       0.0,
+       14.0,
+       0.0
+      ],
+      "upperarm_r": [
+       0.0,
+       -14.0,
+       0.0
+      ],
+      "forearm_l": [
+       -6.0,
+       0.0,
+       0.0
+      ],
+      "forearm_r": [
+       -6.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "f": 2880,
+     "ease": "hold",
+     "bones": {
+      "upperarm_l": [
+       0.0,
+       14.0,
+       0.0
+      ],
+      "upperarm_r": [
+       0.0,
+       -14.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "face": [
+    {
+     "f": 2818,
+     "ease": "smooth",
+     "visor": 0.0,
+     "lens_broken": 1.0,
+     "hand_l": 1.0,
+     "hand_r": 1.0,
+     "armour": 0.75,
+     "veins": 0.0
+    },
+    {
+     "f": 2820,
+     "ease": "smooth",
+     "armour": 1.0,
+     "veins": 1.0
+    },
+    {
+     "f": 2823,
+     "ease": "smooth",
+     "armour": 1.0
+    },
+    {
+     "f": 2826,
+     "ease": "smooth",
+     "veins": 0.35
+    },
+    {
+     "f": 2829,
+     "ease": "smooth",
+     "armour": 2.0,
+     "veins": 1.0
+    },
+    {
+     "f": 2832,
+     "ease": "smooth",
+     "armour": 2.0
+    },
+    {
+     "f": 2835,
+     "ease": "smooth",
+     "veins": 0.35
+    },
+    {
+     "f": 2838,
+     "ease": "smooth",
+     "armour": 3.0,
+     "veins": 1.0
+    },
+    {
+     "f": 2841,
+     "ease": "smooth",
+     "armour": 3.0
+    },
+    {
+     "f": 2844,
+     "ease": "smooth",
+     "veins": 0.35
+    },
+    {
+     "f": 2847,
+     "ease": "smooth",
+     "armour": 4.0,
+     "veins": 1.0
+    },
+    {
+     "f": 2850,
+     "ease": "smooth",
+     "armour": 4.0
+    },
+    {
+     "f": 2853,
+     "ease": "smooth",
+     "veins": 0.35
+    },
+    {
+     "f": 2856,
+     "ease": "smooth",
+     "armour": 5.0,
+     "veins": 1.0
+    },
+    {
+     "f": 2859,
+     "ease": "smooth",
+     "armour": 5.0
+    },
+    {
+     "f": 2862,
+     "ease": "smooth",
+     "veins": 0.35
+    },
+    {
+     "f": 2865,
+     "ease": "smooth",
+     "armour": 6.0,
+     "veins": 1.0
+    },
+    {
+     "f": 2868,
+     "ease": "smooth",
+     "armour": 6.0
+    },
+    {
+     "f": 2871,
+     "ease": "smooth",
+     "veins": 0.35
+    },
+    {
+     "f": 2874,
+     "ease": "smooth",
+     "armour": 6.6,
+     "veins": 1.0
+    },
+    {
+     "f": 2880,
+     "ease": "hold",
+     "armour": 6.6,
+     "veins": 0.35
+    }
+   ]
+  }
+ ],
+ "camera": [
+  {
+   "f": 2818,
+   "eye": [
+    0.06,
+    -14.56,
+    0.36
+   ],
+   "target": [
+    -0.62,
+    -14.88,
+    0.38
+   ],
+   "fov": 30,
+   "roll": 0,
+   "ease": "hold"
+  },
+  {
+   "f": 2826,
+   "eye": [
+    0.01,
+    -15.22,
+    0.63
+   ],
+   "target": [
+    -0.67,
+    -14.9,
+    0.73
+   ],
+   "fov": 30,
+   "roll": 0,
+   "ease": "hold"
+  },
+  {
+   "f": 2835,
+   "eye": [
+    0.05,
+    -14.68,
+    1.42
+   ],
+   "target": [
+    -0.63,
+    -15.0,
+    1.52
+   ],
+   "fov": 30,
+   "roll": 0,
+   "ease": "hold"
+  },
+  {
+   "f": 2844,
+   "eye": [
+    0.01,
+    -15.32,
+    1.56
+   ],
+   "target": [
+    -0.67,
+    -15.0,
+    1.66
+   ],
+   "fov": 30,
+   "roll": 0,
+   "ease": "hold"
+  },
+  {
+   "f": 2853,
+   "eye": [
+    0.0,
+    -14.96,
+    1.32
+   ],
+   "target": [
+    -0.68,
+    -15.28,
+    1.42
+   ],
+   "fov": 30,
+   "roll": 0,
+   "ease": "hold"
+  },
+  {
+   "f": 2862,
+   "eye": [
+    -0.03,
+    -15.66,
+    0.98
+   ],
+   "target": [
+    -0.71,
+    -15.34,
+    1.08
+   ],
+   "fov": 30,
+   "roll": 0,
+   "ease": "hold"
+  },
+  {
+   "f": 2871,
+   "eye": [
+    0.05,
+    -14.68,
+    1.35
+   ],
+   "target": [
+    -0.63,
+    -15.0,
+    1.45
+   ],
+   "fov": 30,
+   "roll": 0,
+   "ease": "hold"
+  },
+  {
+   "f": 2880,
+   "eye": [
+    0.05,
+    -14.68,
+    1.35
+   ],
+   "target": [
+    -0.63,
+    -15.0,
+    1.45
+   ],
+   "fov": 30,
+   "roll": 0,
+   "ease": "hold"
+  }
+ ],
+ "shake": {
+  "amp": 0.006,
+  "freq": 14.0
+ },
+ "focus": [
+  {
+   "f": 2818,
+   "dist": 0.75,
+   "blur": 0.0
+  },
+  {
+   "f": 2880,
+   "dist": 0.75,
+   "blur": 0.0
+  }
+ ],
+ "layers": [
+  {
+   "storm": "back",
+   "place": "back"
+  },
+  {
+   "sculta": "main"
+  },
+  {
+   "storm": "fx",
+   "place": "front"
+  }
+ ],
+ "grade": {
+  "exposure": 1.06,
+  "lift": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tint": [
+   1.0,
+   0.96,
+   0.92
+  ],
+  "bloom": 0.16,
+  "vignette": 0.18
+ }
+}

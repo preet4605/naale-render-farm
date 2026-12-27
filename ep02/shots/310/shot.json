@@ -1,0 +1,115 @@
+{
+  "shot": 310,
+  "sets": [
+    "ep02/assets/crater/hall.sculta"
+  ],
+  "lights": [
+    "ep02/assets/crater/hall_light.sculta"
+  ],
+  "props": [
+    {
+      "file": "ep02/shots/310/planet_refl.sculta",
+      "attach": {
+        "character": "scott",
+        "bone": "head",
+        "at": [0.0, -0.162, 0.212],
+        "rot": [-25.0, 0.0, 0.0]
+      },
+      "scale": 1.0
+    }
+  ],
+  "extra": "scene_extra.sculta",
+  "characters": [
+    {
+      "name": "scott",
+      "at": [-0.45, -21.0, 10.56],
+      "rot_z": 180.0,
+      "alive": 0.35,
+      "pose": [
+        {
+          "f": 3843,
+          "ease": "smooth",
+          "bones": {
+            "spine": [-2.0, 0.0, 0.0],
+            "head": [-8.0, 0.0, 0.0]
+          }
+        },
+        {
+          "f": 3888,
+          "ease": "smooth",
+          "bones": {
+            "spine": [-1.0, 0.0, 0.0],
+            "head": [-4.0, 0.0, 0.0]
+          }
+        },
+        {
+          "f": 3907,
+          "ease": "hold",
+          "bones": {
+            "spine": [-1.0, 0.0, 0.0],
+            "head": [-4.0, 0.0, 0.0]
+          }
+        }
+      ],
+      "face": [
+        {
+          "f": 3843,
+          "ease": "smooth",
+          "visor": 1.0,
+          "lens_broken": 0.0,
+          "hand_l": 1.0,
+          "hand_r": 1.0,
+          "armour": 7.0,
+          "veins": 0.0,
+          "brow_up": 0.05,
+          "brow_worry": 0.4,
+          "look_up": 0.25
+        },
+        {
+          "f": 3870,
+          "ease": "smooth",
+          "brow_up": 0.15,
+          "brow_worry": 0.45,
+          "look_up": 0.20
+        },
+        {
+          "f": 3888,
+          "ease": "hold",
+          "visor": 1.0,
+          "hand_l": 1.0,
+          "hand_r": 1.0,
+          "armour": 7.0,
+          "brow_up": 0.7,
+          "brow_worry": 0.9,
+          "look_up": 0.10
+        },
+        {
+          "f": 3907,
+          "ease": "hold",
+          "visor": 1.0,
+          "brow_up": 0.7,
+          "brow_worry": 0.9
+        }
+      ],
+      "blinks": [3876],
+      "speech": ["S08"]
+    }
+  ],
+  "camera": [
+    {"f": 3843, "eye": [-0.55, -18.9, 12.25], "target": [-0.45, -21.0, 12.22], "fov": 34, "roll": 0, "ease": "smooth"},
+    {"f": 3895, "eye": [-0.5, -19.5, 12.25], "target": [-0.45, -21.0, 12.22], "fov": 28, "roll": 0, "ease": "smooth"},
+    {"f": 3907, "eye": [-0.5, -19.5, 12.25], "target": [-0.45, -21.0, 12.22], "fov": 28, "roll": 0, "ease": "hold"}
+  ],
+  "shake": {"amp": 0.0, "freq": 7.0},
+  "focus": [{"f": 3843, "dist": 1.9, "blur": 0.0}],
+  "layers": [
+    {"sculta": "main"}
+  ],
+  "grade": {
+    "exposure": 1.05,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [1.0, 1.0, 1.0],
+    "bloom": 0.18,
+    "vignette": 0.18
+  }
+}

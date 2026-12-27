@@ -1,0 +1,24 @@
+# Shot 313 extra: one moving blue spot (main light) from [0,10,12.5], angle 9, inner 5
+# Sliding from Scott [-0.8,-21.0,12.16] (f3993-4040) across the dark (f4040-4064) to Cassie [0.8,-21.0,12.10] (f4064+)
+spot(name="s313_kang_spot", at=(0.0, 10.0, 12.5), target=(-0.8, -21.0, 12.16), angle=9, inner=5, color=(0.28, 0.68, 1.0), intensity=6800)
+key(node="s313_kang_spot", t=0.0, pos=(0.0, 0.0, 0.0))
+key(node="s313_kang_spot", t=1.9583, pos=(0.0, 0.0, 0.0))
+key(node="s313_kang_spot", t=2.9583, pos=(1.6, 0.0, 0.0))
+key(node="s313_kang_spot", t=5.4167, pos=(1.6, 0.0, 0.0))
+
+# Weak fill keeps the unlit person readable as silhouette + thin rim
+spot(name="s313_fill_cam", at=(0.0, -17.4, 12.2), target=(0.0, -21.0, 12.12), angle=66, inner=38, color=(0.82, 0.86, 0.96), intensity=3.5)
+spot(name="s313_rim_back", at=(0.0, -23.6, 12.9), target=(0.0, -21.0, 12.05), angle=62, inner=34, color=(0.38, 0.68, 1.0), intensity=24)
+
+# Contact shadows under Scott (-0.8) and Cassie (+0.8)
+mat_def("s313_sh_outer", color=(0.085, 0.098, 0.119), metallic=0.0, roughness=0.95)
+mat_def("s313_sh_mid", color=(0.062, 0.071, 0.087), metallic=0.0, roughness=0.95)
+mat_def("s313_sh_inner", color=(0.042, 0.048, 0.059), metallic=0.0, roughness=0.95)
+
+s313_sc_sh1 = cyl(1.0, 0.001, segs=24) | scale(0.30, 0.22, 1.0) | move(-0.8, -21.0, 10.5605) | mat("s313_sh_outer")
+s313_sc_sh2 = cyl(1.0, 0.001, segs=24) | scale(0.216, 0.1584, 1.0) | move(-0.8, -21.0, 10.5615) | mat("s313_sh_mid")
+s313_sc_sh3 = cyl(1.0, 0.001, segs=24) | scale(0.135, 0.099, 1.0) | move(-0.8, -21.0, 10.5625) | mat("s313_sh_inner")
+
+s313_cs_sh1 = cyl(1.0, 0.001, segs=24) | scale(0.30, 0.22, 1.0) | move(0.8, -21.0, 10.5605) | mat("s313_sh_outer")
+s313_cs_sh2 = cyl(1.0, 0.001, segs=24) | scale(0.216, 0.1584, 1.0) | move(0.8, -21.0, 10.5615) | mat("s313_sh_mid")
+s313_cs_sh3 = cyl(1.0, 0.001, segs=24) | scale(0.135, 0.099, 1.0) | move(0.8, -21.0, 10.5625) | mat("s313_sh_inner")

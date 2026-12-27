@@ -1,0 +1,4 @@
+# Shot 208 extra: violet rim + soft warm-neutral face key (s208_breath removed: rendered as hard opaque grey disc)
+spot(name="s208_rim_violet", at=(-12.6, 1.6, 2.5), target=(-10.9, 0.0, 1.82), angle=46, inner=22, color=(0.68, 0.56, 1.0), intensity=26)
+spot(name="s208_face_key", at=(-9.3, -1.7, 2.15), target=(-10.9, 0.0, 1.84), angle=52, inner=28, color=(1.0, 0.91, 0.80), intensity=18)
+light(name="s208_eye_fill", at=(-10.65, -0.40, 1.92), color=(0.98, 0.90, 0.82), intensity=0.60)

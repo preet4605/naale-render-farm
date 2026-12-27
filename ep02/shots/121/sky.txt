@@ -1,0 +1,5 @@
+# Crimson sky for Shot 121 (fading toward white)
+tear 0.72
+white 0.42
+speed 0.4
+seed 121.0

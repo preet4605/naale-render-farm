@@ -231,7 +231,8 @@ fn key_schema(effect: &str, key: &str) -> Option<KeyKind> {
         ("crimson_sky", "tear")
         | ("crimson_sky", "white")
         | ("crimson_sky", "speed")
-        | ("crimson_sky", "seed") => Some(KeyKind::Scalar),
+        | ("crimson_sky", "seed")
+        | ("crimson_sky", "strike") => Some(KeyKind::Scalar),
 
         ("white_dissolve", "distance")
         | ("white_dissolve", "edge")
@@ -491,6 +492,7 @@ fn project_point(p: V, eye: V, f: V, r: V, u: V, th: f32, asp: f32, wd: usize, h
 // 1. CRIMSON SKY (opaque background)
 // =============================================================================
 
+#[derive(Clone, Copy)]
 struct SkyFracture {
     az: f32,
     z_bot: f32,
@@ -572,6 +574,7 @@ fn render_crimson_sky(cam: &CamRow, wd: usize, ht: usize, ft: f32, frame: f32, p
     let white = sat(params.scalar("white", 0.0, frame));
     let speed = params.scalar("speed", 1.0, frame);
     let seed = params.scalar("seed", 1.0, frame);
+    let strike = sat(params.scalar("strike", 1.0, frame));
     let sd = (seed * 31.7) as i32;
 
     let (f, r, u, th) = cam_basis(cam);
@@ -587,6 +590,43 @@ fn render_crimson_sky(cam: &CamRow, wd: usize, ht: usize, ft: f32, frame: f32, p
         SkyFracture { az:  0.32, z_bot: 0.02, z_top: 0.86, width: 0.0040, seed: seed * 6.9 + 5.6, lean: -0.30 },
         SkyFracture { az:  0.56, z_bot: 0.04, z_top: 0.84, width: 0.0036, seed: seed * 8.3 + 6.9, lean:  0.22 },
     ];
+
+    const PERIODS: [f32; 6] = [17.0, 23.0, 19.0, 29.0, 21.0, 26.0];
+    const OFFSETS: [f32; 6] = [0.0, 9.0, 5.0, 14.0, 11.0, 3.0];
+
+    let mut fr_active = fractures;
+    let mut fr_e = [1.0f32; 6];
+    for i in 0..6 {
+        let base = fractures[i];
+        let p_len = PERIODS[i];
+        let off = OFFSETS[i];
+        let ph_total = frame + off;
+        let k_raw = (ph_total / p_len).floor();
+        let p = ph_total - k_raw * p_len;
+        let e_raw = if p < 1.0 {
+            1.0
+        } else if p < 2.0 {
+            0.45
+        } else if p < 3.0 {
+            1.0
+        } else {
+            0.12 + 0.88 * (-(p - 3.0) / 4.5).exp()
+        };
+        let k = mix(0.0, k_raw, strike);
+        let e = mix(1.0, e_raw, strike);
+        let ki = k_raw as i32;
+        let h_az = hash(i as i32, ki, 19);
+        let h_lean = hash(i as i32 + 7, ki, 19);
+        fr_active[i] = SkyFracture {
+            az: base.az + 0.10 * (h_az - 0.5) * strike,
+            z_bot: base.z_bot,
+            z_top: base.z_top,
+            width: base.width * (0.55 + 0.45 * e),
+            seed: base.seed + 13.7 * k,
+            lean: base.lean * mix(1.0, 0.7 + 0.6 * h_lean, strike),
+        };
+        fr_e[i] = e;
+    }
 
     render_rows(wd, ht, |y, row| {
         let sy = (1.0 - (y as f32 + 0.5) / ht as f32 * 2.0) * th;
@@ -651,11 +691,11 @@ fn render_crimson_sky(cam: &CamRow, wd: usize, ht: usize, ft: f32, frame: f32, p
             let mut f_inner = 0.0f32;
             let mut f_light = 0.0f32;
             if tear > 0.001 {
-                for fr in &fractures {
+                for (fr, &e) in fr_active.iter().zip(fr_e.iter()) {
                     let (fc, fi, fl) = eval_sky_fracture(d, fr, tear, t);
-                    f_core = (f_core + fc).min(1.6);
-                    f_inner = (f_inner + fi).min(1.5);
-                    f_light = (f_light + fl).min(1.6);
+                    f_core = (f_core + fc * e).min(1.6);
+                    f_inner = (f_inner + fi * e).min(1.5);
+                    f_light = (f_light + fl * e).min(1.6);
                 }
                 let tear_vis = ss(0.0, 0.12, tear);
                 let cloud_bounce = (0.20 + 0.98 * ridge) * (0.35 + 0.65 * c1);

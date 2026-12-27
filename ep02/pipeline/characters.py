@@ -25,6 +25,8 @@ BLINK_OFFSETS: dict[int, float] = {
 }
 
 _CHAR_MODULES: dict[str, Any] = {}
+# Controls run 0..1 unless listed here (Scott's armour locks on in seven stages).
+CONTROL_MAX = {"armour": 7.0}
 _LIPSYNC_CACHE: dict[str, dict[str, Any]] | None = None
 
 
@@ -240,7 +242,7 @@ def evaluate_character(
     controls: dict[str, float] = {}
     for cname, track in face_tracks.items():
         track.sort(key=lambda x: x[0])
-        controls[cname] = max(0.0, min(1.0, _interp_scalar_track(track, f)))
+        controls[cname] = max(0.0, min(CONTROL_MAX.get(cname, 1.0), _interp_scalar_track(track, f)))
 
     # 4. Blinks (frames b-2 .. b+3: 0, 0.6, 1, 0.7, 0.3, 0)
     blinks = char.get("blinks") or []

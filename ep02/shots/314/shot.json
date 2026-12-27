@@ -1,0 +1,174 @@
+{
+  "shot": 314,
+  "sets": [
+    "ep02/assets/crater/hall.sculta"
+  ],
+  "lights": [
+    "ep02/assets/crater/hall_dark_light.sculta"
+  ],
+  "extra": "scene_extra.sculta",
+  "characters": [
+    {
+      "name": "scott",
+      "at": [-0.45, -21.0, 10.56],
+      "rot_z": 180.0,
+      "alive": 0.4,
+      "move": [
+        {"f": 4123, "at": [-0.45, -21.0, 10.56], "rot_z": 180.0, "ease": "smooth"},
+        {"f": 4128, "at": [-0.20, -20.72, 10.56], "rot_z": 176.0, "ease": "smooth"},
+        {"f": 4133, "at": [0.02, -20.45, 10.56], "rot_z": 180.0, "ease": "smooth"},
+        {"f": 4148, "at": [0.02, -20.45, 10.56], "rot_z": 180.0, "ease": "hold"}
+      ],
+      "pose": [
+        {
+          "f": 4123,
+          "ease": "smooth",
+          "bones": {
+            "pelvis_pos": [0.0, 0.0, 0.0],
+            "spine": [-4.0, 0.0, 0.0],
+            "head": [0.0, 0.0, 0.0],
+            "thigh_l": [0.0, 0.0, 0.0],
+            "shin_l": [0.0, 0.0, 0.0],
+            "thigh_r": [0.0, 0.0, 0.0],
+            "shin_r": [0.0, 0.0, 0.0],
+            "upperarm_l": [-28.0, 8.0, 0.0],
+            "forearm_l": [-24.0, 0.0, 0.0],
+            "upperarm_r": [-12.0, 0.0, 0.0]
+          }
+        },
+        {
+          "f": 4126,
+          "ease": "smooth",
+          "bones": {
+            "pelvis_pos": [0.0, 0.0, -0.025],
+            "spine": [-6.0, 0.0, 0.0],
+            "thigh_r": [-30.0, 0.0, 0.0],
+            "shin_r": [36.0, 0.0, 0.0],
+            "thigh_l": [16.0, 0.0, 0.0],
+            "shin_l": [14.0, 0.0, 0.0],
+            "upperarm_l": [-52.0, 14.0, -14.0],
+            "forearm_l": [-26.0, 0.0, 0.0]
+          }
+        },
+        {
+          "f": 4129,
+          "ease": "smooth",
+          "bones": {
+            "pelvis_pos": [0.0, 0.0, -0.015],
+            "spine": [-6.0, 0.0, 0.0],
+            "thigh_l": [-28.0, 0.0, 0.0],
+            "shin_l": [34.0, 0.0, 0.0],
+            "thigh_r": [14.0, 0.0, 0.0],
+            "shin_r": [12.0, 0.0, 0.0],
+            "upperarm_l": [-68.0, 18.0, -24.0],
+            "forearm_l": [-22.0, 0.0, 0.0]
+          }
+        },
+        {
+          "f": 4133,
+          "ease": "smooth",
+          "bones": {
+            "pelvis_pos": [0.0, 0.0, 0.0],
+            "spine": [-5.0, 0.0, 0.0],
+            "head": [2.0, 0.0, 0.0],
+            "thigh_l": [0.0, 0.0, 0.0],
+            "shin_l": [0.0, 0.0, 0.0],
+            "thigh_r": [0.0, 0.0, 0.0],
+            "shin_r": [0.0, 0.0, 0.0],
+            "upperarm_l": [-76.0, 16.0, -28.0],
+            "forearm_l": [-18.0, 0.0, 0.0],
+            "upperarm_r": [-18.0, 0.0, 0.0]
+          }
+        },
+        {
+          "f": 4148,
+          "ease": "hold",
+          "bones": {
+            "pelvis_pos": [0.0, 0.0, 0.0],
+            "spine": [-5.0, 0.0, 0.0],
+            "head": [2.0, 0.0, 0.0],
+            "upperarm_l": [-76.0, 16.0, -28.0],
+            "forearm_l": [-18.0, 0.0, 0.0],
+            "upperarm_r": [-18.0, 0.0, 0.0]
+          }
+        }
+      ],
+      "face": [
+        {
+          "f": 4123,
+          "ease": "hold",
+          "visor": 1.0,
+          "lens_broken": 0.0,
+          "hand_l": 1.0,
+          "hand_r": 1.0,
+          "armour": 7.0,
+          "veins": 0.0,
+          "brow_worry": 0.75,
+          "brow_up": 0.2
+        },
+        {
+          "f": 4146,
+          "ease": "linear",
+          "visor": 1.0,
+          "hand_l": 1.0,
+          "hand_r": 1.0,
+          "armour": 7.0,
+          "brow_worry": 0.85,
+          "brow_up": 0.15
+        },
+        {
+          "f": 4148,
+          "ease": "hold",
+          "visor": 0.0,
+          "hand_l": 1.0,
+          "hand_r": 1.0,
+          "armour": 7.0
+        }
+      ],
+      "blinks": [],
+      "speech": ["S09"]
+    },
+    {
+      "name": "cassie",
+      "at": [0.45, -21.0, 10.56],
+      "rot_z": 180.0,
+      "alive": 0.3,
+      "pose": [
+        {
+          "f": 4123,
+          "ease": "hold",
+          "bones": {
+            "spine": [-2.0, 0.0, 0.0],
+            "head": [-3.0, 0.0, 0.0]
+          }
+        }
+      ],
+      "face": [
+        {
+          "f": 4123,
+          "ease": "hold",
+          "brow_up": 0.5,
+          "brow_worry": 0.7,
+          "jaw_open": 0.06
+        }
+      ],
+      "blinks": []
+    }
+  ],
+  "camera": [
+    {"f": 4123, "eye": [-0.6, -18.0, 12.2], "target": [0.2, -20.6, 12.1], "fov": 36, "roll": 0, "ease": "hold"},
+    {"f": 4148, "eye": [-0.6, -18.0, 12.2], "target": [0.2, -20.6, 12.1], "fov": 36, "roll": 0, "ease": "hold"}
+  ],
+  "shake": {"amp": 0.015, "freq": 7.0},
+  "focus": [{"f": 4123, "dist": 2.7, "blur": 0.0}],
+  "layers": [
+    {"sculta": "main"}
+  ],
+  "grade": {
+    "exposure": 1.02,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [1.0, 1.0, 1.0],
+    "bloom": 0.18,
+    "vignette": 0.20
+  }
+}

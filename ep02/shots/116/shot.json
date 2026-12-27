@@ -1,0 +1,39 @@
+{
+  "shot": 116,
+  "sets": [
+    "ep02/assets/kitchen/kitchen.sculta"
+  ],
+  "lights": [],
+  "extra": "scene_extra.sculta",
+  "props": [
+    {
+      "file": "ep02/assets/props/vial_case.sculta",
+      "at": [0.0, 0.0, 0.0],
+      "rot_z": 0.0,
+      "scale": 1.0
+    },
+    {
+      "file": "ep02/assets/props/jump_disc.sculta",
+      "at": [0.0, -0.175, 0.0],
+      "rot_z": 0.0,
+      "scale": 1.0
+    }
+  ],
+  "characters": [],
+  "camera": [
+    {"f": 1099, "eye": [-0.03, -0.66, 0.48], "target": [0.0, -0.15, 0.015], "fov": 24, "roll": 0.0, "ease": "smooth"},
+    {"f": 1118, "eye": [0.03, -0.65, 0.48], "target": [0.0, -0.15, 0.015], "fov": 24, "roll": 0.0, "ease": "smooth"}
+  ],
+  "shake": {"amp": 0.0, "freq": 7.0},
+  "focus": [{"f": 1099, "dist": 0.68, "blur": 0.0}],
+  "layers": [
+    {"sculta": "main"}
+  ],
+  "grade": {
+    "exposure": 1.0,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [1.0, 1.0, 1.0],
+    "bloom": 0.14,
+    "vignette": 0.14
+  }
+}

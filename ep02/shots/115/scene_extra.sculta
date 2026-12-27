@@ -1,0 +1,4 @@
+# Shot 115 extra: Kate face key warm-white 45 deg camera left, weak cool fill, crimson rim
+area_light("s115_key", at=(-0.95, -0.85, 1.85), target=(0.0, 0.15, 1.42), color=(1.0, 0.90, 0.78), intensity=2.8, radius=0.45, spread=95)
+area_light("s115_fill", at=(1.05, -0.75, 1.45), target=(0.0, 0.15, 1.42), color=(0.76, 0.86, 1.0), intensity=1.6, radius=0.50, spread=105)
+area_light("s115_crimson_rim", at=(0.25, 1.85, 1.95), target=(0.0, 0.15, 1.48), color=(1.0, 0.22, 0.16), intensity=4.8, radius=0.40, spread=90)

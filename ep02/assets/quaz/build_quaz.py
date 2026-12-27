@@ -48,12 +48,16 @@ def head_text(controls):
             z=118+9*u-10*(abs(x)/29)**3-2*g(x,3)
             return x,-depth(x,z)-1.8,z
         patch('moustache',[[moustache(x,j/8) for x in range(-30,31)] for j in range(9)],'beard',th=.45)
-        mat('mind',portrait['skin_colour'],.68,f',emissive=(1,0.72,0.35),emissive_strength={3*mind}')
-        def mark(u,v):
-            x=12.63*u*(1-v*v)**.5
-            z=218+12.66*v
-            return x,-depth(x,z)-.22+.35*(u*u*(1-v*v)+v*v)**6,z
-        patch('mind_glow',[[mark(i/16,j/24.01) for i in range(-16,17)] for j in range(-24,25)],'mind',th=.05)
+        for i,(diam,power) in enumerate(zip((9,14,20,27,34),(1.6,.9,.45,.2,.07))):
+            name=f'mind{i}'
+            colour=tuple(a+(b-a)*i/4 for a,b in zip((1,.8,.5),portrait['skin_colour']))
+            mat(name,tuple(a+(b-a)*mind for a,b in zip(portrait['skin_colour'],colour)),.68,
+                f',emissive={colour},emissive_strength={power*mind}')
+            def mark(u,v):
+                x=diam*.5*u*(1-v*v)**.5
+                z=218+diam*.5*v
+                return x,-depth(x,z)-.42+.05*i,z
+            patch('mind_glow'+str(i),[[mark(j/16,k/24.01) for j in range(-16,17)] for k in range(-24,25)],name,th=.035)
         if blood >= .0001:
             mat('blood',(.18,.009,.012),.56)
             steps=max(1,round(30*blood))

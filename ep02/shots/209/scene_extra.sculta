@@ -1,0 +1,4 @@
+# Shot 209 extra: violet rim behind Scott + soft warm-neutral face key (visor open, whole face readable)
+spot(name="s209_rim_violet", at=(-12.6, 1.6, 2.5), target=(-10.9, 0.0, 1.82), angle=46, inner=22, color=(0.68, 0.56, 1.0), intensity=26)
+spot(name="s209_face_key", at=(-9.3, -1.7, 2.15), target=(-10.9, 0.0, 1.82), angle=52, inner=28, color=(1.0, 0.91, 0.80), intensity=20)
+light(name="s209_face_fill", at=(-10.45, -0.55, 1.90), color=(0.98, 0.90, 0.82), intensity=0.85)

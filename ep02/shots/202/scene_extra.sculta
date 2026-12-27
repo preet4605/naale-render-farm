@@ -1,0 +1,5 @@
+# Shot 202 extra: cold violet rim behind Scott + soft neutral-warm face key from camera side at ~40 deg
+spot(name="s202_rim_violet", at=(-13.8, 1.8, 2.5), target=(-12.1, 0.0, 1.8), angle=48, inner=24, color=(0.68, 0.56, 1.0), intensity=26)
+spot(name="s202_face_key", at=(-10.2, -1.9, 2.15), target=(-12.1, 0.0, 1.82), angle=55, inner=30, color=(1.0, 0.91, 0.80), intensity=18)
+light(name="s202_eye_fill_a", at=(-12.05, -0.45, 1.92), color=(0.98, 0.90, 0.82), intensity=0.55)
+light(name="s202_eye_fill_b", at=(-10.65, -0.42, 1.92), color=(0.98, 0.90, 0.82), intensity=0.65)

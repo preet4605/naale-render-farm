@@ -1,0 +1,125 @@
+{
+  "shot": 306,
+  "sets": [
+    "ep02/assets/crater/crater.sculta"
+  ],
+  "lights": [
+    "ep02/assets/crater/crater_light.sculta"
+  ],
+  "extra": "scene_extra.sculta",
+  "characters": [
+    {
+      "name": "veb",
+      "at": [-2.4, -32.2, 0.0],
+      "rot_z": 180.0,
+      "alive": 0.6,
+      "pose": [
+        {"f": 3622, "ease": "hold", "bones": {"spine": [16.0, 0.0, 0.0], "head": [18.0, 0.0, 0.0]}},
+        {"f": 3678, "ease": "hold", "bones": {"spine": [16.0, 0.0, 0.0], "head": [18.0, 0.0, 0.0]}}
+      ],
+      "face": [
+        {"f": 3622, "ease": "hold", "core": 0.8, "brow_up": 0.3, "jaw_open": 0.1}
+      ]
+    },
+    {
+      "name": "kamala",
+      "at": [-1.6, -32.2, 0.0],
+      "rot_z": 180.0,
+      "alive": 0.6,
+      "pose": [
+        {"f": 3622, "ease": "hold", "bones": {"spine": [18.0, 0.0, 0.0], "head": [18.0, 0.0, 0.0]}},
+        {"f": 3678, "ease": "hold", "bones": {"spine": [18.0, 0.0, 0.0], "head": [18.0, 0.0, 0.0]}}
+      ],
+      "face": [
+        {"f": 3622, "ease": "hold", "brow_up": 0.4, "brow_worry": 0.5, "jaw_open": 0.1}
+      ]
+    },
+    {
+      "name": "kate",
+      "at": [-0.8, -32.2, 0.0],
+      "rot_z": 180.0,
+      "alive": 0.6,
+      "pose": [
+        {"f": 3622, "ease": "hold", "bones": {"spine": [16.0, 0.0, 0.0], "head": [16.0, 0.0, 0.0]}},
+        {"f": 3678, "ease": "hold", "bones": {"spine": [16.0, 0.0, 0.0], "head": [16.0, 0.0, 0.0]}}
+      ],
+      "face": [
+        {"f": 3622, "ease": "hold", "brow_up": 0.3, "brow_worry": 0.5}
+      ]
+    },
+    {
+      "name": "cassie",
+      "at": [0.0, -32.2, 0.0],
+      "rot_z": 180.0,
+      "alive": 0.6,
+      "pose": [
+        {"f": 3622, "ease": "hold", "bones": {"spine": [18.0, 0.0, 0.0], "head": [18.0, 0.0, 0.0]}},
+        {"f": 3678, "ease": "hold", "bones": {"spine": [18.0, 0.0, 0.0], "head": [18.0, 0.0, 0.0]}}
+      ],
+      "face": [
+        {"f": 3622, "ease": "hold", "brow_up": 0.4, "brow_worry": 0.4, "jaw_open": 0.1}
+      ]
+    },
+    {
+      "name": "scott",
+      "at": [0.8, -32.2, 0.0],
+      "rot_z": 180.0,
+      "alive": 0.6,
+      "pose": [
+        {"f": 3622, "ease": "hold", "bones": {"spine": [16.0, 0.0, 0.0], "head": [16.0, 0.0, 0.0]}},
+        {"f": 3678, "ease": "hold", "bones": {"spine": [16.0, 0.0, 0.0], "head": [16.0, 0.0, 0.0]}}
+      ],
+      "face": [
+        {"f": 3622, "ease": "hold", "visor": 1.0, "lens_broken": 0.0, "hand_l": 1.0, "hand_r": 1.0, "armour": 7.0, "veins": 0.3, "brow_worry": 0.5}
+      ]
+    },
+    {
+      "name": "jentorra",
+      "at": [1.6, -32.2, 0.0],
+      "rot_z": 180.0,
+      "alive": 0.6,
+      "pose": [
+        {"f": 3622, "ease": "hold", "bones": {"spine": [18.0, 0.0, 0.0], "head": [18.0, 0.0, 0.0]}},
+        {"f": 3678, "ease": "hold", "bones": {"spine": [18.0, 0.0, 0.0], "head": [18.0, 0.0, 0.0]}}
+      ],
+      "face": [
+        {"f": 3622, "ease": "hold", "brow_worry": 0.6, "brow_up": 0.3}
+      ]
+    },
+    {
+      "name": "quaz",
+      "at": [2.4, -32.2, 0.0],
+      "rot_z": 180.0,
+      "alive": 0.6,
+      "pose": [
+        {"f": 3622, "ease": "hold", "bones": {"spine": [16.0, 0.0, 0.0], "head": [18.0, 0.0, 0.0]}},
+        {"f": 3678, "ease": "hold", "bones": {"spine": [16.0, 0.0, 0.0], "head": [18.0, 0.0, 0.0]}}
+      ],
+      "face": [
+        {"f": 3622, "ease": "hold", "brow_worry": 0.8, "sad": 0.4, "nose_blood": 1.0, "mind": 0.5}
+      ]
+    }
+  ],
+  "camera": [
+    {"f": 3622, "eye": [0.0, -25.6, 9.8], "target": [0.0, -31.8, 1.0], "fov": 58.0, "roll": 0, "ease": "hold"},
+    {"f": 3650, "eye": [0.0, -25.6, 9.8], "target": [0.0, -31.8, 1.0], "fov": 58.0, "roll": 0, "ease": "in"},
+    {"f": 3664, "eye": [0.0, -26.8, 0.5], "target": [0.0, -32.0, 1.3], "fov": 58.0, "roll": 0, "ease": "in"},
+    {"f": 3678, "eye": [0.0, -26.0, -9.0], "target": [0.0, -31.5, 1.0], "fov": 58.0, "roll": 0, "ease": "hold"}
+  ],
+  "shake": {"amp": 0.0, "freq": 7.0},
+  "focus": [
+    {"f": 3622, "dist": 7.5, "blur": 0.0},
+    {"f": 3678, "dist": 10.5, "blur": 0.0}
+  ],
+  "layers": [
+    {"storm": "back", "place": "back"},
+    {"sculta": "main"}
+  ],
+  "grade": {
+    "exposure": 1.04,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [0.96, 0.98, 1.04],
+    "bloom": 0.22,
+    "vignette": 0.18
+  }
+}

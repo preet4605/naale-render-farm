@@ -1,0 +1,128 @@
+{
+  "shot": 124,
+  "sets": [
+    "ep02/assets/kitchen/kitchen.sculta"
+  ],
+  "lights": [
+    "ep02/assets/kitchen/kitchen_light.sculta"
+  ],
+  "extra": "scene_extra.sculta",
+  "props": [
+    {
+      "file": "ep02/assets/props/fridge.sculta",
+      "at": [-1.82, 0.80, 0.0],
+      "rot_z": 90.0,
+      "scale": 1.0
+    },
+    {
+      "file": "ep02/assets/props/beam.sculta",
+      "at": [0.0, 0.0, 2.00],
+      "rot_z": 0.0,
+      "scale": 1.0
+    },
+    {
+      "file": "ep02/assets/props/bow.sculta",
+      "attach": {
+        "character": "kate",
+        "bone": "hand_l",
+        "at": [0.35, 0.0, 0.06],
+        "rot": [0.0, 76.0, 0.0]
+      },
+      "scale": 1.0
+    }
+  ],
+  "characters": [
+    {
+      "name": "cassie",
+      "at": [0.0, 1.05, 0.0],
+      "rot_z": 180.0,
+      "alive": 1.0,
+      "pose": [
+        {
+          "f": 1467,
+          "ease": "smooth",
+          "bones": {
+            "pelvis_pos": [0.0, 0.0, -0.417],
+            "spine": [-10.0, 0.0, 0.0],
+            "thigh_l": [-5.0, 0.0, 0.0],
+            "shin_l": [115.0, 0.0, 0.0],
+            "foot_l": [-20.0, 0.0, 0.0],
+            "thigh_r": [-5.0, 0.0, 0.0],
+            "shin_r": [115.0, 0.0, 0.0],
+            "foot_r": [-20.0, 0.0, 0.0],
+            "head": [8.0, 0.0, 0.0]
+          }
+        }
+      ],
+      "face": [{"f": 1467, "ease": "smooth", "brow_worry": 0.7, "sad": 0.5}],
+      "blinks": []
+    },
+    {
+      "name": "kate",
+      "at": [0.0, 0.15, 0.0],
+      "rot_z": 0.0,
+      "alive": 1.0,
+      "pose": [
+        {
+          "f": 1467,
+          "ease": "smooth",
+          "bones": {
+            "pelvis_pos": [0.0, 0.0, -0.05],
+            "spine": [8.0, 0.0, 0.0],
+            "thigh_l": [-20.0, 0.0, 0.0],
+            "shin_l": [26.0, 0.0, 0.0],
+            "thigh_r": [-18.0, 0.0, 0.0],
+            "shin_r": [26.0, 0.0, 0.0],
+            "upperarm_l": [-150.0, -14.0, 0.0],
+            "forearm_l": [-28.0, 0.0, 0.0],
+            "upperarm_r": [-150.0, 14.0, 0.0],
+            "forearm_r": [-28.0, 0.0, 0.0],
+            "head": [-10.0, 0.0, 0.0]
+          }
+        }
+      ],
+      "face": [{"f": 1467, "ease": "smooth", "brow_worry": 0.65, "mouth_wide": 0.35}],
+      "blinks": []
+    },
+    {
+      "name": "kamala",
+      "at": [0.75, 0.75, 0.0],
+      "rot_z": -112.0,
+      "alive": 1.0,
+      "pose": [
+        {
+          "f": 1467,
+          "ease": "smooth",
+          "bones": {
+            "upperarm_l": [-48.0, -10.0, 0.0],
+            "forearm_l": [-52.0, 0.0, 0.0],
+            "hand_l": [0.0, -35.0, -90.0],
+            "upperarm_r": [-48.0, 10.0, 0.0],
+            "forearm_r": [-52.0, 0.0, 0.0],
+            "hand_r": [0.0, 35.0, 90.0]
+          }
+        }
+      ],
+      "face": [{"f": 1467, "ease": "smooth", "brow_worry": 0.7, "blink_l": 0.0, "blink_r": 0.0}],
+      "blinks": []
+    }
+  ],
+  "camera": [
+    {"f": 1467, "eye": [0.20, -2.00, 1.50], "target": [0.25, 0.70, 1.15], "fov": 52, "roll": 0.0, "ease": "smooth"},
+    {"f": 1530, "eye": [0.00, -5.50, 6.50], "target": [0.25, 0.70, 0.85], "fov": 52, "roll": 0.0, "ease": "smooth"}
+  ],
+  "shake": {"amp": 0.0, "freq": 7.0},
+  "focus": [{"f": 1467, "dist": 2.9, "blur": 0.0}],
+  "layers": [
+    {"fx": "crimson_sky", "params": "sky.txt", "place": "back"},
+    {"sculta": "main"},
+    {"fx": "dome_glow", "params": "dome.txt", "place": "front"}
+  ],
+  "grade": {
+    "exposure": 1.0,
+    "lift": [0.0, 0.0, 0.0],
+    "tint": [1.0, 1.0, 1.0],
+    "bloom": 0.16,
+    "vignette": 0.16
+  }
+}

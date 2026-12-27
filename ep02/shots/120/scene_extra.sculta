@@ -1,0 +1,42 @@
+# Shot 120 extra: van drives toward house (-Y, rot_z=-12) so open front passenger window (+X) faces camera at (10, 58, -9)
+# Hand rests on open window sill at world (-5.29, 61.11, -10.13) at f1264, tracks van (+0.1, -0.7, 0) to f1293 (t=1.208s).
+# Glove dark blue with clear gold wrist band and red knuckle line, lit by soft warm key against dark interior.
+
+area_light("s120_hand_key", at=(-1.5, 59.5, -8.8), target=(-5.29, 61.11, -10.05), color=(1.0, 0.90, 0.78), intensity=26.0, radius=1.8, spread=100)
+area_light("s120_van_fill", at=(2.0, 58.0, -8.2), target=(-5.4, 61.2, -10.2), color=(0.95, 0.72, 0.66), intensity=28.0, radius=2.5, spread=110)
+
+mat_def("s120_glove_mat", color=(0.05, 0.09, 0.20), metallic=0.15, roughness=0.42)
+mat_def("s120_gold_mat", color=(0.95, 0.76, 0.24), metallic=0.88, roughness=0.22, emissive=(0.65, 0.48, 0.10), emissive_strength=0.9)
+mat_def("s120_red_line", color=(0.92, 0.14, 0.10), metallic=0.10, roughness=0.35, emissive=(0.80, 0.10, 0.06), emissive_strength=0.7)
+mat_def("s120_white_wall", color=(0.94, 0.94, 0.96), metallic=0.0, roughness=1.0, emissive=(0.94, 0.94, 0.96), emissive_strength=1.4)
+
+# Start of the white wall behind the road (far side -X)
+s120_wall = box(0.4, 18.0, 14.0, at=(-16.0, 68.0, -6.5)) | mat("s120_white_wall")
+
+# Gloved hand resting ON open window sill (-5.18, 61.11, -9.91) facing +X camera (rot BEFORE move!)
+s120_palm = box(0.036, 0.145, 0.125) | bevel("all", 0.012, 2) | rot(0, 0, -12) | move(-5.18, 61.11, -9.91) | mat("s120_glove_mat") | pivot((-5.18, 61.11, -9.91))
+s120_wrist = box(0.044, 0.142, 0.026) | bevel("all", 0.005, 1) | rot(0, 0, -12) | move(-5.18, 61.11, -9.985) | mat("s120_gold_mat") | pivot((-5.18, 61.11, -9.91))
+s120_knuckle = box(0.042, 0.144, 0.016) | bevel("all", 0.003, 1) | rot(0, 0, -12) | move(-5.175, 61.11, -9.855) | mat("s120_red_line") | pivot((-5.18, 61.11, -9.91))
+s120_f1 = cyl(0.015, 0.095, segs=12) | move(-5.17, 61.06, -9.81) | mat("s120_glove_mat") | pivot((-5.18, 61.11, -9.91))
+s120_f2 = cyl(0.015, 0.108, segs=12) | move(-5.17, 61.095, -9.805) | mat("s120_glove_mat") | pivot((-5.18, 61.11, -9.91))
+s120_f3 = cyl(0.015, 0.100, segs=12) | move(-5.17, 61.13, -9.808) | mat("s120_glove_mat") | pivot((-5.18, 61.11, -9.91))
+s120_f4 = cyl(0.013, 0.078, segs=12) | move(-5.17, 61.165, -9.822) | mat("s120_glove_mat") | pivot((-5.18, 61.11, -9.91))
+s120_thumb = cyl(0.015, 0.074, segs=12) | rot(-32, 0, 0) | move(-5.17, 61.028, -9.88) | mat("s120_glove_mat") | pivot((-5.18, 61.11, -9.91))
+
+# Track van motion f1264 (t=0) -> f1293 (t=1.208s): delta (+0.1, -0.7, 0)
+key(node="s120_palm", t=0.0, pos=(0, 0, 0))
+key(node="s120_palm", t=1.208, pos=(0.1, -0.7, 0))
+key(node="s120_wrist", t=0.0, pos=(0, 0, 0))
+key(node="s120_wrist", t=1.208, pos=(0.1, -0.7, 0))
+key(node="s120_knuckle", t=0.0, pos=(0, 0, 0))
+key(node="s120_knuckle", t=1.208, pos=(0.1, -0.7, 0))
+key(node="s120_f1", t=0.0, pos=(0, 0, 0))
+key(node="s120_f1", t=1.208, pos=(0.1, -0.7, 0))
+key(node="s120_f2", t=0.0, pos=(0, 0, 0))
+key(node="s120_f2", t=1.208, pos=(0.1, -0.7, 0))
+key(node="s120_f3", t=0.0, pos=(0, 0, 0))
+key(node="s120_f3", t=1.208, pos=(0.1, -0.7, 0))
+key(node="s120_f4", t=0.0, pos=(0, 0, 0))
+key(node="s120_f4", t=1.208, pos=(0.1, -0.7, 0))
+key(node="s120_thumb", t=0.0, pos=(0, 0, 0))
+key(node="s120_thumb", t=1.208, pos=(0.1, -0.7, 0))
