@@ -27,12 +27,19 @@ on:
         required: false
         default: ""
         type: string
+      from_run:
+        description: Optional earlier run ID; only join its finished frames, render nothing
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   build:
+    if: inputs.from_run == ''
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -164,6 +171,7 @@ jobs:
 
   film:
     needs: render
+    if: ${{ !cancelled() && (needs.render.result == 'success' || inputs.from_run != '') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -175,7 +183,15 @@ jobs:
         with:
           pattern: frames-*
           merge-multiple: true
-          path: frames
+          path: artifacts
+          run-id: ${{ inputs.from_run || github.run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Collect frames and timings in one folder
+        run: |
+          mkdir -p frames
+          find artifacts -type f \( -name 'frame_*.png' -o -name 'timing_*.txt' \) -exec mv -t frames {} +
+          ls frames | wc -l
 
       - name: Install Pillow
         run: python3 -m pip install --no-cache-dir pillow==11.3.0
