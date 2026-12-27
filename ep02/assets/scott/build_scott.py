@@ -64,6 +64,57 @@ def shell(broken):
     else: pieces=[front]
     return fixed,''.join(part('mask'+str(i),sheet(a,.003),'steel') for i,a in enumerate(pieces))
 
+@lru_cache(None)
+def hole():
+    rings=source()[2]
+    j=next(i for i,(z,p) in enumerate(rings) if z>=1.635)
+    top=next(i for i,(z,p) in enumerate(rings) if z>=1.704)
+    front=[[(x,y,z-.045) for x,y in p[23:66]] for z,p in rings[j:top+1]]
+    return (front[0][3:28]+[r[28] for r in front[:-1]]+
+            front[-1][28:3:-1]+[r[3] for r in front[:0:-1]])
+
+def flange(expr):
+    # Local axes after Rx(90), Ry(17), Rz(-24).
+    a,b=radians(17),radians(-24)
+    u=(cos(a)*cos(b),cos(a)*sin(b),-sin(a))
+    v=(sin(a)*cos(b),sin(a)*sin(b),cos(a))
+    w=(sin(b),-cos(b),0)
+    origin=(-.047,-.104,1.624)
+    rim=[tuple(o+1.17*x*i+(1.17*y+.32*max(0,y))*j+.006*k
+               for o,i,j,k in zip(origin,u,v,w))
+         for x,y in loft_data(expr)[0][1][:13]]
+    c=tuple(sum(axis)/len(rim) for axis in zip(*rim))
+    def project(p):
+        return tuple(sum((x-y)*d for x,y,d in zip(p,c,axis)) for axis in (u,v))
+    def mix(p,q,t):
+        return tuple(x+t*(y-x) for x,y in zip(p,q))
+    def cross(p,q):
+        return p[0]*q[1]-p[1]*q[0]
+    polygon=list(map(project,rim))
+    border=hole()
+    middle,inner=[],[]
+    for p in border:
+        ray=project(p)
+        # The CCW edge straddling this ray gives the socket crossing.
+        for i,q in enumerate(polygon):
+            left,right=cross(polygon[i-1],ray),cross(ray,q)
+            if left>=0 and right>=0:
+                target=mix(rim[i-1],rim[i],left/(left+right))
+                if cross(polygon[i-1],q)>left+right:
+                    distance=sum((x-y)**2 for x,y in zip(p,target))**.5
+                    target=mix(p,target,min(1,.001/distance))
+                middle.append(mix(p,target,.5))
+                inner.append(target)
+                break
+        else:
+            raise ValueError('No socket crossing for mask border')
+    half=len(border)//2
+    out=''
+    for n,start in enumerate((0,half)):
+        rows=[(r+r[:1])[start:start+half+1] for r in (border,middle,inner)]
+        out+=part('flange'+str(n),sheet(rows,.003),'steel')
+    return out
+
 def shards(expr):
     pts=loft_data(expr)[0][1]
     trans=' | rot(90,0,0) | rot(0,17,0) | rot(0,0,-24) | move(-0.047,-0.104,1.624)'
@@ -86,7 +137,7 @@ def helmet(v,broken):
     fixed,moving=shell(broken)
     for name,expr,skin in source()[1]:
         if broken and (name in ('socket_l','bezel_l','seal_l','lens_l','chip_depth','soot_patch') or name.startswith(('fracture','hairline'))):
-            if name=='lens_l': moving+=shards(expr)
+            if name=='lens_l': moving+=shards(expr)+flange(expr)
             continue
         moving+=expr+skin
     t=v*v*(3-2*v)
