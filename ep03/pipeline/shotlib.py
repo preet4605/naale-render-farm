@@ -125,7 +125,7 @@ def dof_at(shot: dict[str, Any], frame: float) -> dict[str, float] | None:
     if f <= keys[0]["f"]:
         return {n: keys[0][n] for n in names}
     for k0, k1 in zip(keys, keys[1:]):
-        if k0["f"] <= f <= k1["f"]:
+        if k0["f"] <= f < k1["f"]:
             u = _interp_ease(k0["ease"], (f - k0["f"]) / float(k1["f"] - k0["f"]))
             return {n: k0[n] + (k1[n] - k0[n]) * u for n in names}
     return {n: keys[-1][n] for n in names}
