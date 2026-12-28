@@ -1,0 +1,214 @@
+name: ep03-repair
+run-name: "ep03-repair ${{ inputs.tag }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Unique repair run tag
+        required: true
+        type: string
+      manifest:
+        description: Checked-in relative path to surgical repair manifest JSON
+        required: true
+        type: string
+      manifest_sha256:
+        description: Expected lowercase SHA256 hex digest of the manifest file
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Validate surgical repair manifest
+        env:
+          TAG: ${{ inputs.tag }}
+          MANIFEST: ${{ inputs.manifest }}
+          MANIFEST_SHA256: ${{ inputs.manifest_sha256 }}
+        run: |
+          python3 -m pip install --no-cache-dir pillow==11.3.0
+          python3 ep03/farm/repair.py validate \
+            --tag "$TAG" \
+            --manifest "$MANIFEST" \
+            --manifest-sha256 "$MANIFEST_SHA256" \
+            --repo-root "$GITHUB_WORKSPACE"
+
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            sculta-engine/ext/sculta/target
+          key: sculta-ep02-1024-${{ runner.os }}-${{ hashFiles('sculta-engine/**/*.rs', 'sculta-engine/**/Cargo.lock', 'ep03/farm/patch_engine.sh') }}
+
+      - name: Raise engine limits for multi-character scenes
+        run: bash ep03/farm/patch_engine.sh sculta-engine/ext/sculta
+
+      - name: Build Sculta CLI
+        env:
+          RUSTFLAGS: "-C target-cpu=x86-64-v3"
+        run: |
+          cargo build --release --locked --manifest-path sculta-engine/ext/sculta/Cargo.toml -p sculta-cli --features world-physics
+
+      - name: Build ep02fx and storm
+        run: |
+          cargo build --release --locked --manifest-path ep03/fx/Cargo.toml
+          cargo build --release --locked --manifest-path ep03/pipeline/storm/Cargo.toml
+
+      - name: Stage binaries
+        run: |
+          mkdir -p dist-bin
+          cp sculta-engine/ext/sculta/target/release/sculta dist-bin/sculta
+          cp ep03/fx/target/release/ep02fx dist-bin/ep02fx
+          cp ep03/pipeline/storm/target/release/storm dist-bin/storm
+          chmod +x dist-bin/sculta dist-bin/ep02fx dist-bin/storm
+          ls -lh dist-bin/
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ep03-bin
+          path: dist-bin/
+          retention-days: 1
+
+  render:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: ep03-bin
+          path: bin
+
+      - name: Prepare binaries and Python packages
+        run: |
+          chmod +x bin/sculta bin/ep02fx bin/storm
+          python3 -m pip install --no-cache-dir \
+            numpy==2.2.6 \
+            opencv-python-headless==4.12.0.88 \
+            pillow==11.3.0
+
+      - name: Render assigned surgical frames
+        timeout-minutes: 335
+        env:
+          SHARD: ${{ matrix.shard }}
+          MANIFEST: ${{ inputs.manifest }}
+          MANIFEST_SHA256: ${{ inputs.manifest_sha256 }}
+          BIN_DIR: ${{ github.workspace }}/bin
+          SCULTA: ${{ github.workspace }}/bin/sculta
+          EP02FX: ${{ github.workspace }}/bin/ep02fx
+          STORM: ${{ github.workspace }}/bin/storm
+        run: |
+          export PATH="$BIN_DIR:$PATH"
+          python3 ep03/farm/repair.py worker \
+            --manifest "$MANIFEST" \
+            --manifest-sha256 "$MANIFEST_SHA256" \
+            --repo-root "$GITHUB_WORKSPACE" \
+            --shard "$SHARD" \
+            --max-workers 20 \
+            --outdir out/frames \
+            --timing-out "out/timing_${SHARD}.txt"
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: repair-frames-${{ matrix.shard }}
+          path: |
+            out/frames/*.png
+            out/timing_*.txt
+          if-no-files-found: ignore
+          retention-days: 3
+          compression-level: 0
+
+  film:
+    needs: render
+    if: ${{ !cancelled() && needs.render.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: repair-frames-*
+          merge-multiple: true
+          path: artifacts
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Collect repaired frames
+        run: |
+          mkdir -p repaired
+          find artifacts -type f \( -name 'frame_*.png' -o -name 'timing_*.txt' \) -exec mv -t repaired {} +
+          ls repaired | wc -l
+
+      - name: Install Python packages
+        run: |
+          python3 -m pip install --no-cache-dir \
+            numpy==2.2.6 \
+            opencv-python-headless==4.12.0.88 \
+            pillow==11.3.0
+
+      - name: Fetch needed archived originals for partial shots only
+        env:
+          MANIFEST: ${{ inputs.manifest }}
+          MANIFEST_SHA256: ${{ inputs.manifest_sha256 }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 ep03/farm/repair.py fetch-originals \
+            --manifest "$MANIFEST" \
+            --manifest-sha256 "$MANIFEST_SHA256" \
+            --repo-root "$GITHUB_WORKSPACE" \
+            --outdir originals \
+            --repo "${{ github.repository }}" \
+            --archive-run-id 52225387919 \
+            --report-out archive_report.json
+
+      - name: Ensure ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+
+      - name: Verify, encode affected clips only, and write provenance
+        env:
+          MANIFEST: ${{ inputs.manifest }}
+          MANIFEST_SHA256: ${{ inputs.manifest_sha256 }}
+        run: |
+          python3 ep03/farm/repair.py assemble-encode \
+            --manifest "$MANIFEST" \
+            --manifest-sha256 "$MANIFEST_SHA256" \
+            --repo-root "$GITHUB_WORKSPACE" \
+            --repaired-dir repaired \
+            --originals-dir originals \
+            --outdir out \
+            --archive-run-id 52225387919 \
+            --archive-report archive_report.json
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: repair-film
+          path: out/
+          if-no-files-found: error
+          retention-days: 7

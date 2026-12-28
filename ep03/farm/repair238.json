@@ -1,0 +1,44 @@
+{
+  "ranges": [
+    {
+      "shot": 314,
+      "global_start": 916,
+      "global_end": 942
+    },
+    {
+      "shot": 316,
+      "global_start": 967,
+      "global_end": 977
+    },
+    {
+      "shot": 317,
+      "global_start": 1028,
+      "global_end": 1040
+    },
+    {
+      "shot": 317,
+      "global_start": 1052,
+      "global_end": 1078
+    },
+    {
+      "shot": 322,
+      "global_start": 1632,
+      "global_end": 1706
+    },
+    {
+      "shot": 336,
+      "global_start": 2371,
+      "global_end": 2393
+    },
+    {
+      "shot": 336,
+      "global_start": 2408,
+      "global_end": 2432
+    },
+    {
+      "shot": 337,
+      "global_start": 2450,
+      "global_end": 2494
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# Shot 314 Kamala bangle blue flare + balanced face key & rim
-light(name="st_314_bangle_glow", at=(1.05, -1.50, 1.15), color=(0.24, 0.68, 1.0), intensity=20)
-spot(name="st_314_key", at=(-0.45, 0.65, 2.25), target=(0.75, -1.65, 1.42), angle=52, inner=28, color=(0.88, 0.92, 1.0), intensity=40)
-spot(name="st_314_rim", at=(1.85, -3.40, 2.35), target=(0.85, -1.65, 1.35), angle=50, inner=26, color=(0.30, 0.72, 1.0), intensity=180)
+# Shot 314 Kamala bangle blue flare + balanced face key & tight Kamala rim (reduced Kate spill)
+light(name="st_314_bangle_glow", at=(0.56, -1.28, 1.28), color=(0.24, 0.68, 1.0), intensity=11)
+spot(name="st_314_key", at=(-0.45, 0.65, 2.25), target=(0.82, -1.65, 1.44), angle=54, inner=30, color=(0.92, 0.94, 1.0), intensity=38)
+spot(name="st_314_rim", at=(0.22, -3.15, 2.30), target=(0.72, -1.58, 1.38), angle=38, inner=20, color=(0.30, 0.72, 1.0), intensity=115)
