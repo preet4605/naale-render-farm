@@ -52,7 +52,8 @@ pub fn lantern_lit(st: &St, idx: i16) -> f32 {
 #[inline]
 fn water_ripple(st: &St, x: f32, z: f32) -> f32 {
     let freeze = sat(st.ep3_village.puddle_freeze);
-    let rt = mix(st.rain_t, 0.42, freeze);
+    let hold_t = st.rain_t.min(1668.0 / 24.0);
+    let rt = mix(st.rain_t, hold_t, freeze);
     let cell = 1.35;
     let cx = (x / cell).floor();
     let cz = (z / cell).floor();

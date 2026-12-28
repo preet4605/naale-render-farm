@@ -2,7 +2,7 @@
 //! Bride stitched-mouth overlay helper, and proof test states.
 use crate::m::*;
 use crate::render::Mat;
-use crate::scene::{body, c, head_local, mt::*, Group, Hand, Light, Part, Pose, St, Who};
+use crate::scene::{body, head_local, mt::*, Hand, Light, Part, Pose, St, Who};
 
 /// Deterministic drowned baraati instance placed along the flooded lane.
 #[derive(Clone, Copy)]
@@ -14,6 +14,17 @@ pub struct Baraati {
     pub lean: f32,
     pub arm_raise: f32,
     pub lantern_lit: f32,
+    head_lead: f32,
+    tucked: bool,
+    swing: f32,
+    ankles: [V; 2],
+    yaw_sc: (f32, f32),
+    lean_sc: (f32, f32),
+    inv_scale: f32,
+    center: V,
+    radius: f32,
+    // Only the first member carries the enclosing box for this generated list.
+    lane_box: Option<(V, V)>,
 }
 
 #[derive(Clone, Default)]
@@ -29,13 +40,36 @@ pub struct Ep3Baraati {
 #[inline]
 fn to_local(b: &Baraati, p: V) -> V {
     let mut q = p - b.pos;
-    let (sn, cs) = b.yaw.sin_cos();
+    let (sn, cs) = b.yaw_sc;
     q = v(q.0 * cs - q.2 * sn, q.1, q.0 * sn + q.2 * cs);
     if b.lean.abs() > 1e-4 {
-        let (ls, lc) = b.lean.sin_cos();
+        let (ls, lc) = b.lean_sc;
         q = v(q.0, q.1 * lc + q.2 * ls, -q.1 * ls + q.2 * lc);
     }
-    q * (1.0 / b.scale.max(0.2))
+    q * b.inv_scale
+}
+
+impl Baraati {
+    fn prepare(&mut self) {
+        self.yaw_sc = self.yaw.sin_cos();
+        self.lean_sc = self.lean.sin_cos();
+        self.inv_scale = 1.0 / self.scale.max(0.2);
+        self.center = self.pos + v(0., 0.92 * self.scale, 0.);
+        self.radius = 1.25 * self.scale;
+    }
+}
+
+// Both constructors finish here, after all world-space movement.
+fn enclose_lane(list: &mut [Baraati]) {
+    let mut lo = v(f32::INFINITY, f32::INFINITY, f32::INFINITY);
+    let mut hi = -lo;
+    for b in list.iter() {
+        let r = b.radius + 0.001;
+        let c = b.center;
+        lo = v(lo.0.min(c.0-r), lo.1.min(c.1-r), lo.2.min(c.2-r));
+        hi = v(hi.0.max(c.0+r), hi.1.max(c.1+r), hi.2.max(c.2+r));
+    }
+    if let Some(first) = list.first_mut() { first.lane_box = Some((lo, hi)); }
 }
 
 /// Per-variant anthropometric and posture parameters for the 7 drowned baraati types.
@@ -110,7 +144,7 @@ pub fn populate_lane(count: usize) -> Vec<Baraati> {
         let lantern_lit = if variant % 2 == 1 { 0.85 + 0.15 * h1 } else { 0.0 };
 
         // Feet submerged slightly on the lane floor below water_level (-0.16).
-        out.push(Baraati {
+        let mut actor = Baraati {
             pos: v(x, -0.18, z),
             yaw,
             scale,
@@ -118,9 +152,94 @@ pub fn populate_lane(count: usize) -> Vec<Baraati> {
             lean,
             arm_raise,
             lantern_lit,
-        });
+            head_lead: 0.,
+            tucked: false,
+            swing: 0.,
+            ankles: [v(-0.095, 0.04, -0.01), v(0.095, 0.04, 0.01)],
+            yaw_sc: (0., 1.), lean_sc: (0., 1.), inv_scale: 1.,
+            center: V::default(), radius: 0., lane_box: None,
+        };
+        actor.prepare();
+        out.push(actor);
     }
+    enclose_lane(&mut out);
     out
+}
+
+pub fn procession_steps(fr: i32) -> f32 {
+    let t = (fr - 1175).clamp(0, 14) as f32;
+    ((fr.min(1175) - 1116) as f32 + t - t*t/28.) / 11.
+}
+
+/// Rebuild from absolute frame time so a farm shard can start mid-turn.
+pub fn march_lane(st: &mut St, fr: i32) {
+    use std::f32::consts::{FRAC_PI_2, PI};
+    let lane = &mut st.ep3_baraati;
+    lane.active = true;
+    lane.list = populate_lane(16);
+    let time = (fr - 1116) as f32;
+    lane.pivot_t = ss(0., 14., time);
+    for (i, b) in lane.list.iter_mut().enumerate() {
+        let row = (i / 4) as f32;
+        let outer = i % 4 >= 2;
+        b.scale *= 0.91;
+        b.tucked = true;
+        let scale = b.scale;
+        let side = if i % 2 == 0 { -1. } else { 1. };
+        let delay = row * 0.47;
+        let turn = ss(delay, 14., time);
+        let start = FRAC_PI_2 + side * 0.16;
+        let arc = -side * (PI + 0.16);
+        b.yaw = start + arc * turn;
+        b.head_lead = arc * (ss(delay - 1.8, 12., time) - turn)
+            * ss(delay, delay + 2., time);
+        let accent = (PI * turn).sin().max(0.);
+        let pivot = |yaw: f32| v(yaw.cos(), 0., -yaw.sin()) * (side * 0.095 * b.scale);
+        let stagger = if outer { -0.055 } else { 0.055 };
+        let spread = if outer { 1.72 } else { 0.95 } + 0.035 * (row % 2.);
+        let mark = v(-4.40 - row * 0.66 + stagger, -0.22, 0.25 + side * spread);
+        let base = mark + pivot(start) - pivot(b.yaw);
+        // All ranks mark time together. Even the last row stays wide until passed.
+        let elapsed = (time - 14.).max(0.);
+        let offset = |t: f32| {
+            let advance = 0.84 * ss(0., 64., t);
+            let clear = ss(3. + row * 14., 24. + row * 14., t);
+            let target = if outer { 1.30 } else { 0.55 } + 0.05 * (row % 2.);
+            v(-advance, 0., side * (target - spread + 0.19*scale) * clear)
+        };
+        let root = base + offset(elapsed);
+        b.pos = root;
+        let steps = elapsed / 11.;
+        let phase = PI * steps;
+        b.swing = side * 0.72 * accent + phase.sin() * ss(0., 6., elapsed);
+        b.lean = b.lean*0.48 + 0.034 * accent + 0.016 * phase.sin().powi(2);
+        b.arm_raise = (b.arm_raise + 0.12 * accent - 0.28 * turn).max(0.);
+        b.prepare();
+        for j in 0..2 {
+            let sign = if j == 0 { -1. } else { 1. };
+            let cycle = (steps + j as f32).rem_euclid(2.);
+            let swing = sat(cycle - 1.);
+            let plant = steps - cycle;
+            // Ease each swinging ankle between successive world-space holds.
+            let hold = |step: f32| offset(if step <= 0. { 0. } else { (step + 0.5)*11. });
+            let stride = mixv(hold(plant), hold(plant + 2.), ss(0., 1., swing)) - offset(elapsed);
+            let lift = if sign == side { 0. } else { 0.077 * accent };
+            let ankle = root + v(b.yaw.cos(), 0., -b.yaw.sin()) * (sign * 0.095 * b.scale)
+                + v(0., 0.04*b.scale + lift + 0.061*(PI*swing).sin().max(0.), 0.)
+                + stride;
+            b.ankles[j] = to_local(b, ankle);
+        }
+        let snuff = 1194. + (3. - row) * 6.5;
+        b.lantern_lit *= 1. - ss(snuff, snuff + 3., fr as f32);
+    }
+    enclose_lane(&mut lane.list);
+}
+
+#[inline]
+fn head_turn(q: V, yaw: f32) -> V {
+    if yaw.abs() < 1e-4 { return q; }
+    let (sn, cs) = yaw.sin_cos();
+    v(q.0 * cs - q.2 * sn, q.1, q.0 * sn + q.2 * cs)
 }
 
 /// Compact SDF for a drowned baraati's hanging iron lantern in local coordinates.
@@ -186,7 +305,7 @@ fn baraati_hand(lp: V, wr: V, el: V, side_sign: f32, grip: bool) -> f32 {
 }
 
 /// Evaluate one drowned baraati's smooth capsule-based SDF in local character space.
-fn eval_baraati(st: &St, b: &Baraati, p: V, idx: usize) -> (f32, u8, i16) {
+fn eval_baraati(_st: &St, b: &Baraati, p: V, idx: usize) -> (f32, u8, i16) {
     let g_id = -(40 + idx as i16);
     let lp = to_local(b, p);
     let (sw, tr, hx, hz, sash_flip, holds_lantern) = variant_params(b.variant);
@@ -199,20 +318,20 @@ fn eval_baraati(st: &St, b: &Baraati, p: V, idx: usize) -> (f32, u8, i16) {
     };
 
     // 1. Legs + wet draped dhoti (y: 0.04 .. 0.86) with vertical cloth fold ripples.
-    let leg_l = cap(lp, v(-0.095, 0.04, -0.01), v(-0.092, 0.84, 0.00), 0.042, 0.072);
-    let leg_r = cap(lp, v(0.095, 0.04, 0.01), v(0.092, 0.84, 0.00), 0.042, 0.072);
-    let mut dhoti = smin(leg_l, leg_r, 0.085);
-    // Straight wet-wrapped tapered drape from hip (y=0.86) down into the water (y=0.0).
-    if lp.1 > -0.06 && lp.1 < 0.93 {
-        let ang = lp.0.atan2(lp.2 + 1e-5);
-        let t = sat(lp.1 / 0.86);
-        let rx = mix(0.136, 0.144, t);
-        let rz = mix(0.106, 0.112, t);
-        let fold = 0.004 * (ang * 7.0 + lp.1 * 3.0).sin();
-        let cyl_d = ((lp.0 / rx).hypot(lp.2 / rz) - 1.0) * 0.125 - fold;
-        let drape = cyl_d.max(-lp.1).max(lp.1 - 0.87);
-        dhoti = smin(dhoti, drape, 0.045);
-    }
+    let leg = |i: usize, x: f32| {
+        let foot = b.ankles[i];
+        let hip = v(x, 0.84, 0.);
+        let knee = mixv(foot, hip, 0.51) + v(0., 0., 0.035 + 0.65*(foot.1-0.04).max(0.));
+        smin(cap(lp, foot, knee, 0.054, 0.073), cap(lp, knee, hip, 0.073, 0.082), 0.03)
+    };
+    let mut dhoti = smin(leg(0, -0.092), leg(1, 0.092), 0.055);
+    let a = mixv(b.ankles[0], v(-0.092, 0.84, 0.), 0.15);
+    let btm = mixv(b.ankles[1], v(0.092, 0.84, 0.), 0.15);
+    let middle = (a + btm) * 0.5;
+    let fold = 0.004 * (lp.0 * 58. + lp.1 * 3. + b.swing).sin();
+    let wrap = smin(cap(lp, a, btm, 0.062, 0.062),
+        cap(lp, middle, v(0., 0.84, 0.), 0.085, 0.115), 0.04);
+    dhoti = smin(dhoti, wrap - fold, 0.04);
     upd(dhoti * 0.90, BAR_DHOTI);
 
     // 2. Torso + wet kurta (y: 0.76 .. 1.44).
@@ -258,6 +377,19 @@ fn eval_baraati(st: &St, b: &Baraati, p: V, idx: usize) -> (f32, u8, i16) {
         )
     };
 
+    let motion = v(0., 0.046, 0.091) * b.swing;
+    let (el_r, wr_r) = (el_r + motion * 0.53, wr_r + motion);
+    let (el_l, wr_l) = (el_l - motion * 0.53, wr_l - motion);
+
+    // Bend the forearms down in formation, preserving elbow-to-wrist length.
+    let tuck = |el: V, wr: V| {
+        if !b.tucked || wr.2 <= el.2 + 0.06 { return wr; }
+        let forearm = wr-el;
+        let bend = (forearm.1.atan2(forearm.2)+0.82).max(0.);
+        el+forearm.rot(v(1.,0.,0.),bend)
+    };
+    let (wr_r,wr_l) = (tuck(el_r,wr_r),tuck(el_l,wr_l));
+
     // Upper arms (kurta sleeves)
     let sl_r = cap(lp, sho_r, el_r, 0.058, 0.048);
     let sl_l = cap(lp, sho_l, el_l, 0.058, 0.048);
@@ -283,13 +415,7 @@ fn eval_baraati(st: &St, b: &Baraati, p: V, idx: usize) -> (f32, u8, i16) {
     let neck = cap(lp, neck_b, head_c - v(0.0, 0.05, 0.01), 0.052, 0.044);
     upd(neck, SK_BAR);
 
-    let mut q = lp - head_c;
-    // Apply subtle pivot_t turn toward doorway (+X / camera side).
-    let pivot_yaw = st.ep3_baraati.pivot_t.clamp(0.0, 1.0) * 0.35;
-    if pivot_yaw.abs() > 1e-4 {
-        let (ps, pc) = pivot_yaw.sin_cos();
-        q = v(q.0 * pc - q.2 * ps, q.1, q.0 * ps + q.2 * pc);
-    }
+    let mut q = head_turn(lp - head_c, b.head_lead);
     // Variant head tilt (pitch + roll).
     let (sx, cx) = hx.sin_cos();
     q = v(q.0, q.1 * cx + q.2 * sx, -q.1 * sx + q.2 * cx);
@@ -328,14 +454,26 @@ fn eval_baraati(st: &St, b: &Baraati, p: V, idx: usize) -> (f32, u8, i16) {
 
 /// Evaluate all active drowned baraatis with fast bounding-sphere culling.
 pub fn map_baraati(st: &St, p: V) -> (f32, u8, i16) {
-    if !st.ep3_baraati.active || st.ep3_baraati.list.is_empty() {
-        return (1e9, 0, -1);
+    map_baraati_into(st, p, (1e9, 0, -1))
+}
+
+#[inline]
+pub fn map_baraati_into(st: &St, p: V, mut best: (f32, u8, i16)) -> (f32, u8, i16) {
+    let lane = &st.ep3_baraati;
+    if !lane.active || lane.list.is_empty() { return best; }
+    // A one-axis separation is a lower bound on Euclidean distance.
+    // Pad for rounding and always evaluate inside spheres, even for negative hits.
+    if let Some((lo, hi)) = lane.list[0].lane_box {
+        let gap = best.0.max(0.) + 0.001;
+        if p.0 < lo.0-gap || p.0 > hi.0+gap || p.1 < lo.1-gap || p.1 > hi.1+gap
+            || p.2 < lo.2-gap || p.2 > hi.2+gap { return best; }
     }
-    let mut best = (1e9f32, 0u8, -1i16);
-    for (i, b) in st.ep3_baraati.list.iter().enumerate() {
-        let c = b.pos + v(0.0, 0.92 * b.scale, 0.0);
-        let rad = 1.25 * b.scale;
-        let dc = (p - c).len();
+    for (i, b) in lane.list.iter().enumerate() {
+        let rad = b.radius;
+        let delta = p - b.center;
+        let limit = rad + best.0.max(0.) + 0.001;
+        if delta.0.abs() > limit || delta.2.abs() > limit || delta.1.abs() > limit { continue; }
+        let dc = delta.len();
         if dc > rad {
             let approx = (dc - rad).max(0.02);
             if approx < best.0 {
@@ -354,12 +492,8 @@ pub fn map_baraati(st: &St, p: V) -> (f32, u8, i16) {
 /// Shade drowned baraati and Young Dada materials.
 pub fn material_baraati(st: &St, p: V, _n: V, m: u8, g: i16) -> Mat {
     let z = v(0.0, 0.0, 0.0);
-    let lp = if g <= -40 {
-        let idx = (-g - 40) as usize;
-        st.ep3_baraati.list.get(idx).map(|b| to_local(b, p)).unwrap_or(p)
-    } else {
-        p
-    };
+    let actor = if g <= -40 { st.ep3_baraati.list.get((-40 - g) as usize) } else { None };
+    let lp = actor.map(|b| to_local(b, p)).unwrap_or(p);
 
     match m {
         SK_BAR => {
@@ -367,7 +501,7 @@ pub fn material_baraati(st: &St, p: V, _n: V, m: u8, g: i16) -> Mat {
             let mut a = v(0.115, 0.135, 0.148) * mix(0.76, 1.14, f);
             // Darken sunken eye sockets and parted mouth when on the head.
             if g <= -40 && lp.1 > 1.44 {
-                let q = lp - v(0.0, 1.56, 0.05);
+                let q = head_turn(lp - v(0.0, 1.56, 0.05), actor.map_or(0., |b| b.head_lead));
                 let ax = q.0.abs();
                 let eye_sock = ss(0.0185, 0.008, (v(ax, q.1, q.2) - v(0.032, 0.008, 0.087)).len());
                 let mouth_dark = ss(0.014, 0.005, (q - v(0.0, -0.054, 0.086)).len())
@@ -461,9 +595,14 @@ pub fn add_young_dada(st: &mut St, pos: V, yaw: f32) {
     let up = v(0.0, 1.0, 0.0);
     let side = f.cross(up).norm();
 
+    let frame = st.t * 24.;
+    let eyes = ss(448., 457., frame);
+    let bow = ss(451., 470., frame) - 0.085 * ss(469., 477., frame);
+    let shift = f * (0.026 * bow) - up * (0.009 * bow);
+
     // Right hand raised gently forward in chest-level frame so chalk thumb & wrist strip read clearly.
     let rh = Hand {
-        pos: pos + up * 1.25 + side * 0.24 + f * 0.28,
+        pos: pos + up * (1.25 - 0.038 * bow) + side * 0.24 + f * 0.28 + shift,
         f: (f * 0.55 + up * 0.78 - side * 0.22).norm(),
         n: (-side * 0.65 - f * 0.70 + up * 0.25).norm(),
         curl: [0.18, 0.32, 0.42, 0.48, 0.54],
@@ -482,23 +621,23 @@ pub fn add_young_dada(st: &mut St, pos: V, yaw: f32) {
     let pose = Pose {
         who: Who::Dada,
         pelvis: pos + up * 0.91,
-        chest: pos + up * 1.30 + f * 0.01,
+        chest: pos + up * 1.30 + f * 0.01 + shift * 0.62,
         side,
         hside: side,
-        neck: pos + up * 1.49 + f * 0.012,
-        head: pos + up * 1.63 + f * 0.024,
-        hf: (f + up * 0.04).norm(),
+        neck: pos + up * 1.49 + f * 0.012 + shift,
+        head: pos + up * 1.63 + f * 0.024 + shift * 1.65,
+        hf: (f + up * (0.04 - 0.31 * bow) + side * (0.065 * bow)).norm(),
         hu: up,
         hands: [rh, lh],
         epole: [
-            (side * 0.85 - up * 0.42 - f * 0.22).norm(),
+            (side * 0.19 - up * 0.82 - f * 0.48).norm(),
             (-side * 0.85 - up * 0.22 - f * 0.22).norm(),
         ],
         feet: [pos + side * 0.11 + up * 0.075, pos - side * 0.11 + up * 0.075],
         kpole: [f, f],
         footf: f,
-        open: 0.68,
-        gaze: f,
+        open: 0.68 - 0.12 * eyes,
+        gaze: (f - up * (0.39 * eyes + 0.13 * bow) + side * (0.14 * eyes)).norm(),
         brow: 0.25,
         mouth: 0.04,
         skirt: false,
@@ -507,31 +646,6 @@ pub fn add_young_dada(st: &mut St, pos: V, yaw: f32) {
     st.strip = true;
     st.ep3_young_dada = true;
     body(st, &pose);
-
-    // Smooth clavicle yoke and deltoid shoulder blend inside SHIRT_D capsule group,
-    // tucked slightly behind the front chest plane so torso folds & placket stay clean.
-    if let Some(idx) = st
-        .groups
-        .iter()
-        .rposition(|g| g.mat == SHIRT_D && g.disp == 6)
-    {
-        let mut caps = st.groups[idx].caps.clone();
-        caps.push(c(
-            pose.chest + up * 0.094 - side * 0.145 - f * 0.022,
-            pose.chest + up * 0.094 + side * 0.145 - f * 0.022,
-            0.058,
-            0.058,
-        ));
-        for s in [-1.0f32, 1.0] {
-            caps.push(c(
-                pose.chest + side * s * 0.175 + up * 0.072 - f * 0.018,
-                pose.chest + side * s * 0.085 + up * 0.100 - f * 0.022,
-                0.058,
-                0.062,
-            ));
-        }
-        st.groups[idx] = Group::new(caps, 0.038, SHIRT_D, 6, false);
-    }
 
     // Chalk-white right thumb mark (negative Part radius triggers chalk overlay in render.rs).
     let thumb_tip = St::thumb_tip(&rh, 1.0, true);
@@ -679,4 +793,121 @@ pub fn test_state(young: bool) -> St {
     }
 
     st
+}
+
+#[cfg(test)]
+mod march_tests {
+    use super::*;
+
+    #[test]
+    fn rank_turns_on_support_foot_then_closes_behind_dada() {
+        let mut st = St::default();
+        march_lane(&mut st, 984);
+        assert!(st.ep3_baraati.active);
+        let ranks = st.ep3_baraati.list.clone();
+        assert_eq!(ranks.len(), 16);
+        assert!(ranks.iter().all(|b| b.yaw.sin() > 0.95));
+        for frame in 1116..=1130 {
+            march_lane(&mut st, frame);
+            for (i, b) in st.ep3_baraati.list.iter().enumerate() {
+                let start = ranks[i];
+                let sign = if i % 2 == 0 { -1. } else { 1. };
+                let support = start.pos + v(start.yaw.cos()*sign*0.095, 0.04,
+                    -start.yaw.sin()*sign*0.095) * start.scale;
+                assert!((to_local(b, support) - b.ankles[i % 2]).len() < 1e-5);
+            }
+        }
+        assert!(st.ep3_baraati.list.iter().all(|b| b.yaw.sin() < -0.99));
+        for frame in 1131..=1217 {
+            march_lane(&mut st, frame);
+            let hero_x = -4.19 - procession_steps(frame)*0.56;
+            assert!(st.ep3_baraati.list[0].lane_box.is_some());
+            for (i,b) in st.ep3_baraati.list.iter().enumerate() {
+                let dz = (b.pos.2 - 0.25).abs();
+                assert!(b.pos.0 > hero_x || dz > 0.73);
+                assert!((b.center-b.pos-v(0.,0.92*b.scale,0.)).len()<1e-5);
+                if frame == 1217 {
+                    assert!(b.pos.0 < ranks[i].pos.0 - 0.75);
+                    assert!((dz - if i%4 < 2 { 0.55 } else { 1.30 }).abs() < 0.07);
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn flames_die_from_far_to_near_even_when_sampling_out_of_order() {
+        let mut st = St::default();
+        let mut count = |frame| {
+            march_lane(&mut st, frame);
+            st.ep3_baraati.list.iter().filter(|b| b.lantern_lit > 0.05).count()
+        };
+        assert_eq!(count(1217), 0);
+        let full = count(1194);
+        let partial = count(1205);
+        assert!(partial > 0 && partial < full);
+        assert_eq!(count(1115), full);
+    }
+}
+
+#[cfg(test)]
+mod crowd_map_tests {
+    use super::*;
+    type Hit = (f32, u8, i16);
+
+    fn reference(st: &St, p: V, mut best: Hit) -> Hit {
+        if !st.ep3_baraati.active { return best; }
+        for (i, b) in st.ep3_baraati.list.iter().enumerate() {
+            let center = b.pos + v(0., 0.92 * b.scale, 0.);
+            let rad = 1.25 * b.scale;
+            let dc = (p - center).len();
+            let hit = if dc > rad {
+                ((dc - rad).max(0.02), SK_BAR, -(40 + i as i16))
+            } else {
+                eval_baraati(st, b, p, i)
+            };
+            if hit.0 < best.0 { best = hit; }
+        }
+        best
+    }
+
+    #[test]
+    fn exact_crowd_hits_across_turn_stride_and_snuff() {
+        let mut st = St::default();
+        for frame in [336, 984, 1116, 1121, 1128, 1130, 1153, 1176, 1205, 1217] {
+            if frame == 336 {
+                st.ep3_baraati.active = true;
+                st.ep3_baraati.list = populate_lane(16);
+            } else {
+                march_lane(&mut st, frame);
+            }
+            let compare = |p: V| {
+                let raw = reference(&st, p, (1e9, 0, -1));
+                assert_eq!(map_baraati(&st, p), raw);
+                for d in [-0.03, 0., 0.02, 0.25, raw.0, raw.0 + 0.000001] {
+                    let incumbent = (d, STONE, -7);
+                    assert_eq!(map_baraati_into(&st, p, incumbent),
+                        reference(&st, p, incumbent), "frame {frame}, point {p:?}, d {d}");
+                }
+            };
+            let (lo, hi) = st.ep3_baraati.list[0].lane_box.unwrap();
+            for b in &st.ep3_baraati.list {
+                assert_eq!(b.yaw_sc, b.yaw.sin_cos());
+                assert_eq!(b.lean_sc, b.lean.sin_cos());
+                assert_eq!(b.inv_scale, 1.0 / b.scale.max(0.2));
+                let c = b.pos + v(0., 0.92 * b.scale, 0.);
+                let r = 1.25 * b.scale;
+                assert!(lo.0 <= c.0-r && lo.1 <= c.1-r && lo.2 <= c.2-r);
+                assert!(hi.0 >= c.0+r && hi.1 >= c.1+r && hi.2 >= c.2+r);
+                compare(c);
+                compare(c + v(0.16, 0.42, -0.11));
+                for dx in [r-0.000001, r, r+0.000001, r+0.02] {
+                    compare(c + v(dx, 0., 0.));
+                }
+            }
+            for j in 0..64 {
+                compare(v(-26. * hash(j, 2, 3), 5. * hash(j, 4, 5) - 1.,
+                    9. * hash(j, 6, 7) - 4.5));
+            }
+        }
+    }
 }

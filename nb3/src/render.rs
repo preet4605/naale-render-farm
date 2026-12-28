@@ -3,30 +3,27 @@ use crate::m::*;use crate::scene::*;use crate::scene::mt::*;use std::sync::atomi
 pub struct Tex{w:usize,h:usize,d:Vec<u8>}
 impl Tex{pub fn load(dir:&str,n:&str)->Tex{let b=std::fs::read(format!("{dir}/{n}.pgm")).unwrap_or_else(|e|panic!("texture {n}: {e}"));let mut i=0;let mut tok=vec![];while tok.len()<4{while b[i].is_ascii_whitespace(){i+=1}let s=i;while !b[i].is_ascii_whitespace(){i+=1}tok.push(String::from_utf8_lossy(&b[s..i]).to_string())}Tex{w:tok[1].parse().unwrap(),h:tok[2].parse().unwrap(),d:b[i+1..].to_vec()}}
  pub fn s(&self,u:f32,w:f32)->f32{if !(0. ..1.).contains(&u)||!(0. ..1.).contains(&w){return 0.}let(x,y)=((u*self.w as f32-0.5).max(0.),(w*self.h as f32-0.5).max(0.));let(i,j)=(x as usize,y as usize);let(a,b)=(x-i as f32,y-j as f32);let g=|i:usize,j:usize|self.d[j.min(self.h-1)*self.w+i.min(self.w-1)]as f32/255.;mix(mix(g(i,j),g(i+1,j),a),mix(g(i,j+1),g(i+1,j+1),a),b)}}
+pub const PHOTO_W:usize=960;
+pub const PHOTO_H:usize=720;
+pub const PHOTO_PPM_NAME:&str="frame_photo.ppm";
 pub struct RgbTex{pub w:usize,pub h:usize,pub d:Vec<u8>}
 impl RgbTex{
- pub fn load_opt(path:&str)->Option<RgbTex>{
-  let b=std::fs::read(path).ok()?;
-  let mut i=0;
-  let mut tok=vec![];
-  while tok.len()<4{
-   while i<b.len(){
-    if b[i].is_ascii_whitespace(){i+=1;}
-    else if b[i]==b'#'{while i<b.len()&&b[i]!=b'\n'{i+=1;}}
-    else{break;}
-   }
-   let s=i;
-   while i<b.len()&&!b[i].is_ascii_whitespace()&&b[i]!=b'#'{i+=1;}
-   if s==i{return None;}
-   tok.push(String::from_utf8_lossy(&b[s..i]).to_string());
+ pub fn parse_canonical_p6(b:&[u8],expect_w:usize,expect_h:usize)->Result<RgbTex,String>{
+  let hdr=format!("P6\n{expect_w} {expect_h}\n255\n");
+  let hb=hdr.as_bytes();
+  if !b.starts_with(hb){
+   return Err(format!("expected canonical P6 header {hdr:?}, got {:?}",String::from_utf8_lossy(&b[..b.len().min(32)])));
   }
-  if tok[0]!="P6"||i>=b.len(){return None;}
-  let w:usize=tok[1].parse().ok()?;
-  let h:usize=tok[2].parse().ok()?;
-  let start=i+1;
-  let need=w.checked_mul(h)?.checked_mul(3)?;
-  if b.len().checked_sub(start)?<need{return None;}
-  Some(RgbTex{w,h,d:b[start..start+need].to_vec()})
+  let need=expect_w.checked_mul(expect_h).and_then(|n|n.checked_mul(3)).ok_or_else(||"photo dimensions overflow".to_string())?;
+  let got=b.len()-hb.len();
+  if got!=need{
+   return Err(format!("expected exact RGB24 payload of {need} bytes, got {got} bytes"));
+  }
+  Ok(RgbTex{w:expect_w,h:expect_h,d:b[hb.len()..].to_vec()})
+ }
+ pub fn load_photo(path:&str)->Result<RgbTex,String>{
+  let b=std::fs::read(path).map_err(|e|format!("photo texture {path}: {e}"))?;
+  Self::parse_canonical_p6(&b,PHOTO_W,PHOTO_H).map_err(|e|format!("invalid photo texture {path}: {e}"))
  }
  pub fn s(&self,u:f32,w:f32)->V{
   if self.w==0||self.h==0||!(0. ..1.).contains(&u)||!(0. ..1.).contains(&w){return v(0.,0.,0.)}
@@ -37,8 +34,8 @@ impl RgbTex{
   v(self.d[k]as f32/255.,self.d[k+1]as f32/255.,self.d[k+2]as f32/255.)
  }
 }
-pub struct Assets{pub naale:Tex,pub baa:Tex,pub nillu:Tex,pub smear:Tex,pub figure:Tex,pub kal:Tex,pub aao:Tex,pub ruk:Tex,pub phone:Tex,pub lnaale:Tex,pub lbaa:Tex,pub tere:Tex,pub photo_rgb:Option<RgbTex>}
-impl Assets{pub fn load(d:&str)->Assets{let l=|n|Tex::load(d,n);let photo_path=std::env::var("NAALE_PHOTO_PPM").unwrap_or_else(|_|"naale-baa-3/assets/private/kindergarten.ppm".into());Assets{naale:l("naale"),baa:l("baa"),nillu:l("nillu"),smear:l("smear"),figure:l("figure"),kal:l("lbl_kal"),aao:l("lbl_aao"),ruk:l("lbl_ruk"),phone:l("phone"),lnaale:l("lbl_naale"),lbaa:l("lbl_baa"),tere:l("tere"),photo_rgb:RgbTex::load_opt(&photo_path)}}}
+pub struct Assets{pub naale:Tex,pub baa:Tex,pub nillu:Tex,pub smear:Tex,pub figure:Tex,pub kal:Tex,pub aao:Tex,pub ruk:Tex,pub phone:Tex,pub lnaale:Tex,pub lbaa:Tex,pub tere:Tex,pub photo_rgb:RgbTex}
+impl Assets{pub fn load(d:&str)->Assets{let l=|n|Tex::load(d,n);let photo_path=format!("{d}/{PHOTO_PPM_NAME}");Assets{naale:l("naale"),baa:l("baa"),nillu:l("nillu"),smear:l("smear"),figure:l("figure"),kal:l("lbl_kal"),aao:l("lbl_aao"),ruk:l("lbl_ruk"),phone:l("phone"),lnaale:l("lbl_naale"),lbaa:l("lbl_baa"),tere:l("tere"),photo_rgb:RgbTex::load_photo(&photo_path).unwrap_or_else(|e|panic!("{e}"))}}}
 pub struct Mat{pub a:V,pub ro:f32,pub sp:f32,pub e:V,pub sss:f32,pub refl:f32}
 const CHALK_C:V=v(0.80,0.77,0.70);const AMBER:V=v(1.0,0.50,0.13);
 fn march(st:&St,o:V,d:V,tmax:f32,her:bool,steps:i32)->(f32,u8,i16){let mut t=0.01;let mut m=(0u8,-1i16);let mut best=(1e9f32,0f32,0u8,-1i16);for _ in 0..steps{let r=map(st,o+d*t,her);m=(r.1,r.2);let eps=0.00045+0.0006*t;if r.0<eps{return(t,m.0,m.1)}if r.0/t<best.0{best=(r.0/t,t,r.1,r.2)}t+=r.0*0.93;if t>tmax{return(1e9,0,-1)}}let _=m;if best.0<0.004{(best.1,best.2,best.3)}else{(t,m.0,m.1)}}
@@ -56,7 +53,7 @@ fn material(st:&St,ax:&Assets,p:V,n:V,m:u8,g:i16)->Mat{let z=v(0.,0.,0.);let mut
  CARD_PAPER|CARD_GOLD|RED_THREAD|PHOTO_FRAME|PHOTO_IMG|CALL_UI=>return crate::ep3_props::material_props(st,ax,p,n,m,g),
  PLASTER=>{let f=fbm(p*1.3,4);let f2=fbm(p*5.+v(9.,2.,4.),4);let mut a=mixv(v(0.40,0.33,0.235),v(0.23,0.18,0.125),ss(0.35,0.7,f));a=a*mix(0.62,1.08,f2);let damp=ss(0.75,0.05,p.1+0.6*(f-0.5));a=mixv(a,v(0.075,0.066,0.052),damp*0.75);let ck=(fbm(p*2.2+v(4.,4.,1.),4)-0.5).abs();a=a*mix(0.45,1.,ss(0.0,0.010,ck));if p.0< -2.4&&st.house2>0.{a=mixv(a,v(0.20,0.21,0.24)*mix(0.5,1.1,f2),st.house2)}r.a=a;r.ro=0.9;r.sp=0.02;}
  STONE=>{let(e,h)=stone(p);let f=fbm(p*7.,4);let a=mixv(v(0.115,0.105,0.092),v(0.055,0.052,0.050),f)*mix(0.7,1.25,h)*mix(0.35,1.,e);let w=wetness(st,p);let sc=scratch(st,p);let a=mixv(a,v(0.19,0.175,0.155),sc*0.75);r.a=a*mix(1.,0.45,w);r.ro=mix(mix(0.62,0.42,ss(0.4,0.7,f)),0.07,w);r.sp=mix(0.035,0.05,w);r.refl=w*mix(0.55,1.,ss(0.3,0.6,f));
-  if (st.fword>0.||st.fig)&&p.0> -2.{let u=0.5-(p.2-st.fw_c.2)/0.60;let w2=0.5+(p.0-st.fw_c.0)/0.30;let mut k=if st.fig{ax.figure.s(0.5-(p.2-st.fw_c.2)/0.44,0.5+(p.0-st.fw_c.0)/0.44)}else{ax.nillu.s(u,w2)*ss(0.,0.03,st.fword-u)};if st.fwipe>0.{let ed=st.fwipe+0.05*(noise(v(w2*14.,2.,0.))-0.5);let q=ss(0.,0.02,ed-u);let sm=ax.smear.s(sat(u)*0.94+0.03,w2);k=k*(1.-q*0.93)+q*sm*0.62}r.a=mixv(r.a,CHALK_C,sat(k*1.15));r.refl*=1.-k;if !st.fig{let l=ax.ruk.s(0.5-(p.2-st.fw_c.2)/0.30,0.5+(p.0-st.fw_c.0-0.215)/0.1125)*st.flbl;r.e=AMBER*(l*0.9);r.a=r.a*(1.-l)}}}
+  if (st.fword>0.||st.fig)&&(p.0-st.fw_c.0)> -0.25&&(p.0-st.fw_c.0)<0.32&&(p.2-st.fw_c.2).abs()<0.34{let is_aao=st.t>=1014./24.&&st.t<1116./24.;let u=0.5-(p.2-st.fw_c.2)/0.60;let w2=0.5+(p.0-st.fw_c.0)/0.30;let wtx=if is_aao{&ax.baa}else{&ax.nillu};let mut k=if st.fig{ax.figure.s(0.5-(p.2-st.fw_c.2)/0.44,0.5+(p.0-st.fw_c.0)/0.44)}else{wtx.s(u,w2)*ss(0.,0.03,st.fword-u)};if st.fwipe>0.{let ed=st.fwipe+0.05*(noise(v(w2*14.,2.,0.))-0.5);let q=ss(0.,0.02,ed-u);let sm=ax.smear.s(sat(u)*0.94+0.03,w2);k=k*(1.-q*0.93)+q*sm*0.62}r.a=mixv(r.a,CHALK_C,sat(k*1.15));r.refl*=1.-k;if !st.fig{let ltx=if is_aao{&ax.aao}else{&ax.ruk};let l=ltx.s(0.5-(p.2-st.fw_c.2)/0.30,0.5+(p.0-st.fw_c.0-0.215)/0.1125)*st.flbl;r.e=AMBER*(l*0.9);r.a=r.a*(1.-l)}}}
  DOOR=>{let i=if p.2<0.{0}else{1};let q=leaf(st,p,i);let gr=fbm(v(q.0*8.,q.1*2.2+(i as f32)*9.,q.2*42.),4);let fine=noise(v(3.,q.1*14.,q.2*260.));let mut a=mixv(v(0.185,0.098,0.050),v(0.052,0.026,0.015),ss(0.3,0.72,gr))*mix(0.72,1.12,fine);a=a*mix(1.,0.42,ss(0.35,0.0,q.1)*fbm(q*6.,3)*1.5);
   if st.win&&p.2>1.20{
    a=v(0.035,0.075,0.105)*mix(0.72,1.08,fine)*0.82;
@@ -170,3 +167,59 @@ pub fn frame(st:&St,ax:&Assets,w:usize,h:usize)->Vec<u8>{if st.fade>=1.{return v
    let k=1.-st.fade;for(i,q)in[c.0,c.1,c.2].iter().enumerate(){row[x*3+i]=(sat(*q*k)*255.+0.5)as u8}}});}});
  out}
 fn blur(b:&[V],w:usize,h:usize,s:f32)->Vec<V>{let r=(s*2.).ceil()as i32;let k:Vec<f32>=(-r..=r).map(|i|(-(i*i)as f32/(2.*s*s)).exp()).collect();let sm:f32=k.iter().sum();let mut t=vec![v(0.,0.,0.);w*h];for y in 0..h{for x in 0..w{let mut a=v(0.,0.,0.);for i in -r..=r{a+=b[y*w+(x as i32+i).clamp(0,w as i32-1)as usize]*k[(i+r)as usize]}t[y*w+x]=a*(1./sm)}}let mut o=vec![v(0.,0.,0.);w*h];for y in 0..h{for x in 0..w{let mut a=v(0.,0.,0.);for i in -r..=r{a+=t[(y as i32+i).clamp(0,h as i32-1)as usize*w+x]*k[(i+r)as usize]}o[y*w+x]=a*(1./sm)}}o}
+#[cfg(test)]
+mod tests{
+ use super::*;
+ fn canonical_bytes(w:usize,h:usize,fill:u8)->Vec<u8>{
+  let mut out=format!("P6\n{w} {h}\n255\n").into_bytes();
+  out.resize(out.len()+w*h*3,fill);
+  out
+ }
+ #[test]
+ fn parse_canonical_p6_accepts_exact_frame_photo(){
+  let b=canonical_bytes(PHOTO_W,PHOTO_H,123);
+  let t=RgbTex::parse_canonical_p6(&b,PHOTO_W,PHOTO_H).expect("valid canonical P6");
+  assert_eq!((t.w,t.h,t.d.len()),(PHOTO_W,PHOTO_H,PHOTO_W*PHOTO_H*3));
+  assert_eq!(t.d[0],123);
+ }
+ #[test]
+ fn parse_canonical_p6_rejects_corrupt_and_wrong_headers(){
+  let mut bad_magic=canonical_bytes(PHOTO_W,PHOTO_H,0);
+  bad_magic[1]=b'3';
+  assert!(RgbTex::parse_canonical_p6(&bad_magic,PHOTO_W,PHOTO_H).is_err());
+  let mut comment=format!("P6\n# meta\n{PHOTO_W} {PHOTO_H}\n255\n").into_bytes();
+  comment.resize(comment.len()+PHOTO_W*PHOTO_H*3,0);
+  assert!(RgbTex::parse_canonical_p6(&comment,PHOTO_W,PHOTO_H).is_err());
+  let mut extra_ws=format!("P6  {PHOTO_W} {PHOTO_H} 255\n").into_bytes();
+  extra_ws.resize(extra_ws.len()+PHOTO_W*PHOTO_H*3,0);
+  assert!(RgbTex::parse_canonical_p6(&extra_ws,PHOTO_W,PHOTO_H).is_err());
+  let wrong_dim=canonical_bytes(PHOTO_W,PHOTO_H+1,0);
+  assert!(RgbTex::parse_canonical_p6(&wrong_dim,PHOTO_W,PHOTO_H).is_err());
+  let mut wrong_max=format!("P6\n{PHOTO_W} {PHOTO_H}\n65535\n").into_bytes();
+  wrong_max.resize(wrong_max.len()+PHOTO_W*PHOTO_H*3,0);
+  assert!(RgbTex::parse_canonical_p6(&wrong_max,PHOTO_W,PHOTO_H).is_err());
+  let mut short=canonical_bytes(PHOTO_W,PHOTO_H,0);
+  short.pop();
+  assert!(RgbTex::parse_canonical_p6(&short,PHOTO_W,PHOTO_H).is_err());
+  let mut long=canonical_bytes(PHOTO_W,PHOTO_H,0);
+  long.push(0);
+  assert!(RgbTex::parse_canonical_p6(&long,PHOTO_W,PHOTO_H).is_err());
+ }
+ #[test]
+ fn load_photo_errors_on_missing_and_invalid(){
+  let missing=std::env::temp_dir().join("nb3_step149_missing_frame_photo.ppm");
+  let _=std::fs::remove_file(&missing);
+  let err=RgbTex::load_photo(missing.to_str().unwrap()).err().expect("missing photo must fail");
+  assert!(err.contains("frame_photo.ppm"),"unexpected err: {err}");
+  let bad=std::env::temp_dir().join("nb3_step149_bad_frame_photo.ppm");
+  std::fs::write(&bad,b"P6\n2 2\n255\n0123456789ab").expect("write temp bad ppm");
+  let err=RgbTex::load_photo(bad.to_str().unwrap()).err().expect("bad photo must fail");
+  let _=std::fs::remove_file(&bad);
+  assert!(err.contains("invalid photo texture"),"unexpected err: {err}");
+ }
+ #[test]
+ #[should_panic]
+ fn assets_load_panics_on_missing_dir(){
+  let _=Assets::load("/nonexistent_nb3_step149_assets_dir");
+ }
+}

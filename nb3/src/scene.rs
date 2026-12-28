@@ -31,7 +31,30 @@ impl Default for St{fn default()->St{St{cam:v(0.,1.,2.),tgt:v(0.,1.,0.),fov:40.,
 impl Group{pub fn new(caps:Vec<Cap>,k:f32,mat:u8,disp:u8,her:bool)->Group{let mut lo=v(1e9,1e9,1e9);let mut hi=-lo;for c in &caps{for(p,r)in[(c.a,c.ra),(c.b,c.rb)]{lo=v(lo.0.min(p.0-r),lo.1.min(p.1-r),lo.2.min(p.2-r));hi=v(hi.0.max(p.0+r),hi.1.max(p.1+r),hi.2.max(p.2+r))}}let c=(lo+hi)*0.5;Group{hem:None,extent:hi-c+v(0.018,0.018,0.018),c,r:(hi-c).len()+0.02,caps,k,mat,disp,her}}}
 pub fn c(a:V,b:V,ra:f32,rb:f32)->Cap{let ba=b-a;Cap{a,b,ra,rb,ba,iv:1./ba.dot(ba).max(1e-9)}}
 pub const CHAIR_P:V=v(1.35,0.,-0.15);pub const TABLE_P:V=v(1.45,0.,-0.95);
+#[inline]
+fn chair_position(st: &St) -> V {
+    if st.ep3_props.photo_frame.is_some() && st.t >= 852. / 24. && st.t < 882. / 24. {
+        v(1.64, 0., -0.39)
+    } else {
+        CHAIR_P
+    }
+}
+
+#[test]
+fn chair_moves_only_for_b14_photo_insert() {
+    for frame in 851..=882 {
+        let expected = if (852..882).contains(&frame) {
+            v(1.64, 0., -0.39)
+        } else {
+            CHAIR_P
+        };
+        assert_eq!(chair_position(&crate::shots::state(frame)), expected, "frame {}", frame);
+    }
+}
+
 pub const WORD_Y:f32=1.38;pub const DOOR_X:f32=-2.3;pub const FACE_X:f32=-2.3225;
+const THUMB_DISTAL:f32=0.026;
+const THUMB_PAD:f32=0.0104;
 impl St{
  /// Adds a hand (and the nails) as capsules. `nseg` 4 gives her the extra joint.
  pub fn hand(&mut self,h:&Hand,s:f32,right:bool,who:Who){let her=who==Who::Naale;let f=h.f.norm();let n=(h.n-f*h.n.dot(f)).norm();let mut sd=f.cross(n);if !right{sd=-sd}
@@ -51,13 +74,20 @@ impl St{
     if i==0&&hush>0.{d=d.rot(n,hush*[-0.17,0.22,0.18,0.][k]);}
     let ll=l*[1.,0.66,0.52,0.5][k];let q=p+d*ll;let r2=r*0.9;cs.push(c(p,q,r*1.08,r2));p=q;r=r2;if k==segs-1{let up=-(ax.cross(d)).norm();let nl=if raised{0.0143}else if her{0.022}else{0.006};nails.push(c(p-d*0.004*s+up*r*0.72,p+d*nl*s+up*r*0.5,r*0.62,r*if her{0.16}else{0.55}));}}}
   // thumb
-  let tb=w+f*0.022*s+sd*0.026*s;let td=(f*mix(0.75,1.0,h.thumb)+sd*mix(0.75,0.12,h.thumb)+n*0.28).norm();let ts=if raised{0.65*s}else{s};let m1=tb+td*0.040*ts;let ax=td.cross(n).norm();let d2=(td+f*0.35).norm().rot(ax,h.curl[0]*0.6);let m2=m1+d2*0.034*ts;let d3=d2.rot(ax,h.curl[0]*0.8);let m3=m2+d3*0.026*ts;
-  cs.push(c(w+f*0.01*s,tb,0.017*s,0.0165*s));cs.push(c(tb,m1,0.0165*s,0.0125*s));cs.push(c(m1,m2,0.0122*s,0.0112*s));cs.push(c(m2,m3,0.0116*s,0.0104*s));
+  let tb=w+f*0.022*s+sd*0.026*s;let td=(f*mix(0.75,1.0,h.thumb)+sd*mix(0.75,0.12,h.thumb)+n*0.28).norm();let ts=if raised{0.65*s}else{s};let m1=tb+td*0.040*ts;let ax=td.cross(n).norm();let d2=(td+f*0.35).norm().rot(ax,h.curl[0]*0.6);let m2=m1+d2*0.034*ts;let d3=d2.rot(ax,h.curl[0]*0.8);let m3=m2+d3*THUMB_DISTAL*ts;
+  cs.push(c(w+f*0.01*s,tb,0.017*s,0.0165*s));cs.push(c(tb,m1,0.0165*s,0.0125*s));cs.push(c(m1,m2,0.0122*s,0.0112*s));cs.push(c(m2,m3,0.0116*s,THUMB_PAD*s));
   let up=(d3.cross(sd.cross(f)).cross(d3)).norm();let _=up;nails.push(c(m3-d3*0.006*s-n*0.0075*s,m3+d3*0.004*s-n*0.0068*s,0.0066*s,0.006*s));
   cs.push(c(w-f*0.03*s,w+f*0.05*s,0.0175*s,0.017*s));
   let hk=if her{0.004*s}else if who==Who::Dada{0.006*s}else{0.011*s};
   self.groups.push(Group::new(cs,hk,mat,1,her));self.groups.push(Group::new(nails,0.002,NAIL,0,her));}
- pub fn thumb_tip(h:&Hand,s:f32,right:bool)->V{let f=h.f.norm();let n=(h.n-f*h.n.dot(f)).norm();let mut sd=f.cross(n);if !right{sd=-sd}let tb=h.pos+f*0.022*s+sd*0.026*s;let td=(f*mix(0.75,1.0,h.thumb)+sd*mix(0.75,0.12,h.thumb)+n*0.28).norm();let m1=tb+td*0.040*s;let ax=td.cross(n).norm();let d2=(td+f*0.35).norm().rot(ax,h.curl[0]*0.6);let m2=m1+d2*0.034*s;let d3=d2.rot(ax,h.curl[0]*0.8);m2+d3*0.034*s}
+ fn thumb_end(h:&Hand,s:f32,right:bool)->(V,V){let f=h.f.norm();let n=(h.n-f*h.n.dot(f)).norm();let mut sd=f.cross(n);if !right{sd=-sd}let tb=h.pos+f*0.022*s+sd*0.026*s;let td=(f*mix(0.75,1.0,h.thumb)+sd*mix(0.75,0.12,h.thumb)+n*0.28).norm();let m1=tb+td*0.040*s;let ax=td.cross(n).norm();let d2=(td+f*0.35).norm().rot(ax,h.curl[0]*0.6);let m2=m1+d2*0.034*s;let d3=d2.rot(ax,h.curl[0]*0.8);(m2+d3*THUMB_DISTAL*s,d3)}
+ /// Center of the final skin cap for a standard hand.
+ pub fn thumb_center(h:&Hand,s:f32,right:bool)->V{Self::thumb_end(h,s,right).0}
+ /// Contact on the skin, along the distal phalanx.
+ pub fn thumb_tip(h:&Hand,s:f32,right:bool)->V{
+  let (center,axis)=Self::thumb_end(h,s,right);
+  center+axis*(THUMB_PAD*s)
+ }
 }
 /// Whole-body pose. Directions need not be normalised.
 #[derive(Clone)]pub struct Pose{pub who:Who,pub pelvis:V,pub chest:V,pub side:V,pub hside:V,pub neck:V,pub head:V,pub hf:V,pub hu:V,pub hands:[Hand;2],pub epole:[V;2],pub feet:[V;2],pub kpole:[V;2],pub footf:V,pub open:f32,pub gaze:V,pub brow:f32,pub mouth:f32,pub skirt:bool}
@@ -120,8 +150,8 @@ pub fn body(st:&mut St,p:&Pose){let w=p.who;let her=w==Who::Naale;let girl=w==Wh
   st.groups.push(profile(p.chest+up*0.098,p.chest+up*0.12,0.09,8,COLLAR));
  }else if w==Who::Dada{
   let a=p.pelvis-up*0.16;
+  t.push(c(a,p.chest+up*0.14,0.22,0.22));t.push(c(a,a+side*0.02,0.,0.));
   t.push(c(p.chest+up*0.118,p.chest+up*0.137,0.065,0.060));
-  st.groups.push(Group::new(vec![c(a,p.chest+up*0.14,0.22,0.22),c(a,a+side*0.02,0.,0.)],0.001,sh,9,false));
   let mut buttons=vec![];
   for j in 0..3{let b=p.chest+up*(0.045-j as f32*0.056)+fwd*0.115;buttons.push(c(b,b+fwd*0.003,0.006,0.005));}
   st.groups.push(Group::new(buttons,0.001,BRASS,0,false));
@@ -132,7 +162,18 @@ pub fn body(st:&mut St,p:&Pose){let w=p.who;let her=w==Who::Naale;let girl=w==Wh
   t.push(c(p.chest+up*0.1,mixv(p.chest+up*0.1,p.neck,0.35),0.072,0.062));
  }
  let mut skin=vec![];let mut legs=vec![];
- for i in 0..2{let s=if i==0{1.}else{-1.};let sho=p.chest+side*s*sw+up*(if her&&p.pelvis.1<0.3{0.146}else if her{0.09}else if girl{0.038}else{0.075});let h=&p.hands[i];let wr=h.pos;let el=ik(sho,wr,ua,fa,p.epole[i]);
+ for i in 0..2{let s=if i==0{1.}else{-1.};let sho=p.chest+side*s*sw+up*(if her&&p.pelvis.1<0.3{0.146}else if her{0.09}else if girl{0.038}else if w==Who::Dada{0.064}else{0.075});
+  let mut hand=p.hands[i];let wr=hand.pos;
+  let relaxed=w==Who::Dada&&!writing&&hand.f.norm().1 < -0.80&&hand.curl[2]<0.60&&wr.1<sho.1-0.30;
+  let pole=if relaxed{-fwd-up*0.46+side*(0.13*s)}else{p.epole[i]};
+  let el=if w==Who::Dada&&!writing{
+   // Ease into full extension without moving an authored contact.
+   let delta=wr-sho;let reach=delta.len();let excess=(reach-0.49).max(0.);
+   let soft=reach-excess+0.055*(1.-(-excess/0.055).exp());
+   ik(sho,sho+delta.norm()*soft,ua,fa,pole)+delta.norm()*((reach-soft)*0.53)
+  }else{ik(sho,wr,ua,fa,pole)};
+  if relaxed{hand.f=mixv(hand.f.norm(),(wr-el).norm(),0.74).norm();}
+  let h=&hand;
   if her{
    let bone=el+(el-(wr+sho)*0.5).norm()*0.014;
    skin.push(c(sho,el,0.034,0.022));skin.push(c(el,bone,0.021,0.013));
@@ -147,10 +188,14 @@ pub fn body(st:&mut St,p:&Pose){let w=p.who;let her=w==Who::Naale;let girl=w==Wh
    skin.push(c(el,wr,0.022,0.016));
   }
   else if w==Who::Dada{
-   t.push(c(sho,el,if i==0&&writing{0.0576}else{0.072},0.060));
+   let seam=mixv(sho,el,0.19);
+   t.push(c(p.chest+up*0.084+side*(s*0.077),sho-up*0.008,0.055,0.056));
+   t.push(c(sho-up*0.008,seam,0.056,0.061));
+   t.push(c(seam,el,if i==0&&writing{0.0576}else{0.061},0.050));
    let axis=(wr-el).norm();
    let cuff=wr-axis*if st.strip&&i==0{0.066}else{0.035};
-   t.push(c(el,cuff,0.060,0.037));
+   t.push(c(el,cuff,0.050,0.036));
+   t.push(c(cuff-axis*0.017,cuff,0.038,0.037));
    skin.push(c(mixv(el,wr,0.30),wr,0.038,0.025));
    if st.strip&&i==0{
     let ax=(wr-el).norm();let e1=ax.cross(if ax.1.abs()<0.9{v(0.,1.,0.)}else{v(1.,0.,0.)}).norm();let e2=ax.cross(e1);
@@ -187,7 +232,7 @@ pub fn body(st:&mut St,p:&Pose){let w=p.who;let her=w==Who::Naale;let girl=w==Wh
    let cuff=mixv(kn,ft,0.88);
    legs.push(c(kn,cuff,0.053,0.046));
    legs.push(c(cuff,ft,0.034,0.025));}
-  else if w==Who::Dada{legs.push(c(mixv(hip,kn,0.18),kn,0.084,0.093));legs.push(c(kn,mixv(kn,ft,0.80),0.098,0.092));skin.push(c(kn,ft,0.045,0.030));}
+  else if w==Who::Dada{legs.push(c(mixv(hip,kn,0.18),kn,0.084,0.080));legs.push(c(kn,mixv(kn,ft,0.80),0.081,0.074));skin.push(c(kn,ft,0.045,0.030));}
   else{legs.push(c(hip,kn,0.090,0.068));legs.push(c(kn,mixv(kn,ft,0.93),0.066,0.054));skin.push(c(mixv(kn,ft,0.8),ft,0.036,0.034));}
   st.groups.push(Group::new(foot.to_vec(),if girl{0.006}else{0.03},sk,1,her));}
  if her&&p.skirt&&p.pelvis.1<0.3{
@@ -198,11 +243,17 @@ pub fn body(st:&mut St,p:&Pose){let w=p.who;let her=w==Who::Naale;let girl=w==Wh
  }else if her&&p.skirt{for i in 0..2{let s=if i==0{1.}else{-1.};let hip=p.pelvis+p.hside.norm()*s*hw;let kn=ik(hip,p.feet[i],th,sn,p.kpole[i]);legs.push(c(hip,mixv(hip,kn,0.80),0.092,0.088));}let(ka,kb)=(ik(p.pelvis+p.hside.norm()*hw,p.feet[0],th,sn,p.kpole[0]),ik(p.pelvis-p.hside.norm()*hw,p.feet[1],th,sn,p.kpole[1]));let ha=p.pelvis+p.hside.norm()*hw;let hb=p.pelvis-p.hside.norm()*hw;for j in 1..8{let q=j as f32*0.135;legs.push(c(mixv(ha,ka,q),mixv(hb,kb,q),0.062,0.062));}let mut rag=vec![];let(f0,f1)=(p.feet[0],p.feet[1]);legs.push(c(ka,mixv(ka,f0,0.55),0.084,0.066));legs.push(c(kb,mixv(kb,f1,0.55),0.084,0.066));for j in 0..5{let q=j as f32*0.13;legs.push(c(mixv(ka,f0,q),mixv(kb,f1,q),0.050,0.050));}let(h0,h1)=(mixv(ka,f0,0.52),mixv(kb,f1,0.52));for i in 0..16{let a=mixv(h0,h1,i as f32/15.)+v(0.02*(hash(i,1,7)-0.5),0.,0.03*(hash(i,2,7)-0.5));let mut b=a+v(0.,-(0.12+0.20*hash(i,3,7)),0.);b.1=b.1.max(0.02);rag.push(c(a,b,0.024,0.003));}
 for(m,(k,ft))in[(ka,f0),(kb,f1)].into_iter().enumerate(){let ax=(ft-k).norm();let e1=ax.cross(v(0.31,0.2,0.93)).norm();let e2=ax.cross(e1);for i in 0..8{let an=i as f32*0.7854;let a=mixv(k,ft,0.50)+(e1*an.cos()+e2*an.sin())*0.055;let mut b=a+(ax+v(0.,-0.7,0.)).norm()*(0.15+0.16*hash(i,m as i32,6));b.1=b.1.max(0.02);rag.push(c(a,b,0.021,0.003));}}
 st.groups.push(Group::new(rag,0.016,INDIGO,4,her));}
- if w==Who::Dada{let(k0,k1)=(ik(p.pelvis+p.hside.norm()*hw,p.feet[0],th,sn,p.kpole[0]),ik(p.pelvis-p.hside.norm()*hw,p.feet[1],th,sn,p.kpole[1]));legs.push(c(k0,k1,0.092,0.092));let(f0,f1)=(mixv(k0,p.feet[0],0.78),mixv(k1,p.feet[1],0.78));legs.push(c(f0,f1,0.088,0.088));legs.push(c((k0+k1)*0.5,(f0+f1)*0.5,0.09,0.09));}
+ if w==Who::Dada{let(k0,k1)=(ik(p.pelvis+p.hside.norm()*hw,p.feet[0],th,sn,p.kpole[0]),ik(p.pelvis-p.hside.norm()*hw,p.feet[1],th,sn,p.kpole[1]));let gather=ss(0.76,0.42,p.pelvis.1-(p.feet[0].1+p.feet[1].1)*0.5);
+  // Narrow the bridging folds as the knees tuck under the shirt.
+  for j in 0..=3{
+   let u=j as f32*0.26;let r=0.071-0.022*gather-0.006*u;
+   legs.push(c(mixv(k0,p.feet[0],u),mixv(k1,p.feet[1],u),r,r));
+  }
+ }
  let tk=if w==Who::Dada{0.028}else if girl{0.032}else{0.05};
- let td=if w==Who::Dada{6}else if girl{0}else{3};
+ let td=if w==Who::Dada{9}else if girl{0}else{3};
  st.groups.push(Group::new(t,tk,sh,td,her));if !legs.is_empty(){
-  let mut trousers=Group::new(legs,if girl{0.012}else{0.06},pa,4,her);
+  let mut trousers=Group::new(legs,if girl{0.012}else if w==Who::Dada{0.024}else{0.06},pa,4,her);
   trousers.hem=hem;
   st.groups.push(trousers);
  }st.groups.push(Group::new(skin,if girl{0.014}else{0.018},sk,1,her));
@@ -358,7 +409,7 @@ fn room(st:&St,p:V)->(f32,u8){let mut b=(p.1+if p.0< -4.1{0.22*ss(-4.1,-4.12,p.0
    if (l.1-0.05).abs()<0.8{if i==1{let r=q-v(0.050,1.05,0.20);let a=st.latch;let(sn,cs)=a.sin_cos();let r=v(r.0,r.1*cs+r.2*sn,-r.1*sn+r.2*cs);let bar=rbx(r-v(0.,0.,-0.19),v(0.006,0.017,0.215),0.004);let piv=cap(r,v(-0.03,0.,0.),v(0.012,0.,0.),0.014,0.014);let kn=(r-v(0.012,0.022,-0.33)).len()-0.013;u(bar.min(piv).min(kn),IRON);}
     else{let r=q-v(0.050,1.05,-0.14);let hk=rbx(r-v(0.,-0.030,0.),v(0.014,0.008,0.016),0.003).min(rbx(r-v(0.012,-0.008,0.),v(0.004,0.026,0.016),0.003)).min(rbx(r-v(-0.018,-0.012,0.),v(0.008,0.045,0.02),0.003));u(hk,IRON);}}}}
  // furniture
- if st.chair{let q=p-CHAIR_P;let bb=bx(q-v(0.05,0.68,0.),v(0.36,0.72,0.36));if bb>0.12{u(bb,CHAIR)}else{let a=v(q.0,q.1,q.2.abs());let mut d=rbx(q-v(0.,0.43,0.),v(0.27,0.025,0.28),0.01);d=d.min(cap(a,v(-0.24,0.,0.25),v(-0.24,0.66,0.25),0.022,0.022)).min(cap(a,v(0.27,0.,0.25),v(0.34,1.32,0.25),0.026,0.024));d=d.min(rbx(a-v(0.02,0.675,0.26),v(0.29,0.016,0.034),0.012));let tl=q.0-0.27-(q.1)*0.053;d=d.min(rbx(v(tl,q.1-1.26,q.2),v(0.018,0.07,0.25),0.012)).min(rbx(v(tl,q.1-0.62,q.2),v(0.016,0.04,0.25),0.01));let sz=q.2-(q.2/0.095).round().clamp(-2.,2.)*0.095;d=d.min(rbx(v(tl,q.1-0.93,sz),v(0.010,0.30,0.024),0.006));u(d*0.95,CHAIR);}}
+ if st.chair{let q=p-chair_position(st);let bb=bx(q-v(0.05,0.68,0.),v(0.36,0.72,0.36));if bb>0.12{u(bb,CHAIR)}else{let a=v(q.0,q.1,q.2.abs());let mut d=rbx(q-v(0.,0.43,0.),v(0.27,0.025,0.28),0.01);d=d.min(cap(a,v(-0.24,0.,0.25),v(-0.24,0.66,0.25),0.022,0.022)).min(cap(a,v(0.27,0.,0.25),v(0.34,1.32,0.25),0.026,0.024));d=d.min(rbx(a-v(0.02,0.675,0.26),v(0.29,0.016,0.034),0.012));let tl=q.0-0.27-(q.1)*0.053;d=d.min(rbx(v(tl,q.1-1.26,q.2),v(0.018,0.07,0.25),0.012)).min(rbx(v(tl,q.1-0.62,q.2),v(0.016,0.04,0.25),0.01));let sz=q.2-(q.2/0.095).round().clamp(-2.,2.)*0.095;d=d.min(rbx(v(tl,q.1-0.93,sz),v(0.010,0.30,0.024),0.006));u(d*0.95,CHAIR);}}
  if st.table{let tp=if let Some(ol)=st.olamp{v(ol.0,0.,ol.2)}else{TABLE_P};let q=p-tp;let bb=bx(q-v(0.,0.28,0.),v(0.25,0.32,0.25));if bb>0.1{u(bb,CHAIR)}else{let a=v(q.0.abs(),q.1,q.2.abs());u(rbx(q-v(0.,0.545,0.),v(0.23,0.018,0.23),0.008).min(cap(a,v(0.19,0.,0.19),v(0.17,0.54,0.17),0.017,0.02)),CHAIR);}}
  if st.mat_on{u(rbx(p-v(0.05,0.004,0.97),v(0.42,0.008,0.62),0.004),MAT);}
  // clock on back wall
@@ -449,7 +500,19 @@ pub fn map(st:&St,p:V,her:bool)->(f32,u8,i16){let r=room(st,p);let mut b=(r.0,r.
       let depth=0.116+0.028*ss(0.58,0.25,t);
       let mut d=smax(v(u*depth/rad,w,0.).len()-depth-folds,top,if st.ep3_young_dada{0.13}else{0.075}).max(-h);
       if w>0.{d=d.max((0.005-u.abs()).min(h-len+0.078).min(w-0.092));}
-      d*0.67
+      // The first two caps define the shirt profile. Blend the yoke and
+      // sleeves into it before comparing with skin, trim or other groups.
+      let mut sleeve=1e9f32;
+      for c in &g.caps[2..]{
+       let pa=p-c.a;let u=sat(pa.dot(c.ba)*c.iv);
+       sleeve=smin(sleeve,(pa-c.ba*u).len()-mix(c.ra,c.rb,u),g.k);
+      }
+      let q=p-g.c;
+      if sleeve<0.06{
+       let n=noise(v(q.0*9.+q.1*6.,q.1*7.,q.2*9.))*2.2;
+       sleeve+=0.00175*(q.0*72.+n+q.2*64.).sin()-0.0015;
+      }
+      smin(d*0.67,sleeve*0.85,0.023)
      }
      _=>{
       let pool=ss(0.10,0.,h);let a=u.atan2(w);
@@ -475,5 +538,4 @@ pub fn map(st:&St,p:V,her:bool)->(f32,u8,i16){let r=room(st,p);let mut b=(r.0,r.
  if let Some((o,r))=st.drop{let q=p-o;let d=smin(q.len()-r,cap(q,v(0.,0.,0.),v(0.,r*1.9,0.),r*0.7,r*0.15),r*0.6);if d<b.0{b=(d,DROP,-4)}}
  let r=crate::ep3_village::map_village(st,p);if r.0<b.0{b=r}
  let r=crate::ep3_props::map_props(st,p);if r.0<b.0{b=r}
- let r=crate::ep3_baraati::map_baraati(st,p);if r.0<b.0{b=r}
- b}
+ crate::ep3_baraati::map_baraati_into(st,p,b)}

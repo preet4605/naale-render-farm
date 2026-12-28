@@ -417,3 +417,104 @@ pub fn add_drape(st: &mut St) {
     }
     st.groups.push(Group::new(caps, 0.014, mt::CURTAIN, 4, false));
 }
+
+/// One unit of steps is one heel strike. The stance ankle stays in world space.
+pub fn dada_stride(origin: V, forward: V, steps: f32, step_len: f32) -> Pose {
+    let f = v(forward.0, 0., forward.2).norm();
+    let s = side(f);
+    let root = origin + f * (steps * step_len);
+    let mut p = stand_base(Who::Dada, root.0, root.2, f);
+    let phase = steps * std::f32::consts::PI;
+    let (weight, lead) = phase.sin_cos();
+    let rise = weight * weight;
+    p.hside = (s + f * (0.105 * lead)).norm();
+    p.side = (s - f * (0.085 * lead)).norm();
+    p.pelvis = root + UP * (0.866 + 0.024 * rise) + s * (0.032 * weight);
+    p.chest = root + UP * (1.227 + 0.019 * rise) + s * (0.021 * weight) + f * 0.031;
+    p.neck = p.chest + UP * 0.185 + f * 0.014;
+    p.head = p.neck + UP * (0.14 - 0.009 * rise) + f * 0.021 - s * (0.009 * weight);
+    p.hf = (f - UP * (0.038 + 0.009 * lead)).norm();
+    for i in 0..2 {
+        let sign = if i == 0 { 1. } else { -1. };
+        let cycle = (steps + i as f32).rem_euclid(2.);
+        let swing = sat(cycle - 1.);
+        let plant = steps - cycle + 0.5;
+        let reach = plant + 2. * ss(0., 1., swing);
+        let lift = (std::f32::consts::PI * swing).sin().max(0.);
+        p.feet[i] = origin + f * (reach * step_len) + s * (sign * 0.094)
+            + UP * (0.075 + 0.067 * lift);
+        let arm = -sign * (phase - 0.19).cos();
+        p.hands[i] = h(p.chest + p.side * (0.258 * sign)
+            - UP * (0.44 - 0.032 * arm * arm) + f * (0.038 + 0.144 * arm),
+            (-UP + f * (0.15 + 0.28 * arm)).norm(), -s * sign, REST, 0.045, 0.66);
+        p.epole[i] = -f - UP * 0.42 + s * (0.13 * sign);
+    }
+    p
+}
+
+/// Palm crosses the XY bail along Z. The proximal joints hook below its crown.
+pub fn lantern_grip(p: &mut Pose, base: V) {
+    let apex = base + UP * 0.311;
+    let shoulder = p.chest - p.side.norm() * 0.175 + UP * 0.064;
+    let across = v(0., 0., if apex.2 < shoulder.2 { -1. } else { 1. });
+    p.hands[1] = h(apex - across * 0.074 + UP * 0.017, across, -UP,
+        [1.17, 1.39, 1.42, 1.44, 1.46], 0.012, 0.92);
+    p.epole[1] = -UP * 0.86 - UP.cross(p.side).norm() * 0.68 - p.side * 0.12;
+}
+
+#[cfg(test)]
+mod stride_tests {
+    use super::*;
+    #[test]
+    fn planted_ankles_and_single_root_advance() {
+        let o = v(-4.05, -0.16, 0.3);
+        let f = v(-1., 0., 0.);
+        let pose = |t| dada_stride(o, f, t, 0.5);
+        for step in 0..4 {
+            let i = step % 2;
+            let anchor = pose(step as f32).feet[i];
+            for j in 0..=13 {
+                let t = step as f32 + j as f32 / 13.;
+                let p = pose(t);
+                assert!((p.feet[i] - anchor).len() < 1e-5);
+                assert!((anchor.1 - o.1 - 0.075).abs() < 1e-5);
+                assert!(((p.pelvis - o).dot(f) - t * 0.5).abs() < 1e-5);
+                if j > 0 && j < 13 { assert!(p.feet[1-i].1 > anchor.1); }
+            }
+        }
+    }
+}
+
+/// Apply after dada_stride. Recover the origin height from the planted ankle.
+/// Only the swinging foot blends across the lip, clearing stone before descending.
+pub fn ground_stride(p: &mut Pose) {
+    let stance = p.feet[0].1.min(p.feet[1].1);
+    let shift = -0.22 * ss(-3.88, -4.42, p.pelvis.0) - (stance - 0.075);
+    for joint in [&mut p.pelvis, &mut p.chest, &mut p.neck, &mut p.head,
+                  &mut p.hands[0].pos] {
+        joint.1 += shift;
+    }
+    p.hands[1].pos.1 += shift;
+    for foot in &mut p.feet {
+        let lift = foot.1 - stance;
+        let width = 0.25 * sat(lift / 0.067);
+        let drop = if width < 0.0001 {
+            if foot.0 < -4.10 { 0.22 } else { 0. }
+        } else { 0.22 * ss(-4.10, -4.10-width, foot.0) };
+        foot.1 = 0.075 + lift - drop;
+    }
+}
+
+#[cfg(test)]
+mod shore_contact_145 {
+    use super::*;
+    #[test]
+    fn support_stays_on_its_own_level() {
+        for i in 0..20 {
+            let mut p = dada_stride(v(-3.07,0.,0.25),v(-1.,0.,0.),1.+i as f32/10.,0.56);
+            ground_stride(&mut p);
+            let (j,x,y) = if i<10 {(1,-3.91,0.075)} else {(0,-4.47,-0.145)};
+            assert!((p.feet[j].0-x).abs()<1e-5 && (p.feet[j].1-y).abs()<1e-5);
+        }
+    }
+}

@@ -4,13 +4,70 @@ on:
   workflow_dispatch:
     inputs:
       tag: {description: Unique run tag, required: true, type: string}
-      start: {description: First frame, default: '0', type: string}
-      end: {description: End frame (exclusive), default: '1812', type: string}
-      only: {description: 'Comma list of segment starts, empty = all', default: '', type: string}
+      ranges: {description: 'Required sorted disjoint half-open spans, e.g. 0-163,206-637,685-800', required: true, type: string}
+      only: {description: 'Comma list of clipped segment starts, empty = all selected', default: '', type: string}
+      split:
+        description: 'Farm split: all (20 workers on A) or A (pair with Account B)'
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - A
 permissions:
   contents: read
 jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: nb3
+          sparse-checkout-cone-mode: true
+          persist-credentials: false
+      - name: Validate split and required checkout inputs
+        working-directory: nb3
+        run: |
+          set -euo pipefail
+          case "$SPLIT" in
+            all|A) ;;
+            *) echo "Invalid split: $SPLIT (expected all or A)" >&2; exit 2 ;;
+          esac
+          for f in \
+            fonts/NotoSans-Bold.ttf \
+            fonts/NotoSansDisplay-Bold.ttf \
+            fonts/NotoSerif-Italic.ttf \
+            fonts/NotoSerifDisplay-Bold.ttf \
+            wave.json; do
+            test -s "$f" || { echo "Missing or empty required file: $f" >&2; exit 1; }
+          done
+          test ! -e assets/private || { echo "Forbidden private subfolder present: assets/private" >&2; exit 1; }
+          test ! -L assets/frame_photo.ppm || { echo "Forbidden symlink: assets/frame_photo.ppm" >&2; exit 1; }
+          test -f assets/frame_photo.ppm && test -s assets/frame_photo.ppm || { echo "Missing or empty required file: assets/frame_photo.ppm" >&2; exit 1; }
+          echo "b13ff2f8912fd85959798fdce8258d832d5ab6b3e12b68f878f6eb85ed876eca  assets/frame_photo.ppm" | sha256sum -c -
+        env:
+          SPLIT: ${{ inputs.split }}
+      - name: Validate surgical ranges
+        working-directory: nb3
+        run: python3 shard.py --validate --ranges "$RANGES" --split "$SPLIT" --only "$ONLY"
+        env:
+          RANGES: ${{ inputs.ranges }}
+          ONLY: ${{ inputs.only }}
+          SPLIT: ${{ inputs.split }}
+      - name: Build renderer once
+        working-directory: nb3
+        run: cargo build --release --locked
+        env: {RUSTFLAGS: '-C target-cpu=x86-64-v3'}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: naale-bin
+          path: nb3/target/release/naale
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
   render:
+    needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy:
@@ -21,25 +78,53 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          sparse-checkout: nb3
+          sparse-checkout-cone-mode: true
           persist-credentials: false
-      - name: Install
+      - name: Check assigned chunks
+        id: check
+        working-directory: nb3
+        run: python3 shard.py --has-work --ranges "$RANGES" --split "$SPLIT" --only "$ONLY" "$SHARD" 20 >> "$GITHUB_OUTPUT"
+        env:
+          SHARD: ${{ matrix.shard }}
+          RANGES: ${{ inputs.ranges }}
+          ONLY: ${{ inputs.only }}
+          SPLIT: ${{ inputs.split }}
+      - uses: actions/download-artifact@v7
+        if: steps.check.outputs.has_work == 'true'
+        with:
+          name: naale-bin
+          path: nb3/target/release
+      - name: Mark renderer executable
+        if: steps.check.outputs.has_work == 'true'
+        run: chmod +x nb3/target/release/naale
+      - name: Cache Python venv
+        id: cache-venv
+        if: steps.check.outputs.has_work == 'true'
+        uses: actions/cache@v4
+        with:
+          path: /tmp/v
+          key: nb3-py-${{ runner.os }}-py3-numpy-pillow-cv2-imageio-ffmpeg
+      - name: Install Python deps
+        if: steps.check.outputs.has_work == 'true' && steps.cache-venv.outputs.cache-hit != 'true'
         run: |
           python3 -m venv /tmp/v
           /tmp/v/bin/pip install -q numpy pillow opencv-python-headless imageio-ffmpeg
+      - name: Set ffmpeg path
+        if: steps.check.outputs.has_work == 'true'
+        run: |
           echo "FFMPEG=$(/tmp/v/bin/python -c 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())')" >> "$GITHUB_ENV"
-      - name: Build renderer
-        working-directory: nb3
-        run: cargo build --release --locked
-        env: {RUSTFLAGS: '-C target-cpu=x86-64-v3'}
       - name: Render
+        if: steps.check.outputs.has_work == 'true'
         working-directory: nb3
-        run: /tmp/v/bin/python shard.py "$SHARD" 20 "$START" "$END" "$ONLY"
+        run: /tmp/v/bin/python shard.py --ranges "$RANGES" --split "$SPLIT" --only "$ONLY" "$SHARD" 20
         env:
           SHARD: ${{ matrix.shard }}
-          START: ${{ inputs.start }}
-          END: ${{ inputs.end }}
+          RANGES: ${{ inputs.ranges }}
           ONLY: ${{ inputs.only }}
+          SPLIT: ${{ inputs.split }}
       - uses: actions/upload-artifact@v7
+        if: always() && steps.check.outputs.has_work == 'true'
         with:
           name: seg-${{ matrix.shard }}
           path: nb3/out/[0-9][0-9][0-9][0-9].mp4

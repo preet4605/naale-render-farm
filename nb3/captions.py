@@ -28,6 +28,7 @@ FONT_DADA = os.path.join(FONT_DIR, "NotoSerifDisplay-Bold.ttf")
 CENTER_X = 540
 CENTER_Y_DEFAULT = 1280
 CENTER_Y_DADA = 1260
+CENTER_Y_N3 = 370
 MAX_LINE_WIDTH = 760  # well inside x in [120, 960]
 WORD_GAP_DEFAULT = 24
 LINE_HEIGHT_MULT = 1.18
@@ -100,8 +101,8 @@ _RAW_DATA = """\
 35.87-37.65: Dada,@35.88 ghar@36.32 kab@36.68 *AAOGE?*@37.02   [PHONE_AARAV]
 37.75-40.75: Dada\u2026@37.78 *DARWAZA*@38.65 / kholo@39.55 na.@40.10   [CHORUS]
 42.25-45.90: Baraat@42.28 *MERI*@42.95 hai.@43.55 / Mere@44.20 peechhe@44.58 *AAO.*@45.10   [DADA]
-52.50-54.90: Udhar,@52.52 phone@53.02 pe@53.40 'Dada'@53.65 / ki@54.22 jagah\u2026@54.45
-54.90-56.88: bas@54.98 ek@55.32 number@55.65 bacha.@56.18
+52.50-54.90: Udhar,@52.52 phone@53.02 pe@53.40 'Dada'@53.65 / ki@54.22 jagah\u2026@54.45   [N3]
+54.90-56.88: bas@54.98 ek@55.32 number@55.65 bacha.@56.18   [N3]
 57.01-58.68: Hello?@57.02 *KAUN*@57.58 / bol@57.98 raha@58.20 hai?@58.42   [PHONE_AARAV]
 60.50-62.60: Renn@60.52 aur@60.88 Pip@61.12 haath@61.42 / milaane@61.72 wale@62.08 hain.@62.32   [PHONE_UNK]
 63.00-65.12: Don't@63.04 let@63.52 them@63.92 dap.@64.45   [DADA]"""
@@ -223,6 +224,8 @@ def _style_params(style: str, emph: bool) -> tuple[str, int, tuple[int, int, int
         return FONT_DEFAULT, SIZE_KNOCK, COLOR_NORMAL, None
     if style == "DADA":
         return FONT_DADA, SIZE_DADA, COLOR_DADA, COLOR_DADA_GLOW
+    if style == "N3":
+        return FONT_DEFAULT, 64, COLOR_NORMAL, None
     return FONT_DEFAULT, (SIZE_EMPH if emph else SIZE_NORMAL), (COLOR_EMPH if emph else COLOR_NORMAL), None
 
 
@@ -283,7 +286,7 @@ def _build_layout(caption: Caption) -> CaptionLayout:
 
     vis_top = baselines[0] + line_infos[0][4]
     vis_bot = baselines[-1] + line_infos[-1][5]
-    target_cy = CENTER_Y_DADA if style == "DADA" else CENTER_Y_DEFAULT
+    target_cy = CENTER_Y_DADA if style == "DADA" else (CENTER_Y_N3 if style == "N3" else CENTER_Y_DEFAULT)
     shift_y = target_cy - 0.5 * (vis_top + vis_bot)
     block_top = vis_top + shift_y
 
@@ -459,6 +462,10 @@ with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "wave.json"),
     _WAVE = json.load(_fh)
 
 
+def _b06_lane(f: int) -> bool:
+    return 336 <= f < 364
+
+
 def _draw_wave(rgb: np.ndarray, f: int) -> None:
     """Red (#8E1B24) ghost/stolen waves (B06, B15) and gold (#FFC247) Dada waves (B11, B17, B26)."""
     t = f / FPS
@@ -470,7 +477,7 @@ def _draw_wave(rgb: np.ndarray, f: int) -> None:
         op = max(0.0, min(1.0, (t - a) / 0.12, (b - t) / 0.15))
         pad = 90
         half = 100 + pad
-        y0 = WAVE_CY - half
+        y0 = (535 if _b06_lane(f) else WAVE_CY) - half
         mask = np.zeros((2 * half, rgb.shape[1]), np.uint8)
         mid = WAVE_BARS // 2
         for j in range(WAVE_BARS):
@@ -537,6 +544,9 @@ def draw(rgb: np.ndarray, f: int) -> np.ndarray:
     else:
         shiver_x = 0
         shiver_y = 0
+
+    if _b06_lane(f) and style == "CHORUS":
+        shiver_y += 360 - CENTER_Y_DEFAULT
 
     pill_label = PHONE_PILL_LABELS.get(style)
     if pill_label is not None:

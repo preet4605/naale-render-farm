@@ -6,7 +6,7 @@
 //!   0..1150     -> 1900 K kerosene lantern low-key (faces clearly readable)
 //!   1150..1368  -> 5200 K dawn haze (dawn 0.0 -> 0.75)
 //!   1368..1812  -> 5400 K morning sunlight (dawn 1.0, unlit lantern)
-use crate::ep3_baraati::{add_young_dada, populate_lane};
+use crate::ep3_baraati::add_young_dada;
 use crate::ep3_village::add_lane_lights;
 use crate::m::*;
 use crate::poses::*;
@@ -26,6 +26,8 @@ const AMB_OUT: V = v(0.011, 0.015, 0.024);
 
 // Tabletop showcase coordinates on sheltered stone surface (matching ep3_props::test_state).
 const SILL_CARD_O: V = v(-0.068, 0.0032, -1.53);
+const SILL_CARD_N: V = UP;
+const SILL_CARD_UP: V = v(0.06, 0.0, -0.998);
 const SILL_POCKET_O: V = v(-0.115, 0.0008, -1.45);
 const SILL_CALL_O: V = v(0.078, 0.0046, -1.53);
 const SILL_LAMP_O: V = v(-0.34, 0.0, -1.68);
@@ -293,10 +295,33 @@ fn ep3_base(fr: i32) -> St {
     s
 }
 
+fn card_uv_point(o: V, normal: V, up: V, u: f32, w: f32) -> V {
+    let n = normal.norm();
+    let r = up.cross(n).norm();
+    let uaxis = n.cross(r);
+    o + r * ((u - 0.5) * 0.13) + uaxis * ((0.5 - w) * 0.18) + n * 0.003
+}
+
+fn b12_card_contact(fr: i32) -> (f32, f32, f32, V) {
+    if fr < 752 {
+        let k = flin(724, 750, fr);
+        let u_uv = mix(0.20, 0.33, k);
+        let w_uv = mix(0.52, 0.59, k);
+        let t_pos = card_uv_point(SILL_CARD_O, SILL_CARD_N, SILL_CARD_UP, u_uv, w_uv);
+        (k, mix(0.15, 0.90, k), mix(0.95, 0.15, k), t_pos)
+    } else {
+        let k = flin(752, 772, fr);
+        let u_uv = mix(0.20, 0.32, k);
+        let w_uv = mix(0.49, 0.62, k) + 0.015 * (k * std::f32::consts::PI).sin();
+        let t_pos = card_uv_point(SILL_CARD_O, SILL_CARD_N, SILL_CARD_UP, u_uv, w_uv);
+        (mix(0.85, 0.0, k), mix(0.90, 0.15, k), mix(0.15, 0.95, k), t_pos)
+    }
+}
+
 /// Set up the tabletop card + pocket photo + threads props on the sheltered stone surface.
 fn setup_sill_card(s: &mut St, smear: f32, wipe: f32, pfade: f32, tension: f32, snap: f32) {
     s.ep3_props.active = true;
-    s.ep3_props.card = Some((SILL_CARD_O, UP, v(0.06, 0.0, -0.998).norm()));
+    s.ep3_props.card = Some((SILL_CARD_O, SILL_CARD_N, SILL_CARD_UP.norm()));
     s.ep3_props.card_smear = smear;
     s.ep3_props.card_wipe = wipe;
     s.ep3_props.pocket_photo = Some((SILL_POCKET_O, UP, v(-0.25, 0.0, -0.968).norm()));
@@ -326,56 +351,122 @@ fn sill_lights(s: &mut St, lantern_pw: f32, dawn: f32) {
 }
 
 // =========================================================================
-// Shot 1: N1 (0..169, 0.000-7.050 s) — Opening Hook on Sill + Stitched Bride Hint
+// Shot 1: N1 (0..169, 0.000-7.050 s) — Opening Hook on Sill + Stitched Bride Reflection
 // =========================================================================
 fn shot_n1(mut s: St, fr: i32) -> St {
     s.rain = 0.25;
     s.inside = true;
     s.ep3_stitch = 1.0;
-    s.eye_glow = 0.55;
+    s.eye_glow = 0.58;
     s.strip = true;
     s.amb = v(0.018, 0.015, 0.017);
     s.exposure = 1.12;
-    setup_sill_card(&mut s, 0.0, 0.0, 0.12, 0.92, 0.0);
-    sill_lights(&mut s, 0.62, 0.0);
 
-    // Dada's chalk-white right hand & red-and-gold wrist strip resting gently beside the card edge (face NOT shown).
-    let hd = h(
-        v(0.130, 0.030, -1.522),
-        v(-0.78, -0.04, -0.62).norm(),
-        v(0.0, -1.0, 0.0),
-        [0.10, 0.28, 0.36, 0.42, 0.48],
-        0.04,
-        0.90,
-    );
-    s.hand(&hd, 1.0, true, Who::Dada);
-    white_thumb(&mut s, &hd);
-    let el = hd.pos + v(0.24, 0.04, 0.16);
-    let ax = (hd.pos - el).norm();
-    let e1 = ax.cross(UP).norm();
-    let e2 = ax.cross(e1);
-    let cuff = hd.pos - ax * 0.064;
-    s.groups.push(Group::new(vec![c(hd.pos, mixv(hd.pos, el, 0.55), 0.025, 0.034)], 0.016, mt::SK_D, 1, false));
-    s.groups.push(Group::new(vec![c(cuff, el, 0.044, 0.056)], 0.024, mt::SHIRT_D, 3, false));
-    let wc = hd.pos - ax * 0.016;
-    s.groups.push(Group::new(vec![c(wc - ax * 0.016, wc + ax * 0.016, 0.033, 0.033)], 0.001, mt::STRIP, 10, false));
-    let _ = e2;
-    motes(&mut s, v(0.0, 0.18, -1.55), v(0.55, 0.30, 0.45), 18, WARM_1900K * 0.45);
+    if fr < 108 {
+        // Card + worn photo + Dada's chalk-white right hand & red-and-gold wrist strip (NO Dada face).
+        let u = fss(0, 107, fr);
+        let t = fr as f32 / 24.0;
+        let tap = 0.0035 * (t * 2.4).sin();
+        let flex = 0.008 * (t * 1.9 + 0.6).sin();
+        setup_sill_card(&mut s, 0.0, 0.0, 0.12, 0.92, 0.0);
+        // Subtle paper flex tilt as fingers shift against the card edge.
+        s.ep3_props.card = Some((
+            SILL_CARD_O + v(0.0, 0.0008 * (1.0 + flex * 20.0).max(0.0), 0.0),
+            v(0.018 * flex, 1.0, -0.012 * flex).norm(),
+            v(0.06, 0.0, -0.998).norm(),
+        ));
+        sill_lights(&mut s, 0.62, 0.0);
 
-    let u = fss(0, 168, fr);
-    cam(&mut s, mixv(v(0.02, 0.40, -1.00), v(0.0, 0.34, -1.10), u), v(-0.02, 0.05, -1.56), mix(44.0, 40.0, u));
-    shake(&mut s, 0.008, 301.);
+        let hd = h(
+            v(0.130 - 0.010 * u, 0.030 + tap, -1.522 + 0.006 * (t * 1.5).cos()),
+            v(-0.78, -0.04 - 0.05 * flex * 8.0, -0.62).norm(),
+            v(0.0, -1.0, 0.0),
+            [
+                0.10 + 0.06 * (t * 2.2).sin(),
+                0.28 + 0.09 * (t * 2.0 + 0.3).sin(),
+                0.36 + 0.09 * (t * 2.0 + 0.8).sin(),
+                0.42 + 0.08 * (t * 2.0 + 1.3).sin(),
+                0.48 + 0.07 * (t * 2.0 + 1.8).sin(),
+            ],
+            0.04 + 0.015 * (t * 1.7).sin().abs(),
+            0.90,
+        );
+        s.hand(&hd, 1.0, true, Who::Dada);
+        white_thumb(&mut s, &hd);
+        let el = hd.pos + v(0.24, 0.04, 0.16);
+        let ax = (hd.pos - el).norm();
+        let cuff = hd.pos - ax * 0.064;
+        s.groups.push(Group::new(vec![c(hd.pos, mixv(hd.pos, el, 0.55), 0.025, 0.034)], 0.016, mt::SK_D, 1, false));
+        s.groups.push(Group::new(vec![c(cuff, el, 0.044, 0.056)], 0.024, mt::SHIRT_D, 3, false));
+        let wc = hd.pos - ax * 0.016;
+        s.groups.push(Group::new(vec![c(wc - ax * 0.016, wc + ax * 0.016, 0.033, 0.033)], 0.001, mt::STRIP, 10, false));
+        motes(&mut s, v(0.0, 0.18, -1.55), v(0.55, 0.30, 0.45), 18, WARM_1900K * 0.45);
+
+        cam(&mut s, mixv(v(0.02, 0.40, -1.00), v(0.0, 0.31, -1.16), u), v(-0.02, 0.05, -1.56), mix(44.0, 39.0, u));
+        shake(&mut s, 0.008, 301.);
+    } else {
+        // Rack attention into mirrored glass-pane reflection of the stitched bride shrinking & covering throat.
+        s.win = true;
+        s.win_word = 1.0;
+        s.amb = v(0.011, 0.014, 0.022);
+        s.exposure = 1.04;
+        let u = fss(108, 168, fr);
+        let shrink = fss(114, 158, fr);
+        let mut b = bride_hide(0.25 + 0.35 * shrink);
+        let base = v(-1.76 + 0.14 * shrink, 0.0, 1.55);
+        b.pelvis = base + UP * 0.68;
+        b.chest = base + UP * 1.16;
+        b.neck = base + UP * 1.38;
+        b.head = base + UP * 1.52;
+        b.hf = v(-0.92, -0.06 - 0.08 * shrink, -0.38).norm();
+        b.gaze = b.hf;
+        b.side = side(b.hf);
+        b.hside = b.side;
+        b.feet = [base + b.side * 0.10 + UP * 0.06, base - b.side * 0.10 + UP * 0.06];
+        // Raise hands defensively to cover her throat as she recoils from the unseen thumb.
+        let throat = b.neck + b.hf * 0.085 - UP * 0.02;
+        b.hands[0] = h(
+            mixv(b.chest + b.hf * 0.16 + b.side * 0.08 + UP * 0.10, throat + b.side * 0.04, shrink),
+            (UP - b.side * 0.55 + b.hf * 0.25).norm(),
+            -b.hf,
+            [0.35, 0.55, 0.60, 0.65, 0.70],
+            0.03,
+            0.65,
+        );
+        b.hands[1] = h(
+            mixv(b.chest + b.hf * 0.15 - b.side * 0.09 + UP * 0.07, throat - b.side * 0.045 - UP * 0.02, shrink),
+            (UP + b.side * 0.55 + b.hf * 0.25).norm(),
+            -b.hf,
+            [0.35, 0.50, 0.58, 0.62, 0.68],
+            0.03,
+            0.60,
+        );
+        b.open = 1.04 + 0.08 * shrink;
+        b.mouth = 0.0;
+        breathe(&mut b, fr, 0.5);
+        body(&mut s, &b);
+
+        // Glass-edge highlight motes to sell reflection through the rain-wet pane (NO Dada face).
+        motes(&mut s, v(-2.30, 1.38, 1.55), v(0.06, 0.45, 0.36), 16, RIM_B * 0.55);
+        cam(&mut s, mixv(v(-2.72, 1.44, 1.42), v(-2.58, 1.46, 1.48), u), b.head + v(0.0, -0.08, 0.0), mix(36.0, 32.0, u));
+        pt(&mut s, v(-2.55, 1.58, 1.24), WARM_1900K * 0.78, 12., 0.0014);
+        pt(&mut s, v(-1.42, 1.66, 1.98), RIM_B * 0.92, 12., 0.0);
+        pt(&mut s, v(-2.12, 1.50, 1.28), SKY_FILL * 0.38, 14., 0.0);
+        shake(&mut s, 0.008, 301.);
+    }
     s
 }
 
 // =========================================================================
-// Shot 2: B03 (169..204, 7.050-8.500 s) — Two Knocks + Stitched Bride Flinches
+// Shot 2: B03 (169..204, 7.050-8.500 s) — Visible Knuckles Contact f173/183 + Bride Flinches
 // =========================================================================
 fn shot_b03(mut s: St, fr: i32) -> St {
     s.inside = true;
     s.ep3_stitch = 1.0;
     s.eye_glow = 0.82;
     s.rain = 0.35;
+    s.win = true;
+    s.win_word = 1.0;
     s.amb = v(0.012, 0.015, 0.022);
 
     let k1 = if fr >= 173 { (-((fr - 173) as f32) * 0.40).exp() } else { 0.0 };
@@ -383,9 +474,36 @@ fn shot_b03(mut s: St, fr: i32) -> St {
     let knock = k1.max(k2);
     s.door = [knock * 0.012 * ((fr as f32) * 2.8).sin(), 0.0];
 
+    // Unseen Dada's knuckles knocking on outer pane/frame edge at f173 & f183 (NO Dada face).
+    let strike = if fr <= 173 {
+        fss(169, 173, fr)
+    } else if fr <= 179 {
+        1.0 - fss(173, 178, fr)
+    } else if fr <= 183 {
+        fss(179, 183, fr)
+    } else {
+        1.0 - fss(183, 192, fr)
+    };
+    let kx = mix(-2.40, -2.322, strike);
+    let fist = h(
+        v(kx - 0.045, 1.33, 1.30),
+        v(0.96, 0.05, 0.24).norm(),
+        v(0.0, 0.22, -0.97).norm(),
+        [0.95, 1.55, 1.60, 1.60, 1.55],
+        0.02,
+        0.85,
+    );
+    s.hand(&fist, 1.0, true, Who::Dada);
+    white_thumb(&mut s, &fist);
+    let fel = fist.pos + v(-0.22, -0.06, -0.14);
+    let fax = (fist.pos - fel).norm();
+    s.groups.push(Group::new(vec![c(fist.pos, mixv(fist.pos, fel, 0.55), 0.026, 0.036)], 0.018, mt::SK_D, 1, false));
+    s.groups.push(Group::new(vec![c(fist.pos - fax * 0.032, fist.pos - fax * 0.002, 0.034, 0.034)], 0.001, mt::STRIP, 10, false));
+    s.groups.push(Group::new(vec![c(fist.pos - fax * 0.062, fel, 0.044, 0.056)], 0.024, mt::SHIRT_D, 3, false));
+
     // Bride standing inside behind glass pane, flinching back on each knock.
     let recoil = 0.14 * fss(173, 178, fr) + 0.10 * fss(183, 189, fr);
-    let mut b = bride_hide(0.25);
+    let mut b = bride_hide(0.35 + 0.30 * recoil);
     let base = v(-1.72 + recoil, 0.0, 1.55);
     b.pelvis = base + UP * 0.68;
     b.chest = base + UP * 1.16;
@@ -396,8 +514,8 @@ fn shot_b03(mut s: St, fr: i32) -> St {
     b.side = side(b.hf);
     b.hside = b.side;
     b.feet = [base + b.side * 0.10 + UP * 0.06, base - b.side * 0.10 + UP * 0.06];
-    b.hands[0].pos = b.chest + b.hf * 0.16 + UP * 0.12;
-    b.hands[1].pos = b.chest + b.hf * 0.14 - b.side * 0.10 + UP * 0.06;
+    b.hands[0].pos = b.chest + b.hf * 0.16 + UP * (0.14 + 0.05 * knock);
+    b.hands[1].pos = b.chest + b.hf * 0.14 - b.side * 0.10 + UP * (0.09 + 0.04 * knock);
     b.open = 1.05 + 0.15 * knock;
     b.mouth = 0.0;
     breathe(&mut b, fr, 0.9);
@@ -414,8 +532,8 @@ fn shot_b03(mut s: St, fr: i32) -> St {
         }
     }
 
-    cam(&mut s, v(-2.62, 1.46, 1.48), b.head + v(0.0, -0.04, 0.0), 34.0 - 1.6 * knock);
-    pt(&mut s, v(-2.55, 1.58, 1.24), WARM_1900K * (1.15 * (1.0 - 0.25 * knock)), 12., 0.0014);
+    cam(&mut s, v(-2.68, 1.44, 1.42), b.head + v(-0.08, -0.06, -0.04), 36.0 - 1.8 * knock);
+    pt(&mut s, v(-2.55, 1.58, 1.24), WARM_1900K * (1.10 * (1.0 - 0.22 * knock)), 12., 0.0014);
     pt(&mut s, v(-1.45, 1.65, 1.95), RIM_B * 1.10, 12., 0.0);
     pt(&mut s, v(-1.95, 1.22, 1.05), ACTOR_K * 0.48, 14., 0.0);
     shake(&mut s, 0.28 * knock + 0.010, 302.);
@@ -427,6 +545,7 @@ fn shot_b03(mut s: St, fr: i32) -> St {
 // =========================================================================
 fn shot_b04(mut s: St, fr: i32) -> St {
     s.inside = true;
+    s.win = true;
     s.win_word = 1.0;
     s.rain = 0.25;
     s.amb = v(0.014, 0.016, 0.022);
@@ -443,19 +562,18 @@ fn shot_b04(mut s: St, fr: i32) -> St {
     body(&mut s, &g);
 
     let u = fss(204, 239, fr);
-    cam(&mut s, mixv(v(-2.86, 1.24, 1.46), v(-2.78, 1.22, 1.49), u), g.head + v(-0.04, -0.02, 0.02), 34.0);
+    cam(&mut s, mixv(v(-2.90, 1.26, 1.44), v(-2.82, 1.24, 1.48), u), g.head + v(-0.08, -0.02, 0.02), 36.0);
     actor_lights(&mut s, g.head, g.hf, -1.0, WARM_1900K * 1.15, RIM_B * 0.52, SKY_FILL * 0.72, 0.0010);
     shake(&mut s, 0.008, 303.);
     s
 }
 
 // =========================================================================
-// Shot 4: N_P8 (240..300, 10.000-12.500 s) — Red-Gold Strip Taut + Clock Hits 12:00
+// Shot 4: N_P8 (240..300, 10.000-12.500 s) — Red-Gold Wrist & Torn Hem Taut + Clock Ticking to 12:00
 // =========================================================================
 fn shot_np8(mut s: St, fr: i32) -> St {
     s.inside = true;
     s.clock_on = true;
-    s.clock = 0.0; // Midnight 12:00
     s.strip = true;
     s.drape = 0.0;
     s.amb = v(0.014, 0.014, 0.020);
@@ -464,25 +582,40 @@ fn shot_np8(mut s: St, fr: i32) -> St {
     let pulse = 1.0 + 0.18 * ((fr - 240) as f32 * 0.22).sin().abs();
 
     if fr < 272 {
-        // Inside close-up: taut red-and-gold cloth strip & ritual threads pulling tight.
+        // Inside close-up: real visible red-gold wrist endpoint (left) & torn sari hem endpoint (right).
+        let taut = fss(240, 268, fr);
+        let pull = 0.032 * taut;
+        let wrist_p = v(-0.155 - pull * 0.5, 1.24, -1.77);
+        let hem_p = v(0.115 + pull * 0.5, 1.24, -1.77);
+        let el_p = wrist_p + v(-0.22, -0.06, 0.12);
+        let ax = (wrist_p - el_p).norm();
+        s.groups.push(Group::new(vec![c(wrist_p, mixv(wrist_p, el_p, 0.55), 0.025, 0.034)], 0.016, mt::SK_D, 1, false));
+        s.groups.push(Group::new(vec![c(wrist_p - ax * 0.034, wrist_p + ax * 0.004, 0.034, 0.034)], 0.001, mt::STRIP, 10, false));
+        s.groups.push(Group::new(vec![c(wrist_p - ax * 0.066, el_p, 0.044, 0.056)], 0.024, mt::SHIRT_D, 3, false));
+        // Visible torn indigo/zari sari hem endpoint on right.
+        s.hem = Some((hem_p + v(0.08, 0.0, -0.01), v(-0.18, 0.08, 0.98).norm(), UP));
+
         s.ep3_props.active = true;
         s.ep3_props.card = None;
         s.ep3_props.pocket_photo = None;
         s.ep3_props.photo_frame = None;
         s.ep3_props.call_screen = None;
         s.ep3_props.threads = vec![
-            (v(-0.18, 1.24, -1.78), v(0.22, 1.26, -1.78)),
-            (v(-0.18, 1.22, -1.76), v(0.22, 1.20, -1.76)),
+            (wrist_p + v(0.012, 0.008, 0.0), hem_p - v(0.035, 0.004, 0.0)),
+            (wrist_p + v(0.012, -0.010, 0.004), hem_p - v(0.035, 0.018, 0.004)),
         ];
-        s.ep3_props.thread_tension = mix(0.25, 1.0, fss(240, 268, fr));
-        s.hem = Some((v(0.0, 1.24, -1.80), v(0.0, 0.08, 1.0).norm(), UP));
-        cam(&mut s, mixv(v(0.02, 1.26, -1.22), v(0.0, 1.25, -1.30), u), v(0.0, 1.24, -1.79), 34.0);
+        s.ep3_props.thread_tension = mix(0.22, 1.0, taut);
+        s.clock = -0.032;
+        cam(&mut s, mixv(v(0.0, 1.26, -1.16), v(-0.02, 1.25, -1.24), u), v(0.0, 1.24, -1.78), 36.0);
         pt(&mut s, v(-0.26, 1.38, -1.42), WARM_1900K * (0.95 * pulse), 12., 0.0012);
         pt(&mut s, v(0.32, 1.44, -1.48), RIM_B * 0.48, 12., 0.0);
     } else {
-        // Wall clock striking midnight 12:00 with mounting tension.
+        // Wall clock visibly ticking into midnight 12:00 (stepped tick toward exact 0.0).
+        let tick = ((fr - 272) / 6).clamp(0, 3) as f32 / 3.0;
+        s.clock = mix(-0.025, 0.0, tick);
+        let jolt = if fr == 278 || fr == 284 || fr == 290 { 0.14 } else { 0.0 };
         let v_u = fss(272, 299, fr);
-        cam(&mut s, mixv(v(-0.52, 1.93, -1.46), v(-0.54, 1.95, -1.56), v_u), v(-0.55, 1.95, -2.17), 32.0);
+        cam(&mut s, mixv(v(-0.52, 1.93, -1.46), v(-0.54, 1.95, -1.56), v_u), v(-0.55, 1.95, -2.17), 32.0 - 0.8 * jolt);
         pt(&mut s, v(-0.85, 2.08, -1.72), WARM_1900K * (0.90 * pulse), 12., 0.0010);
         pt(&mut s, v(-0.12, 2.12, -1.68), RIM_B * 0.42, 12., 0.0);
     }
@@ -491,7 +624,7 @@ fn shot_np8(mut s: St, fr: i32) -> St {
 }
 
 // =========================================================================
-// Shot 5: B05_HIT (300..336, 12.500-14.000 s) — DROP 1 Hit! Ignite Wave + First Dada Face Reveal
+// Shot 5: B05_HIT (300..336, 12.500-14.000 s) — 2-Frame Impact + Low-Angle Lantern Sweep Reveal
 // =========================================================================
 fn shot_b05_hit(mut s: St, fr: i32) -> St {
     s.inside = false;
@@ -502,101 +635,239 @@ fn shot_b05_hit(mut s: St, fr: i32) -> St {
     s.ep3_village.snuff_wave = 0.0;
     s.ep3_village.dawn = 0.0;
     s.amb = v(0.014, 0.019, 0.030);
-    s.exposure = 1.08;
+    s.exposure = 1.02;
 
     let hit_kick = (-((fr - 300) as f32) * 0.28).exp();
+    // Part 1-style 2-frame impact hit on f300..=301.
+    if fr == 300 {
+        s.invert = true;
+    } else if fr == 301 {
+        s.mono = true;
+        s.exposure = 1.18;
+    }
+
     let mut p = stand_base(Who::Dada, -2.78, 1.55, v(-0.82, 0.0, -0.56).norm());
     let right = p.side;
     let fwd = UP.cross(right).norm();
     let lo = p.chest - right * 0.28 + fwd * 0.20 - UP * 0.08;
-    p.hands[1].pos = lo + UP * 0.31;
-    p.hands[1].f = (-UP + fwd * 0.10).norm();
-    p.hands[1].n = right;
+    lantern_grip(&mut p, lo);
     p.epole = [
         (right * 0.92 - UP * 0.35 - fwd * 0.25).norm(),
         (-right * 0.92 - UP * 0.35 - fwd * 0.25).norm(),
     ];
-    // Turn Dada cleanly toward porch camera (-X/-Z) so full face & lit flooded lane read together.
-    let f = v(-0.82, 0.04, -0.56).norm();
+    // Dada's head turns from lane profile into the lantern sweep so full face reveals cleanly.
+    let turn = fss(302, 322, fr);
+    let f = mixv(v(-0.96, 0.02, 0.28), v(-0.82, 0.04, -0.56), turn).norm();
     p.hf = f;
     p.gaze = f;
     p.open = 0.92;
     p.brow = 0.32;
     breathe(&mut p, fr, 0.1);
     dada(&mut s, &p);
-    lamp(&mut s, lo, 0.95 + 0.45 * hit_kick);
+    // Restrained lantern & key power so skin/shoulder never clip around f312.
+    lamp(&mut s, lo, 0.68 + 0.16 * hit_kick);
 
     add_lane_lights(&mut s);
-    let u = fss(300, 335, fr);
-    // Camera placed OUTSIDE on the porch (x < -2.30, zero wall occlusion!).
-    cam(&mut s, mixv(v(-3.78, 1.48, 0.78), v(-3.66, 1.46, 0.86), u), p.head + v(0.0, -0.04, 0.0), 40.0 - 3.5 * hit_kick);
-    // Warm 1900 K lantern key across Dada's full face + cool moonlight rim.
-    pt(&mut s, v(-3.36, 1.56, 0.94), WARM_1900K * (1.15 + 0.30 * hit_kick), 12., 0.0010);
-    pt(&mut s, v(-2.48, 1.85, 2.35), RIM_B * 0.85, 12., 0.0);
-    shake(&mut s, 0.22 * hit_kick + 0.012, 305.);
+    let u = fss(302, 335, fr);
+    // Low angle OUTSIDE on porch (x < -2.30, zero wall occlusion!).
+    cam(&mut s, mixv(v(-3.76, 1.12, 0.78), v(-3.64, 1.16, 0.86), u), p.head + v(0.0, -0.02, 0.0), 40.0 - 3.2 * hit_kick);
+    // Softer warm 1900 K key protecting skin highlights + cool moonlight rim.
+    pt(&mut s, v(-3.46, 1.56, 0.90), WARM_1900K * (0.72 + 0.12 * hit_kick), 16., 0.0010);
+    pt(&mut s, v(-2.48, 1.85, 2.35), RIM_B * 0.82, 14., 0.0);
+    shake(&mut s, if fr <= 301 { 0.36 } else { 0.18 * hit_kick + 0.012 }, 305.);
     s
 }
 
+fn girl_shoulder(g: &Pose, i: usize) -> V {
+    let s = if i == 0 { 1.0 } else { -1.0 };
+    g.chest + g.side.norm() * (s * 0.097) + (g.chest - g.pelvis).norm() * 0.038
+}
+
+fn b06_bride_left_forearm(b: &Pose) -> (V, V) {
+    let b_up = (b.chest - b.pelvis).norm();
+    let b_sho_l = b.chest - b.side.norm() * 0.19 + b_up * 0.09;
+    let b_wr_l = b.hands[1].pos;
+    let b_el_l = ik(b_sho_l, b_wr_l, 0.56, 0.60, b.epole[1]);
+    (b_el_l, b_wr_l)
+}
+
+fn b06_tug_poses(fr: i32) -> (Pose, Pose, f32) {
+    let tug = fss(364, 386, fr);
+    let mut b = bride_hide(0.15);
+    let bbase = v(-1.62 - 0.10 * tug, 0.0, 0.36);
+    b.pelvis = bbase + UP * 0.68;
+    b.chest = bbase + UP * 1.16;
+    b.neck = bbase + UP * 1.38;
+    b.head = bbase + UP * 1.52;
+    b.hf = v(-0.96, -0.06, -0.26).norm();
+    b.gaze = b.hf;
+    b.side = side(b.hf);
+    b.hside = b.side;
+    b.feet = [bbase + b.side * 0.10 + UP * 0.06, bbase - b.side * 0.10 + UP * 0.06];
+    b.hands[0].pos = b.pelvis + b.hf * 0.26 + UP * 0.12;
+    // Stage bride's nearest (left, -b.side/+Z) forearm toward the girl with elbow tucked back inside room.
+    let b_wr_l = b.chest + v(0.16, -0.22, 0.18);
+    b.epole[1] = v(-0.90, -0.40, 0.16).norm();
+    b.hands[1] = h(b_wr_l, v(0.84, -0.18, 0.51).norm(), UP, [0.35, 0.48, 0.55, 0.60, 0.65], 0.05, 0.72);
+    b.open = 1.10;
+    breathe(&mut b, fr, 0.3);
+
+    let (b_el_l, b_wr_l_actual) = b06_bride_left_forearm(&b);
+    let fa_dir = (b_wr_l_actual - b_el_l).norm();
+    let g_palm_n = fa_dir.cross(UP).norm();
+    let grip_0 = mixv(b_el_l, b_wr_l_actual, 0.92);
+    let grip_1 = mixv(b_el_l, b_wr_l_actual, 0.74);
+
+    let mut g = girl_stand(-1.38 - 0.10 * tug, 0.64, v(-0.90, 0.14, -0.41).norm());
+    g.hands[0] = h(grip_0, -b.hf, g_palm_n, [1.05, 1.35, 1.45, 1.45, 1.45], 0.03, 0.92);
+    g.hands[1] = h(grip_1, -b.hf, -g_palm_n, [1.05, 1.35, 1.45, 1.45, 1.45], 0.03, 0.92);
+    g.epole = [g.side * 0.45 - UP * 0.65 - g.hf * 0.35, -g.side * 0.45 - UP * 0.65 - g.hf * 0.35];
+    g.brow = 0.68;
+    g.open = 1.05;
+    breathe(&mut g, fr, 0.7);
+    (b, g, tug)
+}
+
 // =========================================================================
-// Shot 6: B06 (336..390, 14.000-16.250 s) — Wide Flooded Lane + Drowned Baraatis
+// Shot 6: B06 (336..390, 14.000-16.250 s) — Low Wide Crowd + Rising Hands, then Sari Tug / Catch
 // =========================================================================
 fn shot_b06(mut s: St, fr: i32) -> St {
-    s.inside = false;
-    s.rain = 0.30;
-    s.ep3_village.enabled = true;
-    s.ep3_village.ignite_wave = 1.0;
-    s.ep3_village.snuff_wave = 0.0;
-    s.ep3_village.dawn = 0.0;
-    s.ep3_baraati.active = true;
-    s.ep3_baraati.list = populate_lane(16);
-    s.ep3_baraati.pivot_t = 0.0;
-    s.amb = v(0.015, 0.021, 0.034);
-    s.exposure = 1.12;
+    if fr < 364 {
+        s.inside = false;
+        s.rain = 0.30;
+        s.ep3_village.enabled = true;
+        s.ep3_village.ignite_wave = 1.0;
+        s.ep3_village.snuff_wave = 0.0;
+        s.ep3_village.dawn = 0.0;
+        crate::ep3_baraati::march_lane(&mut s, 984);
+        s.amb = v(0.015, 0.021, 0.034);
+        s.exposure = 1.12;
 
-    add_lane_lights(&mut s);
-    // Warm foreground lantern key + cool front fill + moonlight rim (<= 9 lights total).
-    pt(&mut s, v(-3.6, 1.85, -1.25), WARM_1900K * 8.5, 6.0, 0.0008);
-    pt(&mut s, v(-2.6, 2.1, 1.15), v(0.50, 0.68, 0.96) * 5.2, 6.0, 0.0);
-    pt(&mut s, v(-11.5, 5.5, 0.4), v(0.52, 0.72, 1.0) * 24.0, 4.5, 0.0);
+        // Drowned hands rising from fully submerged in centre aisle (x=-4.5..-6.5, z≈0.25±0.30).
+        let rise = fss(336, 360, fr);
+        for (i, (hx, hz)) in [
+            (-4.55, 0.08),
+            (-4.95, 0.46),
+            (-5.45, 0.14),
+            (-5.95, 0.50),
+            (-6.45, 0.22),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            let delay = (i as f32) * 0.08;
+            let k = sat((rise - delay) / (1.0 - delay).max(0.2));
+            let hy = mix(-0.38, 0.10 + 0.06 * ((i % 2) as f32), k);
+            let wr = v(hx, hy, hz);
+            let hd = h(
+                wr,
+                v(0.28, 0.92, if i % 2 == 0 { 0.22 } else { -0.22 }).norm(),
+                v(0.88, -0.18, 0.42).norm(),
+                [0.25, 0.35 + 0.2 * k, 0.40 + 0.2 * k, 0.45 + 0.2 * k, 0.50 + 0.2 * k],
+                0.12,
+                0.55,
+            );
+            s.hand(&hd, 1.05, i % 2 == 0, Who::Dada);
+            s.groups.push(Group::new(vec![c(v(hx - 0.04, -0.46, hz), wr, 0.032, 0.024)], 0.012, mt::SK_BAR, 1, false));
+        }
 
-    let u = fss(336, 389, fr);
-    cam(&mut s, mixv(v(-3.0, 1.44, 0.22), v(-4.1, 1.38, 0.14), u), v(-10.5, 1.12, 0.0), 46.0);
-    shake(&mut s, 0.010, 306.);
+        add_lane_lights(&mut s);
+        pt(&mut s, v(-3.6, 1.85, -1.25), WARM_1900K * 8.0, 6.0, 0.0008);
+        pt(&mut s, v(-2.6, 2.1, 1.15), v(0.50, 0.68, 0.96) * 5.2, 6.0, 0.0);
+        pt(&mut s, v(-11.5, 5.5, 0.4), v(0.52, 0.72, 1.0) * 24.0, 4.5, 0.0);
+
+        let u = fss(336, 363, fr);
+        cam(
+            &mut s,
+            mixv(v(-2.80, 0.80, 0.25), v(-3.00, 0.78, 0.25), u),
+            v(-6.40, 0.48, 0.25),
+            mix(60.0, 58.0, u),
+        );
+        shake(&mut s, 0.012, 306.);
+    } else {
+        // Tight interior tug: red thread yanks bride's torn sari toward iron latch; girl grips her left forearm.
+        s.inside = true;
+        s.ep3_stitch = 1.0;
+        s.eye_glow = 0.78;
+        s.rain = 0.28;
+        s.amb = v(0.013, 0.016, 0.024);
+        let (b, g, tug) = b06_tug_poses(fr);
+        s.latch = 0.06 * tug;
+        body(&mut s, &b);
+        body(&mut s, &g);
+
+        // Taut red ritual threads pulling from bride's torn hem straight toward iron drop latch.
+        s.ep3_props.active = true;
+        s.ep3_props.threads = vec![
+            (b.pelvis + b.hf * 0.14 - UP * 0.08, v(-2.25, 1.05, 0.04)),
+            (b.pelvis + b.hf * 0.10 - UP * 0.18, v(-2.25, 1.03, 0.08)),
+        ];
+        s.ep3_props.thread_tension = mix(0.68, 1.0, tug);
+
+        let u = fss(364, 389, fr);
+        cam(&mut s, mixv(v(-0.94, 1.26, 1.32), v(-1.08, 1.22, 1.22), u), v(-1.72, 1.08, 0.36), 44.0);
+        pt(&mut s, v(-1.60, 1.56, 1.12), WARM_1900K * 1.10, 12., 0.0012);
+        pt(&mut s, v(-2.15, 1.48, -0.35), RIM_B * 0.90, 12., 0.0);
+        shake(&mut s, 0.018, 306.);
+    }
     s
 }
 
 // =========================================================================
-// Shot 7: N2 (390..528, 16.250-22.000 s) — Dada Sets Lantern + Young Dada Flashback
+// Shot 7: N2 (390..528, 16.250-22.000 s) — Lantern Lower, Young Dada, Sign & Thread, Rub
 // =========================================================================
 fn shot_n2(mut s: St, fr: i32) -> St {
     if fr < 448 {
-        // Present-day Dada sets the kerosene lantern beside the card & pocket photo on the sill.
+        // Present-day Dada's visible left hand lowers lantern using lantern_grip before letting go.
         s.inside = true;
         s.rain = 0.22;
         s.strip = true;
         s.amb = v(0.016, 0.014, 0.018);
         s.exposure = 1.10;
         setup_sill_card(&mut s, 0.0, 0.0, 0.18, 0.90, 0.0);
-        let drop_k = feout(396, 434, fr);
-        let lamp_p = mixv(SILL_LAMP_O + v(0.0, 0.18, 0.04), SILL_LAMP_O, drop_k);
+        let drop_k = feout(396, 428, fr);
+        let release_k = fss(430, 446, fr);
+        let lamp_p = mixv(SILL_LAMP_O + v(0.0, 0.20, 0.04), SILL_LAMP_O, drop_k);
         s.lantern = Some(lamp_p);
         let fk = flick(s.t);
         s.lit = fk;
+
+        // Position left hand on lantern handle via lantern_grip(), then release cleanly upward.
+        let mut gp = stand_base(Who::Dada, SILL_LAMP_O.0 - 0.12, SILL_LAMP_O.2 + 0.42, v(0.28, 0.0, -0.96).norm());
+        lantern_grip(&mut gp, lamp_p);
+        let mut lhand = gp.hands[1];
+        if release_k > 0.001 {
+            lhand.pos += v(-0.04 * release_k, 0.14 * release_k, 0.05 * release_k);
+            for curl in &mut lhand.curl {
+                *curl = mix(*curl, 0.25, release_k);
+            }
+            lhand.spread = mix(lhand.spread, 0.10, release_k);
+        }
+        s.hand(&lhand, 1.0, false, Who::Dada);
+        let el = lhand.pos + v(-0.14, 0.22, 0.18);
+        s.groups.push(Group::new(vec![c(lhand.pos, mixv(lhand.pos, el, 0.55), 0.024, 0.034)], 0.016, mt::SK_D, 1, false));
+        s.groups.push(Group::new(vec![c(mixv(lhand.pos, el, 0.45), el, 0.044, 0.056)], 0.024, mt::SHIRT_D, 3, false));
+
         pt(&mut s, lamp_p + v(0.0, 0.18, 0.12), WARM_1900K * (0.72 * fk), 14., 0.0014);
         pt(&mut s, v(0.32, 0.58, -1.12), v(0.92, 0.84, 0.76) * 0.30, 10., 0.0);
         pt(&mut s, v(0.45, 0.42, -2.02), RIM_B * 0.16, 12., 0.0);
         motes(&mut s, v(-0.08, 0.18, -1.55), v(0.50, 0.28, 0.40), 16, WARM_1900K * 0.42);
         let u = fss(390, 447, fr);
-        cam(&mut s, mixv(v(-0.08, 0.42, -1.00), v(-0.04, 0.36, -1.12), u), v(-0.14, 0.08, -1.58), 42.0);
+        cam(&mut s, mixv(v(-0.08, 0.46, -0.96), v(-0.04, 0.38, -1.10), u), v(-0.18, 0.16, -1.62), 42.0);
         shake(&mut s, 0.008, 307.);
-    } else {
-        // Flashback: Young Dada matching approved young_dada.png lighting.
+    } else if fr < 478 {
+        // Flashback: Young Dada looks down toward the wedding card.
         s.inside = true;
         s.rain = 0.0;
         s.wet = 0.0;
         s.amb = v(0.007, 0.010, 0.016);
         s.exposure = 0.96;
         add_young_dada(&mut s, v(0.0, 0.0, 0.0), 0.0);
+        let look_dn = fss(450, 474, fr);
+        if let Some(hd) = s.heads.last_mut() {
+            hd.f = mixv(hd.f, v(hd.f.0, -0.34, hd.f.2).norm(), look_dn).norm();
+            hd.gaze = mixv(hd.gaze, v(0.0, -0.38, 0.92).norm(), look_dn).norm();
+        }
 
         s.lights.push(Light {
             p: v(0.62, 1.56, 0.92),
@@ -629,25 +900,74 @@ fn shot_n2(mut s: St, fr: i32) -> St {
             skip: 0.18,
         });
 
-        let u = fss(448, 527, fr);
+        let u = fss(448, 477, fr);
         motes(&mut s, v(0.0, 1.48, 0.35), v(0.95, 0.60, 0.70), 20, WARM_1900K * 0.38);
-        cam(&mut s, mixv(v(-0.20, 1.48, 1.38), v(-0.18, 1.48, 1.24), u), v(0.0, 1.38, 0.0), 38.0);
+        cam(&mut s, mixv(v(-0.20, 1.48, 1.38), v(-0.18, 1.44, 1.24), u), v(0.0, 1.34, 0.0), 38.0);
         shake(&mut s, 0.006, 308.);
+    } else if fr < 510 {
+        // Close match: writing hand signs the dark card, and red thread grows OUT of the chalk signature.
+        s.inside = true;
+        s.rain = 0.0;
+        s.wet = 0.0;
+        s.amb = v(0.018, 0.015, 0.016);
+        s.exposure = 1.12;
+        let sign_k = flin(478, 504, fr);
+        let grow = fss(486, 509, fr);
+        setup_sill_card(&mut s, 0.0, 1.0 - sign_k, 0.14, 0.94, 0.0);
+        let sig_o = SILL_CARD_O + v(-0.025, 0.005, 0.0);
+        s.ep3_props.threads = vec![
+            (sig_o, mixv(sig_o, SILL_THREAD_B, grow)),
+            (sig_o + v(0.02, 0.0, 0.0), mixv(sig_o + v(0.02, 0.0, 0.0), SILL_THREAD_D, grow)),
+        ];
+        sill_lights(&mut s, 0.62, 0.0);
+
+        let tip = SILL_CARD_O + v(mix(-0.036, 0.034, sign_k), 0.005, 0.006 * (sign_k * 16.0).sin());
+        let mut hd = h(v(0., 0., 0.), v(-0.78, -0.40, -0.46).norm(), v(-0.1, -0.9, 0.4).norm(), [0.12, 1.15, 1.30, 1.35, 1.35], 0.02, 0.95);
+        hd.pos = tip - St::thumb_tip(&hd, 1.0, true);
+        s.hand(&hd, 1.0, true, Who::Dada);
+        white_thumb(&mut s, &hd);
+        chalk_dust(&mut s, tip, 478.0 / 24.0, 24, 0.14, 308);
+        cam(&mut s, v(-0.04, 0.36, -1.06), v(-0.06, 0.03, -1.53), 38.0);
+        shake(&mut s, 0.007, 308.);
+    } else {
+        // Older Dada's thumb rubs the restored signature in vain (red-gold wrist strip visible).
+        s.inside = true;
+        s.rain = 0.20;
+        s.strip = true;
+        s.amb = v(0.017, 0.014, 0.017);
+        s.exposure = 1.12;
+        let rub = flin(510, 527, fr);
+        let osc = (rub * std::f32::consts::TAU * 2.0).sin();
+        setup_sill_card(&mut s, 0.35 * osc.abs(), 0.0, 0.22, mix(0.78, 1.0, rub), 0.0);
+        sill_lights(&mut s, 0.58, 0.0);
+
+        let tip = SILL_CARD_O + v(-0.026 + 0.018 * osc, 0.005, 0.004 * (rub * 10.0).cos());
+        let mut hd = h(v(0., 0., 0.), v(-0.78, -0.38, -0.48).norm(), v(-0.1, -0.9, 0.4).norm(), [0.12, 1.2, 1.35, 1.4, 1.4], 0.02, 0.95);
+        hd.pos = tip - St::thumb_tip(&hd, 1.0, true);
+        s.hand(&hd, 1.0, true, Who::Dada);
+        white_thumb(&mut s, &hd);
+        let el = hd.pos + v(0.24, 0.06, 0.16);
+        let ax = (hd.pos - el).norm();
+        s.groups.push(Group::new(vec![c(hd.pos, mixv(hd.pos, el, 0.55), 0.025, 0.034)], 0.016, mt::SK_D, 1, false));
+        s.groups.push(Group::new(vec![c(hd.pos - ax * 0.032, hd.pos - ax * 0.002, 0.034, 0.034)], 0.001, mt::STRIP, 10, false));
+        chalk_dust(&mut s, tip, 510.0 / 24.0, 22, 0.16, 308);
+        cam(&mut s, v(-0.04, 0.38, -1.04), v(-0.06, 0.03, -1.53), 38.0);
+        shake(&mut s, 0.010, 308.);
     }
     s
 }
 
 // =========================================================================
-// Shot 8: N_P4 (528..636, 22.000-26.500 s) — RUK Erase Flash + Remorseful Dada
+// Shot 8: N_P4 (528..636, 22.000-26.500 s) — RUK Erase + Villager Writing on Wet Door + Regret
 // =========================================================================
 fn shot_np4(mut s: St, fr: i32) -> St {
-    if fr < 582 {
+    if fr < 564 {
         // Close-up of RUK (ನಿಲ್ಲು) chalk erase on stone floor by Dada's chalk thumb.
         s.inside = true;
         s.fig = false;
         s.fw_c = v(0.35, 0.0, 0.15);
         s.fword = 1.0;
-        let w = flin(532, 576, fr);
+        let w = flin(530, 560, fr);
         s.fwipe = w;
         s.flbl = 1.0;
         s.amb = v(0.014, 0.014, 0.018);
@@ -662,29 +982,60 @@ fn shot_np4(mut s: St, fr: i32) -> St {
         let el = hd.pos + v(0.22, 0.22, -0.32);
         s.groups.push(Group::new(vec![c(hd.pos, mixv(hd.pos, el, 0.55), 0.026, 0.036)], 0.02, mt::SK_D, 1, false));
         s.groups.push(Group::new(vec![c(mixv(hd.pos, el, 0.4), el, 0.048, 0.060)], 0.03, mt::SHIRT_D, 3, false));
-        chalk_dust(&mut s, tip, 532.0 / 24.0, 60, 0.30, 309);
+        chalk_dust(&mut s, tip, 530.0 / 24.0, 60, 0.30, 309);
 
         cam(&mut s, v(0.35, 0.92, 0.20), v(0.35, 0.0, 0.15), 40.0);
         pt(&mut s, v(0.15, 0.72, 0.45), DADA_G * 0.46, 12., 0.0012);
         pt(&mut s, v(0.75, 0.85, -0.25), RIM_B * 0.34, 12., 0.0);
         shake(&mut s, 0.016, 309.);
+    } else if fr < 602 {
+        // Close villager hand rewriting KAL AAO on the wet dark blue-green door.
+        s.inside = false;
+        s.house2 = 1.0;
+        s.rain = 0.36;
+        s.wet = 1.0;
+        s.wipe = 0.0;
+        let d0 = flin(566, 584, fr);
+        let d1 = flin(582, 600, fr);
+        s.draw = [d0, d1];
+        s.amb = v(0.012, 0.016, 0.026);
+        let stroke = flin(566, 600, fr);
+        let tip = v(FACE_X - 0.015, WORD_Y + 0.02 * (stroke * 18.0).sin(), mix(-0.22, 0.22, stroke));
+        let hd = h(
+            tip + v(-0.11, -0.04, 0.08),
+            v(0.84, 0.22, -0.48).norm(),
+            v(0.25, -0.70, -0.66).norm(),
+            [0.55, 0.82, 0.95, 1.05, 1.1],
+            0.02,
+            0.88,
+        );
+        s.hand(&hd, 1.0, true, Who::Aarav);
+        let el = hd.pos + v(-0.22, -0.10, 0.14);
+        s.groups.push(Group::new(vec![c(hd.pos, mixv(hd.pos, el, 0.55), 0.024, 0.032)], 0.016, mt::SK_A, 1, false));
+        chalk_dust(&mut s, tip, 566.0 / 24.0, 28, 0.22, 310);
+
+        cam(&mut s, v(-3.02, WORD_Y + 0.02, 0.12), v(FACE_X, WORD_Y, 0.0), 36.0);
+        pt(&mut s, v(-2.82, 1.56, -0.34), WARM_1900K * 1.15, 12., 0.0012);
+        pt(&mut s, v(-2.74, 1.66, 0.44), RIM_B * 0.72, 12., 0.0);
+        shake(&mut s, 0.012, 310.);
     } else {
-        // Present-day Dada looking down at the wedding card, full face lit and remorseful.
+        // Old Dada regretfully lowering gaze down to the card on the sill.
         s.inside = true;
         s.strip = true;
         s.rain = 0.20;
         s.amb = AMB_IN;
-        let mut p = stand_base(Who::Dada, 0.0, -1.08, v(0.0, -0.34, -0.94).norm());
-        p.hf = v(0.0, -0.36, -0.93).norm();
+        let down = fss(604, 632, fr);
+        let mut p = stand_base(Who::Dada, 0.0, -1.08, v(0.0, -0.14, -0.99).norm());
+        p.hf = mixv(v(-0.08, -0.06, -0.99), v(0.0, -0.44, -0.90), down).norm();
         p.gaze = p.hf;
-        p.brow = -0.32;
-        p.open = 0.76 * auto_blink(fr, 78., 8.);
+        p.brow = -0.36;
+        p.open = 0.74 * auto_blink(fr, 78., 8.);
         breathe(&mut p, fr, 0.3);
         dada(&mut s, &p);
         setup_sill_card(&mut s, 0.0, 0.0, 0.18, 0.90, 0.0);
         s.lantern = Some(SILL_LAMP_O);
         s.lit = flick(s.t);
-        let u = fss(582, 635, fr);
+        let u = fss(602, 635, fr);
         cam(&mut s, mixv(v(-0.28, 1.54, -1.68), v(-0.24, 1.52, -1.60), u), p.head + v(0.0, -0.04, 0.0), 34.0);
         actor_lights(&mut s, p.head, v(-0.18, 0.0, -0.98).norm(), -1.0, WARM_1900K * 1.45, RIM_B * 0.48, SKY_FILL * 0.65, 0.0010);
         shake(&mut s, 0.008, 310.);
@@ -716,7 +1067,7 @@ fn shot_b10(mut s: St, fr: i32) -> St {
 }
 
 // =========================================================================
-// Shot 10: B11 (684..720, 28.500-30.000 s) — CU Dada Calm Resolute ("Apna naam.")
+// Shot 10: B11 (684..720, 28.500-30.000 s) — Dada Calm Resolute + Card Foreground ("Apna naam.")
 // =========================================================================
 fn shot_b11(mut s: St, fr: i32) -> St {
     s.inside = true;
@@ -724,52 +1075,103 @@ fn shot_b11(mut s: St, fr: i32) -> St {
     s.rain = 0.18;
     s.amb = AMB_IN;
     let mut p = stand_base(Who::Dada, 0.0, -1.05, v(-0.18, -0.18, -0.96).norm());
-    p.hf = v(-0.12, -0.22, -0.96).norm();
+    p.hf = v(-0.12, -0.24, -0.96).norm();
     p.gaze = p.hf;
     p.brow = 0.28;
     p.open = 0.84;
     p.mouth = wave_mouth("B11", s.t);
     breathe(&mut p, fr, 0.2);
     dada(&mut s, &p);
+
+    // Wedding invitation card visible in lower foreground as Dada says "Apna naam."
+    s.ep3_props.active = true;
+    s.ep3_props.card = Some((v(-0.08, 1.32, -1.44), v(-0.15, 0.72, -0.68).norm(), UP));
+    s.ep3_props.card_smear = 0.0;
+    s.ep3_props.card_wipe = 0.0;
+    s.ep3_props.threads = vec![(v(-0.08, 1.32, -1.44), v(0.02, 1.26, -1.52))];
+    s.ep3_props.thread_tension = 0.92;
+
     let u = fss(684, 719, fr);
-    cam(&mut s, mixv(v(-0.22, 1.58, -1.62), v(-0.18, 1.57, -1.55), u), p.head + v(0.0, -0.02, 0.0), 30.0);
+    cam(&mut s, mixv(v(-0.22, 1.56, -1.66), v(-0.18, 1.54, -1.59), u), p.head + v(0.0, -0.10, 0.0), 34.0);
     actor_lights(&mut s, p.head, p.hf, -1.0, WARM_1900K * 1.48, RIM_B * 0.45, SKY_FILL * 0.62, 0.0010);
     shake(&mut s, 0.006, 312.);
     s
 }
 
 // =========================================================================
-// Shot 11: B12 (720..792, 30.000-33.000 s) — Smear & Redraw Proof on Sheltered Sill
+// Shot 11: B12 (720..792, 30.000-33.000 s) — Thumb Smear/Redraw Contact + Photo Sync + Girl Reaction
 // =========================================================================
 fn shot_b12(mut s: St, fr: i32) -> St {
-    s.inside = true;
-    s.rain = 0.0;
-    s.amb = v(0.018, 0.015, 0.016);
-    s.exposure = 1.15;
+    if fr < 774 {
+        s.inside = true;
+        s.rain = 0.0;
+        s.strip = true;
+        s.amb = v(0.018, 0.015, 0.016);
+        s.exposure = 0.94;
 
-    let (smear, pfade, tension) = if fr < 756 {
-        let k = flin(724, 750, fr);
-        (k, mix(0.15, 0.90, k), mix(0.95, 0.15, k))
+        let (smear, pfade, tension, tip) = b12_card_contact(fr);
+
+        setup_sill_card(&mut s, smear, 0.0, pfade, tension, 0.0);
+        let end = v(-0.60, 0.006, -1.93);
+        let t = tension.clamp(0., 1.);
+        let pts = [
+            SILL_THREAD_B,
+            mixv(v(-0.121, 0.006, -1.666), mixv(SILL_THREAD_B, end, 0.10), t),
+            mixv(v(-0.196, 0.006, -1.701), mixv(SILL_THREAD_B, end, 0.24), t),
+            mixv(v(-0.275, 0.006, -1.705), mixv(SILL_THREAD_B, end, 0.38), t),
+            end,
+        ];
+        s.ep3_props.threads = vec![
+            (pts[0], pts[1]),
+            (pts[1], pts[2]),
+            (pts[2], pts[3]),
+            (pts[3], pts[4]),
+            (SILL_THREAD_C, SILL_THREAD_D),
+        ];
+
+        // Actual Dada chalk-white thumb in contact with the card signature via St::thumb_tip().
+        let mut hd = h(v(0., 0., 0.), v(-0.74, -0.44, -0.50).norm(), v(0.30, -0.75, -0.59).norm(), [0.12, 1.40, 1.50, 1.55, 1.55], 0.02, 0.95);
+        hd.pos = tip - St::thumb_tip(&hd, 1.0, true);
+        s.hand(&hd, 1.0, true, Who::Dada);
+        white_thumb(&mut s, &hd);
+        let el = hd.pos + v(0.24, 0.06, 0.16);
+        let ax = (hd.pos - el).norm();
+        s.groups.push(Group::new(vec![c(hd.pos, mixv(hd.pos, el, 0.55), 0.025, 0.034)], 0.016, mt::SK_D, 1, false));
+        s.groups.push(Group::new(vec![c(hd.pos - ax * 0.032, hd.pos - ax * 0.002, 0.034, 0.034)], 0.001, mt::STRIP, 10, false));
+
+        if fr >= 724 && fr < 752 {
+            chalk_dust(&mut s, tip, 724.0 / 24.0, 26, 0.16, 313);
+        }
+        if fr >= 752 {
+            chalk_dust(&mut s, tip, 752.0 / 24.0, 24, 0.16, 314);
+        }
+        sill_lights(&mut s, 0.28, 0.0);
+        cam(&mut s, v(-0.05, 0.44, -0.98), v(-0.08, 0.04, -1.51), 42.0);
+        shake(&mut s, 0.006, 313.);
     } else {
-        let k = flin(760, 786, fr);
-        (mix(0.85, 0.0, k), mix(0.90, 0.15, k), mix(0.15, 0.95, k))
-    };
-
-    setup_sill_card(&mut s, smear, 0.0, pfade, tension, 0.0);
-    if fr >= 724 && fr < 756 {
-        chalk_dust(&mut s, SILL_CARD_O + v(-0.02, 0.015, 0.0), 724.0 / 24.0, 26, 0.16, 313);
+        // Girl reaction (surprise / relaxed lower lid) bridging cleanly into shot_b13.
+        s.inside = true;
+        s.win_word = 1.0;
+        s.rain = 0.20;
+        s.amb = v(0.013, 0.015, 0.022);
+        let react = fss(774, 788, fr);
+        let mut g = girl_stand(-1.96, 1.55, v(-0.96, -0.18, -0.16).norm());
+        g.hf = v(-0.94, -0.22, -0.16).norm();
+        g.gaze = g.hf;
+        g.brow = mix(0.18, 0.58, react);
+        g.open = mix(0.96, 1.12, react);
+        breathe(&mut g, fr, 0.8);
+        body(&mut s, &g);
+        let u = fss(774, 791, fr);
+        cam(&mut s, mixv(v(-2.74, 1.24, 1.48), v(-2.72, 1.24, 1.48), u), g.head + v(-0.02, -0.02, 0.0), 34.0);
+        actor_lights(&mut s, g.head, g.hf, -1.0, WARM_1900K * 1.18, RIM_B * 0.52, SKY_FILL * 0.68, 0.0010);
+        shake(&mut s, 0.006, 314.);
     }
-    if fr >= 760 {
-        chalk_dust(&mut s, SILL_CARD_O + v(-0.02, 0.015, 0.0), 760.0 / 24.0, 24, 0.16, 314);
-    }
-    sill_lights(&mut s, 0.60, 0.0);
-    cam(&mut s, v(-0.04, 0.44, -0.98), v(-0.06, 0.08, -1.58), 42.0);
-    shake(&mut s, 0.006, 313.);
     s
 }
 
 // =========================================================================
-// Shot 12: B13 (792..852, 33.000-35.500 s) — Girl Steps Back Looking Up
+// Shot 12: B13 (792..852, 33.000-35.500 s) — Girl Fear Gaze Tracks Card Then Up to Dada
 // =========================================================================
 fn shot_b13(mut s: St, fr: i32) -> St {
     s.inside = true;
@@ -778,10 +1180,20 @@ fn shot_b13(mut s: St, fr: i32) -> St {
     s.amb = v(0.013, 0.015, 0.022);
 
     let back = 0.12 * fss(792, 822, fr);
-    let mut g = girl_stand(-1.96 + back, 1.55, v(-0.98, 0.10, -0.14).norm());
-    g.hf = v(-0.96, 0.18, -0.14).norm();
-    g.gaze = g.hf;
-    g.brow = 0.60;
+    let (mut g, hf, gaze, brow) = if fr < 819 {
+        let look_up = fss(792, 819, fr);
+        let body_f = mixv(v(-0.98, 0.04, -0.14), v(-0.98, 0.10, -0.14), look_up).norm();
+        let hf = mixv(v(-0.92, -0.34, -0.14), v(-0.96, 0.18, -0.14), look_up).norm();
+        let gaze = mixv(v(-0.90, -0.40, -0.12), v(-0.96, 0.18, -0.14), look_up).norm();
+        (girl_stand(-1.96 + back, 1.55, body_f), hf, gaze, mix(0.62, 0.60, look_up))
+    } else {
+        // Exact v1 state for [819, 852) so original frames can be reused directly.
+        let hf = v(-0.96, 0.18, -0.14).norm();
+        (girl_stand(-1.96 + back, 1.55, v(-0.98, 0.10, -0.14).norm()), hf, hf, 0.60)
+    };
+    g.hf = hf;
+    g.gaze = gaze;
+    g.brow = brow;
     g.open = 1.08 * auto_blink(fr, 82., 30.);
     g.mouth = wave_mouth("B13", s.t);
     breathe(&mut g, fr, 0.8);
@@ -795,7 +1207,7 @@ fn shot_b13(mut s: St, fr: i32) -> St {
 }
 
 // =========================================================================
-// Shot 13: B14 (852..906, 35.500-37.750 s) — Kindergarten Photo Insert + Pockets Phone
+// Shot 13: B14 (852..906, 35.500-37.750 s) — Kindergarten Photo Insert + Live Phone Into Pocket
 // =========================================================================
 fn shot_b14(mut s: St, fr: i32) -> St {
     if fr < 882 {
@@ -833,7 +1245,7 @@ fn shot_b14(mut s: St, fr: i32) -> St {
         motes(&mut s, v(1.15, 0.85, -0.75), v(0.85, 0.55, 0.65), 18, WARM_1900K * 0.38);
         shake(&mut s, 0.005, 315.);
     } else {
-        // Cut back to Dada outside girl's house slipping speaker phone toward shirt pocket.
+        // Cut back to Dada outside girl's house slipping live 3D speaker phone into shirt pocket.
         s.inside = false;
         s.strip = true;
         s.rain = 0.26;
@@ -842,15 +1254,32 @@ fn shot_b14(mut s: St, fr: i32) -> St {
         let right = p.side;
         let fwd = UP.cross(right).norm();
         let tuck = fss(884, 902, fr);
-        p.hands[0].pos = mixv(
-            p.chest + right * 0.22 + fwd * 0.22 - UP * 0.10,
-            p.chest + right * 0.16 + fwd * 0.16 - UP * 0.16,
-            tuck,
+        p.hands[0] = h(
+            mixv(
+                p.chest + right * 0.20 + fwd * 0.22 - UP * 0.06,
+                p.chest + right * 0.11 + fwd * 0.11 - UP * 0.10,
+                tuck,
+            ),
+            (fwd * 0.45 + UP * 0.55 - right * 0.25).norm(),
+            (-right * 0.65 + fwd * 0.35).norm(),
+            [0.45, 0.85, 0.90, 0.95, 1.0],
+            0.03,
+            0.80,
         );
         p.epole = [
             (right * 0.92 - UP * 0.35 - fwd * 0.25).norm(),
             (-right * 0.92 - UP * 0.35 - fwd * 0.25).norm(),
         ];
+        // Live 3D handset in Dada's right hand until pocketed after f904.
+        if fr < 905 {
+            let ph_p = p.hands[0].pos + fwd * 0.025 + UP * 0.025;
+            let ph_n = (fwd * 0.82 - right * 0.45 + UP * 0.18).norm();
+            s.phone = Some((ph_p, ph_n, UP));
+            s.screen = 1.0 - fss(898, 905, fr);
+        } else {
+            s.phone = None;
+            s.screen = 0.0;
+        }
         p.hf = v(-0.84, -0.06, 0.54).norm();
         p.gaze = p.hf;
         p.open = 0.86;
@@ -867,18 +1296,17 @@ fn shot_b14(mut s: St, fr: i32) -> St {
 }
 
 // =========================================================================
-// Shot 14: B15 (906..984, 37.750-41.000 s) — Door-Gap Horror + Dada Startled/Resolute
+// Shot 14: B15 (906..984, 37.750-41.000 s) — Wet Hand Lifts Latch, Girl/Bride React, Dada Recoils
 // =========================================================================
 fn shot_b15(mut s: St, fr: i32) -> St {
-    if fr < 952 {
-        // Exact moody blue-green door crack framing from ep3_props::test_state_door_hands().
+    if fr < 934 {
+        // Exact v1 door-crack framing for [906, 934) so original frames can be reused directly.
         s.inside = true;
         s.rain = 0.0;
         s.exposure = 1.02;
         s.amb = v(0.008, 0.014, 0.026);
         s.house2 = 1.0;
         s.door = [0.0, 0.0];
-        // Tiny latch shudder so wet fingers never clip latch bar (top y = 1.067, fingers y >= 1.099).
         s.latch = 0.06 * flin(932, 950, fr) * (0.6 + 0.4 * ((fr as f32) * 1.9).sin().abs());
         s.lit = 1.0;
         s.ep3_props.active = true;
@@ -892,27 +1320,104 @@ fn shot_b15(mut s: St, fr: i32) -> St {
         pt(&mut s, v(-1.70, 1.28, -0.28), WARM_1900K * 0.20, 12.0, 0.0012);
         pt(&mut s, v(-1.88, 1.04, 0.34), v(0.28, 0.52, 0.90) * 0.14, 10.0, 0.0);
         shake(&mut s, 0.014, 317.);
+    } else if fr < 940 {
+        // Wet drowned hand lifts the iron drop latch through the 3 cm door gap (f934..939),
+        // continuing smoothly from v1 f933 latch and hand position.
+        s.inside = true;
+        s.rain = 0.0;
+        s.exposure = 1.02;
+        s.amb = v(0.008, 0.014, 0.026);
+        s.house2 = 1.0;
+        s.door = [0.0, 0.0];
+        let latch_933 = 0.06 * flin(932, 950, 933) * (0.6 + 0.4 * (933.0_f32 * 1.9).sin().abs());
+        let lift = fss(933, 939, fr);
+        let target_latch = 0.24 * (0.85 + 0.15 * ((fr as f32) * 2.1).sin().abs());
+        s.latch = mix(latch_933, target_latch, lift);
+        s.lit = 1.0;
+        s.ep3_props.active = true;
+        s.ep3_props.wet_hands_door = mix(flin(906, 945, 933), 1.0, flin(933, 939, fr));
+        s.ep3_props.card = None;
+        s.ep3_props.pocket_photo = None;
+        s.ep3_props.photo_frame = None;
+        s.ep3_props.call_screen = None;
+        cam(&mut s, v(-1.72, 1.18, -0.28), v(-2.255, 1.10, 0.02), 32.0);
+        pt(&mut s, v(DOOR_X + 0.02, 1.12, 0.0), v(0.022, 0.075, 0.145), 8.0, 0.0012);
+        pt(&mut s, v(-1.70, 1.28, -0.28), WARM_1900K * mix(0.20, 0.22, lift), 12.0, 0.0012);
+        pt(&mut s, v(-1.88, 1.04, 0.34), v(0.28, 0.52, 0.90) * mix(0.14, 0.16, lift), 10.0, 0.0);
+        shake(&mut s, mix(0.014, 0.016, lift), 317.);
+    } else if fr < 956 {
+        // Girl snaps her look left toward the door; stitched bride is yanked against the glass.
+        s.inside = true;
+        s.win = true;
+        s.win_word = 1.0;
+        s.ep3_stitch = 1.0;
+        s.eye_glow = 0.85;
+        s.rain = 0.24;
+        s.amb = v(0.012, 0.015, 0.024);
+
+        let snap = fss(940, 946, fr);
+        let yank = fss(941, 953, fr);
+        let mut g = girl_stand(-1.68, 0.92, v(-0.92, 0.0, -0.38).norm());
+        g.hf = mixv(v(-0.92, 0.0, 0.38), v(-0.72, 0.02, -0.69), snap).norm();
+        g.gaze = mixv(v(-0.92, 0.0, 0.38), v(-0.68, 0.02, -0.73), snap).norm();
+        g.brow = 0.72;
+        g.open = 1.14;
+        breathe(&mut g, fr, 0.5);
+        body(&mut s, &g);
+
+        let mut b = bride_hide(0.18);
+        let bbase = v(mix(-1.92, -2.12, yank), 0.0, 1.54);
+        b.pelvis = bbase + UP * 0.68;
+        b.chest = bbase + UP * 1.16;
+        b.neck = bbase + UP * 1.38;
+        b.head = bbase + UP * 1.52;
+        b.hf = v(-0.96, -0.04, -0.26).norm();
+        b.gaze = b.hf;
+        b.side = side(b.hf);
+        b.hside = b.side;
+        b.feet = [bbase + b.side * 0.10 + UP * 0.06, bbase - b.side * 0.10 + UP * 0.06];
+        b.hands[0].pos = v(-2.22, 1.24, 1.46);
+        b.hands[1].pos = v(-2.22, 1.20, 1.64);
+        b.open = 1.18;
+        breathe(&mut b, fr, 0.2);
+        body(&mut s, &b);
+
+        s.ep3_props.active = true;
+        s.ep3_props.threads = vec![
+            (b.chest + b.hf * 0.12, v(-2.28, 1.28, 1.50)),
+            (b.pelvis + b.hf * 0.12, v(-2.26, 1.05, 0.06)),
+        ];
+        s.ep3_props.thread_tension = 1.0;
+
+        cam(&mut s, v(-1.18, 1.38, 1.88), v(-1.98, 1.32, 1.24), 42.0);
+        pt(&mut s, v(-1.55, 1.58, 1.32), WARM_1900K * 1.05, 12., 0.0012);
+        pt(&mut s, v(-2.15, 1.52, 0.55), RIM_B * 0.95, 12., 0.0);
+        shake(&mut s, 0.022 * yank + 0.008, 317.);
     } else {
-        // Cut to Dada startled then resolute, full face readable.
+        // Exterior Dada recoils, then sets his jaw and looks out toward the flooded lane.
         s.inside = false;
         s.strip = true;
         s.rain = 0.28;
         s.amb = v(0.012, 0.016, 0.024);
-        let mut p = stand_base(Who::Dada, -2.78, 1.55, v(-0.84, 0.0, -0.54).norm());
+        let recoil = fss(956, 964, fr) * (1.0 - fss(966, 976, fr));
+        let resolve = fss(966, 983, fr);
+        let mut p = stand_base(Who::Dada, -2.78 - 0.08 * recoil, 1.55, v(-0.84, 0.0, -0.54).norm());
         let right = p.side;
         let fwd = UP.cross(right).norm();
         p.epole = [
             (right * 0.92 - UP * 0.35 - fwd * 0.25).norm(),
             (-right * 0.92 - UP * 0.35 - fwd * 0.25).norm(),
         ];
-        p.hf = v(-0.84, 0.02, -0.54).norm();
+        p.hf = mixv(v(-0.84, 0.02, -0.54), v(-0.98, -0.02, -0.18), resolve).norm();
         p.gaze = p.hf;
-        p.open = mix(1.06, 0.88, fss(952, 976, fr));
-        p.brow = mix(0.15, 0.52, fss(956, 980, fr));
+        p.open = mix(1.12, 0.84, resolve);
+        p.brow = mix(0.18, 0.56, resolve);
+        p.mouth = 0.0;
         breathe(&mut p, fr, 0.2);
         dada(&mut s, &p);
         s.lantern = Some(v(-2.42, 0.98, 1.48));
         s.lit = flick(s.t);
+        s.phone = None;
         // Camera placed OUTSIDE on the porch (x < -2.45, zero wall occlusion!).
         cam(&mut s, v(-3.68, 1.52, 1.16), p.head + v(0.0, -0.02, 0.0), 34.0);
         actor_lights(&mut s, p.head, v(-0.84, 0.0, -0.54).norm(), 1.0, WARM_1900K * 1.18, RIM_B * 0.45, SKY_FILL * 0.58, 0.0010);
@@ -921,502 +1426,7 @@ fn shot_b15(mut s: St, fr: i32) -> St {
     s
 }
 
-// =========================================================================
-// Shot 15: B16 (984..1014, 41.000-42.250 s) — Vacuum Silence, Dada Turns to Lane
-// =========================================================================
-fn shot_b16(mut s: St, fr: i32) -> St {
-    s.inside = false;
-    s.strip = true;
-    s.rain = 0.16;
-    s.amb = v(0.012, 0.016, 0.024);
-    let u = fss(984, 1013, fr);
-    let yaw = mix(0.25, std::f32::consts::PI - 0.15, u);
-    let f = v(yaw.cos(), 0.0, yaw.sin()).norm();
-    let mut p = stand_base(Who::Dada, -2.86, 1.18, f);
-    p.open = 0.80;
-    p.brow = 0.35;
-    breathe(&mut p, fr, 0.5);
-    dada(&mut s, &p);
-    s.lantern = Some(v(-2.42, 0.98, 1.48));
-    s.lit = flick(s.t);
-    cam(&mut s, v(-3.82, 1.48, 1.72), p.head + v(-0.04, -0.06, 0.0), 40.0);
-    actor_lights(&mut s, p.head, v(-0.78, 0.0, 0.62).norm(), -1.0, WARM_1900K * 1.25, RIM_B * 0.45, SKY_FILL * 0.55, 0.0010);
-    shake(&mut s, 0.004, 319.);
-    s
-}
-
-// =========================================================================
-// Shot 16: B17 (1014..1116, 42.250-46.500 s) — "Baraat meri hai. Mere peechhe aao."
-// =========================================================================
-fn shot_b17(mut s: St, fr: i32) -> St {
-    s.inside = false;
-    s.strip = true;
-    s.rain = 0.24;
-    s.ep3_village.enabled = true;
-    s.ep3_village.ignite_wave = 1.0;
-    s.ep3_village.snuff_wave = 0.0;
-    s.ep3_village.dawn = 0.0;
-    s.amb = v(0.015, 0.020, 0.032);
-    s.exposure = 1.08;
-
-    let crouch = fss(1028, 1044, fr) * (1.0 - fss(1078, 1094, fr));
-    let mut p = stand_base(Who::Dada, -3.10, 0.30, v(-0.88, 0.0, 0.46).norm());
-    p.pelvis.1 -= 0.24 * crouch;
-    p.chest.1 -= 0.28 * crouch;
-    p.neck.1 -= 0.30 * crouch;
-    p.head.1 -= 0.30 * crouch;
-    let right = p.side;
-    let fwd = UP.cross(right).norm();
-    p.hands[0].pos = mixv(p.hands[0].pos, v(-3.36, 0.04, 0.32), crouch);
-    p.hands[1].pos = p.pelvis - right * 0.27 + fwd * 0.04;
-    p.epole = [
-        (right * 0.92 - UP * 0.38 - fwd * 0.30).norm(),
-        (-right * 0.92 - UP * 0.38 - fwd * 0.30).norm(),
-    ];
-    p.hf = v(-0.80, -0.22 * crouch, 0.56).norm();
-    p.gaze = p.hf;
-    p.open = 0.90;
-    p.brow = 0.55;
-    p.mouth = wave_mouth("B17", s.t);
-    breathe(&mut p, fr, 0.3);
-    dada(&mut s, &p);
-
-    s.fword = flin(1030, 1085, fr);
-    s.fw_c = v(-3.32, 0.0, 0.28);
-    if fr >= 1030 && fr < 1090 {
-        chalk_dust(&mut s, v(-3.32, 0.02, 0.28), 1030.0 / 24.0, 45, 0.26, 320);
-    }
-    s.ep3_props.active = true;
-    s.ep3_props.threads = vec![
-        (v(-3.32, 0.02, -0.18), v(-3.32, 0.02, 0.72)),
-        (v(-3.46, 0.02, -0.08), v(-3.26, 0.02, 0.58)),
-    ];
-    s.ep3_props.thread_tension = 0.96;
-    s.lantern = Some(v(-2.42, 0.98, 1.48));
-    s.lit = flick(s.t);
-
-    add_lane_lights(&mut s);
-    let u = fss(1014, 1115, fr);
-    cam(&mut s, mixv(v(-4.48, 1.42, 1.32), v(-4.32, 1.38, 1.24), u), p.head + v(0.0, -0.18 * crouch, 0.0), 42.0);
-    pt(&mut s, actor_key_pos(p.head, p.hf, -1.0), WARM_1900K * 1.65, 12., 0.0010);
-    pt(&mut s, p.head + v(0.55, 0.65, 0.95), RIM_B * 0.95, 12., 0.0);
-    shake(&mut s, 0.010, 320.);
-    s
-}
-
-// =========================================================================
-// Shot 17: B18_19 (1116..1260, 46.500-52.500 s) — DROP 2 Biggest! Pivot, Wipe & Liberation
-// =========================================================================
-fn shot_b18_19(mut s: St, fr: i32) -> St {
-    if fr < 1176 {
-        // Wide lane: drowned baraatis pivot in unison, lamps snuff in rolling wave.
-        s.inside = false;
-        s.rain = 0.22;
-        s.ep3_village.enabled = true;
-        s.ep3_village.ignite_wave = 1.0;
-        s.ep3_village.snuff_wave = flin(1150, 1228, fr);
-        s.ep3_village.dawn = flin(1190, 1260, fr) * 0.55;
-        s.ep3_baraati.active = true;
-        s.ep3_baraati.list = populate_lane(16);
-        s.ep3_baraati.pivot_t = fss(1116, 1148, fr);
-        s.amb = v(0.016, 0.022, 0.036);
-        s.exposure = 1.12;
-        add_lane_lights(&mut s);
-        let snuff = s.ep3_village.snuff_wave;
-        pt(&mut s, v(-3.6, 1.9, -1.2), WARM_1900K * (7.5 * (1.0 - 0.65 * snuff)), 6.0, 0.0008);
-        pt(&mut s, v(-2.8, 2.2, 1.2), DAWN_5200K * 6.0, 6.0, 0.0);
-        pt(&mut s, v(-11.5, 5.5, 0.4), v(0.52, 0.72, 1.0) * 26.0, 4.5, 0.0);
-        let u = fss(1116, 1175, fr);
-        let kick = (-((fr - 1116) as f32) * 0.24).exp();
-        cam(&mut s, mixv(v(-3.1, 1.46, 0.18), v(-4.3, 1.40, 0.10), u), v(-11.0, 1.12, 0.0), 46.0 - 3.5 * kick);
-        shake(&mut s, 0.32 * kick + 0.012, 321.);
-    } else if fr < 1218 {
-        // CU: chalk-white right thumb wipes "Dada" signature clean; threads snap; face fades.
-        s.inside = true;
-        s.rain = 0.08;
-        let dawn = flin(1176, 1218, fr) * 0.35;
-        s.ep3_village.dawn = dawn;
-        s.amb = mixv(v(0.018, 0.016, 0.018), v(0.06, 0.075, 0.10), dawn);
-        s.exposure = 1.12;
-        let wipe = flin(1178, 1212, fr);
-        let pfade = mix(0.20, 1.0, wipe);
-        let snap = flin(1194, 1216, fr);
-        setup_sill_card(&mut s, 0.0, wipe, pfade, mix(0.92, 0.12, wipe), snap);
-        sill_lights(&mut s, 0.45 * (1.0 - wipe * 0.7), dawn);
-        // Right thumb sweeping across the signature.
-        let tx = mix(-0.115, -0.012, wipe);
-        let tip = v(tx, 0.010, -1.53);
-        let mut hd = h(v(0., 0., 0.), v(-0.78, -0.40, -0.48).norm(), v(-0.1, -0.9, 0.4).norm(), [0.12, 1.2, 1.35, 1.4, 1.4], 0.02, 0.95);
-        let d = St::thumb_tip(&hd, 1., true);
-        hd.pos = tip - d;
-        s.hand(&hd, 1., true, Who::Dada);
-        white_thumb(&mut s, &hd);
-        chalk_dust(&mut s, tip, 1178.0 / 24.0, 22, 0.18, 322);
-        cam(&mut s, v(-0.04, 0.38, -1.04), v(-0.06, 0.03, -1.53), 38.0);
-        shake(&mut s, 0.012, 322.);
-    } else {
-        // Freed bride in 5200 K dawn haze, stitch falls away, soft serene smile.
-        s.inside = false;
-        s.rain = 0.08;
-        let dawn = mix(0.55, 0.75, flin(1218, 1259, fr));
-        s.ep3_village.dawn = dawn;
-        s.ep3_stitch = 1.0 - flin(1218, 1244, fr);
-        s.eye_glow = 0.25;
-        s.amb = mixv(AMB_OUT, v(0.025, 0.032, 0.044), dawn);
-        s.exposure = 1.00;
-
-        let mut b = bride_hide(0.0);
-        let base = v(-2.90, 0.0, 1.55);
-        b.pelvis = base + UP * 0.68;
-        b.chest = base + UP * 1.16;
-        b.neck = base + UP * 1.38;
-        b.head = base + UP * 1.52;
-        b.hf = v(-0.84, 0.04, 0.54).norm();
-        b.gaze = b.hf;
-        b.side = side(b.hf);
-        b.hside = b.side;
-        b.feet = [base + b.side * 0.10 + UP * 0.06, base - b.side * 0.10 + UP * 0.06];
-        b.hands[0].pos = b.pelvis + b.side * 0.22 + UP * 0.14;
-        b.hands[1].pos = b.pelvis - b.side * 0.22 + UP * 0.14;
-        b.open = 0.88;
-        b.mouth = 0.25;
-        breathe(&mut b, fr, 0.4);
-        body(&mut s, &b);
-
-        let u = fss(1218, 1259, fr);
-        // Camera placed OUTSIDE on the porch (x < -2.45, zero wall occlusion!).
-        cam(&mut s, mixv(v(-3.78, 1.52, 2.08), v(-3.70, 1.54, 2.02), u), b.head + v(0.0, -0.02, 0.0), 34.0);
-        actor_lights(&mut s, b.head, b.hf, -1.0, DAWN_5200K * 0.55, SKY_FILL * 0.24, SUN_5400K * 0.32, 0.0006);
-        shake(&mut s, 0.005, 323.);
-    }
-    s
-}
-
-// =========================================================================
-// Shot 18: N3 (1260..1368, 52.500-57.000 s) — Phone Call Screen Morphs DADA -> Number
-// =========================================================================
-fn shot_n3(mut s: St, fr: i32) -> St {
-    s.inside = true;
-    s.rain = 0.04;
-    let dawn = mix(0.65, 0.82, flin(1260, 1367, fr));
-    s.ep3_village.dawn = dawn;
-    s.amb = mixv(v(0.020, 0.028, 0.040), v(0.035, 0.042, 0.052), dawn);
-    s.exposure = 1.04;
-
-    s.ep3_props.active = true;
-    s.ep3_props.card = None;
-    s.ep3_props.pocket_photo = None;
-    s.ep3_props.photo_frame = None;
-    s.ep3_props.threads.clear();
-    s.ep3_props.call_screen = Some((SILL_CALL_O, UP, v(-0.05, 0.0, -0.998).norm()));
-    s.ep3_props.call_morph = fss(1284, 1326, fr);
-
-    sill_lights(&mut s, 0.0, dawn);
-    let u = fss(1260, 1367, fr);
-    cam(&mut s, mixv(v(0.078, 0.34, -1.32), v(0.078, 0.28, -1.36), u), SILL_CALL_O, 34.0);
-    shake(&mut s, 0.004, 324.);
-    s
-}
-
-/// Shared 5400 K morning sunlight base for solo Dada beats (B20, B24, B25, B26, B27).
-fn dawn_sun_base(mut s: St) -> St {
-    s.inside = false;
-    s.rain = 0.0;
-    s.strip = true;
-    s.ep3_village.enabled = true;
-    s.ep3_village.ignite_wave = 0.0;
-    s.ep3_village.snuff_wave = 1.0;
-    s.ep3_village.dawn = 1.0;
-    s.amb = v(0.028, 0.036, 0.048);
-    s.exposure = 0.94;
-    s
-}
-
-// =========================================================================
-// Shot 19: B20 (1368..1410, 57.000-58.750 s) — 5400 K Sunlight, Aarav on Speaker
-// =========================================================================
-fn shot_b20(mut s: St, fr: i32) -> St {
-    s = dawn_sun_base(s);
-    let mut p = stand_base(Who::Dada, -3.15, 0.45, v(-0.78, 0.0, 0.62).norm());
-    p.open = 0.72;
-    p.brow = 0.12;
-    p.mouth = 0.0; // Voice is Aarav on speaker
-    breathe(&mut p, fr, 0.2);
-    dada(&mut s, &p);
-    s.lantern = Some(v(-2.42, 0.98, 1.48));
-    s.lit = 0.0;
-
-    let u = fss(1368, 1409, fr);
-    cam(&mut s, mixv(v(-3.82, 1.56, 1.18), v(-3.76, 1.56, 1.14), u), p.head + v(0.0, -0.02, 0.0), 34.0);
-    actor_lights(&mut s, p.head, p.hf, -1.0, SUN_5400K * 0.48, SKY_FILL * 0.22, DAWN_5200K * 0.30, 0.0004);
-    shake(&mut s, 0.004, 325.);
-    s
-}
-
-// =========================================================================
-// Shot 20: B24 (1410..1452, 58.750-60.500 s) — Hurt Smile, Lifts Unlit Lantern
-// =========================================================================
-fn shot_b24(mut s: St, fr: i32) -> St {
-    s = dawn_sun_base(s);
-    s.ep3_village.puddle_freeze = 0.0;
-    let lift = fss(1422, 1446, fr);
-    let mut p = stand_base(Who::Dada, -3.15, 0.45, v(-0.82, -0.06, 0.56).norm());
-    p.hf = v(-0.80, -0.10, 0.58).norm();
-    p.gaze = p.hf;
-    p.mouth = 0.14; // Silent hurt smile
-    p.open = 0.78 * auto_blink(fr, 70., 15.);
-    let right = p.side;
-    let fwd = UP.cross(right).norm();
-    let lo_dn = p.pelvis - right * 0.28 + fwd * 0.10 - UP * 0.34;
-    let lo_up = p.pelvis - right * 0.28 + fwd * 0.10 - UP * 0.06;
-    let lo = mixv(lo_dn, lo_up, lift);
-    p.hands[1].pos = lo + UP * 0.30;
-    p.hands[1].f = (-UP + fwd * 0.12).norm();
-    p.hands[1].n = right;
-    p.epole[1] = (-right * 0.92 - UP * 0.35 - fwd * 0.25).norm();
-    p.epole[0] = (right * 0.92 - UP * 0.35 - fwd * 0.25).norm();
-    breathe(&mut p, fr, 0.4);
-    dada(&mut s, &p);
-    s.lantern = Some(lo);
-    s.lit = 0.0;
-
-    cam(&mut s, v(-3.98, 1.48, 1.24), p.head + v(0.0, -0.10, 0.0), 38.0);
-    actor_lights(&mut s, p.head, p.hf, -1.0, SUN_5400K * 0.48, SKY_FILL * 0.22, DAWN_5200K * 0.30, 0.0004);
-    shake(&mut s, 0.005, 326.);
-    s
-}
-
-// =========================================================================
-// Shot 21: B25 (1452..1512, 60.500-63.000 s) — Unknown Caller, Alert in Sunlight
-// =========================================================================
-fn shot_b25(mut s: St, fr: i32) -> St {
-    s = dawn_sun_base(s);
-    s.ep3_village.puddle_freeze = 0.0;
-    let mut p = stand_base(Who::Dada, -3.15, 0.45, v(-0.86, 0.0, 0.50).norm());
-    p.open = 0.92;
-    p.brow = 0.45;
-    let right = p.side;
-    let fwd = UP.cross(right).norm();
-    let lo = p.pelvis - right * 0.28 + fwd * 0.10 - UP * 0.06;
-    p.hands[1].pos = lo + UP * 0.30;
-    p.hands[1].f = (-UP + fwd * 0.12).norm();
-    p.hands[1].n = right;
-    p.epole[1] = (-right * 0.92 - UP * 0.35 - fwd * 0.25).norm();
-    p.hands[0].pos = p.chest + right * 0.22 + fwd * 0.20 - UP * 0.08; // Speaker phone near right chest/hand
-    p.hands[0].f = (fwd * 0.5 + UP * 0.6 - right * 0.2).norm();
-    p.epole[0] = (right * 0.90 - UP * 0.40 - fwd * 0.25).norm();
-    breathe(&mut p, fr, 0.6);
-    dada(&mut s, &p);
-    s.lantern = Some(lo);
-    s.lit = 0.0;
-
-    let u = fss(1452, 1511, fr);
-    cam(&mut s, mixv(v(-3.88, 1.54, 1.18), v(-3.80, 1.55, 1.12), u), p.head + v(0.0, -0.06, 0.0), 36.0);
-    actor_lights(&mut s, p.head, p.hf, -1.0, SUN_5400K * 0.48, SKY_FILL * 0.22, DAWN_5200K * 0.30, 0.0004);
-    shake(&mut s, 0.005, 327.);
-    s
-}
-
-// =========================================================================
-// Shot 22: B26 (1512..1572, 63.000-65.500 s) — "Don't let them dap."
-// =========================================================================
-fn shot_b26(mut s: St, fr: i32) -> St {
-    s = dawn_sun_base(s);
-    s.ep3_village.puddle_freeze = 0.0;
-    let mut p = stand_base(Who::Dada, -3.15, 0.45, v(-0.88, 0.0, 0.46).norm());
-    p.open = 0.76;
-    p.brow = 0.55;
-    p.mouth = wave_mouth("B26", s.t);
-    let pocket_k = fss(1556, 1571, fr);
-    let right = p.side;
-    let fwd = UP.cross(right).norm();
-    let lo = p.pelvis - right * 0.28 + fwd * 0.10 - UP * 0.06;
-    p.hands[1].pos = lo + UP * 0.30;
-    p.hands[1].f = (-UP + fwd * 0.12).norm();
-    p.hands[1].n = right;
-    p.epole[1] = (-right * 0.92 - UP * 0.35 - fwd * 0.25).norm();
-    p.hands[0].pos = mixv(
-        p.chest + right * 0.22 + fwd * 0.20 - UP * 0.08,
-        p.chest + right * 0.16 + fwd * 0.14 - UP * 0.14,
-        pocket_k,
-    );
-    p.hands[0].f = (fwd * 0.5 + UP * 0.6 - right * 0.2).norm();
-    p.epole[0] = (right * 0.90 - UP * 0.40 - fwd * 0.25).norm();
-    breathe(&mut p, fr, 0.1);
-    dada(&mut s, &p);
-    s.lantern = Some(lo);
-    s.lit = 0.0;
-
-    let u = fss(1512, 1571, fr);
-    cam(&mut s, mixv(v(-3.72, 1.56, 1.02), v(-3.66, 1.57, 0.98), u), p.head + v(0.0, -0.02, 0.0), 30.0);
-    actor_lights(&mut s, p.head, p.hf, -1.0, SUN_5400K * 0.50, SKY_FILL * 0.22, DAWN_5200K * 0.30, 0.0004);
-    shake(&mut s, 0.004, 328.);
-    s
-}
-
-// =========================================================================
-// Shot 23: B27 (1572..1812, 65.500-75.500 s) — DROP 3 Final! Amber Eyes, RUK, Freeze & Walk-Off
-// =========================================================================
-fn shot_b27(mut s: St, fr: i32) -> St {
-    s = dawn_sun_base(s);
-    s.fade = 0.0; // Hard cut at f1812 — zero fade to black!
-
-    if fr < 1620 {
-        // Eyes ignite amber, places unlit lantern on dry stone.
-        s.dada_amber = fss(1572, 1590, fr);
-        let put_k = fss(1588, 1614, fr);
-        let mut p = stand_base(Who::Dada, -3.15, 0.45, v(-0.90, 0.0, 0.42).norm());
-        let right = p.side;
-        let fwd = UP.cross(right).norm();
-        let lo = mixv(
-            p.pelvis - right * 0.28 + fwd * 0.10 - UP * 0.06,
-            v(p.pelvis.0, 0.02, p.pelvis.2) - right * 0.28 + fwd * 0.18,
-            put_k,
-        );
-        p.hands[1].pos = lo + UP * 0.28;
-        p.hands[1].f = (-UP + fwd * 0.12).norm();
-        p.hands[1].n = right;
-        p.epole = [
-            (right * 0.92 - UP * 0.35 - fwd * 0.25).norm(),
-            (-right * 0.92 - UP * 0.35 - fwd * 0.25).norm(),
-        ];
-        p.open = 0.88;
-        p.brow = 0.58;
-        breathe(&mut p, fr, 0.2);
-        dada(&mut s, &p);
-        s.lantern = Some(lo);
-        s.lit = 0.0;
-        let kick = (-((fr - 1572) as f32) * 0.26).exp();
-        cam(&mut s, v(-3.76, 1.56, 1.04), p.head + v(0.0, -0.02, 0.0), 32.0 - 3.0 * kick);
-        actor_lights(&mut s, p.head, p.hf, -1.0, SUN_5400K * 0.50, SKY_FILL * 0.22, DAWN_5200K * 0.30, 0.0004);
-        shake(&mut s, 0.16 * kick + 0.006, 329.);
-    } else if fr < 1668 {
-        // Crouching in 5400 K sunlight, right chalk-white thumb writes ನಿಲ್ಲು / RUK on dry stone.
-        s.dada_amber = 0.90;
-        s.fig = false;
-        s.fw_c = v(-3.15, 0.0, 0.25);
-        s.fword = flin(1620, 1666, fr);
-        s.flbl = fss(1640, 1664, fr);
-        s.lantern = Some(v(-2.96, 0.02, 0.24));
-        s.lit = 0.0;
-
-        let mut p = stand_base(Who::Dada, -2.92, 0.45, v(-0.94, 0.0, -0.34).norm());
-        p.pelvis.1 -= 0.42;
-        p.chest.1 -= 0.48;
-        p.neck.1 -= 0.50;
-        p.head.1 -= 0.50;
-        let draw_z = mix(0.38, 0.12, s.fword);
-        p.hands[0].pos = v(-3.15, 0.04, draw_z);
-        p.hf = v(-0.78, -0.45, -0.42).norm();
-        p.gaze = p.hf;
-        breathe(&mut p, fr, 0.3);
-        dada(&mut s, &p);
-        chalk_dust(&mut s, v(-3.15, 0.02, draw_z), 1620.0 / 24.0, 48, 0.24, 330);
-
-        cam(&mut s, v(-3.88, 0.92, 0.86), v(-3.15, 0.14, 0.25), 40.0);
-        pt(&mut s, v(-3.65, 1.35, 0.92), SUN_5400K * 1.45, 12., 0.0005);
-        pt(&mut s, v(-2.85, 1.15, -0.35), SKY_FILL * 0.65, 12., 0.0);
-        shake(&mut s, 0.008, 330.);
-    } else if fr < 1716 {
-        // Puddle freezes mid-ring at f1668; Dada stands up and lifts unlit lantern in left hand.
-        s.ep3_village.puddle_freeze = fss(1668, 1690, fr);
-        s.dada_amber = 0.82;
-        s.fig = false;
-        s.fw_c = v(-3.15, 0.0, 0.25);
-        s.fword = 1.0;
-        s.flbl = 1.0;
-        let stand_k = fss(1674, 1710, fr);
-        let mut p = stand_base(Who::Dada, -3.12, 0.45, v(-1.0, 0.0, 0.0).norm());
-        let drop_y = 0.40 * (1.0 - stand_k);
-        p.pelvis.1 -= drop_y;
-        p.chest.1 -= drop_y * 1.1;
-        p.neck.1 -= drop_y * 1.15;
-        p.head.1 -= drop_y * 1.15;
-        let right = p.side;
-        let fwd = UP.cross(right).norm();
-        let lo_dn = v(p.pelvis.0, 0.02, p.pelvis.2) - right * 0.28 + fwd * 0.18;
-        let lo_up = p.pelvis - right * 0.28 + fwd * 0.10 - UP * 0.22;
-        let lo = mixv(lo_dn, lo_up, stand_k);
-        p.hands[1].pos = lo + UP * 0.28;
-        p.hands[1].f = (-UP + fwd * 0.12).norm();
-        p.hands[1].n = right;
-        p.epole = [
-            (right * 0.92 - UP * 0.35 - fwd * 0.25).norm(),
-            (-right * 0.92 - UP * 0.35 - fwd * 0.25).norm(),
-        ];
-        breathe(&mut p, fr, 0.5);
-        dada(&mut s, &p);
-        s.lantern = Some(lo);
-        s.lit = 0.0;
-
-        cam(&mut s, mixv(v(-4.28, 1.16, 0.84), v(-4.65, 1.44, 0.52), stand_k), v(-3.15, 0.86, 0.25), 42.0);
-        pt(&mut s, v(-4.8, 2.2, 1.6), SUN_5400K * 2.2, 10., 0.0005);
-        pt(&mut s, v(-2.4, 2.4, -1.2), SKY_FILL * 1.2, 12., 0.0);
-        shake(&mut s, 0.004, 331.);
-    } else if fr < 1764 {
-        // Camera retreats down sunlit wet lane as Dada walks away into 5400 K dawn mist.
-        s.ep3_village.puddle_freeze = 1.0;
-        s.dada_amber = 0.60;
-        let walk = flin(1716, 1763, fr);
-        let dx = mix(-4.2, -7.8, walk);
-        let ph = walk * std::f32::consts::TAU * 2.0;
-        let mut p = stand_base(Who::Dada, dx, 0.0, v(-1.0, 0.0, 0.0));
-        p.feet = [
-            v(dx - 0.14 * ph.sin(), 0.06 + 0.03 * ph.cos().max(0.), 0.10),
-            v(dx + 0.14 * ph.sin(), 0.06 + 0.03 * (-ph.cos()).max(0.), -0.10),
-        ];
-        let right = p.side;
-        let fwd = UP.cross(right).norm();
-        let lo = p.pelvis - right * 0.27 + fwd * 0.06 - UP * 0.34; // y ≈ 0.56 on LEFT (+Z)
-        p.hands[1].pos = lo + UP * 0.31; // y ≈ 0.87 hanging naturally at LEFT side
-        p.hands[1].f = (-UP + fwd * 0.10).norm();
-        p.hands[1].n = right;
-        p.epole[1] = (-right * 0.92 - UP * 0.38 - fwd * 0.22).norm();
-        p.hands[0].pos = p.pelvis + right * 0.27 + fwd * 0.05 - UP * 0.04; // y ≈ 0.86 hanging naturally at RIGHT (-Z)
-        p.hands[0].f = (-UP + fwd * 0.12).norm();
-        p.hands[0].n = -right;
-        p.epole[0] = (right * 0.92 - UP * 0.38 - fwd * 0.22).norm();
-        dada(&mut s, &p);
-        s.lantern = Some(lo);
-        s.lit = 0.0;
-        s.amb = v(0.065, 0.072, 0.085);
-
-        cam(&mut s, mixv(v(-2.85, 1.48, 0.35), v(-3.25, 1.60, 0.28), walk), v(dx, 1.16, 0.0), 46.0);
-        pt(&mut s, v(-18.0, 5.2, 0.0), v(0.95, 0.72, 0.50) * 24.0, 4.0, 0.0005);
-        pt(&mut s, v(-12.0, 2.6, 0.0), v(0.95, 0.72, 0.48) * 6.0, 6.0, 0.0);
-        pt(&mut s, v(-4.0, 3.2, -1.8), SKY_FILL * 3.0, 8.0, 0.0);
-        shake(&mut s, 0.003, 332.);
-    } else {
-        // 1764..1812: Atmospheric silhouette hold + sunlit frozen lane, clean upper sky for NAALE BAA III title.
-        s.ep3_village.puddle_freeze = 1.0;
-        s.dada_amber = 0.45;
-        let u = flin(1764, 1811, fr);
-        let dx = mix(-7.8, -9.2, u);
-        let mut p = stand_base(Who::Dada, dx, 0.0, v(-1.0, 0.0, 0.0));
-        let right = p.side;
-        let fwd = UP.cross(right).norm();
-        let lo = p.pelvis - right * 0.27 + fwd * 0.06 - UP * 0.34; // y ≈ 0.56 on LEFT (+Z)
-        p.hands[1].pos = lo + UP * 0.31; // y ≈ 0.87 hanging naturally at LEFT side
-        p.hands[1].f = (-UP + fwd * 0.10).norm();
-        p.hands[1].n = right;
-        p.epole[1] = (-right * 0.92 - UP * 0.38 - fwd * 0.22).norm();
-        p.hands[0].pos = p.pelvis + right * 0.27 + fwd * 0.05 - UP * 0.04; // y ≈ 0.86 hanging naturally at RIGHT (-Z)
-        p.hands[0].f = (-UP + fwd * 0.12).norm();
-        p.hands[0].n = -right;
-        p.epole[0] = (right * 0.92 - UP * 0.38 - fwd * 0.22).norm();
-        dada(&mut s, &p);
-        s.lantern = Some(lo);
-        s.lit = 0.0;
-        s.amb = v(0.065, 0.072, 0.085);
-
-        // Target slightly upward so Dada silhouette anchors lower-middle with clean misty upper sky (y=500 title safe).
-        cam(&mut s, v(-3.25, 1.60, 0.28), v(-11.5, 1.95, 0.0), 46.0);
-        pt(&mut s, v(-20.0, 5.5, 0.0), v(0.95, 0.72, 0.50) * 24.0, 4.0, 0.0005);
-        pt(&mut s, v(-12.0, 2.6, 0.0), v(0.95, 0.72, 0.48) * 6.0, 6.0, 0.0);
-        pt(&mut s, v(-4.2, 3.4, -1.8), SKY_FILL * 3.2, 8.0, 0.0);
-    }
-    s
-}
+include!("finale.rs");
 
 /// Complete Naale Baa Part 3 timeline: frames 0..1812 (75.500 s @ 24 fps, end exclusive).
 pub fn state(i: i32) -> St {
@@ -1446,5 +1456,238 @@ pub fn state(i: i32) -> St {
         1452..=1511 => shot_b25(s, fr),
         1512..=1571 => shot_b26(s, fr),
         _ => shot_b27(s, fr),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn n1_card_then_bride_reflection_no_dada_face() {
+        let s0 = shot_n1(ep3_base(24), 24);
+        assert!(s0.ep3_props.card.is_some());
+        assert!(s0.ep3_props.pocket_photo.is_some());
+        assert!(s0.heads.iter().all(|h| h.who != Who::Dada));
+
+        let s1 = shot_n1(ep3_base(132), 132);
+        assert!(s1.ep3_stitch > 0.5);
+        assert!(s1.heads.iter().any(|h| h.who == Who::Naale));
+        assert!(s1.heads.iter().all(|h| h.who != Who::Dada));
+    }
+
+    #[test]
+    fn b03_knuckle_contact_frames() {
+        let s173 = shot_b03(ep3_base(173), 173);
+        let s183 = shot_b03(ep3_base(183), 183);
+        assert!(s173.door[0].abs() > 0.0);
+        assert!(s183.door[0].abs() > 0.0);
+        assert!(s173.heads.iter().all(|h| h.who != Who::Dada));
+        assert!(s173.groups.iter().any(|g| g.mat == mt::STRIP));
+    }
+
+    #[test]
+    fn np8_taut_endpoints_and_midnight_tick() {
+        let s_taut = shot_np8(ep3_base(266), 266);
+        assert!(s_taut.hem.is_some());
+        assert!(!s_taut.ep3_props.threads.is_empty());
+        assert!(s_taut.ep3_props.thread_tension > 0.9);
+        assert!(s_taut.groups.iter().any(|g| g.mat == mt::STRIP));
+
+        let s_c0 = shot_np8(ep3_base(272), 272);
+        let s_c1 = shot_np8(ep3_base(296), 296);
+        assert!(s_c0.clock_on && s_c1.clock_on);
+        assert!(s_c0.clock < s_c1.clock);
+        assert!(s_c1.clock.abs() < 1e-4);
+    }
+
+    #[test]
+    fn b05_impact_and_skin_protection() {
+        let s300 = shot_b05_hit(ep3_base(300), 300);
+        assert!(s300.invert);
+        let s312 = shot_b05_hit(ep3_base(312), 312);
+        assert!(!s312.inside);
+        assert!(s312.cam.0 < -2.45);
+        assert!(s312.cam.1 < 1.25);
+        assert!(s312.ep3_village.ignite_wave > 0.0);
+        assert!(s312.exposure <= 1.05);
+    }
+
+    #[test]
+    fn b12_thumb_contact_and_photo_sync() {
+        let s_sm = shot_b12(ep3_base(748), 748);
+        assert!(s_sm.ep3_props.card_smear > 0.5);
+        assert!(s_sm.ep3_props.pocket_fade > 0.5);
+        assert!(s_sm.ep3_props.thread_tension < 0.5);
+        assert!(s_sm.groups.iter().any(|g| g.mat == mt::SK_D));
+
+        let s_re = shot_b12(ep3_base(772), 772);
+        assert!(s_re.ep3_props.card_smear < 0.1);
+        assert!(s_re.ep3_props.pocket_fade < 0.25);
+        assert!(s_re.ep3_props.thread_tension > 0.85);
+
+        let s_rx = shot_b12(ep3_base(786), 786);
+        assert!(s_rx.heads.iter().any(|h| h.who == Who::Girl));
+    }
+
+    #[test]
+    fn b14_private_photo_and_live_phone() {
+        let s_ph = shot_b14(ep3_base(864), 864);
+        assert!(s_ph.ep3_props.photo_frame.is_some());
+        assert!(s_ph.chair);
+
+        let s_hand = shot_b14(ep3_base(890), 890);
+        assert!(s_hand.phone.is_some());
+
+        let s_pkt = shot_b14(ep3_base(905), 905);
+        assert!(s_pkt.phone.is_none());
+    }
+
+    #[test]
+    fn b15_latch_lift_and_exterior_dada() {
+        let s_931 = shot_b15(ep3_base(931), 931);
+        assert_eq!(s_931.latch, 0.0);
+        assert!((s_931.ep3_props.wet_hands_door - flin(906, 945, 931)).abs() < 1e-6);
+
+        let s_v1 = shot_b15(ep3_base(933), 933);
+        let exp_latch_933 = 0.06 * flin(932, 950, 933) * (0.6 + 0.4 * (933.0_f32 * 1.9).sin().abs());
+        assert!((s_v1.latch - exp_latch_933).abs() < 1e-6);
+        assert!((s_v1.ep3_props.wet_hands_door - flin(906, 945, 933)).abs() < 1e-6);
+
+        let s_934 = shot_b15(ep3_base(934), 934);
+        assert!(s_934.latch > s_v1.latch && s_934.latch < 0.05);
+        assert!(s_934.ep3_props.wet_hands_door > s_v1.ep3_props.wet_hands_door);
+
+        let s_l = shot_b15(ep3_base(939), 939);
+        assert!(s_l.ep3_props.wet_hands_door > 0.99);
+        assert!(s_l.latch > 0.15);
+
+        let s_r0 = shot_b15(ep3_base(940), 940);
+        assert!(s_r0.heads.iter().any(|h| h.who == Who::Girl));
+        assert!(s_r0.heads.iter().any(|h| h.who == Who::Naale));
+        assert!((s_r0.ep3_stitch - 1.0).abs() < 1e-6);
+
+        let s_g = shot_b15(ep3_base(948), 948);
+        assert!(s_g.heads.iter().any(|h| h.who == Who::Girl));
+        assert!(s_g.heads.iter().any(|h| h.who == Who::Naale));
+
+        let s_d = shot_b15(ep3_base(970), 970);
+        assert!(!s_d.inside);
+        assert!(s_d.phone.is_none());
+        assert_eq!(s_d.lantern, Some(v(-2.42, 0.98, 1.48)));
+    }
+
+    #[test]
+    fn b13_reuses_exact_v1_after_819() {
+        let s_dn = shot_b13(ep3_base(792), 792);
+        let s_up = shot_b13(ep3_base(819), 819);
+        let g_dn = s_dn.heads.iter().find(|h| h.who == Who::Girl).unwrap();
+        let g_up = s_up.heads.iter().find(|h| h.who == Who::Girl).unwrap();
+        let world = |h: &crate::scene::Head| h.r * h.gaze.0 + h.u * h.gaze.1 + h.f * h.gaze.2;
+        assert!(world(g_dn).1 < -0.2);
+        assert!((world(g_dn) - v(-0.90, -0.40, -0.12).norm()).len() < 1e-5);
+        let exp = v(-0.96, 0.18, -0.14).norm();
+        assert!((world(g_up) - exp).len() < 1e-5);
+        assert!((g_up.f - exp).len() < 1e-5);
+    }
+
+    #[test]
+    fn b06_reach_and_forearm_contact() {
+        for fr in [364, 375, 389] {
+            let (b, g, _) = b06_tug_poses(fr);
+            let (b_el_l, b_wr_l) = b06_bride_left_forearm(&b);
+            let fa = b_wr_l - b_el_l;
+            let fa_len2 = fa.dot(fa);
+            for i in 0..2 {
+                let sho = girl_shoulder(&g, i);
+                let wr = g.hands[i].pos;
+                let reach = (wr - sho).len();
+                assert!(reach <= 0.395, "fr {fr} hand {i} overextended: {reach}");
+                let t = ((wr - b_el_l).dot(fa) / fa_len2).clamp(0.0, 1.0);
+                let on_fa = b_el_l + fa * t;
+                assert!((wr - on_fa).len() < 1e-4, "fr {fr} hand {i} not on forearm");
+            }
+        }
+    }
+
+    #[test]
+    fn b12_contact_hits_first_letter() {
+        let n = SILL_CARD_N.norm();
+        let r = SILL_CARD_UP.cross(n).norm();
+        let uaxis = n.cross(r);
+        for fr in [724, 737, 750, 752, 762, 772] {
+            let (_, _, _, p) = b12_card_contact(fr);
+            let q = p - SILL_CARD_O;
+            let u = q.dot(r) / 0.13 + 0.5;
+            let w = 0.5 - q.dot(uaxis) / 0.18;
+            let z = q.dot(n);
+            assert!((0.18..=0.34).contains(&u), "fr {fr} u={u} outside 0.18..0.34");
+            assert!((0.47..=0.64).contains(&w), "fr {fr} w={w} outside 0.47..0.64");
+            assert!((z - 0.003).abs() < 1e-4, "fr {fr} z={z} != 0.003");
+        }
+    }
+
+    #[test]
+    fn b12_fingers_clear_card_surface() {
+        for fr in [720, 740, 748, 760, 772] {
+            let s = shot_b12(ep3_base(fr), fr);
+            let (smear, pfade, tension, tip) = b12_card_contact(fr);
+            assert!((s.ep3_props.card_smear - smear).abs() < 1e-6, "fr {fr} smear mismatch");
+            assert!((s.ep3_props.pocket_fade - pfade).abs() < 1e-6, "fr {fr} pfade mismatch");
+            assert!((s.ep3_props.thread_tension - tension).abs() < 1e-6, "fr {fr} tension mismatch");
+
+            let hand = s
+                .groups
+                .iter()
+                .find(|g| g.mat == mt::SK_D)
+                .expect("Dada SK_D hand group missing");
+            for (ci, cap) in hand.caps.iter().enumerate() {
+                assert!(
+                    cap.a.1 - cap.ra >= 0.0040,
+                    "fr {fr} cap {ci}.a clips card: y-r={}",
+                    cap.a.1 - cap.ra
+                );
+                if (cap.b - tip).len() > 0.015 {
+                    assert!(
+                        cap.b.1 - cap.rb >= 0.0040,
+                        "fr {fr} cap {ci}.b clips card: y-r={}",
+                        cap.b.1 - cap.rb
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn b12_thread_continuity_and_tension() {
+        let end = v(-0.60, 0.006, -1.93);
+        let s_loose = shot_b12(ep3_base(750), 750);
+        let s_taut = shot_b12(ep3_base(772), 772);
+        for s in [&s_loose, &s_taut] {
+            assert_eq!(s.ep3_props.threads.len(), 5);
+            assert!((s.ep3_props.threads[0].0 - SILL_THREAD_B).len() < 1e-6);
+            for i in 0..3 {
+                assert!((s.ep3_props.threads[i].1 - s.ep3_props.threads[i + 1].0).len() < 1e-6);
+            }
+            for i in 0..4 {
+                let (a, b) = s.ep3_props.threads[i];
+                assert!((b - a).len() > 0.01);
+            }
+            assert!((s.ep3_props.threads[3].1 - end).len() < 1e-6);
+            assert!((s.ep3_props.threads[4].0 - SILL_THREAD_C).len() < 1e-6);
+            assert!((s.ep3_props.threads[4].1 - SILL_THREAD_D).len() < 1e-6);
+            assert!((s.exposure - 0.94).abs() < 1e-6);
+        }
+        assert!(s_taut.ep3_props.thread_tension > s_loose.ep3_props.thread_tension);
+        let dist_to_chord = |p: V| {
+            let d = end - SILL_THREAD_B;
+            let k = ((p - SILL_THREAD_B).dot(d) / d.dot(d)).clamp(0.0, 1.0);
+            (p - (SILL_THREAD_B + d * k)).len()
+        };
+        for i in 0..3 {
+            let p_loose = s_loose.ep3_props.threads[i].1;
+            let p_taut = s_taut.ep3_props.threads[i].1;
+            assert!(dist_to_chord(p_taut) < dist_to_chord(p_loose));
+        }
     }
 }

@@ -559,6 +559,58 @@ fn draw_text_5x7(u: f32, w: f32, text: &str, cx: f32, cy: f32, cw: f32, ch: f32,
     }
 }
 
+/// Samples albedo and specular params for `PHOTO_IMG`.
+/// Only `G_PHOTO_FRAME` reads `photo_rgb`; `G_POCKET_PHOTO` always uses sepia fallback.
+fn sample_photo_img_albedo(ep: &Ep3Props, photo_rgb: &RgbTex, p: V, g: i16) -> (V, f32, f32) {
+    if g == G_POCKET_PHOTO {
+        // Worn printed Dada/Aarav pocket photo with fading Dada side
+        let mut a = v(0.46, 0.39, 0.30);
+        if let Some((o, n, up)) = ep.pocket_photo {
+            let l = to_local(p, o, n, up);
+            let u = l.0 / 0.072 + 0.5;
+            let w = 0.5 - l.1 / 0.092;
+            let border = u < 0.07 || u > 0.93 || w < 0.06 || w > 0.94;
+            let paper = v(0.56, 0.49, 0.38)
+                * mix(0.88, 1.08, noise(v(u * 120.0, w * 120.0, 2.1)));
+            if border {
+                a = paper;
+            } else {
+                let iu = (u - 0.07) / 0.86;
+                let iw = (w - 0.06) / 0.88;
+                let base = sepia_fallback_photo(iu, iw, ep.pocket_fade);
+                // Fade Dada's side (left half) smoothly to blank vintage paper
+                let fade = sat(ep.pocket_fade);
+                let edge = 0.52 + 0.07 * (noise(v(iw * 16.0, 4.0, 2.0)) - 0.5);
+                let dada_mask = ss(edge + 0.08, edge - 0.10, iu) * fade;
+                a = mixv(base, paper, dada_mask);
+                // Worn diagonal pocket crease
+                let crease = ss(0.018, 0.0, (iu * 0.7 + iw - 0.85).abs());
+                a = mixv(a, paper * 1.05, crease * 0.32);
+            }
+        }
+        (a, 0.72, 0.015)
+    } else {
+        // Framed 4:3 kindergarten photo (sharp, glare-free)
+        let mut a = v(0.32, 0.25, 0.18);
+        if g == G_PHOTO_FRAME {
+            if let Some((o, n, up, width)) = ep.photo_frame {
+                let (iw, ih, _, _) = photo_frame_dims(width);
+                let l = to_local(p, o, n, up);
+                let u = l.0 / iw + 0.5;
+                let w = 0.5 - l.1 / ih;
+                a = sample_rgb_bilinear(photo_rgb, u, w);
+                // Subtle inner frame edge shadow
+                let edge = ss(0.0, 0.025, u)
+                    * ss(1.0, 0.975, u)
+                    * ss(0.0, 0.030, w)
+                    * ss(1.0, 0.970, w);
+                a = a * mix(0.75, 1.0, edge);
+            }
+        }
+        (a, 0.65, 0.01)
+    }
+}
+
 /// Procedural materials for all Episode 3 hero props.
 pub fn material_props(st: &St, ax: &Assets, p: V, _n: V, m: u8, g: i16) -> Mat {
     let z = v(0.0, 0.0, 0.0);
@@ -617,61 +669,8 @@ pub fn material_props(st: &St, ax: &Assets, p: V, _n: V, m: u8, g: i16) -> Mat {
             Mat { a, ro: 0.38, sp: 0.06, e: z, sss: 0.0, refl: 0.0 }
         }
         PHOTO_IMG => {
-            if g == G_POCKET_PHOTO {
-                // Worn printed Dada/Aarav pocket photo with fading Dada side
-                let mut a = v(0.46, 0.39, 0.30);
-                if let Some((o, n, up)) = ep.pocket_photo {
-                    let l = to_local(p, o, n, up);
-                    let u = l.0 / 0.072 + 0.5;
-                    let w = 0.5 - l.1 / 0.092;
-                    let border = u < 0.07 || u > 0.93 || w < 0.06 || w > 0.94;
-                    let paper = v(0.56, 0.49, 0.38)
-                        * mix(0.88, 1.08, noise(v(u * 120.0, w * 120.0, 2.1)));
-                    if border {
-                        a = paper;
-                    } else {
-                        let iu = (u - 0.07) / 0.86;
-                        let iw = (w - 0.06) / 0.88;
-                        let base = if let Some(ref rgb) = ax.photo_rgb {
-                            // Slightly warm vintage tint on the pocket print
-                            let c = sample_rgb_bilinear(rgb, iu, iw);
-                            v(c.0 * 1.02, c.1 * 0.94, c.2 * 0.80)
-                        } else {
-                            sepia_fallback_photo(iu, iw, ep.pocket_fade)
-                        };
-                        // Fade Dada's side (left half) smoothly to blank vintage paper
-                        let fade = sat(ep.pocket_fade);
-                        let edge = 0.52 + 0.07 * (noise(v(iw * 16.0, 4.0, 2.0)) - 0.5);
-                        let dada_mask = ss(edge + 0.08, edge - 0.10, iu) * fade;
-                        a = mixv(base, paper, dada_mask);
-                        // Worn diagonal pocket crease
-                        let crease = ss(0.018, 0.0, (iu * 0.7 + iw - 0.85).abs());
-                        a = mixv(a, paper * 1.05, crease * 0.32);
-                    }
-                }
-                Mat { a, ro: 0.72, sp: 0.015, e: z, sss: 0.0, refl: 0.0 }
-            } else {
-                // Framed 4:3 kindergarten photo (sharp, glare-free)
-                let mut a = v(0.32, 0.25, 0.18);
-                if let Some((o, n, up, width)) = ep.photo_frame {
-                    let (iw, ih, _, _) = photo_frame_dims(width);
-                    let l = to_local(p, o, n, up);
-                    let u = l.0 / iw + 0.5;
-                    let w = 0.5 - l.1 / ih;
-                    a = if let Some(ref rgb) = ax.photo_rgb {
-                        sample_rgb_bilinear(rgb, u, w)
-                    } else {
-                        sepia_fallback_photo(u, w, 0.0)
-                    };
-                    // Subtle inner frame edge shadow
-                    let edge = ss(0.0, 0.025, u)
-                        * ss(1.0, 0.975, u)
-                        * ss(0.0, 0.030, w)
-                        * ss(1.0, 0.970, w);
-                    a = a * mix(0.75, 1.0, edge);
-                }
-                Mat { a, ro: 0.65, sp: 0.01, e: z, sss: 0.0, refl: 0.0 }
-            }
+            let (a, ro, sp) = sample_photo_img_albedo(ep, &ax.photo_rgb, p, g);
+            Mat { a, ro, sp, e: z, sss: 0.0, refl: 0.0 }
         }
         CALL_UI => {
             let mut e = v(0.010, 0.016, 0.026);
@@ -946,4 +945,85 @@ pub fn test_state_door_hands() -> St {
     st.ep3_props.wet_hands_door = 1.0;
 
     st
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn tex_2x2() -> RgbTex {
+        // top-left: red, top-right: green, bottom-left: blue, bottom-right: white
+        RgbTex {
+            w: 2,
+            h: 2,
+            d: vec![
+                255, 0, 0, 0, 255, 0,
+                0, 0, 255, 255, 255, 255,
+            ],
+        }
+    }
+
+    fn tex_solid(r: u8, g: u8, b: u8) -> RgbTex {
+        RgbTex { w: 2, h: 2, d: vec![r, g, b].repeat(4) }
+    }
+
+    #[test]
+    fn photo_frame_uses_rgb_tex_top_up_4_3() {
+        let width = 0.24;
+        let (iw, ih, _, _) = photo_frame_dims(width);
+        assert!((ih / iw - 0.75).abs() < 1e-5, "frame must stay 4:3");
+
+        let mut ep = Ep3Props::default();
+        ep.photo_frame = Some((v(0.0, 0.0, 0.0), v(0.0, 0.0, 1.0), v(0.0, 1.0, 0.0), width));
+        let tex = tex_2x2();
+
+        // Top-left (local x < 0, y > 0 -> u ~ 0.25, w ~ 0.25) must be red (not flipped vertically)
+        let (tl, _, _) = sample_photo_img_albedo(&ep, &tex, v(-iw * 0.25, ih * 0.25, 0.0), G_PHOTO_FRAME);
+        assert!(tl.0 > tl.2 * 4.0 && tl.0 > tl.1 * 4.0, "expected red top-left, got {tl:?}");
+
+        // Bottom-left (local x < 0, y < 0 -> u ~ 0.25, w ~ 0.75) must be blue
+        let (bl, _, _) = sample_photo_img_albedo(&ep, &tex, v(-iw * 0.25, -ih * 0.25, 0.0), G_PHOTO_FRAME);
+        assert!(bl.2 > bl.0 * 4.0 && bl.2 > bl.1 * 4.0, "expected blue bottom-left, got {bl:?}");
+    }
+
+    #[test]
+    fn pocket_photo_ignores_loaded_photo_rgb() {
+        let mut ep = Ep3Props::default();
+        ep.pocket_photo = Some((v(0.0, 0.0, 0.0), v(0.0, 0.0, 1.0), v(0.0, 1.0, 0.0)));
+        let tex_a = tex_solid(255, 0, 255);
+        let tex_b = tex_solid(0, 0, 0);
+
+        for fade in [0.0f32, 0.85] {
+            ep.pocket_fade = fade;
+            let p = v(-0.011, 0.010, 0.0); // Dada's left half inside border
+            let (ca, _, _) = sample_photo_img_albedo(&ep, &tex_a, p, G_POCKET_PHOTO);
+            let (cb, _, _) = sample_photo_img_albedo(&ep, &tex_b, p, G_POCKET_PHOTO);
+            assert_eq!((ca.0, ca.1, ca.2), (cb.0, cb.1, cb.2), "pocket photo must ignore photo_rgb");
+        }
+        ep.pocket_fade = 0.0;
+        let (f0, _, _) = sample_photo_img_albedo(&ep, &tex_a, v(-0.011, 0.010, 0.0), G_POCKET_PHOTO);
+        ep.pocket_fade = 0.90;
+        let (f1, _, _) = sample_photo_img_albedo(&ep, &tex_a, v(-0.011, 0.010, 0.0), G_POCKET_PHOTO);
+        assert!((f1.0 - f0.0).abs() > 0.05, "pocket_fade must fade Dada side");
+    }
+
+    #[test]
+    fn non_photo_frame_group_ignores_photo_rgb() {
+        let mut ep = Ep3Props::default();
+        ep.photo_frame = Some((v(0.0, 0.0, 0.0), v(0.0, 0.0, 1.0), v(0.0, 1.0, 0.0), 0.24));
+        let (c, _, _) = sample_photo_img_albedo(&ep, &tex_solid(0, 255, 255), v(0.0, 0.0, 0.0), G_CARD);
+        assert!((c.0 - 0.32).abs() < 1e-5 && (c.1 - 0.25).abs() < 1e-5 && (c.2 - 0.18).abs() < 1e-5);
+    }
+
+    #[test]
+    fn b14_photo_frame_boundaries() {
+        let s851 = crate::shots::state(851);
+        let s852 = crate::shots::state(852);
+        let s881 = crate::shots::state(881);
+        let s882 = crate::shots::state(882);
+        assert!(s851.ep3_props.photo_frame.is_none());
+        assert!(s852.ep3_props.photo_frame.is_some() && s852.ep3_props.pocket_photo.is_none());
+        assert!(s881.ep3_props.photo_frame.is_some() && s881.ep3_props.pocket_photo.is_none());
+        assert!(s882.ep3_props.photo_frame.is_none());
+    }
 }
