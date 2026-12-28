@@ -27,6 +27,11 @@ on:
         required: false
         default: ""
         type: string
+      recover_full28:
+        description: Recover the full Episode 3 render from run 52217097944
+        required: false
+        default: false
+        type: boolean
       from_run:
         description: Optional earlier run ID; only join its finished frames, render nothing
         required: false
@@ -39,7 +44,7 @@ permissions:
 
 jobs:
   build:
-    if: inputs.from_run == ''
+    if: inputs.recover_full28 || inputs.from_run == ''
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -47,12 +52,29 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Validate recovery request
+        if: inputs.recover_full28
+        env:
+          SHOTS: ${{ inputs.shots }}
+          W: ${{ inputs.width }}
+          H: ${{ inputs.height }}
+          VARIANT: ${{ inputs.variant }}
+          FROM_RUN: ${{ inputs.from_run }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          expected = ",".join(str(e["shot"]) for e in json.loads(Path("ep03/shotlist.json").read_text()))
+          if [os.environ[k] for k in ("W", "H", "VARIANT", "FROM_RUN", "SHOTS")] != ["1080", "1920", "", "", expected]:
+              raise SystemExit("Recovery requires 1080x1920, empty variant and from_run, and all shots in shotlist order")
+          PY
+
       - uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/registry
             sculta-engine/ext/sculta/target
-          key: sculta-ep02-1024-${{ runner.os }}-${{ hashFiles('sculta-engine/**/*.rs', 'sculta-engine/**/Cargo.lock') }}
+          key: sculta-ep02-1024-${{ runner.os }}-${{ hashFiles('sculta-engine/**/*.rs', 'sculta-engine/**/Cargo.lock', 'ep03/farm/patch_engine.sh') }}
 
       - name: Raise engine limits for multi-character scenes
         run: bash ep03/farm/patch_engine.sh sculta-engine/ext/sculta
@@ -76,6 +98,35 @@ jobs:
           cp ep03/pipeline/storm/target/release/storm dist-bin/storm
           chmod +x dist-bin/sculta dist-bin/ep02fx dist-bin/storm
           ls -lh dist-bin/
+
+      - name: Smoke test recovery binaries
+        if: inputs.recover_full28
+        env:
+          BIN_DIR: ${{ github.workspace }}/dist-bin
+          SCULTA: ${{ github.workspace }}/dist-bin/sculta
+          EP02FX: ${{ github.workspace }}/dist-bin/ep02fx
+          STORM: ${{ github.workspace }}/dist-bin/storm
+        run: |
+          python3 -m pip install --no-cache-dir numpy==2.2.6 opencv-python-headless==4.12.0.88 pillow==11.3.0
+          export PATH="$BIN_DIR:$PATH"
+          python3 ep03/pipeline/render_shot.py 309 490 491 1080 1920 smoke
+          python3 ep03/pipeline/render_shot.py 330 2125 2126 1080 1920 smoke
+          python3 ep03/pipeline/render_shot.py 336 2400 2401 1080 1920 smoke
+          PYTHONPATH=ep03/pipeline python3 - <<'PY'
+          from pathlib import Path
+          from shard import valid_full_frame
+          for frame in (490, 2125, 2400):
+              path = Path(f"smoke/frame_{frame:04d}.png")
+              if not valid_full_frame(path):
+                  raise SystemExit(f"Invalid smoke frame {path}")
+          PY
+
+      - uses: actions/upload-artifact@v7
+        if: always() && inputs.recover_full28
+        with:
+          name: smoke-full28
+          path: smoke/*.png
+          if-no-files-found: warn
 
       - uses: actions/upload-artifact@v7
         with:
@@ -134,6 +185,15 @@ jobs:
             opencv-python-headless==4.12.0.88 \
             pillow==11.3.0
 
+      - uses: actions/download-artifact@v8
+        if: inputs.recover_full28
+        continue-on-error: true
+        with:
+          github-token: ${{ github.token }}
+          run-id: '52217097944'
+          name: frames-${{ matrix.shard }}
+          path: prior
+
       - name: Render shard
         env:
           SHARD: ${{ matrix.shard }}
@@ -153,7 +213,11 @@ jobs:
           mkdir -p out/frames
           t0=$(date +%s)
           rc=0
-          python3 ep03/pipeline/shard.py "$SHARD" 20 "$W" "$H" --shots "$SHOTS" --outdir out/frames || rc=$?
+          extra=()
+          if [[ "${{ inputs.recover_full28 }}" == "true" ]]; then
+            extra=(--reuse-dir prior)
+          fi
+          python3 ep03/pipeline/shard.py "$SHARD" 20 "$W" "$H" --shots "$SHOTS" --outdir out/frames "${extra[@]}" || rc=$?
           t1=$(date +%s)
           echo $((t1 - t0)) > "out/timing_${SHARD}.txt"
           exit "$rc"
@@ -171,7 +235,7 @@ jobs:
 
   film:
     needs: render
-    if: ${{ !cancelled() && (needs.render.result == 'success' || inputs.from_run != '') }}
+    if: ${{ !cancelled() && (needs.render.result == 'success' || (!inputs.recover_full28 && inputs.from_run != '')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:

@@ -476,6 +476,9 @@ def build_character_sculta(
         state["pelvis_pos"] = mstate["pelvis_pos"]
         state["pelvis_rot"] = mstate["pelvis_rot"]
         valid_bones = set(motion.load_manifest(char["name"])["bones"].keys())
+    # Scott has two hand meshes. Interpolated shutter samples must select one.
+    if char["name"] == "scott" and "hand_r" in state["controls"]:
+        state["controls"] = {**state["controls"], "hand_r": int(state["controls"]["hand_r"] >= 0.5)}
     raw_src = mod.build(state["controls"])
     if valid_bones is not None:
         # Open hands add finger bones that the closed-hand manifest does not list.

@@ -2,11 +2,12 @@
 """Divide Episode 3 frames evenly by weight across COUNT machines (shards).
 
 Usage:
-    python3 ep03/pipeline/shard.py SHARD COUNT W H [--shots a,b,c] [--outdir DIR]
+    python3 ep03/pipeline/shard.py SHARD COUNT W H [--shots a,b,c] [--outdir DIR] [--reuse-dir DIR]
 """
 from __future__ import annotations
 
 import argparse
+import shutil
 import sys
 from pathlib import Path
 from typing import Any
@@ -82,6 +83,32 @@ def assign_shard(
     return buckets[shard]
 
 
+FULL_SIZE = (1080, 1920)
+
+
+def valid_full_frame(path: Path) -> bool:
+    from PIL import Image, ImageStat
+
+    try:
+        if path.is_symlink() or not path.is_file():
+            return False
+        # Pillow verify() stops before checking the final IEND checksum.
+        with path.open("rb") as stream:
+            stream.seek(-12, 2)
+            if stream.read() != bytes.fromhex("00000000 49454e44 ae426082"):
+                return False
+        with Image.open(path, formats=["PNG"]) as image:
+            if image.size != FULL_SIZE or image.is_animated:
+                return False
+            image.verify()
+        with Image.open(path) as image:
+            image.load()
+            return max(ImageStat.Stat(image.convert("RGB")).stddev) >= 0.5
+    except Exception:
+        # A damaged artifact is a cache miss. Output and renderer errors still fail.
+        return False
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Render one shard of Episode 3 frames.")
     parser.add_argument("shard", type=int)
@@ -90,6 +117,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("h", type=int)
     parser.add_argument("--shots", type=str, default=None, help="comma-separated shot numbers")
     parser.add_argument("--outdir", type=str, default="ep03/renders/frames")
+    parser.add_argument("--reuse-dir", type=Path, help="prior shard artifact root")
     args = parser.parse_args(argv)
 
     try:
@@ -131,16 +159,27 @@ def main(argv: list[str] | None = None) -> int:
         outdir = Path(args.outdir)
         outdir.mkdir(parents=True, exist_ok=True)
         failed: list[tuple[int, int]] = []
+        reused = 0
         for sn, f in mine:
             out_path = outdir / f"frame_{f:04d}.png"
+            if (args.reuse_dir is not None and (args.w, args.h) == FULL_SIZE
+                    and sn != 330 and not loaded[sn].get("dof")):
+                candidates = (args.reuse_dir / "frames" / out_path.name, args.reuse_dir / out_path.name)
+                prior = next((path for path in candidates if valid_full_frame(path)), None)
+                if prior is not None:
+                    shutil.copyfile(prior, out_path)
+                    reused += 1
+                    continue
             try:
                 dt = render_frame(loaded[sn], f, args.w, args.h, out_path, shot_start=starts[sn])
-            except ShotError as exc:
+            except (ShotError, ValueError) as exc:
                 # Keep the other frames; the run still ends as failed.
                 failed.append((sn, f))
                 print(f"error: shot {sn} frame {f:04d}: {exc}", file=sys.stderr)
                 continue
             print(f"shard {args.shard}/{args.count}: shot {sn} frame {f:04d} -> {out_path} ({dt:.2f}s)")
+        if args.reuse_dir is not None:
+            print(f"shard {args.shard}: reused {reused}/{len(mine)}, render attempts {len(mine) - reused}")
         if failed:
             print(f"error: {len(failed)} frame(s) failed: {failed}", file=sys.stderr)
             return 2
