@@ -1,0 +1,9 @@
+# Shot 350 blue beam rising from below the pipe
+from 0.0 -1.2 -4.0
+to 0.764 -4.128 25.500
+on 0.38
+head 1.0
+splash 0.15
+width 0.048
+color 0.22 0.68 1.0
+seed 350.0

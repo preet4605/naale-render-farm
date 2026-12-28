@@ -1,0 +1,4625 @@
+{
+  "shot": 317,
+  "why": "Low angle makes Kang loom over Kamala as his gentle, cold smile and single finger bend the bangle's blue arcs toward him.",
+  "technique": "Low-angle 0.4 m slow push (z 0.70 m, f/2.4) showing Kang's face and beckoning right hand with bending blue arcs.",
+  "sets": [
+    "ep03/assets/cellar/cellar.sculta"
+  ],
+  "lights": [
+    "ep03/assets/cellar/arena/light_duel.sculta",
+    "ep03/shots/317/st_317_kang.sculta"
+  ],
+  "props": [
+    {
+      "file": "ep03/assets/cellar/arena/dressing.sculta",
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "file": "ep03/assets/cellar/arena/gear_a.sculta",
+      "at": [
+        -4.5,
+        10.5,
+        4.6
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "spin": [
+        0,
+        0.6,
+        0
+      ],
+      "spin_from": 2640
+    },
+    {
+      "file": "ep03/assets/cellar/arena/gear_a.sculta",
+      "at": [
+        3.6,
+        11.5,
+        6.2
+      ],
+      "rot": [
+        0,
+        8,
+        0
+      ],
+      "spin": [
+        0,
+        -0.6,
+        0
+      ],
+      "spin_from": 2640
+    },
+    {
+      "file": "ep03/assets/cellar/arena/gear_b.sculta",
+      "at": [
+        0.2,
+        9.0,
+        2.3
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "spin": [
+        0,
+        1.1,
+        0
+      ],
+      "spin_from": 2640
+    },
+    {
+      "file": "ep03/assets/cellar/arena/pillar.sculta",
+      "at": [
+        -6.0,
+        2.6,
+        0.0
+      ]
+    },
+    {
+      "file": "ep03/assets/cellar/arena/pillar.sculta",
+      "at": [
+        -3.4,
+        4.4,
+        0.0
+      ]
+    },
+    {
+      "file": "ep03/assets/cellar/arena/pillar.sculta",
+      "at": [
+        -2.4,
+        1.5,
+        0.0
+      ]
+    },
+    {
+      "file": "ep03/assets/cellar/arena/pillar.sculta",
+      "at": [
+        2.8,
+        3.6,
+        0.0
+      ]
+    },
+    {
+      "file": "ep03/assets/cellar/arena/pillar.sculta",
+      "at": [
+        5.6,
+        2.0,
+        0.0
+      ]
+    },
+    {
+      "file": "ep03/assets/places/cables.sculta",
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "name": "scott",
+      "id": "scott",
+      "alive": 1.0,
+      "natural": true,
+      "at": [
+        -0.3,
+        -1.2,
+        0.0
+      ],
+      "rot_z": 176.1,
+      "clips": [
+        {
+          "clip": "stand_tense",
+          "at": 993,
+          "speed": 1.0,
+          "blend_in": 0,
+          "blend_out": 0,
+          "loops": 5
+        }
+      ],
+      "blinks": [
+        1032
+      ],
+      "face": [
+        {
+          "f": 993,
+          "armour": 7,
+          "lens_broken": 1,
+          "visor": 1,
+          "brow_worry": 0.65,
+          "brow_angry": 0.45
+        }
+      ],
+      "pose": [
+        {
+          "f": 993,
+          "bones": {
+            "upperarm_l": [
+              -6,
+              4,
+              3
+            ],
+            "forearm_l": [
+              -18,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              -8,
+              -4,
+              -3
+            ],
+            "forearm_r": [
+              -22,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "name": "cassie",
+      "id": "cassie",
+      "alive": 1.0,
+      "natural": true,
+      "at": [
+        -1.15,
+        -1.55,
+        0.0
+      ],
+      "rot_z": 166.39,
+      "clips": [
+        {
+          "clip": "stand_tense",
+          "at": 979,
+          "speed": 1.06,
+          "blend_in": 0,
+          "blend_out": 0,
+          "loops": 5
+        }
+      ],
+      "blinks": [
+        1018
+      ],
+      "face": [
+        {
+          "f": 993,
+          "brow_worry": 0.7,
+          "wide_eyes": 0.4
+        }
+      ],
+      "pose": [
+        {
+          "f": 993,
+          "bones": {
+            "upperarm_l": [
+              -10,
+              5,
+              4
+            ],
+            "forearm_l": [
+              -28,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              -8,
+              -5,
+              -4
+            ],
+            "forearm_r": [
+              -24,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "name": "kamala",
+      "id": "kamala",
+      "alive": 1.0,
+      "natural": true,
+      "at": [
+        0.75,
+        -1.7,
+        0.0
+      ],
+      "rot_z": -171.3,
+      "clips": [
+        {
+          "clip": "stand_tense",
+          "at": 982,
+          "speed": 0.96,
+          "blend_in": 0,
+          "blend_out": 0,
+          "loops": 5
+        }
+      ],
+      "blinks": [
+        1045
+      ],
+      "face": [
+        {
+          "f": 993,
+          "brow_worry": 0.88,
+          "wide_eyes": 0.82
+        }
+      ],
+      "pose": [
+        {
+          "f": 993,
+          "bones": {
+            "upperarm_l": [
+              -12,
+              6,
+              4
+            ],
+            "forearm_l": [
+              -34,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              -14,
+              -6,
+              -4
+            ],
+            "forearm_r": [
+              -38,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "name": "kate",
+      "id": "kate",
+      "alive": 1.0,
+      "natural": true,
+      "at": [
+        1.5,
+        -2.1,
+        0.0
+      ],
+      "rot_z": -164.2,
+      "clips": [
+        {
+          "clip": "stand_tense",
+          "at": 964,
+          "speed": 0.93,
+          "blend_in": 0,
+          "blend_out": 0,
+          "loops": 5
+        }
+      ],
+      "blinks": [
+        1028
+      ],
+      "face": [
+        {
+          "f": 993,
+          "brow_worry": 0.8,
+          "brow_angry": 0.5
+        }
+      ],
+      "pose": [
+        {
+          "f": 993,
+          "bones": {
+            "upperarm_l": [
+              -24,
+              8,
+              6
+            ],
+            "forearm_l": [
+              -52,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              -14,
+              -6,
+              -5
+            ],
+            "forearm_r": [
+              -32,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "name": "jentorra",
+      "id": "jentorra",
+      "alive": 1.0,
+      "natural": true,
+      "at": [
+        -2.0,
+        -2.4,
+        0.0
+      ],
+      "rot_z": 160.35,
+      "clips": [
+        {
+          "clip": "stand_tense",
+          "at": 952,
+          "speed": 1.08,
+          "blend_in": 0,
+          "blend_out": 0,
+          "loops": 5
+        }
+      ],
+      "blinks": [
+        1052
+      ],
+      "face": [
+        {
+          "f": 993,
+          "brow_angry": 0.45,
+          "squint_l": 0.113,
+          "squint_r": 0.113,
+          "sneer_l": 0.45,
+          "sneer_r": 0.338,
+          "mouth_wide": 0.45,
+          "jaw_open": 0.153,
+          "sad": 0.45,
+          "lip_press": 0.55
+        }
+      ],
+      "pose": [
+        {
+          "f": 993,
+          "bones": {
+            "upperarm_l": [
+              -12,
+              5,
+              5
+            ],
+            "forearm_l": [
+              -26,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              -20,
+              -6,
+              -6
+            ],
+            "forearm_r": [
+              -48,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "name": "quaz",
+      "id": "quaz",
+      "alive": 1.0,
+      "natural": true,
+      "at": [
+        2.4,
+        -3.0,
+        0.0
+      ],
+      "rot_z": -158.84,
+      "clips": [
+        {
+          "clip": "stand_tired",
+          "at": 972,
+          "speed": 0.91,
+          "blend_in": 0,
+          "blend_out": 0,
+          "loops": 5
+        }
+      ],
+      "blinks": [
+        1040
+      ],
+      "face": [
+        {
+          "f": 993,
+          "brow_worry": 0.82,
+          "wide_eyes": 0.58
+        }
+      ],
+      "pose": [
+        {
+          "f": 993,
+          "bones": {
+            "upperarm_l": [
+              -16,
+              6,
+              6
+            ],
+            "forearm_l": [
+              -42,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              -18,
+              -6,
+              -6
+            ],
+            "forearm_r": [
+              -46,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "name": "veb",
+      "id": "veb",
+      "alive": 1.0,
+      "natural": true,
+      "at": [
+        -0.4,
+        -3.0,
+        0.0
+      ],
+      "rot_z": 176.31,
+      "clips": [],
+      "blinks": [
+        1010
+      ],
+      "face": [
+        {
+          "f": 993,
+          "wide_eyes": 0.55,
+          "brow_up": 0.45,
+          "core": 0.72
+        }
+      ],
+      "pose": [
+        {
+          "f": 993,
+          "bones": {
+            "pelvis_pos": [
+              0.0,
+              0.0,
+              0.015
+            ],
+            "head": [
+              3.5,
+              2.5,
+              4.0
+            ],
+            "upperarm_l": [
+              -14.0,
+              12,
+              8
+            ],
+            "upperarm_r": [
+              -24.0,
+              -12,
+              -8
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1011,
+          "bones": {
+            "pelvis_pos": [
+              0.0,
+              0.0,
+              -0.015
+            ],
+            "head": [
+              -3.5,
+              -2.5,
+              -4.0
+            ],
+            "upperarm_l": [
+              -26.0,
+              12,
+              8
+            ],
+            "upperarm_r": [
+              -12.0,
+              -12,
+              -8
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1029,
+          "bones": {
+            "pelvis_pos": [
+              0.0,
+              0.0,
+              0.015
+            ],
+            "head": [
+              3.5,
+              2.5,
+              4.0
+            ],
+            "upperarm_l": [
+              -14.0,
+              12,
+              8
+            ],
+            "upperarm_r": [
+              -24.0,
+              -12,
+              -8
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1047,
+          "bones": {
+            "pelvis_pos": [
+              0.0,
+              0.0,
+              -0.015
+            ],
+            "head": [
+              -3.5,
+              -2.5,
+              -4.0
+            ],
+            "upperarm_l": [
+              -26.0,
+              12,
+              8
+            ],
+            "upperarm_r": [
+              -12.0,
+              -12,
+              -8
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1065,
+          "bones": {
+            "pelvis_pos": [
+              0.0,
+              0.0,
+              0.015
+            ],
+            "head": [
+              3.5,
+              2.5,
+              4.0
+            ],
+            "upperarm_l": [
+              -14.0,
+              12,
+              8
+            ],
+            "upperarm_r": [
+              -24.0,
+              -12,
+              -8
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1077,
+          "bones": {
+            "pelvis_pos": [
+              0.0,
+              0.0,
+              0.015
+            ],
+            "head": [
+              3.5,
+              2.5,
+              4.0
+            ],
+            "upperarm_l": [
+              -14.0,
+              12,
+              8
+            ],
+            "upperarm_r": [
+              -24.0,
+              -12,
+              -8
+            ]
+          },
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "name": "kang",
+      "id": "kang",
+      "alive": 1.0,
+      "natural": true,
+      "at": [
+        0.0,
+        3.2,
+        0.4
+      ],
+      "rot_z": 0.0,
+      "clips": [
+        {
+          "clip": "kang_hover",
+          "at": 993,
+          "speed": 1.0,
+          "blend_in": 0,
+          "blend_out": 0,
+          "loops": 4
+        }
+      ],
+      "blinks": [
+        1016,
+        1060
+      ],
+      "speech": [
+        "KG03"
+      ],
+      "face": [
+        {
+          "f": 993,
+          "visor_open": 1.0,
+          "face_glow": 0.14,
+          "core": 0.72,
+          "smile": 0.42,
+          "brow_up": 0.18,
+          "squint_l": 0.22,
+          "squint_r": 0.22,
+          "look_left": 0.3,
+          "look_down": 0.18
+        },
+        {
+          "f": 1018,
+          "visor_open": 1.0,
+          "face_glow": 0.15,
+          "core": 0.75,
+          "smile": 0.58,
+          "brow_up": 0.22,
+          "squint_l": 0.28,
+          "squint_r": 0.28,
+          "look_left": 0.42,
+          "look_down": 0.24
+        },
+        {
+          "f": 1036,
+          "visor_open": 1.0,
+          "face_glow": 0.16,
+          "core": 0.78,
+          "smile": 0.65,
+          "smirk_l": 0.35,
+          "smirk_r": 0.35,
+          "squint_l": 0.08,
+          "squint_r": 0.08,
+          "look_left": 0.25,
+          "look_down": 0.16
+        },
+        {
+          "f": 1044,
+          "visor_open": 1.0,
+          "face_glow": 0.18,
+          "core": 0.8,
+          "smile": 0.78,
+          "smirk_l": 0.48,
+          "smirk_r": 0.48,
+          "squint_l": 0.0,
+          "squint_r": 0.0,
+          "wide_eyes": 0.18,
+          "look_left": 0.18,
+          "look_down": 0.12
+        },
+        {
+          "f": 1077,
+          "visor_open": 1.0,
+          "face_glow": 0.18,
+          "core": 0.82,
+          "smile": 0.75,
+          "smirk_l": 0.45,
+          "smirk_r": 0.45,
+          "squint_l": 0.0,
+          "squint_r": 0.0,
+          "wide_eyes": 0.2,
+          "look_left": 0.14,
+          "look_down": 0.1
+        }
+      ],
+      "pose": [
+        {
+          "f": 993,
+          "bones": {
+            "spine": [
+              4,
+              0,
+              4
+            ],
+            "chest": [
+              8,
+              -2,
+              6
+            ],
+            "head": [
+              -5,
+              0,
+              0
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "forearm_r": [
+              0,
+              64,
+              0
+            ],
+            "hand_r": [
+              0,
+              21,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "index_r": [
+              0,
+              53,
+              0
+            ],
+            "index2_r": [
+              0,
+              62,
+              0
+            ],
+            "middle_r": [
+              0,
+              63,
+              0
+            ],
+            "middle2_r": [
+              0,
+              75,
+              0
+            ],
+            "ring_r": [
+              0,
+              48,
+              0
+            ],
+            "ring2_r": [
+              0,
+              63,
+              0
+            ],
+            "little_r": [
+              0,
+              44,
+              0
+            ],
+            "little2_r": [
+              0,
+              61,
+              0
+            ],
+            "thumb_r": [
+              12,
+              27,
+              0
+            ],
+            "thumb2_r": [
+              21,
+              9,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1012,
+          "bones": {
+            "spine": [
+              6,
+              0,
+              6
+            ],
+            "chest": [
+              14,
+              -3,
+              10
+            ],
+            "head": [
+              6,
+              2,
+              12
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "upperarm_r": [
+              -28,
+              -10,
+              -8
+            ],
+            "forearm_r": [
+              -38,
+              0,
+              0
+            ],
+            "hand_r": [
+              38,
+              0,
+              0
+            ],
+            "index_r": [
+              -6,
+              0,
+              0
+            ],
+            "index2_r": [
+              0,
+              0,
+              0
+            ],
+            "middle_r": [
+              -2,
+              0,
+              0
+            ],
+            "middle2_r": [
+              0,
+              0,
+              0
+            ],
+            "ring_r": [
+              2,
+              0,
+              0
+            ],
+            "ring2_r": [
+              0,
+              0,
+              0
+            ],
+            "little_r": [
+              6,
+              0,
+              0
+            ],
+            "little2_r": [
+              0,
+              0,
+              0
+            ],
+            "thumb_r": [
+              -9,
+              0,
+              0
+            ],
+            "thumb2_r": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1030,
+          "bones": {
+            "spine": [
+              6,
+              0,
+              6
+            ],
+            "chest": [
+              14,
+              -3,
+              10
+            ],
+            "head": [
+              5,
+              2,
+              10
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "upperarm_r": [
+              -36,
+              -12,
+              -10
+            ],
+            "forearm_r": [
+              -44,
+              0,
+              0
+            ],
+            "hand_r": [
+              46,
+              0,
+              0
+            ],
+            "index_r": [
+              -6,
+              0,
+              0
+            ],
+            "index2_r": [
+              0,
+              0,
+              0
+            ],
+            "middle_r": [
+              -2,
+              0,
+              0
+            ],
+            "middle2_r": [
+              0,
+              0,
+              0
+            ],
+            "ring_r": [
+              2,
+              0,
+              0
+            ],
+            "ring2_r": [
+              0,
+              0,
+              0
+            ],
+            "little_r": [
+              6,
+              0,
+              0
+            ],
+            "little2_r": [
+              0,
+              0,
+              0
+            ],
+            "thumb_r": [
+              -9,
+              0,
+              0
+            ],
+            "thumb2_r": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1046,
+          "bones": {
+            "spine": [
+              6,
+              0,
+              6
+            ],
+            "chest": [
+              14,
+              -3,
+              10
+            ],
+            "head": [
+              4,
+              1,
+              8
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "upperarm_r": [
+              -36,
+              -12,
+              -10
+            ],
+            "forearm_r": [
+              -44,
+              0,
+              0
+            ],
+            "hand_r": [
+              48,
+              0,
+              0
+            ],
+            "index_r": [
+              0,
+              38,
+              0
+            ],
+            "index2_r": [
+              0,
+              44,
+              0
+            ],
+            "middle_r": [
+              0,
+              12,
+              0
+            ],
+            "middle2_r": [
+              0,
+              0,
+              0
+            ],
+            "ring_r": [
+              2,
+              18,
+              0
+            ],
+            "ring2_r": [
+              0,
+              0,
+              0
+            ],
+            "little_r": [
+              6,
+              22,
+              0
+            ],
+            "little2_r": [
+              0,
+              0,
+              0
+            ],
+            "thumb_r": [
+              -9,
+              0,
+              0
+            ],
+            "thumb2_r": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1062,
+          "bones": {
+            "spine": [
+              6,
+              0,
+              6
+            ],
+            "chest": [
+              14,
+              -3,
+              10
+            ],
+            "head": [
+              4,
+              1,
+              8
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "upperarm_r": [
+              -34,
+              -12,
+              -10
+            ],
+            "forearm_r": [
+              -42,
+              0,
+              0
+            ],
+            "hand_r": [
+              44,
+              0,
+              0
+            ],
+            "index_r": [
+              -6,
+              0,
+              0
+            ],
+            "index2_r": [
+              0,
+              0,
+              0
+            ],
+            "middle_r": [
+              -2,
+              0,
+              0
+            ],
+            "middle2_r": [
+              0,
+              0,
+              0
+            ],
+            "ring_r": [
+              2,
+              0,
+              0
+            ],
+            "ring2_r": [
+              0,
+              0,
+              0
+            ],
+            "little_r": [
+              6,
+              0,
+              0
+            ],
+            "little2_r": [
+              0,
+              0,
+              0
+            ],
+            "thumb_r": [
+              -9,
+              0,
+              0
+            ],
+            "thumb2_r": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1077,
+          "bones": {
+            "spine": [
+              6,
+              0,
+              6
+            ],
+            "chest": [
+              14,
+              -3,
+              10
+            ],
+            "head": [
+              4,
+              1,
+              8
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "upperarm_r": [
+              -34,
+              -12,
+              -10
+            ],
+            "forearm_r": [
+              -42,
+              0,
+              0
+            ],
+            "hand_r": [
+              44,
+              0,
+              0
+            ],
+            "index_r": [
+              -6,
+              0,
+              0
+            ],
+            "index2_r": [
+              0,
+              0,
+              0
+            ],
+            "middle_r": [
+              -2,
+              0,
+              0
+            ],
+            "middle2_r": [
+              0,
+              0,
+              0
+            ],
+            "ring_r": [
+              2,
+              0,
+              0
+            ],
+            "ring2_r": [
+              0,
+              0,
+              0
+            ],
+            "little_r": [
+              6,
+              0,
+              0
+            ],
+            "little2_r": [
+              0,
+              0,
+              0
+            ],
+            "thumb_r": [
+              -9,
+              0,
+              0
+            ],
+            "thumb2_r": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "name": "kang",
+      "id": "kg1",
+      "ghost": true,
+      "alive": 0.5,
+      "natural": false,
+      "at": [
+        -0.08,
+        3.26,
+        0.4
+      ],
+      "rot_z": 0.0,
+      "clips": [
+        {
+          "clip": "kang_hover",
+          "at": 900,
+          "speed": 1.0,
+          "blend_in": 0,
+          "blend_out": 0,
+          "loops": 5
+        }
+      ],
+      "face": [
+        {
+          "f": 993,
+          "visor_open": 0.0,
+          "face_glow": 0.75,
+          "core": 0.85
+        }
+      ],
+      "pose": [
+        {
+          "f": 996,
+          "bones": {
+            "spine": [
+              7.5,
+              4.0,
+              6.5
+            ],
+            "chest": [
+              10.5,
+              1.0,
+              8.0
+            ],
+            "head": [
+              -1.5,
+              4.5,
+              4.0
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "forearm_r": [
+              0,
+              64,
+              0
+            ],
+            "hand_r": [
+              0,
+              21,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "index_r": [
+              0,
+              53,
+              0
+            ],
+            "index2_r": [
+              0,
+              62,
+              0
+            ],
+            "middle_r": [
+              0,
+              63,
+              0
+            ],
+            "middle2_r": [
+              0,
+              75,
+              0
+            ],
+            "ring_r": [
+              0,
+              48,
+              0
+            ],
+            "ring2_r": [
+              0,
+              63,
+              0
+            ],
+            "little_r": [
+              0,
+              44,
+              0
+            ],
+            "little2_r": [
+              0,
+              61,
+              0
+            ],
+            "thumb_r": [
+              12,
+              27,
+              0
+            ],
+            "thumb2_r": [
+              21,
+              9,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1015,
+          "bones": {
+            "spine": [
+              9.5,
+              4.0,
+              8.5
+            ],
+            "chest": [
+              16.5,
+              0.0,
+              12.0
+            ],
+            "head": [
+              9.5,
+              6.5,
+              16.0
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "upperarm_r": [
+              -28,
+              -10,
+              -8
+            ],
+            "forearm_r": [
+              -38,
+              0,
+              0
+            ],
+            "hand_r": [
+              38,
+              0,
+              0
+            ],
+            "index_r": [
+              -6,
+              0,
+              0
+            ],
+            "index2_r": [
+              0,
+              0,
+              0
+            ],
+            "middle_r": [
+              -2,
+              0,
+              0
+            ],
+            "middle2_r": [
+              0,
+              0,
+              0
+            ],
+            "ring_r": [
+              2,
+              0,
+              0
+            ],
+            "ring2_r": [
+              0,
+              0,
+              0
+            ],
+            "little_r": [
+              6,
+              0,
+              0
+            ],
+            "little2_r": [
+              0,
+              0,
+              0
+            ],
+            "thumb_r": [
+              -9,
+              0,
+              0
+            ],
+            "thumb2_r": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1033,
+          "bones": {
+            "spine": [
+              9.5,
+              4.0,
+              8.5
+            ],
+            "chest": [
+              16.5,
+              0.0,
+              12.0
+            ],
+            "head": [
+              8.5,
+              6.5,
+              14.0
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "upperarm_r": [
+              -36,
+              -12,
+              -10
+            ],
+            "forearm_r": [
+              -44,
+              0,
+              0
+            ],
+            "hand_r": [
+              46,
+              0,
+              0
+            ],
+            "index_r": [
+              -6,
+              0,
+              0
+            ],
+            "index2_r": [
+              0,
+              0,
+              0
+            ],
+            "middle_r": [
+              -2,
+              0,
+              0
+            ],
+            "middle2_r": [
+              0,
+              0,
+              0
+            ],
+            "ring_r": [
+              2,
+              0,
+              0
+            ],
+            "ring2_r": [
+              0,
+              0,
+              0
+            ],
+            "little_r": [
+              6,
+              0,
+              0
+            ],
+            "little2_r": [
+              0,
+              0,
+              0
+            ],
+            "thumb_r": [
+              -9,
+              0,
+              0
+            ],
+            "thumb2_r": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1049,
+          "bones": {
+            "spine": [
+              9.5,
+              4.0,
+              8.5
+            ],
+            "chest": [
+              16.5,
+              0.0,
+              12.0
+            ],
+            "head": [
+              7.5,
+              5.5,
+              12.0
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "upperarm_r": [
+              -36,
+              -12,
+              -10
+            ],
+            "forearm_r": [
+              -44,
+              0,
+              0
+            ],
+            "hand_r": [
+              48,
+              0,
+              0
+            ],
+            "index_r": [
+              0,
+              38,
+              0
+            ],
+            "index2_r": [
+              0,
+              44,
+              0
+            ],
+            "middle_r": [
+              0,
+              12,
+              0
+            ],
+            "middle2_r": [
+              0,
+              0,
+              0
+            ],
+            "ring_r": [
+              2,
+              18,
+              0
+            ],
+            "ring2_r": [
+              0,
+              0,
+              0
+            ],
+            "little_r": [
+              6,
+              22,
+              0
+            ],
+            "little2_r": [
+              0,
+              0,
+              0
+            ],
+            "thumb_r": [
+              -9,
+              0,
+              0
+            ],
+            "thumb2_r": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1065,
+          "bones": {
+            "spine": [
+              9.5,
+              4.0,
+              8.5
+            ],
+            "chest": [
+              16.5,
+              0.0,
+              12.0
+            ],
+            "head": [
+              7.5,
+              5.5,
+              12.0
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "upperarm_r": [
+              -34,
+              -12,
+              -10
+            ],
+            "forearm_r": [
+              -42,
+              0,
+              0
+            ],
+            "hand_r": [
+              44,
+              0,
+              0
+            ],
+            "index_r": [
+              -6,
+              0,
+              0
+            ],
+            "index2_r": [
+              0,
+              0,
+              0
+            ],
+            "middle_r": [
+              -2,
+              0,
+              0
+            ],
+            "middle2_r": [
+              0,
+              0,
+              0
+            ],
+            "ring_r": [
+              2,
+              0,
+              0
+            ],
+            "ring2_r": [
+              0,
+              0,
+              0
+            ],
+            "little_r": [
+              6,
+              0,
+              0
+            ],
+            "little2_r": [
+              0,
+              0,
+              0
+            ],
+            "thumb_r": [
+              -9,
+              0,
+              0
+            ],
+            "thumb2_r": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1080,
+          "bones": {
+            "spine": [
+              9.5,
+              4.0,
+              8.5
+            ],
+            "chest": [
+              16.5,
+              0.0,
+              12.0
+            ],
+            "head": [
+              7.5,
+              5.5,
+              12.0
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "upperarm_r": [
+              -34,
+              -12,
+              -10
+            ],
+            "forearm_r": [
+              -42,
+              0,
+              0
+            ],
+            "hand_r": [
+              44,
+              0,
+              0
+            ],
+            "index_r": [
+              -6,
+              0,
+              0
+            ],
+            "index2_r": [
+              0,
+              0,
+              0
+            ],
+            "middle_r": [
+              -2,
+              0,
+              0
+            ],
+            "middle2_r": [
+              0,
+              0,
+              0
+            ],
+            "ring_r": [
+              2,
+              0,
+              0
+            ],
+            "ring2_r": [
+              0,
+              0,
+              0
+            ],
+            "little_r": [
+              6,
+              0,
+              0
+            ],
+            "little2_r": [
+              0,
+              0,
+              0
+            ],
+            "thumb_r": [
+              -9,
+              0,
+              0
+            ],
+            "thumb2_r": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "name": "kang",
+      "id": "kg2",
+      "ghost": true,
+      "alive": 0.5,
+      "natural": false,
+      "at": [
+        0.11,
+        3.29,
+        0.42
+      ],
+      "rot_z": 0.0,
+      "clips": [
+        {
+          "clip": "kang_hover",
+          "at": 903,
+          "speed": 1.0,
+          "blend_in": 0,
+          "blend_out": 0,
+          "loops": 5
+        }
+      ],
+      "face": [
+        {
+          "f": 993,
+          "visor_open": 0.0,
+          "face_glow": 0.75,
+          "core": 0.85
+        }
+      ],
+      "pose": [
+        {
+          "f": 999,
+          "bones": {
+            "spine": [
+              0.5,
+              -4.5,
+              1.0
+            ],
+            "chest": [
+              5.5,
+              -5.5,
+              3.5
+            ],
+            "head": [
+              -9.0,
+              -5.0,
+              -3.5
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "forearm_r": [
+              0,
+              64,
+              0
+            ],
+            "hand_r": [
+              0,
+              21,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "index_r": [
+              0,
+              53,
+              0
+            ],
+            "index2_r": [
+              0,
+              62,
+              0
+            ],
+            "middle_r": [
+              0,
+              63,
+              0
+            ],
+            "middle2_r": [
+              0,
+              75,
+              0
+            ],
+            "ring_r": [
+              0,
+              48,
+              0
+            ],
+            "ring2_r": [
+              0,
+              63,
+              0
+            ],
+            "little_r": [
+              0,
+              44,
+              0
+            ],
+            "little2_r": [
+              0,
+              61,
+              0
+            ],
+            "thumb_r": [
+              12,
+              27,
+              0
+            ],
+            "thumb2_r": [
+              21,
+              9,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1018,
+          "bones": {
+            "spine": [
+              2.5,
+              -4.5,
+              3.0
+            ],
+            "chest": [
+              11.5,
+              -6.5,
+              7.5
+            ],
+            "head": [
+              2.0,
+              -3.0,
+              8.5
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "upperarm_r": [
+              -28,
+              -10,
+              -8
+            ],
+            "forearm_r": [
+              -38,
+              0,
+              0
+            ],
+            "hand_r": [
+              38,
+              0,
+              0
+            ],
+            "index_r": [
+              -6,
+              0,
+              0
+            ],
+            "index2_r": [
+              0,
+              0,
+              0
+            ],
+            "middle_r": [
+              -2,
+              0,
+              0
+            ],
+            "middle2_r": [
+              0,
+              0,
+              0
+            ],
+            "ring_r": [
+              2,
+              0,
+              0
+            ],
+            "ring2_r": [
+              0,
+              0,
+              0
+            ],
+            "little_r": [
+              6,
+              0,
+              0
+            ],
+            "little2_r": [
+              0,
+              0,
+              0
+            ],
+            "thumb_r": [
+              -9,
+              0,
+              0
+            ],
+            "thumb2_r": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1036,
+          "bones": {
+            "spine": [
+              2.5,
+              -4.5,
+              3.0
+            ],
+            "chest": [
+              11.5,
+              -6.5,
+              7.5
+            ],
+            "head": [
+              1.0,
+              -3.0,
+              6.5
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "upperarm_r": [
+              -36,
+              -12,
+              -10
+            ],
+            "forearm_r": [
+              -44,
+              0,
+              0
+            ],
+            "hand_r": [
+              46,
+              0,
+              0
+            ],
+            "index_r": [
+              -6,
+              0,
+              0
+            ],
+            "index2_r": [
+              0,
+              0,
+              0
+            ],
+            "middle_r": [
+              -2,
+              0,
+              0
+            ],
+            "middle2_r": [
+              0,
+              0,
+              0
+            ],
+            "ring_r": [
+              2,
+              0,
+              0
+            ],
+            "ring2_r": [
+              0,
+              0,
+              0
+            ],
+            "little_r": [
+              6,
+              0,
+              0
+            ],
+            "little2_r": [
+              0,
+              0,
+              0
+            ],
+            "thumb_r": [
+              -9,
+              0,
+              0
+            ],
+            "thumb2_r": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1052,
+          "bones": {
+            "spine": [
+              2.5,
+              -4.5,
+              3.0
+            ],
+            "chest": [
+              11.5,
+              -6.5,
+              7.5
+            ],
+            "head": [
+              0.0,
+              -4.0,
+              4.5
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "upperarm_r": [
+              -36,
+              -12,
+              -10
+            ],
+            "forearm_r": [
+              -44,
+              0,
+              0
+            ],
+            "hand_r": [
+              48,
+              0,
+              0
+            ],
+            "index_r": [
+              0,
+              38,
+              0
+            ],
+            "index2_r": [
+              0,
+              44,
+              0
+            ],
+            "middle_r": [
+              0,
+              12,
+              0
+            ],
+            "middle2_r": [
+              0,
+              0,
+              0
+            ],
+            "ring_r": [
+              2,
+              18,
+              0
+            ],
+            "ring2_r": [
+              0,
+              0,
+              0
+            ],
+            "little_r": [
+              6,
+              22,
+              0
+            ],
+            "little2_r": [
+              0,
+              0,
+              0
+            ],
+            "thumb_r": [
+              -9,
+              0,
+              0
+            ],
+            "thumb2_r": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1068,
+          "bones": {
+            "spine": [
+              2.5,
+              -4.5,
+              3.0
+            ],
+            "chest": [
+              11.5,
+              -6.5,
+              7.5
+            ],
+            "head": [
+              0.0,
+              -4.0,
+              4.5
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "upperarm_r": [
+              -34,
+              -12,
+              -10
+            ],
+            "forearm_r": [
+              -42,
+              0,
+              0
+            ],
+            "hand_r": [
+              44,
+              0,
+              0
+            ],
+            "index_r": [
+              -6,
+              0,
+              0
+            ],
+            "index2_r": [
+              0,
+              0,
+              0
+            ],
+            "middle_r": [
+              -2,
+              0,
+              0
+            ],
+            "middle2_r": [
+              0,
+              0,
+              0
+            ],
+            "ring_r": [
+              2,
+              0,
+              0
+            ],
+            "ring2_r": [
+              0,
+              0,
+              0
+            ],
+            "little_r": [
+              6,
+              0,
+              0
+            ],
+            "little2_r": [
+              0,
+              0,
+              0
+            ],
+            "thumb_r": [
+              -9,
+              0,
+              0
+            ],
+            "thumb2_r": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1083,
+          "bones": {
+            "spine": [
+              2.5,
+              -4.5,
+              3.0
+            ],
+            "chest": [
+              11.5,
+              -6.5,
+              7.5
+            ],
+            "head": [
+              0.0,
+              -4.0,
+              4.5
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "upperarm_r": [
+              -34,
+              -12,
+              -10
+            ],
+            "forearm_r": [
+              -42,
+              0,
+              0
+            ],
+            "hand_r": [
+              44,
+              0,
+              0
+            ],
+            "index_r": [
+              -6,
+              0,
+              0
+            ],
+            "index2_r": [
+              0,
+              0,
+              0
+            ],
+            "middle_r": [
+              -2,
+              0,
+              0
+            ],
+            "middle2_r": [
+              0,
+              0,
+              0
+            ],
+            "ring_r": [
+              2,
+              0,
+              0
+            ],
+            "ring2_r": [
+              0,
+              0,
+              0
+            ],
+            "little_r": [
+              6,
+              0,
+              0
+            ],
+            "little2_r": [
+              0,
+              0,
+              0
+            ],
+            "thumb_r": [
+              -9,
+              0,
+              0
+            ],
+            "thumb2_r": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "name": "kang",
+      "id": "kg3",
+      "ghost": true,
+      "alive": 0.5,
+      "natural": false,
+      "at": [
+        -0.14,
+        3.33,
+        0.38
+      ],
+      "rot_z": 0.0,
+      "clips": [
+        {
+          "clip": "kang_hover",
+          "at": 906,
+          "speed": 1.0,
+          "blend_in": 0,
+          "blend_out": 0,
+          "loops": 5
+        }
+      ],
+      "face": [
+        {
+          "f": 993,
+          "visor_open": 0.0,
+          "face_glow": 0.75,
+          "core": 0.85
+        }
+      ],
+      "pose": [
+        {
+          "f": 1002,
+          "bones": {
+            "spine": [
+              9.0,
+              5.5,
+              0.0
+            ],
+            "chest": [
+              12.0,
+              2.0,
+              3.0
+            ],
+            "head": [
+              0.5,
+              7.5,
+              -5.5
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "forearm_r": [
+              0,
+              64,
+              0
+            ],
+            "hand_r": [
+              0,
+              21,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "index_r": [
+              0,
+              53,
+              0
+            ],
+            "index2_r": [
+              0,
+              62,
+              0
+            ],
+            "middle_r": [
+              0,
+              63,
+              0
+            ],
+            "middle2_r": [
+              0,
+              75,
+              0
+            ],
+            "ring_r": [
+              0,
+              48,
+              0
+            ],
+            "ring2_r": [
+              0,
+              63,
+              0
+            ],
+            "little_r": [
+              0,
+              44,
+              0
+            ],
+            "little2_r": [
+              0,
+              61,
+              0
+            ],
+            "thumb_r": [
+              12,
+              27,
+              0
+            ],
+            "thumb2_r": [
+              21,
+              9,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1021,
+          "bones": {
+            "spine": [
+              11.0,
+              5.5,
+              2.0
+            ],
+            "chest": [
+              18.0,
+              1.0,
+              7.0
+            ],
+            "head": [
+              11.5,
+              9.5,
+              6.5
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "upperarm_r": [
+              -28,
+              -10,
+              -8
+            ],
+            "forearm_r": [
+              -38,
+              0,
+              0
+            ],
+            "hand_r": [
+              38,
+              0,
+              0
+            ],
+            "index_r": [
+              -6,
+              0,
+              0
+            ],
+            "index2_r": [
+              0,
+              0,
+              0
+            ],
+            "middle_r": [
+              -2,
+              0,
+              0
+            ],
+            "middle2_r": [
+              0,
+              0,
+              0
+            ],
+            "ring_r": [
+              2,
+              0,
+              0
+            ],
+            "ring2_r": [
+              0,
+              0,
+              0
+            ],
+            "little_r": [
+              6,
+              0,
+              0
+            ],
+            "little2_r": [
+              0,
+              0,
+              0
+            ],
+            "thumb_r": [
+              -9,
+              0,
+              0
+            ],
+            "thumb2_r": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1039,
+          "bones": {
+            "spine": [
+              11.0,
+              5.5,
+              2.0
+            ],
+            "chest": [
+              18.0,
+              1.0,
+              7.0
+            ],
+            "head": [
+              10.5,
+              9.5,
+              4.5
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "upperarm_r": [
+              -36,
+              -12,
+              -10
+            ],
+            "forearm_r": [
+              -44,
+              0,
+              0
+            ],
+            "hand_r": [
+              46,
+              0,
+              0
+            ],
+            "index_r": [
+              -6,
+              0,
+              0
+            ],
+            "index2_r": [
+              0,
+              0,
+              0
+            ],
+            "middle_r": [
+              -2,
+              0,
+              0
+            ],
+            "middle2_r": [
+              0,
+              0,
+              0
+            ],
+            "ring_r": [
+              2,
+              0,
+              0
+            ],
+            "ring2_r": [
+              0,
+              0,
+              0
+            ],
+            "little_r": [
+              6,
+              0,
+              0
+            ],
+            "little2_r": [
+              0,
+              0,
+              0
+            ],
+            "thumb_r": [
+              -9,
+              0,
+              0
+            ],
+            "thumb2_r": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1055,
+          "bones": {
+            "spine": [
+              11.0,
+              5.5,
+              2.0
+            ],
+            "chest": [
+              18.0,
+              1.0,
+              7.0
+            ],
+            "head": [
+              9.5,
+              8.5,
+              2.5
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "upperarm_r": [
+              -36,
+              -12,
+              -10
+            ],
+            "forearm_r": [
+              -44,
+              0,
+              0
+            ],
+            "hand_r": [
+              48,
+              0,
+              0
+            ],
+            "index_r": [
+              0,
+              38,
+              0
+            ],
+            "index2_r": [
+              0,
+              44,
+              0
+            ],
+            "middle_r": [
+              0,
+              12,
+              0
+            ],
+            "middle2_r": [
+              0,
+              0,
+              0
+            ],
+            "ring_r": [
+              2,
+              18,
+              0
+            ],
+            "ring2_r": [
+              0,
+              0,
+              0
+            ],
+            "little_r": [
+              6,
+              22,
+              0
+            ],
+            "little2_r": [
+              0,
+              0,
+              0
+            ],
+            "thumb_r": [
+              -9,
+              0,
+              0
+            ],
+            "thumb2_r": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1071,
+          "bones": {
+            "spine": [
+              11.0,
+              5.5,
+              2.0
+            ],
+            "chest": [
+              18.0,
+              1.0,
+              7.0
+            ],
+            "head": [
+              9.5,
+              8.5,
+              2.5
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "upperarm_r": [
+              -34,
+              -12,
+              -10
+            ],
+            "forearm_r": [
+              -42,
+              0,
+              0
+            ],
+            "hand_r": [
+              44,
+              0,
+              0
+            ],
+            "index_r": [
+              -6,
+              0,
+              0
+            ],
+            "index2_r": [
+              0,
+              0,
+              0
+            ],
+            "middle_r": [
+              -2,
+              0,
+              0
+            ],
+            "middle2_r": [
+              0,
+              0,
+              0
+            ],
+            "ring_r": [
+              2,
+              0,
+              0
+            ],
+            "ring2_r": [
+              0,
+              0,
+              0
+            ],
+            "little_r": [
+              6,
+              0,
+              0
+            ],
+            "little2_r": [
+              0,
+              0,
+              0
+            ],
+            "thumb_r": [
+              -9,
+              0,
+              0
+            ],
+            "thumb2_r": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1086,
+          "bones": {
+            "spine": [
+              11.0,
+              5.5,
+              2.0
+            ],
+            "chest": [
+              18.0,
+              1.0,
+              7.0
+            ],
+            "head": [
+              9.5,
+              8.5,
+              2.5
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "upperarm_r": [
+              -34,
+              -12,
+              -10
+            ],
+            "forearm_r": [
+              -42,
+              0,
+              0
+            ],
+            "hand_r": [
+              44,
+              0,
+              0
+            ],
+            "index_r": [
+              -6,
+              0,
+              0
+            ],
+            "index2_r": [
+              0,
+              0,
+              0
+            ],
+            "middle_r": [
+              -2,
+              0,
+              0
+            ],
+            "middle2_r": [
+              0,
+              0,
+              0
+            ],
+            "ring_r": [
+              2,
+              0,
+              0
+            ],
+            "ring2_r": [
+              0,
+              0,
+              0
+            ],
+            "little_r": [
+              6,
+              0,
+              0
+            ],
+            "little2_r": [
+              0,
+              0,
+              0
+            ],
+            "thumb_r": [
+              -9,
+              0,
+              0
+            ],
+            "thumb2_r": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        }
+      ]
+    }
+  ],
+  "camera": [
+    {
+      "f": 993,
+      "eye": [
+        0.28,
+        1.38,
+        0.7
+      ],
+      "target": [
+        0.02,
+        3.16,
+        1.92
+      ],
+      "fov": 34.0,
+      "roll": 0.0,
+      "ease": "smooth"
+    },
+    {
+      "f": 1035,
+      "eye": [
+        0.22,
+        1.58,
+        0.71
+      ],
+      "target": [
+        0.02,
+        3.16,
+        1.9
+      ],
+      "fov": 34.0,
+      "roll": 0.0,
+      "ease": "smooth"
+    },
+    {
+      "f": 1077,
+      "eye": [
+        0.16,
+        1.78,
+        0.72
+      ],
+      "target": [
+        0.02,
+        3.16,
+        1.88
+      ],
+      "fov": 34.0,
+      "roll": 0.0,
+      "ease": "smooth"
+    }
+  ],
+  "dof": [
+    {
+      "f": 993,
+      "focus_m": 2.266,
+      "fstop": 2.4,
+      "max_radius_px": 10.0
+    },
+    {
+      "f": 1035,
+      "focus_m": 2.095,
+      "fstop": 2.4,
+      "max_radius_px": 10.0
+    },
+    {
+      "f": 1077,
+      "focus_m": 1.932,
+      "fstop": 2.4,
+      "max_radius_px": 10.0
+    }
+  ],
+  "layers": [
+    {
+      "sculta": "main"
+    },
+    {
+      "ghost": "kg1",
+      "place": "front",
+      "alpha": 0.22,
+      "color": [
+        0.25,
+        0.55,
+        1.0
+      ],
+      "matte": "kang"
+    },
+    {
+      "ghost": "kg2",
+      "place": "front",
+      "alpha": 0.16,
+      "color": [
+        0.25,
+        0.55,
+        1.0
+      ],
+      "matte": "kang"
+    },
+    {
+      "ghost": "kg3",
+      "place": "front",
+      "alpha": 0.1,
+      "color": [
+        0.25,
+        0.55,
+        1.0
+      ],
+      "matte": "kang"
+    },
+    {
+      "fx": "beam",
+      "params": "ep03/shots/317/arc_bend.txt",
+      "place": "front"
+    },
+    {
+      "fx": "beam",
+      "params": "ep03/shots/317/arc_bend2.txt",
+      "place": "front"
+    },
+    {
+      "fx": "atmos",
+      "params": "ep03/shots/317/atmos.txt",
+      "place": "front"
+    }
+  ]
+}

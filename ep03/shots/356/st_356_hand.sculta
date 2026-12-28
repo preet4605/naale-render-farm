@@ -1,0 +1,4 @@
+# Shot 356 Wanda hand reveal: moody crimson backlight + restrained pale rim so creases glow and thumb seam reads
+spot(name="st_356_hand_key", at=(-0.45, -1.65, 0.25), target=(0.35, -0.10, -0.28), angle=42, inner=24, color=(0.94, 0.80, 0.78), intensity=28)
+spot(name="st_356_hand_crimson_rim", at=(0.55, 0.95, 0.15), target=(0.35, -0.05, -0.28), angle=46, inner=28, color=(1.0, 0.10, 0.08), intensity=145)
+spot(name="st_356_glass_under", at=(0.25, -0.95, -1.45), target=(0.35, 0.0, -0.30), angle=48, inner=30, color=(1.0, 0.16, 0.10), intensity=42)

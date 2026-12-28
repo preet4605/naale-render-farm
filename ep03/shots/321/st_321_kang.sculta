@@ -1,0 +1,2 @@
+light(name="st_321_key", at=(-1.2, 0.4, 2.35), color=(1.0, 0.80, 0.56), intensity=5.0)
+light(name="st_321_rim", at=(0.2, 4.4, 2.8), color=(0.48, 0.76, 1.0), intensity=4.5)

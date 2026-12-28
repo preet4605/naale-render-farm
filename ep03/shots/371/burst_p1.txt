@@ -1,0 +1,9 @@
+# P1 shatter burst at 2648
+center -6.0 2.6 1.5
+f0 2648
+life 22
+size 1.0
+dir 0.35 -1.0 0.3
+glow 0.45
+strength 0.55
+seed 11

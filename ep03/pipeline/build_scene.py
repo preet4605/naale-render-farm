@@ -14,6 +14,7 @@ from shotlib import (
     ShotError,
     as_time,
     frame_tag,
+    prop_rot_at,
     prop_transform_at,
     prop_visible_at,
     resolve_project_path,
@@ -326,6 +327,7 @@ def stage_props(
                 scale,
                 mat_prefix=f"p{i}_",
                 part_prefix=f"p{i}_",
+                rot_xyz=prop_rot_at(prop, frame),
             )
         dst_name = f"prop_{i}_{src.stem}_f{tag}.sculta"
         (work_dir / dst_name).write_text(txt, encoding="utf-8")
@@ -387,19 +389,35 @@ def _keep_last_directives(lines: list[str], prefixes: tuple[str, ...]) -> list[s
     return out
 
 
+def _character_match(chars, cid):
+    return next(((i, ch) for i, ch in enumerate(chars) if ch.get("id", ch["name"]) == cid), None)
+
+
 def write_frame_scene(
     shot: dict[str, Any],
     cam: dict[str, Any],
     work_dir: Path,
     marker_world: tuple[float, float, float] | None = None,
     marker_radius: float = 0.08,
+    *, ghost_id: str | None = None,
 ) -> Path:
     """Write a self-contained single-frame Sculta scene with no include lines."""
-    set_names, light_names, extra_name = stage_scene_assets(shot, work_dir)
+    assets = shot if ghost_id is None else dict(shot, sets=[], extra=None)
+    set_names, light_names, extra_name = stage_scene_assets(assets, work_dir)
     frame = cam["frame"]
     tag = frame_tag(frame)
     char_names = stage_characters(shot, frame, work_dir)
-    prop_names = stage_props(shot, frame, work_dir, char_names=char_names)
+    chars = shot.get("characters") or []
+    if ghost_id is None:
+        # Attachments and IK still need the original character indices.
+        prop_names = stage_props(shot, frame, work_dir, char_names=char_names)
+        char_names = [name for name, ch in zip(char_names, chars) if not ch.get("ghost")]
+    else:
+        match = _character_match(chars, ghost_id)
+        if match is None or not match[1].get("ghost"):
+            raise ShotError(f"unknown ghost '{ghost_id}'")
+        char_names = [char_names[match[0]]]
+        prop_names = []
     eye = cam["eye"]
     tgt = cam["target"]
     fov = float(cam["fov"])
@@ -436,7 +454,8 @@ def write_frame_scene(
         f"camera(eye=({eye[0]:.7f},{eye[1]:.7f},{eye[2]:.7f}), "
         f"target=({tgt[0]:.7f},{tgt[1]:.7f},{tgt[2]:.7f}), fov={fov:.6f})"
     )
-    scene_path = work_dir / f"scene_f{tag}.sculta"
+    stem = "scene" if ghost_id is None else f"ghost_{ghost_id}"
+    scene_path = work_dir / f"{stem}_f{tag}.sculta"
     scene_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return scene_path
 
@@ -452,10 +471,7 @@ def write_matte_scene(
     tag = frame_tag(frame)
     char_names = stage_characters(shot, frame, work_dir)
     chars = shot.get("characters") or []
-    char_match = next(
-        ((idx, ch) for idx, ch in enumerate(chars) if ch.get("id", ch["name"]) == prefix),
-        None,
-    )
+    char_match = _character_match(chars, prefix)
 
     matched_lines: list[str] = []
     if char_match is not None:

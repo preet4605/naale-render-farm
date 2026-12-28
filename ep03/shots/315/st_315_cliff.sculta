@@ -1,0 +1,5 @@
+# Shot 315 night cliff silhouette lighting (face stays completely dark/unseen)
+spot(name="st_315_moon_rim", at=(0.4, 6.2, 3.4), target=(0.0, 0.0, 1.25), angle=52, inner=26, color=(0.55, 0.72, 1.0), intensity=680)
+spot(name="st_315_cliff_rim", at=(-3.8, 4.5, 2.2), target=(0.0, 0.0, 0.6), angle=55, inner=28, color=(0.42, 0.58, 0.88), intensity=280)
+light(name="st_315_ring_glow", at=(0.0, -0.35, 1.30), color=(1.0, 0.48, 0.14), intensity=3.5)
+post(exposure=0.92, tonemap="aces", bloom=0, vignette=0.14, grain=0, ao=0.35, ao_radius=0.35)

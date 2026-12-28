@@ -1,0 +1,1509 @@
+{
+  "shot": 305,
+  "start": 300,
+  "end": 338,
+  "technique": "crash into the visor",
+  "why": "Drive straight into Kang's glass as six alternate Kangs slam into him in rapid succession, ending in a blinding white-blue flash.",
+  "sets": [
+    "ep03/assets/places/shaft.sculta"
+  ],
+  "lights": [
+    "ep03/assets/places/light_shaft.sculta"
+  ],
+  "props": [],
+  "characters": [
+    {
+      "id": "kang",
+      "name": "kang",
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rot_z": 0.0,
+      "clips": [
+        {
+          "clip": "fall_back",
+          "at": 300,
+          "speed": 1.0,
+          "from": 16.0,
+          "loops": 1.5,
+          "blend_in": 0,
+          "blend_out": 0
+        }
+      ],
+      "pose": [
+        {
+          "f": 300,
+          "ease": "smooth",
+          "bones": {
+            "chest": [
+              -8.0,
+              0.0,
+              0.0
+            ],
+            "head": [
+              14.0,
+              0.0,
+              0.0
+            ],
+            "upperarm_r": [
+              28.0,
+              -34.0,
+              16.0
+            ],
+            "forearm_r": [
+              24.0,
+              -10.0,
+              0.0
+            ],
+            "hand_r": [
+              8.0,
+              -12.0,
+              0.0
+            ],
+            "upperarm_l": [
+              100.0,
+              16.0,
+              -20.0
+            ],
+            "forearm_l": [
+              -28.0,
+              14.0,
+              0.0
+            ],
+            "hand_l": [
+              -10.0,
+              8.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "f": 304,
+          "ease": "out",
+          "bones": {
+            "chest": [
+              -12.0,
+              9.0,
+              6.0
+            ],
+            "head": [
+              20.0,
+              6.0,
+              -8.0
+            ],
+            "upperarm_r": [
+              28.0,
+              -34.0,
+              16.0
+            ],
+            "forearm_r": [
+              24.0,
+              -10.0,
+              0.0
+            ],
+            "hand_r": [
+              8.0,
+              -12.0,
+              0.0
+            ],
+            "upperarm_l": [
+              100.0,
+              16.0,
+              -20.0
+            ],
+            "forearm_l": [
+              -28.0,
+              14.0,
+              0.0
+            ],
+            "hand_l": [
+              -10.0,
+              8.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "f": 306,
+          "ease": "smooth",
+          "bones": {
+            "chest": [
+              -8.0,
+              0.0,
+              0.0
+            ],
+            "head": [
+              15.0,
+              0.0,
+              0.0
+            ],
+            "upperarm_r": [
+              28.0,
+              -34.0,
+              16.0
+            ],
+            "forearm_r": [
+              24.0,
+              -10.0,
+              0.0
+            ],
+            "hand_r": [
+              8.0,
+              -12.0,
+              0.0
+            ],
+            "upperarm_l": [
+              100.0,
+              16.0,
+              -20.0
+            ],
+            "forearm_l": [
+              -28.0,
+              14.0,
+              0.0
+            ],
+            "hand_l": [
+              -10.0,
+              8.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "f": 309,
+          "ease": "out",
+          "bones": {
+            "chest": [
+              -12.0,
+              -9.0,
+              -6.0
+            ],
+            "head": [
+              20.0,
+              -6.0,
+              8.0
+            ],
+            "upperarm_r": [
+              28.0,
+              -34.0,
+              16.0
+            ],
+            "forearm_r": [
+              24.0,
+              -10.0,
+              0.0
+            ],
+            "hand_r": [
+              8.0,
+              -12.0,
+              0.0
+            ],
+            "upperarm_l": [
+              100.0,
+              16.0,
+              -20.0
+            ],
+            "forearm_l": [
+              -28.0,
+              14.0,
+              0.0
+            ],
+            "hand_l": [
+              -10.0,
+              8.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "f": 311,
+          "ease": "smooth",
+          "bones": {
+            "chest": [
+              -8.0,
+              0.0,
+              0.0
+            ],
+            "head": [
+              15.0,
+              0.0,
+              0.0
+            ],
+            "upperarm_r": [
+              28.0,
+              -34.0,
+              16.0
+            ],
+            "forearm_r": [
+              24.0,
+              -10.0,
+              0.0
+            ],
+            "hand_r": [
+              8.0,
+              -12.0,
+              0.0
+            ],
+            "upperarm_l": [
+              100.0,
+              16.0,
+              -20.0
+            ],
+            "forearm_l": [
+              -28.0,
+              14.0,
+              0.0
+            ],
+            "hand_l": [
+              -10.0,
+              8.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "f": 314,
+          "ease": "out",
+          "bones": {
+            "chest": [
+              -12.0,
+              9.0,
+              6.0
+            ],
+            "head": [
+              20.0,
+              6.0,
+              -8.0
+            ],
+            "upperarm_r": [
+              28.0,
+              -34.0,
+              16.0
+            ],
+            "forearm_r": [
+              24.0,
+              -10.0,
+              0.0
+            ],
+            "hand_r": [
+              8.0,
+              -12.0,
+              0.0
+            ],
+            "upperarm_l": [
+              100.0,
+              16.0,
+              -20.0
+            ],
+            "forearm_l": [
+              -28.0,
+              14.0,
+              0.0
+            ],
+            "hand_l": [
+              -10.0,
+              8.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "f": 316,
+          "ease": "smooth",
+          "bones": {
+            "chest": [
+              -8.0,
+              0.0,
+              0.0
+            ],
+            "head": [
+              15.0,
+              0.0,
+              0.0
+            ],
+            "upperarm_r": [
+              28.0,
+              -34.0,
+              16.0
+            ],
+            "forearm_r": [
+              24.0,
+              -10.0,
+              0.0
+            ],
+            "hand_r": [
+              8.0,
+              -12.0,
+              0.0
+            ],
+            "upperarm_l": [
+              100.0,
+              16.0,
+              -20.0
+            ],
+            "forearm_l": [
+              -28.0,
+              14.0,
+              0.0
+            ],
+            "hand_l": [
+              -10.0,
+              8.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "f": 319,
+          "ease": "out",
+          "bones": {
+            "chest": [
+              -12.0,
+              -9.0,
+              -6.0
+            ],
+            "head": [
+              20.0,
+              -6.0,
+              8.0
+            ],
+            "upperarm_r": [
+              28.0,
+              -34.0,
+              16.0
+            ],
+            "forearm_r": [
+              24.0,
+              -10.0,
+              0.0
+            ],
+            "hand_r": [
+              8.0,
+              -12.0,
+              0.0
+            ],
+            "upperarm_l": [
+              100.0,
+              16.0,
+              -20.0
+            ],
+            "forearm_l": [
+              -28.0,
+              14.0,
+              0.0
+            ],
+            "hand_l": [
+              -10.0,
+              8.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "f": 321,
+          "ease": "smooth",
+          "bones": {
+            "chest": [
+              -8.0,
+              0.0,
+              0.0
+            ],
+            "head": [
+              15.0,
+              0.0,
+              0.0
+            ],
+            "upperarm_r": [
+              28.0,
+              -34.0,
+              16.0
+            ],
+            "forearm_r": [
+              24.0,
+              -10.0,
+              0.0
+            ],
+            "hand_r": [
+              8.0,
+              -12.0,
+              0.0
+            ],
+            "upperarm_l": [
+              100.0,
+              16.0,
+              -20.0
+            ],
+            "forearm_l": [
+              -28.0,
+              14.0,
+              0.0
+            ],
+            "hand_l": [
+              -10.0,
+              8.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "f": 324,
+          "ease": "out",
+          "bones": {
+            "chest": [
+              -12.0,
+              9.0,
+              6.0
+            ],
+            "head": [
+              20.0,
+              6.0,
+              -8.0
+            ],
+            "upperarm_r": [
+              28.0,
+              -34.0,
+              16.0
+            ],
+            "forearm_r": [
+              24.0,
+              -10.0,
+              0.0
+            ],
+            "hand_r": [
+              8.0,
+              -12.0,
+              0.0
+            ],
+            "upperarm_l": [
+              100.0,
+              16.0,
+              -20.0
+            ],
+            "forearm_l": [
+              -28.0,
+              14.0,
+              0.0
+            ],
+            "hand_l": [
+              -10.0,
+              8.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "f": 326,
+          "ease": "smooth",
+          "bones": {
+            "chest": [
+              -8.0,
+              0.0,
+              0.0
+            ],
+            "head": [
+              15.0,
+              0.0,
+              0.0
+            ],
+            "upperarm_r": [
+              28.0,
+              -34.0,
+              16.0
+            ],
+            "forearm_r": [
+              24.0,
+              -10.0,
+              0.0
+            ],
+            "hand_r": [
+              8.0,
+              -12.0,
+              0.0
+            ],
+            "upperarm_l": [
+              100.0,
+              16.0,
+              -20.0
+            ],
+            "forearm_l": [
+              -28.0,
+              14.0,
+              0.0
+            ],
+            "hand_l": [
+              -10.0,
+              8.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "f": 329,
+          "ease": "out",
+          "bones": {
+            "chest": [
+              -12.0,
+              -9.0,
+              -6.0
+            ],
+            "head": [
+              20.0,
+              -6.0,
+              8.0
+            ],
+            "upperarm_r": [
+              28.0,
+              -34.0,
+              16.0
+            ],
+            "forearm_r": [
+              24.0,
+              -10.0,
+              0.0
+            ],
+            "hand_r": [
+              8.0,
+              -12.0,
+              0.0
+            ],
+            "upperarm_l": [
+              100.0,
+              16.0,
+              -20.0
+            ],
+            "forearm_l": [
+              -28.0,
+              14.0,
+              0.0
+            ],
+            "hand_l": [
+              -10.0,
+              8.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "f": 331,
+          "ease": "smooth",
+          "bones": {
+            "chest": [
+              -8.0,
+              0.0,
+              0.0
+            ],
+            "head": [
+              15.0,
+              0.0,
+              0.0
+            ],
+            "upperarm_r": [
+              28.0,
+              -34.0,
+              16.0
+            ],
+            "forearm_r": [
+              24.0,
+              -10.0,
+              0.0
+            ],
+            "hand_r": [
+              8.0,
+              -12.0,
+              0.0
+            ],
+            "upperarm_l": [
+              100.0,
+              16.0,
+              -20.0
+            ],
+            "forearm_l": [
+              -28.0,
+              14.0,
+              0.0
+            ],
+            "hand_l": [
+              -10.0,
+              8.0,
+              0.0
+            ]
+          }
+        }
+      ],
+      "face": [
+        {
+          "f": 300,
+          "ease": "smooth",
+          "visor_open": 0.0,
+          "face_glow": 0.85,
+          "core": 0.75,
+          "wide_eyes": 1.0,
+          "brow_up": 0.9,
+          "brow_worry": 0.8,
+          "jaw_open": 0.55
+        },
+        {
+          "f": 304,
+          "ease": "hold",
+          "visor_open": 0.0,
+          "face_glow": 1.0,
+          "core": 1.0,
+          "wide_eyes": 1.0,
+          "brow_up": 1.0,
+          "brow_worry": 0.65,
+          "jaw_open": 0.85
+        },
+        {
+          "f": 306,
+          "ease": "smooth",
+          "visor_open": 0.0,
+          "face_glow": 0.78,
+          "core": 0.65,
+          "wide_eyes": 0.92,
+          "brow_up": 0.85,
+          "jaw_open": 0.55
+        },
+        {
+          "f": 309,
+          "ease": "hold",
+          "visor_open": 0.0,
+          "face_glow": 1.0,
+          "core": 1.0,
+          "wide_eyes": 1.0,
+          "brow_up": 1.0,
+          "brow_worry": 0.65,
+          "jaw_open": 0.85
+        },
+        {
+          "f": 311,
+          "ease": "smooth",
+          "visor_open": 0.0,
+          "face_glow": 0.78,
+          "core": 0.65,
+          "wide_eyes": 0.92,
+          "brow_up": 0.85,
+          "jaw_open": 0.55
+        },
+        {
+          "f": 314,
+          "ease": "hold",
+          "visor_open": 0.0,
+          "face_glow": 1.0,
+          "core": 1.0,
+          "wide_eyes": 1.0,
+          "brow_up": 1.0,
+          "brow_worry": 0.65,
+          "jaw_open": 0.85
+        },
+        {
+          "f": 316,
+          "ease": "smooth",
+          "visor_open": 0.0,
+          "face_glow": 0.78,
+          "core": 0.65,
+          "wide_eyes": 0.92,
+          "brow_up": 0.85,
+          "jaw_open": 0.55
+        },
+        {
+          "f": 319,
+          "ease": "hold",
+          "visor_open": 0.0,
+          "face_glow": 1.0,
+          "core": 1.0,
+          "wide_eyes": 1.0,
+          "brow_up": 1.0,
+          "brow_worry": 0.65,
+          "jaw_open": 0.85
+        },
+        {
+          "f": 321,
+          "ease": "smooth",
+          "visor_open": 0.0,
+          "face_glow": 0.78,
+          "core": 0.65,
+          "wide_eyes": 0.92,
+          "brow_up": 0.85,
+          "jaw_open": 0.55
+        },
+        {
+          "f": 324,
+          "ease": "hold",
+          "visor_open": 0.0,
+          "face_glow": 1.0,
+          "core": 1.0,
+          "wide_eyes": 1.0,
+          "brow_up": 1.0,
+          "brow_worry": 0.65,
+          "jaw_open": 0.85
+        },
+        {
+          "f": 326,
+          "ease": "smooth",
+          "visor_open": 0.0,
+          "face_glow": 0.78,
+          "core": 0.65,
+          "wide_eyes": 0.92,
+          "brow_up": 0.85,
+          "jaw_open": 0.55
+        },
+        {
+          "f": 329,
+          "ease": "hold",
+          "visor_open": 0.0,
+          "face_glow": 1.0,
+          "core": 1.0,
+          "wide_eyes": 1.0,
+          "brow_up": 1.0,
+          "brow_worry": 0.65,
+          "jaw_open": 0.85
+        },
+        {
+          "f": 331,
+          "ease": "smooth",
+          "visor_open": 0.0,
+          "face_glow": 0.78,
+          "core": 0.65,
+          "wide_eyes": 0.92,
+          "brow_up": 0.85,
+          "jaw_open": 0.55
+        },
+        {
+          "f": 336,
+          "ease": "in",
+          "visor_open": 0.0,
+          "face_glow": 1.0,
+          "core": 1.0,
+          "wide_eyes": 1.0,
+          "brow_up": 1.0,
+          "jaw_open": 0.9
+        }
+      ],
+      "alive": 1.0,
+      "natural": true,
+      "ground": -100.0
+    },
+    {
+      "id": "kg1",
+      "name": "kang",
+      "ghost": true,
+      "at": [
+        -0.75,
+        -0.35,
+        -0.95
+      ],
+      "rot_z": 0.0,
+      "move": [
+        {
+          "f": 300,
+          "at": [
+            -0.75,
+            -0.35,
+            -0.95
+          ],
+          "rot_z": -18.0,
+          "ease": "linear"
+        },
+        {
+          "f": 304,
+          "at": [
+            0.0,
+            0.02,
+            0.0
+          ],
+          "rot_z": 0.0,
+          "ease": "hold"
+        },
+        {
+          "f": 306,
+          "at": [
+            0.0,
+            0.02,
+            0.0
+          ],
+          "rot_z": 0.0,
+          "ease": "linear"
+        },
+        {
+          "f": 314,
+          "at": [
+            0.85,
+            0.25,
+            -0.8
+          ],
+          "rot_z": 18.0,
+          "ease": "linear"
+        },
+        {
+          "f": 319,
+          "at": [
+            0.0,
+            0.02,
+            0.0
+          ],
+          "rot_z": 0.0,
+          "ease": "hold"
+        },
+        {
+          "f": 337,
+          "at": [
+            0.0,
+            0.02,
+            0.0
+          ],
+          "rot_z": 0.0,
+          "ease": "hold"
+        }
+      ],
+      "clips": [
+        {
+          "clip": "fall_back",
+          "at": 300,
+          "speed": 1.02,
+          "from": 4.0,
+          "loops": 1.5,
+          "blend_in": 0,
+          "blend_out": 0
+        }
+      ],
+      "face": [
+        {
+          "f": 300,
+          "ease": "hold",
+          "visor_open": 0.0,
+          "face_glow": 1.0,
+          "core": 1.0,
+          "wide_eyes": 1.0
+        }
+      ],
+      "alive": 1.0,
+      "natural": true,
+      "ground": -100.0
+    },
+    {
+      "id": "kg2",
+      "name": "kang",
+      "ghost": true,
+      "at": [
+        0.8,
+        -0.45,
+        -0.9
+      ],
+      "rot_z": 0.0,
+      "move": [
+        {
+          "f": 300,
+          "at": [
+            0.8,
+            -0.45,
+            -0.9
+          ],
+          "rot_z": -18.0,
+          "ease": "linear"
+        },
+        {
+          "f": 309,
+          "at": [
+            0.0,
+            0.02,
+            0.0
+          ],
+          "rot_z": 0.0,
+          "ease": "hold"
+        },
+        {
+          "f": 311,
+          "at": [
+            0.0,
+            0.02,
+            0.0
+          ],
+          "rot_z": 0.0,
+          "ease": "linear"
+        },
+        {
+          "f": 319,
+          "at": [
+            -0.7,
+            0.3,
+            -0.85
+          ],
+          "rot_z": 18.0,
+          "ease": "linear"
+        },
+        {
+          "f": 324,
+          "at": [
+            0.0,
+            0.02,
+            0.0
+          ],
+          "rot_z": 0.0,
+          "ease": "hold"
+        },
+        {
+          "f": 337,
+          "at": [
+            0.0,
+            0.02,
+            0.0
+          ],
+          "rot_z": 0.0,
+          "ease": "hold"
+        }
+      ],
+      "clips": [
+        {
+          "clip": "fall_back",
+          "at": 300,
+          "speed": 1.02,
+          "from": 9.0,
+          "loops": 1.5,
+          "blend_in": 0,
+          "blend_out": 0
+        }
+      ],
+      "face": [
+        {
+          "f": 300,
+          "ease": "hold",
+          "visor_open": 0.0,
+          "face_glow": 1.0,
+          "core": 1.0,
+          "wide_eyes": 1.0
+        }
+      ],
+      "alive": 1.0,
+      "natural": true,
+      "ground": -100.0
+    },
+    {
+      "id": "kg3",
+      "name": "kang",
+      "ghost": true,
+      "at": [
+        -0.3,
+        0.65,
+        -1.05
+      ],
+      "rot_z": 0.0,
+      "move": [
+        {
+          "f": 300,
+          "at": [
+            -0.3,
+            0.65,
+            -1.05
+          ],
+          "rot_z": -18.0,
+          "ease": "linear"
+        },
+        {
+          "f": 314,
+          "at": [
+            0.0,
+            0.02,
+            0.0
+          ],
+          "rot_z": 0.0,
+          "ease": "hold"
+        },
+        {
+          "f": 316,
+          "at": [
+            0.0,
+            0.02,
+            0.0
+          ],
+          "rot_z": 0.0,
+          "ease": "linear"
+        },
+        {
+          "f": 324,
+          "at": [
+            0.35,
+            -0.55,
+            -0.95
+          ],
+          "rot_z": 18.0,
+          "ease": "linear"
+        },
+        {
+          "f": 329,
+          "at": [
+            0.0,
+            0.02,
+            0.0
+          ],
+          "rot_z": 0.0,
+          "ease": "hold"
+        },
+        {
+          "f": 337,
+          "at": [
+            0.0,
+            0.02,
+            0.0
+          ],
+          "rot_z": 0.0,
+          "ease": "hold"
+        }
+      ],
+      "clips": [
+        {
+          "clip": "fall_back",
+          "at": 300,
+          "speed": 1.02,
+          "from": 14.0,
+          "loops": 1.5,
+          "blend_in": 0,
+          "blend_out": 0
+        }
+      ],
+      "face": [
+        {
+          "f": 300,
+          "ease": "hold",
+          "visor_open": 0.0,
+          "face_glow": 1.0,
+          "core": 1.0,
+          "wide_eyes": 1.0
+        }
+      ],
+      "alive": 1.0,
+      "natural": true,
+      "ground": -100.0
+    }
+  ],
+  "camera": [
+    {
+      "f": 300,
+      "eye": [
+        0.16,
+        -0.35,
+        3.15
+      ],
+      "target": [
+        -0.1,
+        0.58,
+        1.16
+      ],
+      "fov": 44.0,
+      "roll": -4.0,
+      "ease": "smooth"
+    },
+    {
+      "f": 314,
+      "eye": [
+        0.06,
+        0.06,
+        2.38
+      ],
+      "target": [
+        -0.11,
+        0.62,
+        1.18
+      ],
+      "fov": 42.0,
+      "roll": 3.0,
+      "ease": "smooth"
+    },
+    {
+      "f": 325,
+      "eye": [
+        0.02,
+        0.34,
+        1.92
+      ],
+      "target": [
+        -0.08,
+        0.64,
+        1.18
+      ],
+      "fov": 38.0,
+      "roll": -2.0,
+      "ease": "in"
+    },
+    {
+      "f": 334,
+      "eye": [
+        0.04,
+        0.44,
+        1.72
+      ],
+      "target": [
+        -0.02,
+        0.64,
+        1.18
+      ],
+      "fov": 38.0,
+      "roll": 0.0,
+      "ease": "in"
+    },
+    {
+      "f": 337,
+      "eye": [
+        0.02,
+        0.48,
+        1.56
+      ],
+      "target": [
+        -0.01,
+        0.65,
+        1.18
+      ],
+      "fov": 38.0,
+      "roll": 0.0,
+      "ease": "hold"
+    }
+  ],
+  "shake": {
+    "amp": 0.007,
+    "freq": 11.0
+  },
+  "kicks": [
+    {
+      "f": 304,
+      "amp": 0.028,
+      "frames": 4,
+      "dir": [
+        0.4,
+        1.0
+      ],
+      "roll": 2.0
+    },
+    {
+      "f": 309,
+      "amp": 0.028,
+      "frames": 4,
+      "dir": [
+        -0.4,
+        1.0
+      ],
+      "roll": -2.0
+    },
+    {
+      "f": 314,
+      "amp": 0.028,
+      "frames": 4,
+      "dir": [
+        0.4,
+        1.0
+      ],
+      "roll": 2.0
+    },
+    {
+      "f": 319,
+      "amp": 0.028,
+      "frames": 4,
+      "dir": [
+        -0.4,
+        1.0
+      ],
+      "roll": -2.0
+    },
+    {
+      "f": 324,
+      "amp": 0.028,
+      "frames": 4,
+      "dir": [
+        0.4,
+        1.0
+      ],
+      "roll": 2.0
+    },
+    {
+      "f": 329,
+      "amp": 0.028,
+      "frames": 4,
+      "dir": [
+        -0.4,
+        1.0
+      ],
+      "roll": -2.0
+    }
+  ],
+  "motion_blur": [
+    {
+      "from": 325,
+      "to": 337,
+      "samples": 12,
+      "shutter": 0.4
+    }
+  ],
+  "dof": [
+    {
+      "f": 300,
+      "focus_m": 2.25,
+      "fstop": 2.4,
+      "max_radius_px": 7.0,
+      "ease": "smooth"
+    },
+    {
+      "f": 334,
+      "focus_m": 0.48,
+      "fstop": 1.8,
+      "max_radius_px": 9.0,
+      "ease": "smooth"
+    },
+    {
+      "f": 337,
+      "focus_m": 0.35,
+      "fstop": 1.6,
+      "max_radius_px": 10.0,
+      "ease": "hold"
+    }
+  ],
+  "grade": {
+    "exposure": 1.08,
+    "lift": [
+      0.01,
+      0.03,
+      0.08
+    ],
+    "tint": [
+      0.85,
+      0.96,
+      1.18
+    ],
+    "bloom": 0.35,
+    "vignette": 0.24,
+    "light_wrap": 0.35,
+    "ca": 1.0,
+    "grain": 0.016
+  },
+  "layers": [
+    {
+      "sculta": "main"
+    },
+    {
+      "ghost": "kg1",
+      "place": "front",
+      "matte": "kang",
+      "color": [
+        0.35,
+        0.72,
+        1.0
+      ],
+      "alpha": [
+        {
+          "f": 300,
+          "v": 0.0,
+          "ease": "hold"
+        },
+        {
+          "f": 303,
+          "v": 0.38,
+          "ease": "smooth"
+        },
+        {
+          "f": 304,
+          "v": 0.48,
+          "ease": "out"
+        },
+        {
+          "f": 306,
+          "v": 0.0,
+          "ease": "hold"
+        },
+        {
+          "f": 315,
+          "v": 0.0,
+          "ease": "in"
+        },
+        {
+          "f": 318,
+          "v": 0.4,
+          "ease": "smooth"
+        },
+        {
+          "f": 319,
+          "v": 0.5,
+          "ease": "out"
+        },
+        {
+          "f": 321,
+          "v": 0.0,
+          "ease": "hold"
+        },
+        {
+          "f": 337,
+          "v": 0.0,
+          "ease": "hold"
+        }
+      ]
+    },
+    {
+      "ghost": "kg2",
+      "place": "front",
+      "matte": "kang",
+      "color": [
+        0.48,
+        0.8,
+        1.0
+      ],
+      "alpha": [
+        {
+          "f": 300,
+          "v": 0.0,
+          "ease": "hold"
+        },
+        {
+          "f": 305,
+          "v": 0.0,
+          "ease": "in"
+        },
+        {
+          "f": 308,
+          "v": 0.38,
+          "ease": "smooth"
+        },
+        {
+          "f": 309,
+          "v": 0.48,
+          "ease": "out"
+        },
+        {
+          "f": 311,
+          "v": 0.0,
+          "ease": "hold"
+        },
+        {
+          "f": 320,
+          "v": 0.0,
+          "ease": "in"
+        },
+        {
+          "f": 323,
+          "v": 0.4,
+          "ease": "smooth"
+        },
+        {
+          "f": 324,
+          "v": 0.5,
+          "ease": "out"
+        },
+        {
+          "f": 326,
+          "v": 0.0,
+          "ease": "hold"
+        },
+        {
+          "f": 337,
+          "v": 0.0,
+          "ease": "hold"
+        }
+      ]
+    },
+    {
+      "ghost": "kg3",
+      "place": "front",
+      "matte": "kang",
+      "color": [
+        0.22,
+        0.58,
+        1.0
+      ],
+      "alpha": [
+        {
+          "f": 300,
+          "v": 0.0,
+          "ease": "hold"
+        },
+        {
+          "f": 310,
+          "v": 0.0,
+          "ease": "in"
+        },
+        {
+          "f": 313,
+          "v": 0.38,
+          "ease": "smooth"
+        },
+        {
+          "f": 314,
+          "v": 0.48,
+          "ease": "out"
+        },
+        {
+          "f": 316,
+          "v": 0.0,
+          "ease": "hold"
+        },
+        {
+          "f": 325,
+          "v": 0.0,
+          "ease": "in"
+        },
+        {
+          "f": 328,
+          "v": 0.4,
+          "ease": "smooth"
+        },
+        {
+          "f": 329,
+          "v": 0.5,
+          "ease": "out"
+        },
+        {
+          "f": 331,
+          "v": 0.0,
+          "ease": "hold"
+        },
+        {
+          "f": 337,
+          "v": 0.0,
+          "ease": "hold"
+        }
+      ]
+    },
+    {
+      "fx": "ghostrush",
+      "params": "ep03/shots/305/fx_ghostrush.txt",
+      "place": "front",
+      "matte": "kang"
+    },
+    {
+      "fx": "atmos",
+      "params": "ep03/shots/305/fx_atmos.txt",
+      "place": "front"
+    },
+    {
+      "fx": "kang_eyes",
+      "params": "ep03/shots/305/fx_glint_1.txt",
+      "place": "front"
+    },
+    {
+      "fx": "kang_eyes",
+      "params": "ep03/shots/305/fx_glint_2.txt",
+      "place": "front"
+    },
+    {
+      "fx": "kang_eyes",
+      "params": "ep03/shots/305/fx_glint_3.txt",
+      "place": "front"
+    },
+    {
+      "fx": "kang_eyes",
+      "params": "ep03/shots/305/fx_glint_4.txt",
+      "place": "front"
+    },
+    {
+      "fx": "kang_eyes",
+      "params": "ep03/shots/305/fx_glint_5.txt",
+      "place": "front"
+    },
+    {
+      "fx": "kang_eyes",
+      "params": "ep03/shots/305/fx_glint_6.txt",
+      "place": "front"
+    },
+    {
+      "fx": "white_dissolve",
+      "params": "ep03/shots/305/fx_flash337.txt",
+      "place": "front"
+    }
+  ]
+}

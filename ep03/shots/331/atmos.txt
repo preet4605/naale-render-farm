@@ -1,0 +1,4 @@
+shafts 0.6
+motes 0.7
+embers 0.6
+haze 0.25

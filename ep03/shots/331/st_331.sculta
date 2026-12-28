@@ -1,0 +1,2 @@
+light(name="echo_fill", at=(0.40,0.50,1.72), color=(0.30,0.61,1.0), intensity=1.05)
+spot(name="echo_rim", at=(-0.95,1.35,2.05), target=(0.10,0.78,1.48), angle=48, inner=24, color=(0.24,0.64,1.0), intensity=170)

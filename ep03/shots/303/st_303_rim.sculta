@@ -1,0 +1,3 @@
+# Crisp rim separation for Kang silhouette against the bright magenta hole (shot 303)
+spot(name="st_303_rim_a", at=(2.4, 2.6, 15.5), target=(0.04, -0.02, 7.0), angle=38, inner=18, color=(0.95, 0.52, 1.0), intensity=950)
+spot(name="st_303_rim_b", at=(-2.6, 2.2, 13.5), target=(0.04, -0.02, 7.0), angle=38, inner=18, color=(0.35, 0.82, 1.0), intensity=780)

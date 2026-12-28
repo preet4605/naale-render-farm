@@ -1,0 +1,3 @@
+# Kang OTS portrait key and rim (shot 310)
+spot(name="st_310_key", at=(-1.1, 1.4, 2.55), target=(0.0, 3.2, 2.04), angle=48, inner=26, color=(0.94, 0.88, 0.82), intensity=95)
+spot(name="st_310_rim", at=(2.2, 5.1, 2.95), target=(0.0, 3.2, 2.05), angle=48, inner=26, color=(0.28, 0.72, 1.0), intensity=480)

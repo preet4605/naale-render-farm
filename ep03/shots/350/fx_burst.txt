@@ -1,0 +1,9 @@
+# Shot 350 molten stone sparks under ant hind foot
+center 0.764 -4.128 25.500
+f0 3344
+life 34
+size 0.28
+dir -0.15 0.85 0.45
+glow 0.40
+strength 0.14
+seed 350.0

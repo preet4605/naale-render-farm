@@ -1,0 +1,2 @@
+light(name="st_325_echo_blue", at=(0.18, 0.55, 1.72), color=(0.35, 0.66, 1.0), intensity=4.2)
+light(name="st_325_team_key", at=(-1.1, 0.15, 2.10), color=(1.0, 0.80, 0.58), intensity=3.8)

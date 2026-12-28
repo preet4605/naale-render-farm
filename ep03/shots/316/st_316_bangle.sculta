@@ -1,0 +1,4 @@
+# Shot 316 blue bangle flare + balanced key/rim on Kamala and Kate
+light(name="st_316_bangle_glow", at=(1.02, -1.48, 1.16), color=(0.22, 0.68, 1.0), intensity=22)
+spot(name="st_316_key", at=(0.10, -0.15, 2.05), target=(0.82, -1.65, 1.48), angle=52, inner=28, color=(0.88, 0.93, 1.0), intensity=42)
+spot(name="st_316_rim", at=(1.65, -3.10, 2.25), target=(0.88, -1.65, 1.46), angle=50, inner=26, color=(0.28, 0.72, 1.0), intensity=185)

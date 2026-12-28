@@ -1,0 +1,15 @@
+# Shot 349 red river flowing up the pipe conduit
+p0 0.0 3.30 0.0
+p1 0.0 3.30 14.0
+p2 0.0 3.30 28.0
+p3 0.0 3.30 42.0
+p4 0.0 3.30 56.0
+p5 0.0 3.30 68.0
+width 0.76
+on 1.0
+fill 1.0
+speed 11.0
+color 1.0 0.14 0.08
+vein 0.25
+sparks 0.85
+seed 349.0

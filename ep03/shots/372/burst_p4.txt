@@ -1,0 +1,9 @@
+# P4 shatter burst at 2688
+center 2.8 3.6 1.9
+f0 2688
+life 22
+size 1.0
+dir -0.5 -0.85 0.25
+glow 0.45
+strength 0.55
+seed 12

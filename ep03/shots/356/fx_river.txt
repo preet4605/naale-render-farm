@@ -1,0 +1,13 @@
+# Shot 356 red river climbing up into the glass wall
+p0 0.35 0.55 -6.5
+p1 0.35 0.45 -3.6
+p2 0.35 0.35 -1.6
+p3 0.35 0.22 -0.30
+width 0.52
+on 3841:1.0 3858:0.9 3868:0.35 3876:0.15 3920:0.10
+fill 1.0
+speed 13.0
+color 1.0 0.10 0.08
+vein 0.30
+sparks 0.85
+seed 356.0

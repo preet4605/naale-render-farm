@@ -1,0 +1,4 @@
+# Shot 341: red pipe backlight behind the crowd + blue Kang rim ahead of Scott
+spot(name="st_341_scott_key", at=(-6.2, -2.6, 2.1), target=(-8.4, -0.6, 1.48), angle=54, inner=32, color=(0.72, 0.84, 1.0), intensity=24.0)
+spot(name="st_341_pipe_back", at=(14.0, 0.0, 2.8), target=(-4.0, 0.0, 1.4), angle=62, inner=38, color=(1.0, 0.22, 0.12), intensity=900.0)
+light(name="st_341_kang_glow", at=(3.6, 0.4, 1.9), color=(0.30, 0.68, 1.0), intensity=45.0)

@@ -1,0 +1,5 @@
+# Shot 347 Kang close portrait key, crack glow, rim and foreground Scott edge
+spot(name="st_347_key", at=(-0.65, -0.35, 2.25), target=(0.45, 1.60, 1.56), angle=44, inner=24, color=(0.95, 0.89, 0.84), intensity=45)
+spot(name="st_347_crack", at=(0.72, 1.05, 1.66), target=(0.48, 1.56, 1.62), angle=50, inner=24, color=(0.24, 0.70, 1.0), intensity=12)
+spot(name="st_347_rim", at=(1.85, 3.15, 2.60), target=(0.45, 1.60, 1.60), angle=46, inner=24, color=(0.26, 0.68, 1.0), intensity=420)
+spot(name="st_347_scott_rim", at=(0.95, 1.35, 2.15), target=(-0.48, 0.25, 1.45), angle=48, inner=26, color=(0.30, 0.66, 1.0), intensity=110)

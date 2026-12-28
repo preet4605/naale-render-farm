@@ -1,0 +1,9 @@
+# Shot 345 split dust ring (no burst)
+center 0.0 0.0 0.0
+f0 2982
+life 14
+radius 4.0
+strength 0.7
+color 0.45 0.75 1.0
+dust 0.7
+seed 1.0

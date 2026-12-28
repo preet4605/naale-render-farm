@@ -1,0 +1,9 @@
+# Directional stone burst with rolling dust puffs and ballistic splinters
+center 0.2 1.6 1.4
+f0 0
+life 30
+size 1.4
+dir -0.5 -0.6 0.4
+glow 0.4
+strength 1.0
+seed 1.0

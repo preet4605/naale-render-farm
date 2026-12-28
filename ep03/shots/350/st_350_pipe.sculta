@@ -1,0 +1,4 @@
+# Shot 350 beam glow, molten stone edge, and Scott/Cassie readability rim
+spot(name="st_350_blue_up", at=(0.0, -1.6, 12.0), target=(0.0, -3.1, 25.0), angle=50, inner=30, color=(0.20, 0.62, 1.0), intensity=390)
+spot(name="st_350_molten", at=(0.5, -3.15, 22.8), target=(0.764, -4.128, 25.5), angle=52, inner=26, color=(1.0, 0.42, 0.12), intensity=48)
+spot(name="st_350_scott_fill", at=(0.65, -1.1, 28.4), target=(-0.25, -2.55, 25.6), angle=48, inner=28, color=(0.88, 0.90, 1.0), intensity=130)

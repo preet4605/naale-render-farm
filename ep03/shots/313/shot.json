@@ -1,0 +1,466 @@
+{
+  "shot": 313,
+  "why": "Slow push into the kitchen wall clock connects the stopped time directly to Kang's watching eyes while Hank's silhouette hides the vials.",
+  "technique": "Continuous push from 1.2 m to 0.35 m onto the wall clock face, shallow f/1.8 focus keeping the background silhouette anonymous.",
+  "sets": [
+    "ep02/assets/kitchen/kitchen.sculta"
+  ],
+  "lights": [
+    "ep02/assets/kitchen/kitchen_light.sculta",
+    "ep03/shots/313/st_313_kitchen.sculta"
+  ],
+  "props": [
+    {
+      "file": "ep02/assets/props/kitchen_clock.sculta",
+      "at": [
+        1.25,
+        2.13,
+        2.47
+      ],
+      "rot_z": 0.0,
+      "scale": 1.0
+    },
+    {
+      "file": "ep02/assets/props/fridge.sculta",
+      "at": [
+        -1.85,
+        0.8,
+        0.0
+      ],
+      "rot_z": 90.0,
+      "scale": 1.0
+    },
+    {
+      "file": "ep02/assets/props/vial_case.sculta",
+      "scale": 1.0,
+      "keys": [
+        {
+          "f": 840,
+          "at": [
+            0.16,
+            1.52,
+            0.86
+          ],
+          "rot": [
+            0,
+            0,
+            12
+          ],
+          "ease": "smooth"
+        },
+        {
+          "f": 879,
+          "at": [
+            0.14,
+            1.56,
+            0.8
+          ],
+          "rot": [
+            5,
+            0,
+            10
+          ],
+          "ease": "smooth"
+        },
+        {
+          "f": 894,
+          "at": [
+            0.06,
+            1.78,
+            0.34
+          ],
+          "rot": [
+            0,
+            0,
+            4
+          ],
+          "ease": "smooth"
+        },
+        {
+          "f": 911,
+          "at": [
+            0.06,
+            1.82,
+            0.24
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ],
+          "ease": "hold"
+        }
+      ]
+    }
+  ],
+  "extra": "ep03/shots/313/scene_extra.sculta",
+  "characters": [
+    {
+      "name": "rebel_a",
+      "id": "hank_bg",
+      "alive": 0.6,
+      "natural": true,
+      "at": [
+        0.1,
+        1.38,
+        0.0
+      ],
+      "rot_z": 182.0,
+      "clips": [
+        {
+          "clip": "stand_tired",
+          "at": 830,
+          "speed": 0.92,
+          "loops": 3,
+          "blend_in": 0,
+          "blend_out": 0
+        }
+      ],
+      "pose": [
+        {
+          "f": 840,
+          "bones": {
+            "spine": [
+              8,
+              0,
+              0
+            ],
+            "chest": [
+              10,
+              0,
+              0
+            ],
+            "head": [
+              12,
+              0,
+              0
+            ],
+            "upperarm_l": [
+              -28,
+              6,
+              4
+            ],
+            "forearm_l": [
+              -55,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              -30,
+              -6,
+              -4
+            ],
+            "forearm_r": [
+              -58,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 879,
+          "bones": {
+            "spine": [
+              10,
+              0,
+              0
+            ],
+            "chest": [
+              12,
+              0,
+              0
+            ],
+            "head": [
+              14,
+              0,
+              0
+            ],
+            "upperarm_l": [
+              -32,
+              6,
+              4
+            ],
+            "forearm_l": [
+              -52,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              -34,
+              -6,
+              -4
+            ],
+            "forearm_r": [
+              -54,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 894,
+          "bones": {
+            "spine": [
+              30,
+              0,
+              0
+            ],
+            "chest": [
+              26,
+              0,
+              0
+            ],
+            "head": [
+              16,
+              0,
+              0
+            ],
+            "upperarm_l": [
+              -52,
+              8,
+              4
+            ],
+            "forearm_l": [
+              -28,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              -54,
+              -8,
+              -4
+            ],
+            "forearm_r": [
+              -26,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 903,
+          "bones": {
+            "spine": [
+              22,
+              0,
+              6
+            ],
+            "chest": [
+              18,
+              0,
+              10
+            ],
+            "head": [
+              8,
+              0,
+              32
+            ],
+            "upperarm_l": [
+              -36,
+              6,
+              4
+            ],
+            "forearm_l": [
+              -40,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              -38,
+              -6,
+              -4
+            ],
+            "forearm_r": [
+              -42,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 911,
+          "bones": {
+            "spine": [
+              14,
+              0,
+              2
+            ],
+            "chest": [
+              12,
+              0,
+              4
+            ],
+            "head": [
+              10,
+              0,
+              14
+            ],
+            "upperarm_l": [
+              -28,
+              6,
+              4
+            ],
+            "forearm_l": [
+              -45,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              -30,
+              -6,
+              -4
+            ],
+            "forearm_r": [
+              -45,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        }
+      ]
+    }
+  ],
+  "camera": [
+    {
+      "f": 840,
+      "eye": [
+        1.84,
+        -0.78,
+        1.36
+      ],
+      "target": [
+        0.16,
+        1.56,
+        1.05
+      ],
+      "fov": 51.0,
+      "roll": 0.0,
+      "ease": "smooth"
+    },
+    {
+      "f": 853,
+      "eye": [
+        1.68,
+        -0.47,
+        1.38
+      ],
+      "target": [
+        0.21,
+        1.56,
+        1.03
+      ],
+      "fov": 49.0,
+      "roll": 0.0,
+      "ease": "smooth"
+    },
+    {
+      "f": 867,
+      "eye": [
+        1.14,
+        1.36,
+        2.34
+      ],
+      "target": [
+        1.15,
+        2.12,
+        2.36
+      ],
+      "fov": 40.0,
+      "roll": 0.0,
+      "ease": "smooth"
+    },
+    {
+      "f": 890,
+      "eye": [
+        1.21,
+        1.62,
+        2.43
+      ],
+      "target": [
+        1.22,
+        2.13,
+        2.45
+      ],
+      "fov": 36.0,
+      "roll": 0.0,
+      "ease": "smooth"
+    },
+    {
+      "f": 911,
+      "eye": [
+        1.25,
+        1.78,
+        2.47
+      ],
+      "target": [
+        1.25,
+        2.13,
+        2.47
+      ],
+      "fov": 34.0,
+      "roll": 0.0,
+      "ease": "smooth"
+    }
+  ],
+  "dof": [
+    {
+      "f": 840,
+      "focus_m": 2.892,
+      "fstop": 1.8,
+      "max_radius_px": 14.0
+    },
+    {
+      "f": 867,
+      "focus_m": 0.789,
+      "fstop": 1.8,
+      "max_radius_px": 14.0
+    },
+    {
+      "f": 890,
+      "focus_m": 0.513,
+      "fstop": 1.8,
+      "max_radius_px": 12.0
+    },
+    {
+      "f": 911,
+      "focus_m": 0.35,
+      "fstop": 1.8,
+      "max_radius_px": 10.0
+    }
+  ],
+  "layers": [
+    {
+      "sculta": "main"
+    },
+    {
+      "fx": "kang_eyes",
+      "params": "ep03/shots/313/kang_eyes.txt",
+      "place": "front"
+    },
+    {
+      "fx": "atmos",
+      "params": "ep03/shots/313/atmos.txt",
+      "place": "front"
+    }
+  ],
+  "grade": {
+    "exposure": 0.98,
+    "lift": [
+      0.0,
+      0.0,
+      0.01
+    ],
+    "tint": [
+      0.96,
+      0.98,
+      1.04
+    ],
+    "bloom": 0.16,
+    "vignette": 0.22
+  }
+}

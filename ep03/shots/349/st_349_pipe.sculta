@@ -1,0 +1,4 @@
+# Shot 349 pipe climb fill and red conduit bounce
+spot(name="st_349_top_fill", at=(0.4, -0.5, 29.5), target=(0.0, -2.5, 19.0), angle=50, inner=30, color=(1.0, 0.86, 0.72), intensity=950)
+spot(name="st_349_red_bounce", at=(0.0, 2.2, 22.0), target=(0.0, -2.8, 18.0), angle=52, inner=32, color=(1.0, 0.22, 0.14), intensity=1100)
+spot(name="st_349_low_rim", at=(0.0, 0.0, 7.5), target=(0.0, -2.6, 15.0), angle=52, inner=28, color=(0.24, 0.56, 1.0), intensity=1600)

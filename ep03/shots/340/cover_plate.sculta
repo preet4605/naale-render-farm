@@ -1,0 +1,4 @@
+# Shot 340 bronze pipe cover plate
+units("m")
+mat_def("cp_bronze", color=(0.56, 0.38, 0.22), metallic=0.82, roughness=0.38)
+cp_slab = box(0.14, 1.55, 1.55) | mat("cp_bronze")

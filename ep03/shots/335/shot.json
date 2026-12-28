@@ -1,0 +1,1853 @@
+{
+  "shot": 335,
+  "technique": "Handheld close-ups with whip-pans between Kate and Scott",
+  "why": "Land the dry comic exchange and snap Scott's visor shut right as battle begins.",
+  "sets": [
+    "ep03/assets/cellar/cellar.sculta"
+  ],
+  "lights": [
+    "ep03/assets/cellar/arena/light_duel.sculta",
+    "ep03/shots/335/st_335.sculta"
+  ],
+  "props": [
+    {
+      "file": "ep03/assets/cellar/arena/dressing.sculta",
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "file": "ep03/assets/cellar/arena/gear_a.sculta",
+      "at": [
+        -4.5,
+        10.5,
+        4.6
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "spin": [
+        0,
+        0.6,
+        0
+      ],
+      "spin_from": 2640
+    },
+    {
+      "file": "ep03/assets/cellar/arena/gear_a.sculta",
+      "at": [
+        3.6,
+        11.5,
+        6.2
+      ],
+      "rot": [
+        0,
+        8,
+        0
+      ],
+      "spin": [
+        0,
+        -0.6,
+        0
+      ],
+      "spin_from": 2640
+    },
+    {
+      "file": "ep03/assets/cellar/arena/gear_b.sculta",
+      "at": [
+        0.2,
+        9.0,
+        2.3
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "spin": [
+        0,
+        1.1,
+        0
+      ],
+      "spin_from": 2640
+    },
+    {
+      "file": "ep03/assets/cellar/arena/pillar.sculta",
+      "at": [
+        -6.0,
+        2.6,
+        0.0
+      ]
+    },
+    {
+      "file": "ep03/assets/cellar/arena/pillar.sculta",
+      "at": [
+        -3.4,
+        4.4,
+        0.0
+      ]
+    },
+    {
+      "file": "ep03/assets/cellar/arena/pillar.sculta",
+      "at": [
+        -2.4,
+        1.5,
+        0.0
+      ]
+    },
+    {
+      "file": "ep03/assets/cellar/arena/pillar.sculta",
+      "at": [
+        2.8,
+        3.6,
+        0.0
+      ]
+    },
+    {
+      "file": "ep03/assets/cellar/arena/pillar.sculta",
+      "at": [
+        5.6,
+        2.0,
+        0.0
+      ]
+    },
+    {
+      "file": "ep03/assets/places/cables.sculta",
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "file": "ep03/assets/cellar/arena/gear_a.sculta",
+      "at": [
+        -5.0,
+        -10.5,
+        4.5
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "spin": [
+        0,
+        0.55,
+        0
+      ],
+      "spin_from": 2640
+    },
+    {
+      "file": "ep03/assets/cellar/arena/gear_b.sculta",
+      "at": [
+        4.5,
+        -9.5,
+        3.4
+      ],
+      "rot": [
+        0.0,
+        12.0,
+        0.0
+      ],
+      "spin": [
+        0,
+        -0.85,
+        0
+      ],
+      "spin_from": 2640
+    },
+    {
+      "file": "ep03/assets/cellar/arena/chunk_2.sculta",
+      "at": [
+        -2.8,
+        -6.2,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        22
+      ],
+      "scale": 1.4
+    },
+    {
+      "file": "ep03/assets/cellar/arena/chunk_3.sculta",
+      "at": [
+        2.2,
+        -5.8,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        -40
+      ],
+      "scale": 1.25
+    },
+    {
+      "file": "ep03/assets/cellar/arena/chunk_4.sculta",
+      "at": [
+        -0.9,
+        -7.2,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        75
+      ],
+      "scale": 1.1
+    },
+    {
+      "file": "ep03/assets/places/cage.sculta",
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "file": "ep02/assets/props/bow.sculta",
+      "at": [
+        1.32,
+        -1.78,
+        1.38
+      ],
+      "rot": [
+        0.0,
+        8.0,
+        198.0
+      ]
+    },
+    {
+      "file": "ep03/assets/figures/drone_open.sculta",
+      "at": [
+        -2.6,
+        0.6,
+        3.0
+      ],
+      "rot": [
+        0,
+        0,
+        -18
+      ]
+    },
+    {
+      "file": "ep03/assets/figures/drone_open.sculta",
+      "at": [
+        2.4,
+        0.9,
+        3.1
+      ],
+      "rot": [
+        0,
+        0,
+        18
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "name": "kate",
+      "id": "kate",
+      "alive": 1.0,
+      "natural": true,
+      "at": [
+        1.5,
+        -2.1,
+        0.0
+      ],
+      "rot_z": 196.0,
+      "clips": [
+        {
+          "clip": "draw_fire",
+          "at": 2331,
+          "speed": 1.0,
+          "blend_in": 0,
+          "blend_out": 0
+        }
+      ],
+      "blinks": [
+        2304,
+        2331
+      ],
+      "speech": [
+        "KT01",
+        "KT02"
+      ],
+      "face": [
+        {
+          "f": 2293,
+          "squint_l": 0.706,
+          "squint_r": 0.518,
+          "brow_angry": 0.418,
+          "look_left": 0.648,
+          "lip_press": 0.662,
+          "brow_raise_r": 0.18,
+          "look_up": 0.55,
+          "look_right": 0.35
+        },
+        {
+          "f": 2295,
+          "squint_l": 0.735,
+          "squint_r": 0.54,
+          "brow_angry": 0.435,
+          "look_left": 0.8,
+          "lip_press": 0.69,
+          "brow_raise_r": 0.188,
+          "look_up": 0.0
+        },
+        {
+          "f": 2309,
+          "squint_l": 0.637,
+          "squint_r": 0.468,
+          "brow_angry": 0.377,
+          "look_left": 0.8,
+          "lip_press": 0.598,
+          "brow_raise_r": 0.163
+        },
+        {
+          "f": 2326,
+          "lip_press": 0.475,
+          "blink_l": 0.475,
+          "blink_r": 0.475,
+          "brow_raise_r": 0.475,
+          "mouth_wide": 0.228,
+          "look_left": 0.65
+        },
+        {
+          "f": 2337,
+          "lip_press": 0.35,
+          "blink_l": 0.539,
+          "blink_r": 0.539,
+          "brow_raise_r": 0.35,
+          "mouth_wide": 0.168,
+          "smirk_l": 0.45,
+          "smile": 0.373,
+          "squint_l": 0.279,
+          "squint_r": 0.279,
+          "brow_up": 0.144,
+          "look_left": 0.55
+        },
+        {
+          "f": 2345,
+          "smirk_l": 0.72,
+          "smile": 0.598,
+          "blink_l": 0.302,
+          "blink_r": 0.302,
+          "squint_l": 0.446,
+          "squint_r": 0.446,
+          "brow_up": 0.23,
+          "look_left": 0.45
+        }
+      ],
+      "pose": [
+        {
+          "f": 2293,
+          "bones": {
+            "head": [
+              -10,
+              -8,
+              -4
+            ],
+            "chest": [
+              2,
+              -6,
+              0
+            ],
+            "upperarm_l": [
+              -62,
+              16,
+              12
+            ],
+            "forearm_l": [
+              -18,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              -58,
+              -14,
+              -18
+            ],
+            "forearm_r": [
+              -82,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 2295,
+          "bones": {
+            "head": [
+              -8,
+              -12,
+              -10
+            ],
+            "chest": [
+              2,
+              -6,
+              0
+            ],
+            "upperarm_l": [
+              -62,
+              16,
+              12
+            ],
+            "forearm_l": [
+              -18,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              -58,
+              -14,
+              -18
+            ],
+            "forearm_r": [
+              -82,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 2326,
+          "bones": {
+            "head": [
+              -4,
+              -14,
+              -14
+            ],
+            "chest": [
+              0,
+              -8,
+              0
+            ],
+            "upperarm_l": [
+              -60,
+              14,
+              10
+            ],
+            "forearm_l": [
+              -18,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              -58,
+              -12,
+              -16
+            ],
+            "forearm_r": [
+              -80,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 2340,
+          "bones": {
+            "head": [
+              -2,
+              -12,
+              -18
+            ],
+            "chest": [
+              2,
+              -6,
+              0
+            ],
+            "upperarm_l": [
+              -52,
+              26,
+              18
+            ],
+            "forearm_l": [
+              -22,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              -58,
+              -12,
+              -18
+            ],
+            "forearm_r": [
+              -84,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 2345,
+          "bones": {
+            "head": [
+              -2,
+              -12,
+              -18
+            ],
+            "chest": [
+              4,
+              -4,
+              0
+            ],
+            "upperarm_l": [
+              -64,
+              14,
+              10
+            ],
+            "forearm_l": [
+              -16,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              -42,
+              -18,
+              -28
+            ],
+            "forearm_r": [
+              -48,
+              0,
+              0
+            ]
+          },
+          "ease": "out"
+        }
+      ]
+    },
+    {
+      "name": "scott",
+      "id": "scott",
+      "alive": 1.0,
+      "natural": true,
+      "at": [
+        -0.3,
+        -1.2,
+        0.0
+      ],
+      "rot_z": 162.0,
+      "clips": [
+        {
+          "clip": "stand_tense",
+          "at": 2293,
+          "speed": 1.0,
+          "blend_in": 0,
+          "blend_out": 0,
+          "loops": 5
+        }
+      ],
+      "blinks": [
+        2317
+      ],
+      "speech": [
+        "S05"
+      ],
+      "face": [
+        {
+          "f": 2293,
+          "visor": 1,
+          "armour": 7,
+          "lens_broken": 1,
+          "wide_eyes": 0.65,
+          "brow_up": 0.65,
+          "brow_worry": 0.182,
+          "jaw_open": 0.52,
+          "mouth_round": 0.358,
+          "look_right": 0.65
+        },
+        {
+          "f": 2312,
+          "visor": 1,
+          "armour": 7,
+          "lens_broken": 1,
+          "wide_eyes": 1.0,
+          "brow_up": 0.9,
+          "brow_worry": 0.252,
+          "jaw_open": 0.72,
+          "mouth_round": 0.495,
+          "look_right": 0.65
+        },
+        {
+          "f": 2320,
+          "visor": 1,
+          "armour": 7,
+          "lens_broken": 1,
+          "wide_eyes": 0.85,
+          "brow_up": 0.85,
+          "brow_worry": 0.238,
+          "jaw_open": 0.799,
+          "mouth_round": 0.468,
+          "brow_angry": 0.35,
+          "squint_l": 0.087,
+          "squint_r": 0.087,
+          "sneer_l": 0.35,
+          "sneer_r": 0.262,
+          "mouth_wide": 0.35,
+          "sad": 0.35,
+          "look_right": 0.55
+        },
+        {
+          "f": 2326,
+          "visor": 0,
+          "armour": 7,
+          "lens_broken": 1,
+          "brow_angry": 0.45,
+          "squint_l": 0.113,
+          "squint_r": 0.113,
+          "sneer_l": 0.45,
+          "sneer_r": 0.338,
+          "mouth_wide": 0.45,
+          "jaw_open": 0.153,
+          "sad": 0.45,
+          "brow_worry": 0.55
+        },
+        {
+          "f": 2348,
+          "visor": 0,
+          "armour": 7,
+          "lens_broken": 1,
+          "brow_angry": 0.5,
+          "squint_l": 0.125,
+          "squint_r": 0.125,
+          "sneer_l": 0.5,
+          "sneer_r": 0.375,
+          "mouth_wide": 0.5,
+          "jaw_open": 0.17,
+          "sad": 0.5,
+          "brow_worry": 0.5
+        }
+      ],
+      "pose": [
+        {
+          "f": 2293,
+          "bones": {
+            "head": [
+              -2,
+              10,
+              12
+            ],
+            "chest": [
+              6,
+              4,
+              0
+            ],
+            "upperarm_l": [
+              -28,
+              12,
+              10
+            ],
+            "forearm_l": [
+              -56,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              -26,
+              -12,
+              -10
+            ],
+            "forearm_r": [
+              -52,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 2312,
+          "bones": {
+            "head": [
+              -6,
+              14,
+              18
+            ],
+            "chest": [
+              10,
+              8,
+              0
+            ],
+            "upperarm_l": [
+              -42,
+              18,
+              14
+            ],
+            "forearm_l": [
+              -72,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              -38,
+              -18,
+              -14
+            ],
+            "forearm_r": [
+              -68,
+              0,
+              0
+            ]
+          },
+          "ease": "out"
+        },
+        {
+          "f": 2322,
+          "bones": {
+            "head": [
+              4,
+              12,
+              14
+            ],
+            "chest": [
+              12,
+              6,
+              0
+            ],
+            "upperarm_l": [
+              -48,
+              18,
+              14
+            ],
+            "forearm_l": [
+              -78,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              -44,
+              -18,
+              -14
+            ],
+            "forearm_r": [
+              -74,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 2348,
+          "bones": {
+            "head": [
+              2,
+              6,
+              6
+            ],
+            "chest": [
+              10,
+              2,
+              0
+            ],
+            "upperarm_l": [
+              -34,
+              14,
+              10
+            ],
+            "forearm_l": [
+              -62,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              -30,
+              -14,
+              -10
+            ],
+            "forearm_r": [
+              -58,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "name": "cassie",
+      "id": "cassie",
+      "alive": 1.0,
+      "natural": true,
+      "at": [
+        -1.15,
+        -1.55,
+        0.0
+      ],
+      "rot_z": 166.39,
+      "clips": [
+        {
+          "clip": "stand_tense",
+          "at": 2279,
+          "speed": 1.06,
+          "blend_in": 0,
+          "blend_out": 0,
+          "loops": 5
+        }
+      ],
+      "face": [
+        {
+          "f": 2293,
+          "wide_eyes": 0.55,
+          "brow_up": 0.55,
+          "brow_worry": 0.154,
+          "jaw_open": 0.44,
+          "mouth_round": 0.303
+        },
+        {
+          "f": 2320,
+          "brow_angry": 0.55,
+          "squint_l": 0.138,
+          "squint_r": 0.138,
+          "sneer_l": 0.55,
+          "sneer_r": 0.413,
+          "mouth_wide": 0.55,
+          "jaw_open": 0.187,
+          "sad": 0.55
+        }
+      ],
+      "pose": [
+        {
+          "f": 2293,
+          "bones": {
+            "upperarm_l": [
+              -10,
+              5,
+              4
+            ],
+            "forearm_l": [
+              -28,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              -8,
+              -5,
+              -4
+            ],
+            "forearm_r": [
+              -24,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "name": "kamala",
+      "id": "kamala",
+      "alive": 1.0,
+      "natural": true,
+      "at": [
+        0.75,
+        -1.7,
+        0.0
+      ],
+      "rot_z": -171.3,
+      "clips": [
+        {
+          "clip": "stand_tired",
+          "at": 2286,
+          "speed": 0.96,
+          "blend_in": 0,
+          "blend_out": 0,
+          "loops": 5
+        }
+      ],
+      "face": [
+        {
+          "f": 2293,
+          "wide_eyes": 0.65,
+          "brow_up": 0.65,
+          "brow_worry": 0.182,
+          "jaw_open": 0.52,
+          "mouth_round": 0.358
+        },
+        {
+          "f": 2324,
+          "brow_angry": 0.65,
+          "squint_l": 0.163,
+          "squint_r": 0.163,
+          "sneer_l": 0.65,
+          "sneer_r": 0.488,
+          "mouth_wide": 0.65,
+          "jaw_open": 0.221,
+          "sad": 0.65
+        }
+      ],
+      "pose": [
+        {
+          "f": 2293,
+          "bones": {
+            "upperarm_l": [
+              -12,
+              6,
+              4
+            ],
+            "forearm_l": [
+              -34,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              -14,
+              -6,
+              -4
+            ],
+            "forearm_r": [
+              -38,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "name": "kang",
+      "id": "kang",
+      "alive": 1.0,
+      "natural": true,
+      "at": [
+        0.55,
+        2.55,
+        0.58
+      ],
+      "rot_z": 0.0,
+      "clips": [
+        {
+          "clip": "kang_hover",
+          "at": 2260,
+          "speed": 1.0,
+          "blend_in": 0,
+          "blend_out": 0,
+          "loops": 4
+        }
+      ],
+      "face": [
+        {
+          "f": 2293,
+          "visor_open": 0.0,
+          "face_glow": 0.55,
+          "core": 0.6
+        }
+      ],
+      "pose": [
+        {
+          "f": 2293,
+          "bones": {
+            "head": [
+              -5,
+              0,
+              0
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "forearm_r": [
+              0,
+              64,
+              0
+            ],
+            "hand_r": [
+              0,
+              21,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "index_r": [
+              0,
+              53,
+              0
+            ],
+            "index2_r": [
+              0,
+              62,
+              0
+            ],
+            "middle_r": [
+              0,
+              63,
+              0
+            ],
+            "middle2_r": [
+              0,
+              75,
+              0
+            ],
+            "ring_r": [
+              0,
+              48,
+              0
+            ],
+            "ring2_r": [
+              0,
+              63,
+              0
+            ],
+            "little_r": [
+              0,
+              44,
+              0
+            ],
+            "little2_r": [
+              0,
+              61,
+              0
+            ],
+            "thumb_r": [
+              12,
+              27,
+              0
+            ],
+            "thumb2_r": [
+              21,
+              9,
+              0
+            ]
+          },
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "name": "kang",
+      "id": "kg1",
+      "ghost": true,
+      "alive": 0.5,
+      "natural": false,
+      "at": [
+        0.47,
+        2.61,
+        0.58
+      ],
+      "rot_z": 0.0,
+      "clips": [
+        {
+          "clip": "kang_hover",
+          "at": 2167,
+          "speed": 1.0,
+          "blend_in": 0,
+          "blend_out": 0,
+          "loops": 5
+        }
+      ],
+      "face": [
+        {
+          "f": 2293,
+          "visor_open": 0.0,
+          "face_glow": 0.75,
+          "core": 0.85
+        }
+      ],
+      "pose": [
+        {
+          "f": 2296,
+          "bones": {
+            "head": [
+              -1.5,
+              4.5,
+              4.0
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "forearm_r": [
+              0,
+              64,
+              0
+            ],
+            "hand_r": [
+              0,
+              21,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "index_r": [
+              0,
+              53,
+              0
+            ],
+            "index2_r": [
+              0,
+              62,
+              0
+            ],
+            "middle_r": [
+              0,
+              63,
+              0
+            ],
+            "middle2_r": [
+              0,
+              75,
+              0
+            ],
+            "ring_r": [
+              0,
+              48,
+              0
+            ],
+            "ring2_r": [
+              0,
+              63,
+              0
+            ],
+            "little_r": [
+              0,
+              44,
+              0
+            ],
+            "little2_r": [
+              0,
+              61,
+              0
+            ],
+            "thumb_r": [
+              12,
+              27,
+              0
+            ],
+            "thumb2_r": [
+              21,
+              9,
+              0
+            ],
+            "spine": [
+              3.5,
+              4.0,
+              2.5
+            ],
+            "chest": [
+              2.5,
+              3.0,
+              2.0
+            ]
+          },
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "name": "kang",
+      "id": "kg2",
+      "ghost": true,
+      "alive": 0.5,
+      "natural": false,
+      "at": [
+        0.66,
+        2.64,
+        0.6
+      ],
+      "rot_z": 0.0,
+      "clips": [
+        {
+          "clip": "kang_hover",
+          "at": 2170,
+          "speed": 1.0,
+          "blend_in": 0,
+          "blend_out": 0,
+          "loops": 5
+        }
+      ],
+      "face": [
+        {
+          "f": 2293,
+          "visor_open": 0.0,
+          "face_glow": 0.75,
+          "core": 0.85
+        }
+      ],
+      "pose": [
+        {
+          "f": 2299,
+          "bones": {
+            "head": [
+              -9.0,
+              -5.0,
+              -3.5
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "forearm_r": [
+              0,
+              64,
+              0
+            ],
+            "hand_r": [
+              0,
+              21,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "index_r": [
+              0,
+              53,
+              0
+            ],
+            "index2_r": [
+              0,
+              62,
+              0
+            ],
+            "middle_r": [
+              0,
+              63,
+              0
+            ],
+            "middle2_r": [
+              0,
+              75,
+              0
+            ],
+            "ring_r": [
+              0,
+              48,
+              0
+            ],
+            "ring2_r": [
+              0,
+              63,
+              0
+            ],
+            "little_r": [
+              0,
+              44,
+              0
+            ],
+            "little2_r": [
+              0,
+              61,
+              0
+            ],
+            "thumb_r": [
+              12,
+              27,
+              0
+            ],
+            "thumb2_r": [
+              21,
+              9,
+              0
+            ],
+            "spine": [
+              -3.5,
+              -4.5,
+              -3.0
+            ],
+            "chest": [
+              -2.5,
+              -3.5,
+              -2.5
+            ]
+          },
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "name": "kang",
+      "id": "kg3",
+      "ghost": true,
+      "alive": 0.5,
+      "natural": false,
+      "at": [
+        0.41,
+        2.68,
+        0.56
+      ],
+      "rot_z": 0.0,
+      "clips": [
+        {
+          "clip": "kang_hover",
+          "at": 2173,
+          "speed": 1.0,
+          "blend_in": 0,
+          "blend_out": 0,
+          "loops": 5
+        }
+      ],
+      "face": [
+        {
+          "f": 2293,
+          "visor_open": 0.0,
+          "face_glow": 0.75,
+          "core": 0.85
+        }
+      ],
+      "pose": [
+        {
+          "f": 2302,
+          "bones": {
+            "head": [
+              0.5,
+              7.5,
+              -5.5
+            ],
+            "upperarm_l": [
+              26,
+              0,
+              0
+            ],
+            "upperarm_r": [
+              26,
+              0,
+              0
+            ],
+            "forearm_l": [
+              4,
+              -77,
+              0
+            ],
+            "forearm_r": [
+              0,
+              64,
+              0
+            ],
+            "hand_r": [
+              0,
+              21,
+              0
+            ],
+            "hand_l": [
+              0,
+              -14,
+              0
+            ],
+            "index_l": [
+              -2,
+              -9,
+              0
+            ],
+            "index2_l": [
+              0,
+              -14,
+              0
+            ],
+            "middle_l": [
+              0,
+              -13,
+              0
+            ],
+            "middle2_l": [
+              0,
+              -19,
+              0
+            ],
+            "ring_l": [
+              1,
+              -18,
+              0
+            ],
+            "ring2_l": [
+              0,
+              -25,
+              0
+            ],
+            "little_l": [
+              3,
+              -24,
+              0
+            ],
+            "little2_l": [
+              0,
+              -31,
+              0
+            ],
+            "thumb_l": [
+              7,
+              -5,
+              0
+            ],
+            "thumb2_l": [
+              9,
+              -7,
+              0
+            ],
+            "index_r": [
+              0,
+              53,
+              0
+            ],
+            "index2_r": [
+              0,
+              62,
+              0
+            ],
+            "middle_r": [
+              0,
+              63,
+              0
+            ],
+            "middle2_r": [
+              0,
+              75,
+              0
+            ],
+            "ring_r": [
+              0,
+              48,
+              0
+            ],
+            "ring2_r": [
+              0,
+              63,
+              0
+            ],
+            "little_r": [
+              0,
+              44,
+              0
+            ],
+            "little2_r": [
+              0,
+              61,
+              0
+            ],
+            "thumb_r": [
+              12,
+              27,
+              0
+            ],
+            "thumb2_r": [
+              21,
+              9,
+              0
+            ],
+            "spine": [
+              5.0,
+              5.5,
+              -4.0
+            ],
+            "chest": [
+              4.0,
+              4.0,
+              -3.0
+            ]
+          },
+          "ease": "smooth"
+        }
+      ]
+    }
+  ],
+  "camera": [
+    {
+      "f": 2293,
+      "eye": [
+        1.22,
+        -0.78,
+        1.56
+      ],
+      "target": [
+        1.48,
+        -2.08,
+        1.52
+      ],
+      "fov": 32.0,
+      "roll": 0.0,
+      "ease": "smooth"
+    },
+    {
+      "f": 2309,
+      "eye": [
+        1.18,
+        -0.82,
+        1.55
+      ],
+      "target": [
+        1.48,
+        -2.08,
+        1.52
+      ],
+      "fov": 32.0,
+      "roll": -1.5,
+      "ease": "in"
+    },
+    {
+      "f": 2312,
+      "eye": [
+        -0.04,
+        0.25,
+        1.58
+      ],
+      "target": [
+        -0.3,
+        -1.18,
+        1.54
+      ],
+      "fov": 30.0,
+      "roll": 1.5,
+      "ease": "out"
+    },
+    {
+      "f": 2323,
+      "eye": [
+        0.0,
+        0.2,
+        1.57
+      ],
+      "target": [
+        -0.3,
+        -1.18,
+        1.54
+      ],
+      "fov": 30.0,
+      "roll": 0.0,
+      "ease": "in"
+    },
+    {
+      "f": 2326,
+      "eye": [
+        1.24,
+        -0.8,
+        1.56
+      ],
+      "target": [
+        1.48,
+        -2.08,
+        1.52
+      ],
+      "fov": 32.0,
+      "roll": -1.0,
+      "ease": "out"
+    },
+    {
+      "f": 2348,
+      "eye": [
+        1.26,
+        -0.76,
+        1.56
+      ],
+      "target": [
+        1.5,
+        -2.08,
+        1.5
+      ],
+      "fov": 32.0,
+      "roll": 0.0,
+      "ease": "smooth"
+    }
+  ],
+  "dof": [
+    {
+      "f": 2293,
+      "focus_m": 1.33,
+      "fstop": 2.0,
+      "max_radius_px": 14,
+      "ease": "smooth"
+    },
+    {
+      "f": 2309,
+      "focus_m": 1.33,
+      "fstop": 2.0,
+      "max_radius_px": 14,
+      "ease": "smooth"
+    },
+    {
+      "f": 2312,
+      "focus_m": 1.45,
+      "fstop": 1.8,
+      "max_radius_px": 14,
+      "ease": "smooth"
+    },
+    {
+      "f": 2323,
+      "focus_m": 1.4,
+      "fstop": 1.8,
+      "max_radius_px": 14,
+      "ease": "smooth"
+    },
+    {
+      "f": 2326,
+      "focus_m": 1.33,
+      "fstop": 2.0,
+      "max_radius_px": 14,
+      "ease": "smooth"
+    },
+    {
+      "f": 2348,
+      "focus_m": 1.33,
+      "fstop": 2.0,
+      "max_radius_px": 14,
+      "ease": "smooth"
+    }
+  ],
+  "shake": {
+    "amp": 0.006,
+    "freq": 1.8,
+    "seed": 335
+  },
+  "motion_blur": [
+    {
+      "from": 2309,
+      "to": 2312,
+      "samples": 16,
+      "shutter": 0.35
+    },
+    {
+      "from": 2323,
+      "to": 2326,
+      "samples": 16,
+      "shutter": 0.35
+    }
+  ],
+  "layers": [
+    {
+      "sculta": "main"
+    },
+    {
+      "ghost": "kg1",
+      "place": "front",
+      "alpha": 0.22,
+      "color": [
+        0.25,
+        0.55,
+        1.0
+      ],
+      "matte": "kang"
+    },
+    {
+      "ghost": "kg2",
+      "place": "front",
+      "alpha": 0.16,
+      "color": [
+        0.25,
+        0.55,
+        1.0
+      ],
+      "matte": "kang"
+    },
+    {
+      "ghost": "kg3",
+      "place": "front",
+      "alpha": 0.1,
+      "color": [
+        0.25,
+        0.55,
+        1.0
+      ],
+      "matte": "kang"
+    },
+    {
+      "fx": "atmos",
+      "params": "ep03/shots/335/atmos.txt",
+      "place": "front"
+    }
+  ]
+}

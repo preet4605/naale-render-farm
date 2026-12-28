@@ -1,0 +1,315 @@
+{
+  "shot": 353,
+  "start": 3665,
+  "end": 3706,
+  "technique": "Tight close-up (fov 27, f/1.6), Cassie soft on the left edge, subtle handheld breathing.",
+  "why": "Isolate the terrifying 8-frame delay between Scott's mouth smiling (3668) and his eyes crinkling (3676) as he checks her reaction.",
+  "sets": [
+    "ep03/assets/places/pipe.sculta"
+  ],
+  "lights": [
+    "ep03/shots/353/st_353_pipe_light.sculta",
+    "ep03/shots/353/st_353_ledge.sculta"
+  ],
+  "props": [],
+  "characters": [
+    {
+      "name": "cassie",
+      "id": "cassie",
+      "alive": 1.0,
+      "natural": true,
+      "ground": 30.0,
+      "at": [
+        -0.3,
+        -2.52,
+        30.115
+      ],
+      "rot_z": 195.0,
+      "clips": [
+        {
+          "clip": "sit_pant",
+          "at": 3635,
+          "speed": 0.92,
+          "loops": 2,
+          "blend_in": 0,
+          "blend_out": 0
+        }
+      ],
+      "blinks": [
+        3694
+      ],
+      "face": [
+        {
+          "f": 3665,
+          "smile": 0.6,
+          "brow_worry": 0.45,
+          "look_left": 0.68
+        },
+        {
+          "f": 3705,
+          "smile": 0.48,
+          "brow_worry": 0.52,
+          "look_left": 0.72
+        }
+      ],
+      "pose": [
+        {
+          "f": 3665,
+          "bones": {
+            "head": [
+              0.0,
+              -3.0,
+              -26.0
+            ],
+            "spine": [
+              5.0,
+              -2.0,
+              -4.0
+            ]
+          }
+        },
+        {
+          "f": 3705,
+          "bones": {
+            "head": [
+              1.0,
+              -3.0,
+              -28.0
+            ],
+            "spine": [
+              5.0,
+              -2.0,
+              -4.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "scott",
+      "id": "scott",
+      "alive": 1.0,
+      "natural": true,
+      "ground": 30.0,
+      "at": [
+        -0.78,
+        -2.68,
+        30.115
+      ],
+      "rot_z": 182.0,
+      "clips": [
+        {
+          "clip": "sit_pant",
+          "at": 3645,
+          "speed": 0.9,
+          "loops": 2,
+          "blend_in": 0,
+          "blend_out": 0
+        }
+      ],
+      "blinks": [
+        3686
+      ],
+      "speech": [
+        "S08"
+      ],
+      "face": [
+        {
+          "f": 3665,
+          "armour": 7,
+          "lens_broken": 1,
+          "visor": 1,
+          "smile": 0.18,
+          "squint_l": 0.0,
+          "squint_r": 0.0,
+          "brow_worry": 0.18,
+          "look_right": 0.35
+        },
+        {
+          "f": 3668,
+          "armour": 7,
+          "lens_broken": 1,
+          "visor": 1,
+          "smile": 0.72,
+          "mouth_wide": 0.58,
+          "jaw_open": 0.4,
+          "squint_l": 0.0,
+          "squint_r": 0.0,
+          "brow_worry": 0.12,
+          "look_right": 0.38
+        },
+        {
+          "f": 3675,
+          "armour": 7,
+          "lens_broken": 1,
+          "visor": 1,
+          "smile": 0.78,
+          "mouth_wide": 0.52,
+          "jaw_open": 0.28,
+          "squint_l": 0.02,
+          "squint_r": 0.02,
+          "brow_worry": 0.08,
+          "look_right": 0.42
+        },
+        {
+          "f": 3676,
+          "armour": 7,
+          "lens_broken": 1,
+          "visor": 1,
+          "smile": 0.84,
+          "mouth_wide": 0.48,
+          "jaw_open": 0.22,
+          "squint_l": 0.64,
+          "squint_r": 0.64,
+          "brow_worry": 0.05,
+          "look_right": 0.44
+        },
+        {
+          "f": 3690,
+          "armour": 7,
+          "lens_broken": 1,
+          "visor": 1,
+          "smile": 0.74,
+          "squint_l": 0.45,
+          "squint_r": 0.45,
+          "brow_worry": 0.2,
+          "look_right": 0.68
+        },
+        {
+          "f": 3705,
+          "armour": 7,
+          "lens_broken": 1,
+          "visor": 1,
+          "smile": 0.72,
+          "squint_l": 0.35,
+          "squint_r": 0.35,
+          "brow_worry": 0.22,
+          "look_right": 0.52
+        }
+      ],
+      "pose": [
+        {
+          "f": 3665,
+          "bones": {
+            "head": [
+              2.0,
+              2.0,
+              14.0
+            ],
+            "spine": [
+              5.0,
+              2.0,
+              4.0
+            ]
+          }
+        },
+        {
+          "f": 3670,
+          "bones": {
+            "head": [
+              -2.0,
+              4.0,
+              16.0
+            ],
+            "spine": [
+              4.0,
+              3.0,
+              4.0
+            ]
+          }
+        },
+        {
+          "f": 3688,
+          "bones": {
+            "head": [
+              0.0,
+              2.0,
+              20.0
+            ],
+            "spine": [
+              5.0,
+              2.0,
+              4.0
+            ]
+          }
+        },
+        {
+          "f": 3705,
+          "bones": {
+            "head": [
+              0.0,
+              1.0,
+              16.0
+            ],
+            "spine": [
+              5.0,
+              1.0,
+              3.0
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "camera": [
+    {
+      "f": 3665,
+      "eye": [
+        -0.6,
+        -1.16,
+        31.18
+      ],
+      "target": [
+        -0.82,
+        -2.46,
+        31.06
+      ],
+      "fov": 27.0,
+      "roll": 0.0,
+      "ease": "smooth"
+    },
+    {
+      "f": 3705,
+      "eye": [
+        -0.61,
+        -1.18,
+        31.18
+      ],
+      "target": [
+        -0.82,
+        -2.46,
+        31.06
+      ],
+      "fov": 26.8,
+      "roll": 0.0,
+      "ease": "smooth"
+    }
+  ],
+  "shake": {
+    "amp": 0.0022,
+    "freq": 0.65
+  },
+  "dof": [
+    {
+      "f": 3665,
+      "fstop": 1.6,
+      "focus_m": 1.324
+    }
+  ],
+  "layers": [
+    {
+      "sculta": "main"
+    },
+    {
+      "fx": "river",
+      "params": "ep03/shots/353/fx_river.txt",
+      "place": "back"
+    },
+    {
+      "fx": "atmos",
+      "params": "ep03/shots/353/atmos.txt",
+      "place": "front"
+    }
+  ],
+  "contacts": []
+}

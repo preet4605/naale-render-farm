@@ -1,0 +1,4 @@
+# Shot 317 low-angle Kang portrait key, rim, and blue bangle arc bounce
+spot(name="st_317_key", at=(-0.95, 1.25, 2.45), target=(0.05, 3.20, 2.02), angle=50, inner=26, color=(0.96, 0.90, 0.84), intensity=120)
+spot(name="st_317_rim", at=(2.20, 5.10, 2.95), target=(0.0, 3.20, 2.02), angle=48, inner=26, color=(0.28, 0.72, 1.0), intensity=520)
+light(name="st_317_arc_bounce", at=(0.35, 2.35, 1.55), color=(0.26, 0.72, 1.0), intensity=72)

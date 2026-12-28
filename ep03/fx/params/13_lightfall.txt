@@ -1,0 +1,12 @@
+# Woman's figure dissolving into rising swirling light flakes (mode 0 = apart, 1 = gather)
+center 0.0 0.0 0.0
+height 1.7
+radius 0.35
+f0 0
+life 32
+amount 1.0
+rise 1.6
+drift 0.15 0.0 0.0
+color 0.82 0.93 1.0
+mode 0
+seed 1.0

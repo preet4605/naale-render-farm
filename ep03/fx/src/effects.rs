@@ -6,7 +6,13 @@ use std::collections::HashMap;
 use std::f32::consts::{PI, TAU};
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-pub const EFFECTS: [&str; 7] = [
+#[path = "duel.rs"]
+pub(crate) mod duel;
+
+#[path = "story.rs"]
+pub(crate) mod story;
+
+pub const EFFECTS: [&str; 14] = [
     "crimson_sky",
     "white_dissolve",
     "air_crack",
@@ -14,6 +20,13 @@ pub const EFFECTS: [&str; 7] = [
     "forge_heat",
     "hologram",
     "kang_eyes",
+    "atmos",
+    "beam",
+    "shock",
+    "burst",
+    "river",
+    "lightfall",
+    "ghostrush",
 ];
 
 #[derive(Clone, Copy, Debug)]
@@ -60,7 +73,7 @@ fn rolloff(c: V, k: f32) -> V {
 }
 
 #[inline(always)]
-fn premul_to_straight_rgba(pm: V, a: f32) -> [u8; 4] {
+pub(crate) fn premul_to_straight_rgba(pm: V, a: f32) -> [u8; 4] {
     // Glow stronger than its alpha would clip per channel and shift hue: raise alpha,
     // and scale colour only when the light itself exceeds full white.
     let peak = pm.0.max(pm.1).max(pm.2).max(0.0);
@@ -98,7 +111,7 @@ fn thread_count() -> usize {
 
 /// Fast 2D noise helper for screen-plane and dome details (avoids full 3D lookups where 2D suffices).
 #[inline(always)]
-fn noise2(x: f32, y: f32, z: i32) -> f32 {
+pub(crate) fn noise2(x: f32, y: f32, z: i32) -> f32 {
     let fx = x.floor();
     let fy = y.floor();
     let ix = fx as i32;
@@ -115,7 +128,7 @@ fn noise2(x: f32, y: f32, z: i32) -> f32 {
 }
 
 #[inline(always)]
-fn fbm2(mut x: f32, mut y: f32, z: i32, oct: i32) -> f32 {
+pub(crate) fn fbm2(mut x: f32, mut y: f32, z: i32, oct: i32) -> f32 {
     let mut a = 0.5;
     let mut s = 0.0;
     let mut norm = 0.0;
@@ -268,6 +281,73 @@ fn key_schema(effect: &str, key: &str) -> Option<KeyKind> {
         | ("kang_eyes", "look")
         | ("kang_eyes", "seed") => Some(KeyKind::Scalar),
         ("kang_eyes", "center") => Some(KeyKind::Vec3),
+
+        ("atmos", "shafts")
+        | ("atmos", "motes")
+        | ("atmos", "embers")
+        | ("atmos", "haze")
+        | ("atmos", "falling")
+        | ("atmos", "seed") => Some(KeyKind::Scalar),
+
+        ("beam", "on")
+        | ("beam", "width")
+        | ("beam", "head")
+        | ("beam", "splash")
+        | ("beam", "seed") => Some(KeyKind::Scalar),
+        ("beam", "from") | ("beam", "to") | ("beam", "color") => Some(KeyKind::Vec3),
+
+        ("shock", "f0")
+        | ("shock", "life")
+        | ("shock", "radius")
+        | ("shock", "strength")
+        | ("shock", "dust")
+        | ("shock", "seed") => Some(KeyKind::Scalar),
+        ("shock", "center") | ("shock", "color") => Some(KeyKind::Vec3),
+
+        ("burst", "f0")
+        | ("burst", "life")
+        | ("burst", "size")
+        | ("burst", "glow")
+        | ("burst", "strength")
+        | ("burst", "seed") => Some(KeyKind::Scalar),
+        ("burst", "center") | ("burst", "dir") => Some(KeyKind::Vec3),
+
+        ("river", "width")
+        | ("river", "on")
+        | ("river", "fill")
+        | ("river", "speed")
+        | ("river", "vein")
+        | ("river", "sparks")
+        | ("river", "seed") => Some(KeyKind::Scalar),
+        ("river", "p0")
+        | ("river", "p1")
+        | ("river", "p2")
+        | ("river", "p3")
+        | ("river", "p4")
+        | ("river", "p5")
+        | ("river", "color") => Some(KeyKind::Vec3),
+
+        ("lightfall", "height")
+        | ("lightfall", "radius")
+        | ("lightfall", "f0")
+        | ("lightfall", "life")
+        | ("lightfall", "amount")
+        | ("lightfall", "rise")
+        | ("lightfall", "mode")
+        | ("lightfall", "seed") => Some(KeyKind::Scalar),
+        ("lightfall", "center") | ("lightfall", "drift") | ("lightfall", "color") => {
+            Some(KeyKind::Vec3)
+        }
+
+        ("ghostrush", "count")
+        | ("ghostrush", "f0")
+        | ("ghostrush", "life")
+        | ("ghostrush", "spread")
+        | ("ghostrush", "size")
+        | ("ghostrush", "seed") => Some(KeyKind::Scalar),
+        ("ghostrush", "from") | ("ghostrush", "to") | ("ghostrush", "color") => {
+            Some(KeyKind::Vec3)
+        }
 
         _ => None,
     }
@@ -435,6 +515,13 @@ pub fn render_effect(
         "forge_heat" => render_forge_heat(cam, wd, ht, ft, f, frame, params),
         "hologram" => render_hologram(cam, wd, ht, ft, f, params),
         "kang_eyes" => render_kang_eyes(cam, wd, ht, ft, f, params),
+        "atmos" => duel::render_atmos(cam, wd, ht, ft, f, params),
+        "beam" => duel::render_beam(cam, wd, ht, ft, f, params),
+        "shock" => duel::render_shock(cam, wd, ht, ft, f, params),
+        "burst" => duel::render_burst(cam, wd, ht, ft, f, params),
+        "river" => story::render_river(cam, wd, ht, ft, f, params),
+        "lightfall" => story::render_lightfall(cam, wd, ht, ft, f, params),
+        "ghostrush" => story::render_ghostrush(cam, wd, ht, ft, f, params),
         _ => return Err(format!("unknown effect '{effect}'")),
     };
     Ok(out)
@@ -444,7 +531,7 @@ pub fn render_effect(
 // Parallel row helper
 // =============================================================================
 
-fn render_rows<F>(wd: usize, ht: usize, func: F) -> Vec<u8>
+pub(crate) fn render_rows<F>(wd: usize, ht: usize, func: F) -> Vec<u8>
 where
     F: Fn(usize, &mut [u8]) + Sync,
 {
@@ -478,7 +565,7 @@ where
 
 /// Project a world point into pixel coordinates (sx, sy, depth_z).
 #[inline(always)]
-fn project_point(p: V, eye: V, f: V, r: V, u: V, th: f32, asp: f32, wd: usize, ht: usize) -> (f32, f32, f32) {
+pub(crate) fn project_point(p: V, eye: V, f: V, r: V, u: V, th: f32, asp: f32, wd: usize, ht: usize) -> (f32, f32, f32) {
     let d = p - eye;
     let z = d.dot(f);
     if z <= 1e-4 {
@@ -963,7 +1050,7 @@ fn render_white_dissolve(
 // =============================================================================
 
 #[inline(always)]
-fn seg_dist(px: f32, py: f32, ax: f32, ay: f32, bx: f32, by: f32) -> (f32, f32) {
+pub(crate) fn seg_dist(px: f32, py: f32, ax: f32, ay: f32, bx: f32, by: f32) -> (f32, f32) {
     let abx = bx - ax;
     let aby = by - ay;
     let apx = px - ax;

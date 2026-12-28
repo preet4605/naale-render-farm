@@ -1,0 +1,4 @@
+# Shot 335: soft face fill for Kate and Scott close-ups plus cage blue rim
+spot(name="st_335_kate_key", at=(1.0, -1.0, 2.05), target=(1.5, -2.1, 1.56), angle=46, inner=28, color=(0.94, 0.90, 0.86), intensity=5.0)
+spot(name="st_335_scott_key", at=(0.55, -0.55, 2.05), target=(-0.3, -1.2, 1.56), angle=46, inner=28, color=(0.86, 0.92, 1.0), intensity=5.5)
+light(name="st_335_blue_rim", at=(0.8, 0.6, 2.5), color=(0.28, 0.68, 1.0), intensity=18.0)

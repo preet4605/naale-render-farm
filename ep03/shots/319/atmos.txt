@@ -1,0 +1,6 @@
+shafts 0.58
+motes 0.72
+embers 0.52
+haze 0.22
+falling 0.0
+seed 319.0

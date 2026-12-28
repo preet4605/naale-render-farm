@@ -1,0 +1,14 @@
+# Red river flowing along the pipe conduit (0, 3.30, z)
+p0 0.0 3.30 16.0
+p1 0.0 3.30 26.0
+p2 0.0 3.30 34.0
+p3 0.0 3.30 44.0
+p4 0.0 3.30 56.0
+width 0.78
+on 1.0
+fill 1.0
+speed 9.5
+color 1.0 0.14 0.08
+vein 0.22
+sparks 0.65
+seed 354.0

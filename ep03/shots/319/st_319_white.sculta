@@ -1,0 +1,4 @@
+# Shot 319 white river key on Kang, Cassie, and Scott + cool rim
+spot(name="st_319_kang_white", at=(0.45, 1.40, 2.65), target=(0.0, 3.15, 1.92), angle=52, inner=26, color=(0.94, 0.97, 1.0), intensity=135)
+spot(name="st_319_cassie_white", at=(-0.45, 0.35, 2.25), target=(-0.95, -1.45, 1.52), angle=50, inner=26, color=(0.94, 0.97, 1.0), intensity=88)
+spot(name="st_319_rim", at=(-2.10, -2.95, 2.35), target=(-0.90, -1.45, 1.52), angle=48, inner=24, color=(0.76, 0.88, 1.0), intensity=240)

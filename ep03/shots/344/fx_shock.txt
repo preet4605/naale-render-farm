@@ -1,0 +1,9 @@
+# Shot 344 impact shock ring
+center 0.45 0.0 0.0
+f0 2960
+life 14
+radius 5.0
+strength 0.7
+color 0.75 0.85 1.0
+dust 0.7
+seed 1.0

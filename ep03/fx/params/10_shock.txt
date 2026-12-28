@@ -1,0 +1,9 @@
+# Expanding floor dust ring with thin broken pressure wave and hopping pebbles
+center 0.2 0.8 0.0
+f0 0
+life 14
+radius 5.0
+strength 1.0
+color 0.75 0.85 1.0
+dust 1.0
+seed 1.0

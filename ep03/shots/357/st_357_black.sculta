@@ -1,0 +1,4 @@
+# Shot 357 pure black card
+units("m")
+mat_def("st_357_void", color=(0.0, 0.0, 0.0), metallic=0.0, roughness=1.0)
+st_357_plate = add([box(4.0, 0.05, 6.0) | move(0.0, 2.0, 0.0)]) | mat("st_357_void")

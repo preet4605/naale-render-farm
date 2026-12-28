@@ -1,0 +1,7 @@
+center 0.85 1.78 1.63
+height 0.08
+radius 0.035
+f0 2206
+life 10
+amount 0.26
+rise 0.11

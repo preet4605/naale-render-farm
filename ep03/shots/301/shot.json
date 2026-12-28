@@ -1,0 +1,1140 @@
+{
+  "shot": 301,
+  "start": 0,
+  "end": 44,
+  "technique": "crash zoom out",
+  "why": "Open on Kang's shocked visor face inside the burning Engine Core, then violently pull back to reveal the scale as it implodes and tears him down the shaft.",
+  "sets": [
+    "ep03/assets/places/shaft.sculta"
+  ],
+  "lights": [
+    "ep03/assets/places/light_shaft.sculta"
+  ],
+  "props": [
+    {
+      "file": "ep03/assets/places/shaft.sculta",
+      "at": [
+        0.0,
+        0.0,
+        -40.0
+      ],
+      "keys": [
+        {
+          "f": 0,
+          "at": [
+            0.0,
+            0.0,
+            -40.0
+          ],
+          "ease": "linear"
+        },
+        {
+          "f": 26,
+          "at": [
+            0.0,
+            0.0,
+            -38.0
+          ],
+          "ease": "in"
+        },
+        {
+          "f": 43,
+          "at": [
+            0.0,
+            0.0,
+            -30.0
+          ],
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "file": "ep03/assets/places/shaft.sculta",
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "keys": [
+        {
+          "f": 0,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "linear"
+        },
+        {
+          "f": 26,
+          "at": [
+            0.0,
+            0.0,
+            2.0
+          ],
+          "ease": "in"
+        },
+        {
+          "f": 43,
+          "at": [
+            0.0,
+            0.0,
+            10.0
+          ],
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "file": "ep03/assets/places/shaft.sculta",
+      "at": [
+        0.0,
+        0.0,
+        40.0
+      ],
+      "keys": [
+        {
+          "f": 0,
+          "at": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "ease": "linear"
+        },
+        {
+          "f": 26,
+          "at": [
+            0.0,
+            0.0,
+            42.0
+          ],
+          "ease": "in"
+        },
+        {
+          "f": 43,
+          "at": [
+            0.0,
+            0.0,
+            50.0
+          ],
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "file": "ep03/assets/places/core_orb.sculta",
+      "at": [
+        0.0,
+        0.0,
+        -2.2
+      ],
+      "scale": 1.0,
+      "spin": [
+        3.0,
+        6.0,
+        4.5
+      ],
+      "spin_from": 0,
+      "keys": [
+        {
+          "f": 0,
+          "at": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 1.05,
+          "ease": "out"
+        },
+        {
+          "f": 6,
+          "at": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 1.55,
+          "ease": "smooth"
+        },
+        {
+          "f": 24,
+          "at": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 1.15,
+          "ease": "in"
+        },
+        {
+          "f": 27,
+          "at": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 0.12,
+          "ease": "smooth"
+        },
+        {
+          "f": 43,
+          "at": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 0.1,
+          "ease": "hold"
+        }
+      ]
+    },
+    {
+      "file": "ep03/assets/places/hoop_1.sculta",
+      "at": [
+        0.0,
+        0.0,
+        -2.2
+      ],
+      "rot": [
+        22.0,
+        14.0,
+        0.0
+      ],
+      "spin": [
+        4.2,
+        2.5,
+        5.1
+      ],
+      "spin_from": 0,
+      "keys": [
+        {
+          "f": 0,
+          "at": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 1.0,
+          "ease": "out"
+        },
+        {
+          "f": 6,
+          "at": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 1.1,
+          "ease": "smooth"
+        },
+        {
+          "f": 24,
+          "at": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 1.02,
+          "ease": "in"
+        },
+        {
+          "f": 28,
+          "at": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 0.32,
+          "ease": "smooth"
+        },
+        {
+          "f": 43,
+          "at": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 0.26,
+          "ease": "hold"
+        }
+      ]
+    },
+    {
+      "file": "ep03/assets/places/hoop_2.sculta",
+      "at": [
+        0.0,
+        0.0,
+        -2.2
+      ],
+      "rot": [
+        -18.0,
+        32.0,
+        10.0
+      ],
+      "spin": [
+        -6.5,
+        4.8,
+        3.0
+      ],
+      "spin_from": 0,
+      "keys": [
+        {
+          "f": 0,
+          "at": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 1.0,
+          "ease": "out"
+        },
+        {
+          "f": 8,
+          "at": [
+            0.25,
+            -0.25,
+            -2.0500000000000003
+          ],
+          "scale": 1.06,
+          "ease": "in"
+        },
+        {
+          "f": 18,
+          "at": [
+            2.8,
+            -1.5,
+            -1.1
+          ],
+          "scale": 1.12,
+          "ease": "linear"
+        },
+        {
+          "f": 28,
+          "at": [
+            4.6,
+            -5.6,
+            9.3
+          ],
+          "scale": 1.25,
+          "ease": "linear"
+        },
+        {
+          "f": 43,
+          "at": [
+            6.4,
+            -8.8,
+            13.8
+          ],
+          "scale": 1.25,
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "file": "ep03/assets/places/hoop_3.sculta",
+      "at": [
+        0.0,
+        0.0,
+        -2.2
+      ],
+      "rot": [
+        45.0,
+        -12.0,
+        20.0
+      ],
+      "spin": [
+        3.1,
+        -5.8,
+        4.2
+      ],
+      "spin_from": 0,
+      "keys": [
+        {
+          "f": 0,
+          "at": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 1.0,
+          "ease": "out"
+        },
+        {
+          "f": 6,
+          "at": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 1.1,
+          "ease": "smooth"
+        },
+        {
+          "f": 24,
+          "at": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 1.02,
+          "ease": "in"
+        },
+        {
+          "f": 28,
+          "at": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 0.32,
+          "ease": "smooth"
+        },
+        {
+          "f": 43,
+          "at": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 0.26,
+          "ease": "hold"
+        }
+      ]
+    },
+    {
+      "file": "ep03/assets/places/hoop_4.sculta",
+      "at": [
+        0.0,
+        0.0,
+        -2.2
+      ],
+      "rot": [
+        12.0,
+        50.0,
+        -15.0
+      ],
+      "spin": [
+        -4.0,
+        3.5,
+        -7.2
+      ],
+      "spin_from": 0,
+      "keys": [
+        {
+          "f": 0,
+          "at": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 1.0,
+          "ease": "out"
+        },
+        {
+          "f": 6,
+          "at": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 1.1,
+          "ease": "smooth"
+        },
+        {
+          "f": 24,
+          "at": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 1.02,
+          "ease": "in"
+        },
+        {
+          "f": 28,
+          "at": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 0.32,
+          "ease": "smooth"
+        },
+        {
+          "f": 43,
+          "at": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 0.26,
+          "ease": "hold"
+        }
+      ]
+    },
+    {
+      "file": "ep03/assets/places/hoop_5.sculta",
+      "at": [
+        0.0,
+        0.0,
+        -2.2
+      ],
+      "rot": [
+        -35.0,
+        -25.0,
+        40.0
+      ],
+      "spin": [
+        5.4,
+        -4.6,
+        -6.1
+      ],
+      "spin_from": 0,
+      "keys": [
+        {
+          "f": 0,
+          "at": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 1.0,
+          "ease": "out"
+        },
+        {
+          "f": 8,
+          "at": [
+            -0.3,
+            -0.2,
+            -2.1
+          ],
+          "scale": 1.08,
+          "ease": "in"
+        },
+        {
+          "f": 20,
+          "at": [
+            -3.0,
+            -1.4,
+            -0.8000000000000003
+          ],
+          "scale": 1.16,
+          "ease": "linear"
+        },
+        {
+          "f": 30,
+          "at": [
+            -5.0,
+            -4.8,
+            10.2
+          ],
+          "scale": 1.28,
+          "ease": "linear"
+        },
+        {
+          "f": 43,
+          "at": [
+            -6.8,
+            -7.2,
+            14.600000000000001
+          ],
+          "scale": 1.28,
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "file": "ep03/assets/places/hoop_6.sculta",
+      "at": [
+        0.0,
+        0.0,
+        -2.2
+      ],
+      "rot": [
+        60.0,
+        20.0,
+        -30.0
+      ],
+      "spin": [
+        8.6,
+        5.2,
+        -4.0
+      ],
+      "spin_from": 0,
+      "keys": [
+        {
+          "f": 0,
+          "at": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 1.0,
+          "ease": "out"
+        },
+        {
+          "f": 6,
+          "at": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 1.1,
+          "ease": "smooth"
+        },
+        {
+          "f": 24,
+          "at": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 1.02,
+          "ease": "in"
+        },
+        {
+          "f": 28,
+          "at": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 0.32,
+          "ease": "smooth"
+        },
+        {
+          "f": 43,
+          "at": [
+            0.0,
+            0.0,
+            -2.2
+          ],
+          "scale": 0.26,
+          "ease": "hold"
+        }
+      ]
+    },
+    {
+      "file": "ep03/assets/places/debris_a.sculta",
+      "at": [
+        -1.4,
+        -0.8,
+        0.6
+      ],
+      "scale": 0.85,
+      "spin": [
+        5.5,
+        -4.0,
+        3.2
+      ],
+      "spin_from": 0,
+      "from": 0,
+      "keys": [
+        {
+          "f": 0,
+          "at": [
+            -1.4,
+            -0.8,
+            0.6
+          ],
+          "ease": "out"
+        },
+        {
+          "f": 43,
+          "at": [
+            -2.8,
+            -2.5,
+            9.2
+          ],
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "file": "ep03/assets/places/debris_b.sculta",
+      "at": [
+        1.6,
+        -1.0,
+        0.4
+      ],
+      "scale": 0.78,
+      "spin": [
+        -6.2,
+        3.8,
+        -2.5
+      ],
+      "spin_from": 4,
+      "from": 4,
+      "keys": [
+        {
+          "f": 4,
+          "at": [
+            1.6,
+            -1.0,
+            0.4
+          ],
+          "ease": "out"
+        },
+        {
+          "f": 43,
+          "at": [
+            3.1,
+            -3.2,
+            8.8
+          ],
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "file": "ep03/assets/places/debris_c.sculta",
+      "at": [
+        -0.6,
+        1.5,
+        -0.2
+      ],
+      "scale": 0.9,
+      "spin": [
+        4.0,
+        6.5,
+        -4.8
+      ],
+      "spin_from": 6,
+      "from": 6,
+      "keys": [
+        {
+          "f": 6,
+          "at": [
+            -0.6,
+            1.5,
+            -0.2
+          ],
+          "ease": "out"
+        },
+        {
+          "f": 43,
+          "at": [
+            -1.8,
+            0.4,
+            9.8
+          ],
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "file": "ep03/assets/places/debris_a.sculta",
+      "at": [
+        2.2,
+        0.8,
+        1.2
+      ],
+      "scale": 0.7,
+      "spin": [
+        -3.8,
+        -5.2,
+        6.0
+      ],
+      "spin_from": 10,
+      "from": 10,
+      "keys": [
+        {
+          "f": 10,
+          "at": [
+            2.2,
+            0.8,
+            1.2
+          ],
+          "ease": "out"
+        },
+        {
+          "f": 43,
+          "at": [
+            4.2,
+            -1.4,
+            11.4
+          ],
+          "ease": "linear"
+        }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "kang",
+      "name": "kang",
+      "at": [
+        0.0,
+        -0.45,
+        -0.2
+      ],
+      "rot_z": 0.0,
+      "move": [
+        {
+          "f": 0,
+          "at": [
+            0.0,
+            -0.45,
+            -0.2
+          ],
+          "rot_z": 0.0,
+          "ease": "smooth"
+        },
+        {
+          "f": 6,
+          "at": [
+            0.0,
+            -0.48,
+            -0.1
+          ],
+          "rot_z": 4.0,
+          "ease": "out"
+        },
+        {
+          "f": 24,
+          "at": [
+            0.04,
+            -0.52,
+            -0.15
+          ],
+          "rot_z": 12.0,
+          "ease": "in"
+        },
+        {
+          "f": 32,
+          "at": [
+            0.08,
+            -0.6,
+            -2.45
+          ],
+          "rot_z": 24.0,
+          "ease": "linear"
+        },
+        {
+          "f": 43,
+          "at": [
+            0.12,
+            -0.7,
+            -5.8
+          ],
+          "rot_z": 38.0,
+          "ease": "linear"
+        }
+      ],
+      "clips": [
+        {
+          "clip": "fall_back",
+          "at": 0,
+          "speed": 1.05,
+          "from": 0.0,
+          "loops": 2,
+          "blend_in": 0,
+          "blend_out": 0
+        }
+      ],
+      "pose": [
+        {
+          "f": 0,
+          "ease": "smooth",
+          "bones": {
+            "spine": [
+              -14.0,
+              2.0,
+              -4.0
+            ],
+            "chest": [
+              -12.0,
+              -2.0,
+              -6.0
+            ],
+            "head": [
+              18.0,
+              4.0,
+              8.0
+            ]
+          }
+        },
+        {
+          "f": 26,
+          "ease": "out",
+          "bones": {
+            "spine": [
+              -18.0,
+              4.0,
+              -6.0
+            ],
+            "chest": [
+              -16.0,
+              -3.0,
+              -8.0
+            ],
+            "head": [
+              22.0,
+              6.0,
+              12.0
+            ],
+            "upperarm_l": [
+              -138.0,
+              42.0,
+              0.0
+            ],
+            "upperarm_r": [
+              -126.0,
+              -38.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "f": 43,
+          "ease": "smooth",
+          "bones": {
+            "spine": [
+              -12.0,
+              2.0,
+              -4.0
+            ],
+            "chest": [
+              -10.0,
+              -1.0,
+              -4.0
+            ],
+            "head": [
+              16.0,
+              2.0,
+              8.0
+            ]
+          }
+        }
+      ],
+      "face": [
+        {
+          "f": 0,
+          "ease": "smooth",
+          "visor_open": 0.0,
+          "face_glow": 0.95,
+          "core": 1.0,
+          "wide_eyes": 1.0,
+          "brow_up": 1.0,
+          "brow_worry": 0.28,
+          "jaw_open": 0.8,
+          "mouth_round": 0.55
+        },
+        {
+          "f": 26,
+          "ease": "smooth",
+          "visor_open": 0.0,
+          "face_glow": 1.0,
+          "core": 1.0,
+          "wide_eyes": 1.0,
+          "brow_up": 1.0,
+          "brow_worry": 0.45,
+          "jaw_open": 0.92,
+          "mouth_round": 0.65
+        }
+      ],
+      "alive": 1.0,
+      "natural": true,
+      "ground": -100.0
+    }
+  ],
+  "camera": [
+    {
+      "f": 0,
+      "eye": [
+        0.12,
+        -0.18,
+        1.82
+      ],
+      "target": [
+        -0.04,
+        0.18,
+        0.96
+      ],
+      "fov": 44.0,
+      "roll": -4.0,
+      "ease": "smooth"
+    },
+    {
+      "f": 8,
+      "eye": [
+        0.2,
+        -0.34,
+        2.02
+      ],
+      "target": [
+        -0.02,
+        0.1,
+        0.88
+      ],
+      "fov": 46.0,
+      "roll": -6.0,
+      "ease": "out"
+    },
+    {
+      "f": 18,
+      "eye": [
+        0.45,
+        -3.2,
+        6.8
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fov": 52.0,
+      "roll": -10.0,
+      "ease": "out"
+    },
+    {
+      "f": 26,
+      "eye": [
+        0.65,
+        -4.75,
+        9.9
+      ],
+      "target": [
+        0.0,
+        0.0,
+        -0.35
+      ],
+      "fov": 54.0,
+      "roll": -12.0,
+      "ease": "smooth"
+    },
+    {
+      "f": 43,
+      "eye": [
+        0.85,
+        -5.2,
+        10.6
+      ],
+      "target": [
+        0.0,
+        -0.2,
+        -1.8
+      ],
+      "fov": 54.0,
+      "roll": -15.0,
+      "ease": "hold"
+    }
+  ],
+  "shake": {
+    "amp": 0.009,
+    "freq": 10.0
+  },
+  "kicks": [
+    {
+      "f": 6,
+      "amp": 0.06,
+      "frames": 10,
+      "dir": [
+        0.4,
+        1.0
+      ],
+      "roll": 4.0
+    },
+    {
+      "f": 26,
+      "amp": 0.05,
+      "frames": 12,
+      "dir": [
+        -0.5,
+        0.8
+      ],
+      "roll": -3.5
+    }
+  ],
+  "motion_blur": [
+    {
+      "from": 8,
+      "to": 16,
+      "samples": 12,
+      "shutter": 0.4
+    },
+    {
+      "from": 26,
+      "to": 34,
+      "samples": 12,
+      "shutter": 0.4
+    }
+  ],
+  "dof": [
+    {
+      "f": 0,
+      "focus_m": 0.96,
+      "fstop": 2.4,
+      "max_radius_px": 7.0,
+      "ease": "smooth"
+    },
+    {
+      "f": 8,
+      "focus_m": 1.25,
+      "fstop": 2.8,
+      "max_radius_px": 6.0,
+      "ease": "out"
+    },
+    {
+      "f": 18,
+      "focus_m": 7.5,
+      "fstop": 5.6,
+      "max_radius_px": 2.0,
+      "ease": "smooth"
+    },
+    {
+      "f": 43,
+      "focus_m": 16.0,
+      "fstop": 8.0,
+      "max_radius_px": 1.0,
+      "ease": "hold"
+    }
+  ],
+  "grade": {
+    "exposure": 1.05,
+    "lift": [
+      0.01,
+      0.0,
+      0.02
+    ],
+    "tint": [
+      1.08,
+      0.94,
+      0.96
+    ],
+    "bloom": 0.28,
+    "vignette": 0.22,
+    "light_wrap": 0.35,
+    "ca": 0.9,
+    "grain": 0.018
+  },
+  "layers": [
+    {
+      "sculta": "main"
+    },
+    {
+      "fx": "forge_heat",
+      "params": "ep03/shots/301/fx_forge.txt",
+      "place": "front",
+      "matte": "kang"
+    },
+    {
+      "fx": "burst",
+      "params": "ep03/shots/301/fx_burst.txt",
+      "place": "front",
+      "matte": "kang"
+    },
+    {
+      "fx": "shock",
+      "params": "ep03/shots/301/fx_shock.txt",
+      "place": "front",
+      "matte": "kang"
+    },
+    {
+      "fx": "atmos",
+      "params": "ep03/shots/301/fx_atmos.txt",
+      "place": "front"
+    }
+  ]
+}

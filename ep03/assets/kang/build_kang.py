@@ -15,10 +15,127 @@ POSES={'hands_back':{'head':[-5,0,0],'upperarm_l':[26,0,0],'upperarm_r':[26,0,0]
     'forearm_l':[4,-77,0],'forearm_r':[0,64,0],'hand_r':[0,21,0],'hand_l':[0,-14,0]},
     'palm':{'upperarm_r':[-90,12,0],'forearm_r':[-7,-3,0],'hand_r':[0,-90,-90]},
     'hit':{'head':[-18,0,35],'chest':[0,0,15]}}
-for i,f in enumerate(('index','middle','ring','little')):
-    POSES['hands_back'][f+'_l']=[0,-26,0]
-    POSES['hands_back'][f+'2_l']=[0,-48,0]
+DIGITS=('index','middle','ring','little','thumb')
+# Right-hand local XYZ rotations. Reflect the rotations about X for the left.
+for name,spread,curl,fold,thumb in [
+    ('open',(-6,-2,2,6),(0,)*4,(0,)*4,((-9,0,0),(0,0,0))),
+    ('relaxed',(-2,0,1,3),(9,13,18,24),(14,19,25,31),((7,5,0),(9,7,0))),
+    ('fist',(0,)*4,(104,107,105,100),(118,120,119,116),((22,37,0),(42,-28,0))),
+    ('grip',(0,)*4,(37,29,27,36),(42,49,48,35),((0,46,0),(10,-12,0)))]:
+    pose=POSES[name]={}
+    for s,h in SIDES:
+        for i,f in enumerate(DIGITS):
+            a,b=thumb if i==4 else ((spread[i],curl[i],0),(0,fold[i],0))
+            for key,(x,y,z) in zip((f,f+'2'),(a,b)):
+                pose[key+'_'+h]=[x,s*y,s*z]
+POSES['hands_back'].update(POSES['relaxed'])
+for i,f in enumerate(DIGITS[:4]):
+    POSES['hands_back'][f+'_r']=[0,(53,63,48,44)[i],0]
+    POSES['hands_back'][f+'2_r']=[0,(62,75,63,61)[i],0]
     POSES['palm'][f+'_r']=[(i-1.5)*6,-8,0]
+POSES['hands_back'].update(thumb_r=[12,27,0],thumb2_r=[21,9,0])
+GRIP_CENTER={'r':(-.0595,-.01285,-.0958),'l':(.0595,-.01285,-.0958)}
+
+def gauntlet(b,s,h):
+    # Keep the stock chains, dropping only their proxy meshes and skin bindings.
+    suffix='_'+h
+    proxies={'palm'+suffix}|{f+j+suffix for f in DIGITS for j in ('','0joint','1joint','2joint')}
+    b.lines[:]=[line for line in b.lines if not any('kg_m_'+n+' ' in line or
+                'part="kg_m_'+n+'"' in line for n in proxies)]
+    b.names.difference_update('kg_m_'+n for n in proxies)
+    hand='hand'+suffix
+    arm='forearm'+suffix
+    # Absolute millimetres, independent of the shared body's height multiplier.
+    unit=1000*b.scale
+    def point(x,y,z):
+        return (s*x/unit,y/unit,z/unit)
+    def oval(key,p,r,m='flex',bone=hand):
+        b.ball(key+suffix,point(*p),tuple(v/unit for v in r),m,bone)
+    def line(key,path,r,m='rubber',bone=hand):
+        b.line(key+suffix,[point(*p) for p in path],r/unit,m,bone)
+    def shell(key,rows,m='flex',bone=hand,p=.72,n=20,ridge=0):
+        def power(v):
+            return (1 if v>=0 else -1)*abs(v)**p
+        rings=[]
+        for z,x,y,d,w in sorted(rows):
+            ring=[]
+            for i in range(n):
+                a=2*pi*i/n
+                u,v=power(cos(a)),power(sin(a))
+                X=x+d*u+ridge*max(0,u)*(1-abs(v))**3
+                ring.append(f'({s*X/1000:.5f},{(y+w*v)/1000:.5f})')
+            if s<0: ring.reverse()
+            rings.append(f'({z/1000:.5f},['+','.join(ring)+'])')
+        b.part(key+suffix,'loft(['+','.join(rings)+']) | smooth(angle=72)',m,bone)
+    # Forearm-fixed overlap encloses the entire green loft even when the hand pivots.
+    def wrist(z,r):
+        return (z,332.5-.15*(z-872.8),-36.9+.13*(z-872.8),r,r)
+    shell('bellows',[wrist(z,r) for z,r in [(837,19),(842,28),(848,34),(855,36),
+          (865,36),(877,36),(886,34)]],'flex',arm,1,32)
+    for i,z in enumerate((848,854,860)):
+        _,x,y,r,_=wrist(z,34.2 if i==0 else 36)
+        line('rib'+str(i),[(x+r*cos(j*pi/20),y+r*sin(j*pi/20),z)
+             for j in range(41)],1.6,'armor',arm)
+    shell('wrist',[wrist(z,r) for z,r in [(863,36),(864,39),(866,40),(883,41),(886,40),(887,38)]],
+          'violet',arm,1,36)
+    shell('lip',[wrist(z,r) for z,r in [(865,39),(866,40.6),(868,40.7),(869,40)]],'lilac',arm,1,36)
+    shell('palm',[(771,340,-49.75,8,38),(773,340,-49.75,12,42),(780,340,-49.75,14,44),
+          (795,340,-49.75,15,44),(820,339,-48,15,42),(839,336,-43,17,36),
+          (854,333,-39,22,29),(873,332.5,-37,23,26)],p=.51,n=32)
+    oval('thenar',(326,-73,826),(12,17,26))
+    oval('heel',(329,-23,812),(6,13,30))
+    for i in range(3):
+        oval('web'+str(i),(339,-71+21.25*i,775),(8,7,10))
+    for i,(r,x,m) in enumerate([(14,325,'violet'),(12.5,323.5,'lilac'),(11,322.5,'ice')]):
+        oval('lens'+str(i),(x,-49.75,803),(2.1,r,r),m)
+    rows=[(778,350,-49.75,3,31),(780,351,-49.75,5,38),(784,351,-49.75,6,40),
+          (808,351,-49,7,39),(836,350,-44,6,31),(842,350,-42,5,26),(844,350,-42,3,24)]
+    shell('gauntlet',rows,'violet',p=.38,n=32,ridge=5)
+    for k in (-1,1):
+        line('edging'+str(k+1),[(x+d+.4,y+k*w*.84,z) for z,x,y,d,w in rows],1.15,'lilac')
+        line('flute'+str(k+1),[(x+d+5*(1-t)**3+.25,y+k*w*t,z)
+             for (z,x,y,d,w),t in zip(rows,[.68,.65,.59,.29,.13,.1,.09])],.9,'crest')
+    for i,f in enumerate(DIGITS):
+        thumb=i==4
+        y=(-81.6,-60.4,-39.1,-17.9,-69.3)[i]
+        z=834.8 if thumb else 772.1
+        length=(76,84,78,62,72.8)[i]
+        mid=(44.7,49.6,45.9,36.3,34.7)[i]
+        def at(t):
+            if thumb:
+                return (329.1-16.8*t/mid,y-25.8*t/mid) if t<=mid else (
+                    312.3-11.2*(t-mid)/38.1,-95.1-10*(t-mid)/38.1)
+            return 340.3-2.3*min(1,t/mid),y
+        for j,bone in enumerate((f+suffix,f+'2'+suffix)):
+            start,end=(mid,length) if j else (0,mid)
+            w=(13 if thumb else 10.4) if not j else (11 if thumb else 9.8)
+            v=(9 if thumb else 7.9) if j else w-.6
+            key=f+str(j)
+            profile=[(start-8,w*.53),(start-6,w*.84),(start-3,w*.98),(start,w),
+                     (start+6,w),(end-8,v+.65),(end-4,v+.3)]
+            profile+=([(end-2,v),(end-.6,v*.76),(end,v*.48)] if j else
+                      [(end,v),(end+4,v*.83),(end+7,v*.46)])
+            shell(key+'pad',[(z-t,*at(t),r*.83,r) for t,r in profile],'flex',bone)
+            for k,t in enumerate((start+3,start+5.4)):
+                x,q=at(t)
+                line(key+'crease'+str(k),[(x-.83*w*(1-abs(a/10)**2.78)**.36,q+w*a/10,z-t)
+                      for a in range(-8,9,2)],.52,'rubber',bone)
+            a=start-3 if j else start+5
+            c=end-2 if j else end+3
+            def scale(t,r):
+                x,q=at(t)
+                size=w+(v-w)*(t-start)/(end-start)
+                return (z-t,x+size*.69,q,4*r,size*r*.95)
+            shell(key+'shield',[scale(t,r) for t,r in [(a,.58),(a+1.5,.93),(a+4,1),
+                  (c-4,1),(c-1.5,.94),(c,.64)]],'violet',bone,.55,16,1.4)
+            # Short contrasting bevel at the leading edge of each tile.
+            x,q=at(c-2)
+            line(key+'rim',[(x+.69*v+4.1+1.35*(1-abs(u))**3-.8*abs(u)**3,
+                 q+v*u,z-c+2+abs(u)) for u in (-.76,-.5,-.25,0,.25,.5,.76)],.68,'crest',bone)
+            if not j and not thumb:
+                shell(key+'cap',[(z-t,351,y,d,w) for t,d,w in
+                      [(-11,3,6),(-9,6,9),(-4,7,10),(3,6,10),(8,5,9),(10,3,6)]],
+                      'crest',bone,.66,16,1)
 
 portrait=dict(prefix='kg',head_height=.255,face_width=.150,jaw_width=.114,
     eye_size=.86,eye_tilt=0,chin=1.18,age_lines=0,skin_colour=(.30,.150,.092),iris_colour=(.046,.021,.013),
@@ -115,11 +232,7 @@ def suit(b,power):
             seam('trace'+str(j),[(a,818),(a,950)],14,1.15,'ice')
         for j,z in enumerate((796,944)):
             seam('cuff'+str(j),[(-1,z),(1,z),(3,z),(5,z)],13,2)
-        base='palm_'+h
-        rigid(base,'hand_'+h)
-        plate('glove',[(695,.37,2.62),(753,.73,2.39)],4)
-        for j in range(4):
-            b.ball('stud'+h+str(j),(s*321,-71+19*j,696),(6,8,9),'lilac','hand_'+h)
+        gauntlet(b,s,h)
         base='leg_'+h
         rigid(base,'thigh_'+h)
         plate('thigh',[(541,1.26,1.63),(612,.76,2.25),(809,.58,2.44),(865,1.1,2.13)])
@@ -379,7 +492,8 @@ def portrait_head(controls,crack,opened,glow=.5):
         out.append(row)
     return '\n'.join(out)
 
-materials=dict(fabric='color=(.05,.27,.11),roughness=.5,metallic=.15,base_color_tex="hexkang_col.png",normal_tex="hexkang_nrm.png",normal_scale=.55',
+materials=dict(flex='color=(.055,.035,.075),roughness=.62',
+    fabric='color=(.05,.27,.11),roughness=.5,metallic=.15,base_color_tex="hexkang_col.png",normal_tex="hexkang_nrm.png",normal_scale=.55',
     armor='color=(.042,.017,.082),roughness=.42,metallic=.4',
     rubber='color=(.009,.004,.019),roughness=.66',
     violet='color=(.17,.08,.34),roughness=.30,metallic=.75',

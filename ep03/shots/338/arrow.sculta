@@ -1,0 +1,10 @@
+# Shot 338 flying arrow carrying the tiny pebble
+units("m")
+mat_def("arw_shaft", color=(0.72, 0.75, 0.80), metallic=0.92, roughness=0.22)
+mat_def("arw_tip", color=(0.88, 0.90, 0.94), metallic=0.95, roughness=0.18)
+mat_def("arw_fletch", color=(0.56, 0.16, 0.82), metallic=0.15, roughness=0.45, emissive=(0.45, 0.14, 0.78), emissive_strength=0.45)
+arw_rod = cyl(r=0.011, h=0.70, axis="y", at=(0, -0.01, 0), segs=12) | mat("arw_shaft")
+arw_head = cyl(r=0.020, h=0.10, axis="y", at=(0, 0.39, 0), segs=12) | mat("arw_tip")
+arw_f1 = box(0.004, 0.10, 0.042) | move(0, -0.30, 0.028) | mat("arw_fletch")
+arw_f2 = box(0.040, 0.10, 0.004) | rot(0, 60, 0) | move(0.024, -0.30, -0.014) | mat("arw_fletch")
+arw_f3 = box(0.040, 0.10, 0.004) | rot(0, -60, 0) | move(-0.024, -0.30, -0.014) | mat("arw_fletch")

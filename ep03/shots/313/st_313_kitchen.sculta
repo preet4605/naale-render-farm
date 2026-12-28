@@ -1,0 +1,4 @@
+# Shot 313 kitchen clock warm evening key + cold blue transition rim
+spot(name="st_313_clock_warm", at=(0.85, 1.05, 2.65), target=(1.25, 2.13, 2.47), angle=50, inner=26, color=(1.0, 0.72, 0.42), intensity=10.0)
+spot(name="st_313_clock_cool", at=(1.55, 1.15, 2.55), target=(1.25, 2.13, 2.47), angle=48, inner=24, color=(0.24, 0.58, 1.0), intensity=14.0)
+light(name="st_313_bg_cool", at=(0.15, 1.85, 1.65), color=(0.25, 0.54, 0.98), intensity=3.2)

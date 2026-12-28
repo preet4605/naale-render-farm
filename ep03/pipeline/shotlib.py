@@ -24,6 +24,13 @@ VALID_FX_EFFECTS = {
     "forge_heat",
     "hologram",
     "kang_eyes",
+    "atmos",
+    "beam",
+    "shock",
+    "burst",
+    "river",
+    "lightfall",
+    "ghostrush",
 }
 VALID_STORM_LAYERS = {"back", "fx"}
 VALID_LIMBS = {"arm_l", "arm_r", "leg_l", "leg_r"}
@@ -194,6 +201,38 @@ def _as_vec3(val: Any, label: str) -> list[float]:
     return out
 
 
+def _ghost_layer(ly, label):
+    cid = ly["ghost"]
+    place = ly.get("place", "front")
+    if not isinstance(cid, str) or not cid or place not in ("front", "back"):
+        raise ShotError(f"{label}: invalid ghost id or place")
+    color = _as_vec3(ly.get("color", [0.25, 0.55, 1.0]), f"{label}.color")
+    if any(not 0 <= c <= 1 for c in color):
+        raise ShotError(f"{label}: ghost color must be in 0..1")
+    alpha = ly.get("alpha")
+    keys = alpha if isinstance(alpha, list) else [{"f": 0, "v": alpha}]
+    if not keys:
+        raise ShotError(f"{label}: empty ghost alpha keys")
+    normalized = []
+    for key in keys:
+        if not isinstance(key, dict) or type(key.get("f")) is not int:
+            raise ShotError(f"{label}: ghost alpha key needs integer f")
+        v, ease = key.get("v"), key.get("ease", "linear")
+        if type(v) not in (int, float) or not 0 <= v <= 1:
+            raise ShotError(f"{label}: ghost alpha must be in 0..1")
+        if not isinstance(ease, str) or ease not in VALID_EASES:
+            raise ShotError(f"{label}: invalid ghost alpha ease")
+        if normalized and key["f"] <= normalized[-1]["f"]:
+            raise ShotError(f"{label}: ghost alpha frames must increase")
+        normalized.append({"f": key["f"], "v": v, "ease": ease})
+    entry = {"ghost": cid, "place": place, "color": color, "alpha": normalized}
+    if "matte" in ly:
+        if not isinstance(ly["matte"], str) or not ly["matte"]:
+            raise ShotError(f"{label}: matte must be a nonempty prefix")
+        entry["matte"] = ly["matte"]
+    return entry
+
+
 def validate_shot(data: dict[str, Any], shot_dir: Path, check_files: bool = True) -> dict[str, Any]:
     if not isinstance(data, dict):
         raise ShotError("shot.json root must be a JSON object")
@@ -291,6 +330,15 @@ def validate_shot(data: dict[str, Any], shot_dir: Path, check_files: bool = True
             keys_raw = []
         if not isinstance(keys_raw, list):
             raise ShotError(f"props[{idx}]['keys'] must be a list")
+        entries = [pr] + [k for k in keys_raw if isinstance(k, dict)]
+        xyz = any("rot" in k for k in entries)
+        if xyz and any("rot_z" in k for k in entries):
+            raise ShotError(f"props[{idx}]: cannot combine rot and rot_z")
+        if norm_attach is not None and (xyz or "spin" in pr or "spin_from" in pr):
+            raise ShotError(f"props[{idx}]: cannot combine attach with rot or spin")
+        if type(pr.get("spin_from", 0)) is not int or ("spin_from" in pr and "spin" not in pr):
+            raise ShotError(f"props[{idx}]: spin_from requires spin and an integer frame")
+        base_rot = last_rot = _as_vec3(pr.get("rot", [0, 0, 0]), f"props[{idx}].rot")
         norm_pkeys: list[dict[str, Any]] = []
         prev_pf: int | None = None
         last_at, last_rz, last_sc = list(at), rot_z, scale
@@ -318,6 +366,10 @@ def validate_shot(data: dict[str, Any], shot_dir: Path, check_files: bool = True
                 )
             last_at, last_rz, last_sc = list(kat), krz, ksc
             norm_pkeys.append({"f": kf, "at": kat, "rot_z": krz, "scale": ksc, "ease": kease})
+            if xyz:
+                last_rot = _as_vec3(pk.get("rot", last_rot), f"props[{idx}].keys[{kidx}].rot")
+                norm_pkeys[-1]["rot"] = last_rot
+                del norm_pkeys[-1]["rot_z"]
         entry_p: dict[str, Any] = {
             "file": pf,
             "at": at,
@@ -325,6 +377,12 @@ def validate_shot(data: dict[str, Any], shot_dir: Path, check_files: bool = True
             "scale": scale,
             "keys": norm_pkeys,
         }
+        if xyz:
+            entry_p["rot"] = base_rot
+            del entry_p["rot_z"]
+        if "spin" in pr:
+            entry_p["spin"] = _as_vec3(pr["spin"], f"props[{idx}].spin")
+            entry_p["spin_from"] = pr.get("spin_from", 0)
         if norm_attach is not None:
             entry_p["attach"] = norm_attach
         if prop_from is not None:
@@ -453,10 +511,10 @@ def validate_shot(data: dict[str, Any], shot_dir: Path, check_files: bool = True
     for idx, ly in enumerate(layers):
         if not isinstance(ly, dict):
             raise ShotError(f"layers[{idx}] must be an object")
-        kinds = [k for k in ("sculta", "fx", "storm") if k in ly]
+        kinds = [k for k in ("sculta", "fx", "storm", "ghost") if k in ly]
         if len(kinds) != 1:
             raise ShotError(
-                f"layers[{idx}] must specify exactly one of 'sculta', 'fx', or 'storm', got {ly!r}"
+                f"layers[{idx}] must specify exactly one of 'sculta', 'fx', 'ghost', or 'storm', got {ly!r}"
             )
         kind = kinds[0]
         if kind == "sculta":
@@ -465,6 +523,8 @@ def validate_shot(data: dict[str, Any], shot_dir: Path, check_files: bool = True
                 raise ShotError(f"layers[{idx}]: unknown sculta layer '{name}' (expected 'main')")
             has_sculta = True
             norm_layers.append({"sculta": "main"})
+        elif kind == "ghost":
+            norm_layers.append(_ghost_layer(ly, f"layers[{idx}]"))
         elif kind == "fx":
             eff = ly["fx"]
             if eff not in VALID_FX_EFFECTS:
@@ -489,6 +549,16 @@ def validate_shot(data: dict[str, Any], shot_dir: Path, check_files: bool = True
                 if not isinstance(ly["matte"], str):
                     raise ShotError(f"layers[{idx}]: 'matte' must be a string prefix")
                 entry["matte"] = ly["matte"]
+            for bound in ("from", "to"):
+                if bound in ly and ly[bound] is not None:
+                    val = ly[bound]
+                    if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(val):
+                        raise ShotError(f"layers[{idx}]: '{bound}' must be a finite number, got {val!r}")
+                    entry[bound] = val
+            if "from" in entry and "to" in entry and entry["to"] <= entry["from"]:
+                raise ShotError(
+                    f"layers[{idx}]: 'to' ({entry['to']}) must be > 'from' ({entry['from']})"
+                )
             norm_layers.append(entry)
         else:  # storm
             sl = ly["storm"]
@@ -835,7 +905,10 @@ def validate_shot(data: dict[str, Any], shot_dir: Path, check_files: bool = True
                 raise ShotError(f"characters[{idx}]['size'][{kidx}]['ease']={sease!r} invalid")
             norm_size.append({"f": sf, "v": sv, "ease": sease})
 
+        if not isinstance(ch.get("ghost", False), bool):
+            raise ShotError(f"characters[{idx}].ghost must be boolean")
         norm_chars.append({
+            "ghost": ch.get("ghost", False),
             "name": cname,
             "id": cid_raw,
             "twos": norm_twos,
@@ -856,6 +929,13 @@ def validate_shot(data: dict[str, Any], shot_dir: Path, check_files: bool = True
         })
 
     char_by_id = {c["id"]: c for c in norm_chars}
+    for ly in norm_layers:
+        if "ghost" in ly:
+            cid = ly["ghost"]
+            if cid not in char_by_id:
+                raise ShotError(f"unknown ghost character '{cid}'")
+            if not char_by_id[cid]["ghost"]:
+                raise ShotError(f"character '{cid}' is not a ghost")
     char_names_set = set(char_by_id.keys())
     for idx, ch in enumerate(norm_chars):
         for kidx, ik in enumerate(ch["ik"]):
@@ -1164,6 +1244,44 @@ def prop_visible_at(prop: dict[str, Any], frame: float) -> bool:
     if pt is not None and f >= int(pt):
         return False
     return True
+
+
+def _key_pair(keys, frame):
+    """Clamp outside the track and use the outgoing key's easing."""
+    if frame <= keys[0]["f"]:
+        return keys[0], keys[0], 0.0
+    for a, b in zip(keys, keys[1:]):
+        if frame < b["f"]:
+            return a, b, _interp_ease(a.get("ease", "linear"), (frame-a["f"]) / (b["f"]-a["f"]))
+    return keys[-1], keys[-1], 0.0
+
+
+def ghost_alpha_at(layer, frame):
+    if not isinstance(layer["alpha"], list):
+        return float(layer["alpha"])
+    a, b, u = _key_pair(layer["alpha"], frame)
+    return a["v"] + (b["v"] - a["v"]) * u
+
+
+def prop_rot_at(prop: dict[str, Any], frame: float) -> list[float] | None:
+    """Unwrapped Euler angles for a normalized prop, including continuous spin."""
+    keys = prop.get("keys") or []
+    if "rot" in prop or any("rot" in k for k in keys):
+        rot = prop.get("rot", [0.0, 0.0, 0.0])
+        if keys:
+            a, b, u = _key_pair(keys, frame)
+            # Normalized keys are complete. Also accept sparse authored tracks.
+            start = a.get("rot")
+            if start is None:
+                start = next((k["rot"] for k in reversed(keys)
+                              if k["f"] <= a["f"] and "rot" in k), rot)
+            rot = [x + (y - x) * u for x, y in zip(start, b.get("rot", start))]
+    elif "spin" in prop:
+        rot = [0.0, 0.0, prop_transform_at(prop, frame)[1]]
+    else:
+        return None
+    dt = frame - prop.get("spin_from", 0)
+    return [x + speed * dt for x, speed in zip(rot, prop.get("spin", (0, 0, 0)))]
 
 
 def prop_transform_at(prop: dict[str, Any], frame: float) -> tuple[list[float], float, float]:

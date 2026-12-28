@@ -1,0 +1,5 @@
+# Shot 318 red & gold river spill on Kang and team + readable portrait key
+spot(name="st_318_kang_key", at=(-0.85, 1.25, 2.55), target=(0.0, 3.20, 2.00), angle=50, inner=26, color=(0.98, 0.88, 0.80), intensity=125)
+spot(name="st_318_red_spill", at=(-2.4, 5.8, 8.8), target=(-0.6, -1.5, 1.0), angle=58, inner=30, color=(1.0, 0.22, 0.14), intensity=680)
+spot(name="st_318_gold_spill", at=(0.4, 6.2, 9.2), target=(0.5, -1.8, 1.0), angle=58, inner=30, color=(1.0, 0.74, 0.24), intensity=640)
+light(name="st_318_team_fill", at=(0.0, -1.6, 3.2), color=(1.0, 0.54, 0.26), intensity=95)

@@ -1,0 +1,9 @@
+# Shot 350 cooling smoke after beam dies
+center 0.764 -4.128 25.500
+f0 3378
+life 28
+size 0.65
+dir 0.0 0.45 0.90
+glow 0.12
+strength 0.25
+seed 351.0

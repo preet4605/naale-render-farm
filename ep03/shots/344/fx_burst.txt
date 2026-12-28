@@ -1,0 +1,9 @@
+# Shot 344 burst behind Kang's head
+center 0.72 0.16 1.66
+f0 2960
+life 22
+size 0.5
+dir 1.0 0.0 0.12
+glow 0.4
+strength 0.55
+seed 2.0

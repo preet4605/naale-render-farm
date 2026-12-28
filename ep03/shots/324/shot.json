@@ -1,0 +1,537 @@
+{
+  "shot": 324,
+  "technique": "Locked macro",
+  "why": "The light keeps moving when his breath stops.",
+  "characters": [
+    {
+      "name": "scott",
+      "id": "scott",
+      "at": [
+        -0.3,
+        -1.2,
+        0
+      ],
+      "rot_z": 174,
+      "alive": [
+        {
+          "f": 1740,
+          "v": 1,
+          "ease": "smooth"
+        },
+        {
+          "f": 1754,
+          "v": 0,
+          "ease": "smooth"
+        },
+        {
+          "f": 1771,
+          "v": 0,
+          "ease": "smooth"
+        },
+        {
+          "f": 1777,
+          "v": 1,
+          "ease": "smooth"
+        }
+      ],
+      "natural": true,
+      "clips": [
+        {
+          "clip": "stand_tense",
+          "at": 1735,
+          "speed": 0.91,
+          "loops": 0.24583333333333332,
+          "blend_in": 0,
+          "blend_out": 0
+        },
+        {
+          "clip": "stand_tense",
+          "at": 1771,
+          "speed": 0.91,
+          "loops": 1,
+          "blend_in": 0,
+          "blend_out": 0,
+          "from": 17.29
+        }
+      ],
+      "face": [
+        {
+          "f": 1740,
+          "ease": "smooth",
+          "visor": 1,
+          "armour": 7,
+          "lens_broken": 1,
+          "wide_eyes": 0.12,
+          "brow_up": 0.2,
+          "brow_worry": 0.1,
+          "sad": 0,
+          "tear": 0.06,
+          "jaw_open": 0.04,
+          "look_up": 0.22
+        },
+        {
+          "f": 1744,
+          "ease": "smooth",
+          "visor": 1,
+          "armour": 7,
+          "lens_broken": 1,
+          "wide_eyes": 0.17,
+          "look_up": 0.07,
+          "jaw_open": 0
+        },
+        {
+          "f": 1746,
+          "ease": "smooth",
+          "visor": 1,
+          "armour": 7,
+          "lens_broken": 1,
+          "wide_eyes": 0.87,
+          "brow_up": 0.64
+        },
+        {
+          "f": 1749,
+          "ease": "smooth",
+          "visor": 1,
+          "armour": 7,
+          "lens_broken": 1,
+          "jaw_open": 0,
+          "brow_worry": 0.25
+        },
+        {
+          "f": 1750,
+          "ease": "smooth",
+          "visor": 1,
+          "armour": 7,
+          "lens_broken": 1,
+          "jaw_open": 0.16
+        },
+        {
+          "f": 1754,
+          "ease": "smooth",
+          "visor": 1,
+          "armour": 7,
+          "lens_broken": 1,
+          "wide_eyes": 0.39,
+          "brow_up": 0.16,
+          "brow_worry": 1,
+          "sad": 0.72,
+          "tear": 0.66
+        },
+        {
+          "f": 1770,
+          "ease": "smooth",
+          "visor": 1,
+          "armour": 7,
+          "lens_broken": 1,
+          "wide_eyes": 0.39,
+          "jaw_open": 0.16
+        },
+        {
+          "f": 1777,
+          "ease": "smooth",
+          "visor": 1,
+          "armour": 7,
+          "lens_broken": 1,
+          "wide_eyes": 0.06,
+          "jaw_open": 0.24
+        }
+      ],
+      "pose": [
+        {
+          "f": 1740,
+          "bones": {
+            "head": [
+              -6,
+              0,
+              1
+            ],
+            "chest": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1744,
+          "bones": {
+            "head": [
+              -6,
+              0,
+              1
+            ],
+            "chest": [
+              -1,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1750,
+          "bones": {
+            "head": [
+              -6,
+              2,
+              1
+            ],
+            "chest": [
+              -1,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1754,
+          "bones": {
+            "head": [
+              -6,
+              2,
+              1
+            ],
+            "chest": [
+              -1,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1771,
+          "bones": {
+            "head": [
+              -6,
+              2,
+              1
+            ],
+            "chest": [
+              -1,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        },
+        {
+          "f": 1777,
+          "bones": {
+            "head": [
+              -5,
+              2,
+              1
+            ],
+            "chest": [
+              0,
+              0,
+              0
+            ]
+          },
+          "ease": "smooth"
+        }
+      ],
+      "freeze": [
+        [
+          1754,
+          1771
+        ]
+      ]
+    }
+  ],
+  "camera": [
+    {
+      "f": 1740,
+      "eye": [
+        -0.31,
+        -0.48,
+        1.57
+      ],
+      "target": [
+        -0.32,
+        -1,
+        1.55
+      ],
+      "fov": 29,
+      "roll": 0,
+      "ease": "smooth"
+    },
+    {
+      "f": 1777,
+      "eye": [
+        -0.31,
+        -0.48,
+        1.57
+      ],
+      "target": [
+        -0.32,
+        -1,
+        1.55
+      ],
+      "fov": 29,
+      "roll": 0,
+      "ease": "smooth"
+    }
+  ],
+  "dof": [
+    {
+      "f": 1740,
+      "focus_m": 0.536,
+      "fstop": 1.4,
+      "max_radius_px": 12,
+      "ease": "smooth"
+    },
+    {
+      "f": 1777,
+      "focus_m": 0.536,
+      "fstop": 1.4,
+      "max_radius_px": 12,
+      "ease": "smooth"
+    }
+  ],
+  "layers": [
+    {
+      "sculta": "main"
+    },
+    {
+      "fx": "atmos",
+      "params": "ep03/shots/324/atmos.txt",
+      "place": "front"
+    }
+  ],
+  "sets": [
+    "ep03/assets/cellar/cellar.sculta"
+  ],
+  "lights": [
+    "ep03/assets/cellar/arena/light_duel.sculta",
+    "ep03/shots/324/st_324.sculta"
+  ],
+  "props": [
+    {
+      "file": "ep03/assets/cellar/arena/dressing.sculta",
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "file": "ep03/assets/cellar/arena/gear_a.sculta",
+      "at": [
+        -4.5,
+        10.5,
+        4.6
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "spin": [
+        0,
+        0.6,
+        0
+      ],
+      "spin_from": 2640
+    },
+    {
+      "file": "ep03/assets/cellar/arena/gear_a.sculta",
+      "at": [
+        3.6,
+        11.5,
+        6.2
+      ],
+      "rot": [
+        0,
+        8,
+        0
+      ],
+      "spin": [
+        0,
+        -0.6,
+        0
+      ],
+      "spin_from": 2640
+    },
+    {
+      "file": "ep03/assets/cellar/arena/gear_b.sculta",
+      "at": [
+        0.2,
+        9.0,
+        2.3
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "spin": [
+        0,
+        1.1,
+        0
+      ],
+      "spin_from": 2640
+    },
+    {
+      "file": "ep03/assets/cellar/arena/pillar.sculta",
+      "at": [
+        -6.0,
+        2.6,
+        0.0
+      ]
+    },
+    {
+      "file": "ep03/assets/cellar/arena/pillar.sculta",
+      "at": [
+        -3.4,
+        4.4,
+        0.0
+      ]
+    },
+    {
+      "file": "ep03/assets/cellar/arena/pillar.sculta",
+      "at": [
+        -2.4,
+        1.5,
+        0.0
+      ]
+    },
+    {
+      "file": "ep03/assets/cellar/arena/pillar.sculta",
+      "at": [
+        2.8,
+        3.6,
+        0.0
+      ]
+    },
+    {
+      "file": "ep03/assets/cellar/arena/pillar.sculta",
+      "at": [
+        5.6,
+        2.0,
+        0.0
+      ]
+    },
+    {
+      "file": "ep03/assets/places/cables.sculta",
+      "at": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "ep03/assets/cellar/arena/gear_a.sculta",
+      "at": [
+        -5,
+        -10.5,
+        4.5
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "spin": [
+        0,
+        1.0,
+        0
+      ],
+      "spin_from": 2640
+    },
+    {
+      "file": "ep03/assets/cellar/arena/gear_b.sculta",
+      "at": [
+        4.5,
+        -9.5,
+        3.4
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "spin": [
+        0,
+        1.0,
+        0
+      ],
+      "spin_from": 2640
+    },
+    {
+      "file": "ep03/shots/324/st_blue_0.sculta",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "from": 1749
+    },
+    {
+      "file": "ep03/shots/324/st_blue_1.sculta",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "from": 1752
+    },
+    {
+      "file": "ep03/shots/324/st_blue_2.sculta",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "from": 1755
+    },
+    {
+      "file": "ep03/shots/324/st_blue_3.sculta",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "from": 1758
+    },
+    {
+      "file": "ep03/shots/324/st_blue_4.sculta",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "from": 1761
+    },
+    {
+      "file": "ep03/shots/324/st_blue_5.sculta",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "from": 1764
+    },
+    {
+      "file": "ep03/shots/324/st_blue_6.sculta",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "from": 1767
+    },
+    {
+      "file": "ep03/shots/324/st_blue_7.sculta",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "from": 1770
+    }
+  ]
+}

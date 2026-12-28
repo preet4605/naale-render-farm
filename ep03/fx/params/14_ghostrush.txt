@@ -1,0 +1,10 @@
+# Stream of blue-white human-like Kang souls rushing into a target point
+from -4.2 14.5 5.2
+to 0.2 9.2 1.8
+count 100
+f0 0
+life 48
+spread 3.6
+size 0.58
+color 0.32 0.70 1.0
+seed 1.0

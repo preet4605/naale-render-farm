@@ -1,0 +1,8 @@
+center 0.0 1.4 0.0
+f0 342
+life 14
+radius 5.5
+strength 0.72
+color 0.75 0.85 1.0
+dust 0.75
+seed 306

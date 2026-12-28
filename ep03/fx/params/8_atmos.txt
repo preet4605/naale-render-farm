@@ -1,0 +1,7 @@
+# Atmospheric layer: shafts, motes (with bokeh), embers, 3D floor haze, falling dust
+shafts 0.75
+motes 0.85
+embers 0.75
+haze 0.35
+falling 0.35
+seed 1.0

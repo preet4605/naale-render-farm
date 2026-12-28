@@ -1,0 +1,9 @@
+# Shot 347 small crack sparks at Kang's visor
+center 0.50 1.48 1.66
+f0 3076
+life 22
+size 0.36
+dir -0.6 -0.8 0.2
+glow 0.65
+strength 0.50
+seed 347.0

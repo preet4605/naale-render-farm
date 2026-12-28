@@ -1,0 +1,9 @@
+# Shot 357 thin irregular crimson fracture segment 3 (ONLY 3925-3926)
+from -0.180 0.400 -0.040
+to 0.030 0.400 -0.070
+on 3921:0.0 3924:0.0 3924.99:0.0 3925:0.72 3926:0.72 3926.01:0.0 3927:0.0 3944:0.0
+width 0.0030
+head 1.0
+splash 0.0
+color 0.90 0.01 0.015
+seed 362.1

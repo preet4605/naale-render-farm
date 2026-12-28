@@ -1,0 +1,8 @@
+center 1.8 3.0 2.6
+f0 380
+life 22
+size 0.7
+dir -0.5 -0.8 0.4
+glow 0.4
+strength 0.55
+seed 307

@@ -1,0 +1,2 @@
+light(name="st_323_palm_blue", at=(0.64, 0.96, 1.44), color=(0.35, 0.66, 1.0), intensity=2.4)
+light(name="st_323_key", at=(0.15, 0.25, 2.05), color=(1.0, 0.84, 0.65), intensity=3.2)

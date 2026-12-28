@@ -1,0 +1,2 @@
+light(name="st_327_echo_blue", at=(-0.56, -0.35, 1.72), color=(0.28, 0.60, 1.0), intensity=3.2)
+light(name="st_327_warm_key", at=(0.25, -0.30, 1.92), color=(1.0, 0.78, 0.56), intensity=2.4)

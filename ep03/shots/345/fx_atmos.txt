@@ -1,0 +1,7 @@
+# Shot 345 atmospheric layer
+shafts 0.6
+motes 0.7
+embers 0.6
+haze 0.25
+falling 0.0
+seed 1.0

@@ -1,0 +1,11 @@
+center 0.1 0.9 0.0
+height 1.70
+radius 0.34
+f0 1778
+life 44
+amount 0.15
+rise 0.45
+drift 0 0 0
+color 0.40 0.68 1.0
+mode 0
+seed 325

@@ -1,0 +1,4 @@
+# Shot 357 zero-light pitch black post
+light(name="st_357_off", at=(0.0, -2.0, 0.0), color=(0.0, 0.0, 0.0), intensity=0)
+fog(density=0.0, height_falloff=0.0, color=(0.0, 0.0, 0.0), start=100.0)
+post(exposure=0.01, tonemap="aces", bloom=0, vignette=0, grain=0, ao=0)

@@ -1,0 +1,538 @@
+{
+  "shot": 303,
+  "start": 124,
+  "end": 151,
+  "technique": "looking straight up from far below",
+  "why": "Make Kang thumb-sized and helpless against the closing iris of the world above him, two thirds dark with blue shaft seams guiding the eye up.",
+  "sets": [
+    "ep03/assets/places/shaft.sculta"
+  ],
+  "lights": [
+    "ep03/assets/places/light_shaft.sculta",
+    "ep03/shots/303/st_303_rim.sculta"
+  ],
+  "props": [
+    {
+      "file": "ep03/assets/places/shaft.sculta",
+      "at": [
+        0.0,
+        0.0,
+        -40.0
+      ],
+      "keys": [
+        {
+          "f": 124,
+          "at": [
+            0.0,
+            0.0,
+            -40.0
+          ],
+          "ease": "linear"
+        },
+        {
+          "f": 150,
+          "at": [
+            0.0,
+            0.0,
+            -22.0
+          ],
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "file": "ep03/assets/places/shaft.sculta",
+      "at": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "keys": [
+        {
+          "f": 124,
+          "at": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ease": "linear"
+        },
+        {
+          "f": 150,
+          "at": [
+            0.0,
+            0.0,
+            18.0
+          ],
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "file": "ep03/assets/places/shaft.sculta",
+      "at": [
+        0.0,
+        0.0,
+        40.0
+      ],
+      "keys": [
+        {
+          "f": 124,
+          "at": [
+            0.0,
+            0.0,
+            40.0
+          ],
+          "ease": "linear"
+        },
+        {
+          "f": 150,
+          "at": [
+            0.0,
+            0.0,
+            58.0
+          ],
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "file": "ep03/assets/places/shaft.sculta",
+      "at": [
+        0.0,
+        0.0,
+        80.0
+      ],
+      "keys": [
+        {
+          "f": 124,
+          "at": [
+            0.0,
+            0.0,
+            80.0
+          ],
+          "ease": "linear"
+        },
+        {
+          "f": 150,
+          "at": [
+            0.0,
+            0.0,
+            98.0
+          ],
+          "ease": "linear"
+        }
+      ]
+    },
+    {
+      "file": "ep03/assets/places/core_orb.sculta",
+      "at": [
+        0.0,
+        0.0,
+        70.0
+      ],
+      "scale": 8.5,
+      "spin": [
+        1.0,
+        2.5,
+        1.5
+      ],
+      "spin_from": 124,
+      "keys": [
+        {
+          "f": 124,
+          "at": [
+            0.0,
+            0.0,
+            70.0
+          ],
+          "scale": 8.5,
+          "ease": "in"
+        },
+        {
+          "f": 138,
+          "at": [
+            0.0,
+            0.0,
+            70.0
+          ],
+          "scale": 4.2,
+          "ease": "in"
+        },
+        {
+          "f": 150,
+          "at": [
+            0.0,
+            0.0,
+            70.0
+          ],
+          "scale": 0.9,
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "file": "ep03/assets/cellar/arena/gear_a.sculta",
+      "at": [
+        10.2,
+        0.0,
+        52.0
+      ],
+      "scale": 1.35,
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "spin": [
+        0.0,
+        2.2,
+        0.0
+      ],
+      "spin_from": 124,
+      "keys": [
+        {
+          "f": 124,
+          "at": [
+            10.2,
+            0.0,
+            52.0
+          ],
+          "ease": "in"
+        },
+        {
+          "f": 150,
+          "at": [
+            5.4,
+            0.0,
+            52.0
+          ],
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "file": "ep03/assets/cellar/arena/gear_b.sculta",
+      "at": [
+        5.1,
+        8.833,
+        52.0
+      ],
+      "scale": 1.35,
+      "rot": [
+        90.0,
+        0.0,
+        60.0
+      ],
+      "spin": [
+        0.0,
+        -2.8,
+        0.0
+      ],
+      "spin_from": 124,
+      "keys": [
+        {
+          "f": 124,
+          "at": [
+            5.1,
+            8.833,
+            52.0
+          ],
+          "ease": "in"
+        },
+        {
+          "f": 150,
+          "at": [
+            2.7,
+            4.677,
+            52.0
+          ],
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "file": "ep03/assets/cellar/arena/gear_a.sculta",
+      "at": [
+        -5.1,
+        8.833,
+        52.0
+      ],
+      "scale": 1.35,
+      "rot": [
+        90.0,
+        0.0,
+        120.0
+      ],
+      "spin": [
+        0.0,
+        2.2,
+        0.0
+      ],
+      "spin_from": 124,
+      "keys": [
+        {
+          "f": 124,
+          "at": [
+            -5.1,
+            8.833,
+            52.0
+          ],
+          "ease": "in"
+        },
+        {
+          "f": 150,
+          "at": [
+            -2.7,
+            4.677,
+            52.0
+          ],
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "file": "ep03/assets/cellar/arena/gear_b.sculta",
+      "at": [
+        -10.2,
+        0.0,
+        52.0
+      ],
+      "scale": 1.35,
+      "rot": [
+        90.0,
+        0.0,
+        180.0
+      ],
+      "spin": [
+        0.0,
+        -2.8,
+        0.0
+      ],
+      "spin_from": 124,
+      "keys": [
+        {
+          "f": 124,
+          "at": [
+            -10.2,
+            0.0,
+            52.0
+          ],
+          "ease": "in"
+        },
+        {
+          "f": 150,
+          "at": [
+            -5.4,
+            0.0,
+            52.0
+          ],
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "file": "ep03/assets/cellar/arena/gear_a.sculta",
+      "at": [
+        -5.1,
+        -8.833,
+        52.0
+      ],
+      "scale": 1.35,
+      "rot": [
+        90.0,
+        0.0,
+        240.0
+      ],
+      "spin": [
+        0.0,
+        2.2,
+        0.0
+      ],
+      "spin_from": 124,
+      "keys": [
+        {
+          "f": 124,
+          "at": [
+            -5.1,
+            -8.833,
+            52.0
+          ],
+          "ease": "in"
+        },
+        {
+          "f": 150,
+          "at": [
+            -2.7,
+            -4.677,
+            52.0
+          ],
+          "ease": "smooth"
+        }
+      ]
+    },
+    {
+      "file": "ep03/assets/cellar/arena/gear_b.sculta",
+      "at": [
+        5.1,
+        -8.833,
+        52.0
+      ],
+      "scale": 1.35,
+      "rot": [
+        90.0,
+        0.0,
+        300.0
+      ],
+      "spin": [
+        0.0,
+        -2.8,
+        0.0
+      ],
+      "spin_from": 124,
+      "keys": [
+        {
+          "f": 124,
+          "at": [
+            5.1,
+            -8.833,
+            52.0
+          ],
+          "ease": "in"
+        },
+        {
+          "f": 150,
+          "at": [
+            2.7,
+            -4.677,
+            52.0
+          ],
+          "ease": "smooth"
+        }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "kang",
+      "name": "kang",
+      "at": [
+        0.0,
+        0.0,
+        4.0
+      ],
+      "rot_z": 18.0,
+      "move": [
+        {
+          "f": 124,
+          "at": [
+            0.0,
+            0.0,
+            4.0
+          ],
+          "rot_z": 18.0,
+          "ease": "linear"
+        },
+        {
+          "f": 150,
+          "at": [
+            0.08,
+            -0.05,
+            10.0
+          ],
+          "rot_z": 42.0,
+          "ease": "linear"
+        }
+      ],
+      "clips": [
+        {
+          "clip": "fall_back",
+          "at": 124,
+          "speed": 0.92,
+          "from": 18.0,
+          "loops": 1.5,
+          "blend_in": 0,
+          "blend_out": 0
+        }
+      ],
+      "face": [
+        {
+          "f": 124,
+          "ease": "hold",
+          "visor_open": 0.0,
+          "face_glow": 0.08,
+          "core": 0.2
+        }
+      ],
+      "alive": 1.0,
+      "natural": true,
+      "ground": -100.0
+    }
+  ],
+  "camera": [
+    {
+      "f": 124,
+      "eye": [
+        0.2,
+        -1.6,
+        -18.0
+      ],
+      "target": [
+        0.0,
+        0.0,
+        70.0
+      ],
+      "fov": 42.0,
+      "roll": 0.0,
+      "ease": "smooth"
+    },
+    {
+      "f": 150,
+      "eye": [
+        0.1,
+        -1.1,
+        -21.0
+      ],
+      "target": [
+        0.0,
+        0.0,
+        70.0
+      ],
+      "fov": 38.0,
+      "roll": -6.0,
+      "ease": "hold"
+    }
+  ],
+  "shake": {
+    "amp": 0.003,
+    "freq": 6.0
+  },
+  "grade": {
+    "exposure": 0.78,
+    "lift": [
+      0.0,
+      0.0,
+      0.01
+    ],
+    "tint": [
+      0.95,
+      0.9,
+      1.06
+    ],
+    "bloom": 0.3,
+    "vignette": 0.34,
+    "light_wrap": 0.22,
+    "ca": 0.6,
+    "grain": 0.015
+  },
+  "layers": [
+    {
+      "sculta": "main"
+    },
+    {
+      "fx": "atmos",
+      "params": "ep03/shots/303/fx_atmos.txt",
+      "place": "front"
+    }
+  ]
+}

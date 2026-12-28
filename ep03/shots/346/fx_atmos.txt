@@ -1,0 +1,7 @@
+# Shot 346 atmospheric layer (no foreground object, lighter embers/shafts)
+shafts 0.4
+motes 0.7
+embers 0.3
+haze 0.25
+falling 0.0
+seed 1.0

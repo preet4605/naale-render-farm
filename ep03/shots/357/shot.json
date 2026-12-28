@@ -1,0 +1,118 @@
+{
+  "shot": 357,
+  "start": 3921,
+  "end": 3945,
+  "technique": "Static black smash-cut with a 2-frame thin irregular crimson fracture (3925-3926 only).",
+  "why": "Final visual sting matching the close-to-the-ear crack sound before ending Episode 3 in darkness.",
+  "sets": [
+    "ep03/shots/357/st_357_black.sculta"
+  ],
+  "lights": [
+    "ep03/shots/357/st_357_light.sculta"
+  ],
+  "props": [],
+  "characters": [],
+  "camera": [
+    {
+      "f": 3921,
+      "eye": [
+        0.0,
+        -2.4,
+        0.0
+      ],
+      "target": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "fov": 40.0,
+      "roll": 0.0,
+      "ease": "smooth"
+    },
+    {
+      "f": 3944,
+      "eye": [
+        0.0,
+        -2.4,
+        0.0
+      ],
+      "target": [
+        0.0,
+        0.4,
+        0.0
+      ],
+      "fov": 40.0,
+      "roll": 0.0,
+      "ease": "smooth"
+    }
+  ],
+  "grade": {
+    "exposure": 1.0,
+    "lift": [
+      0.004,
+      0.001,
+      -0.012
+    ],
+    "tint": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "bloom": 0.0,
+    "vignette": 0.0,
+    "light_wrap": 0.0,
+    "ca": 0.0,
+    "grain": 0.0
+  },
+  "layers": [
+    {
+      "sculta": "main"
+    },
+    {
+      "fx": "beam",
+      "params": "ep03/shots/357/fx_crack_0.txt",
+      "place": "front"
+    },
+    {
+      "fx": "beam",
+      "params": "ep03/shots/357/fx_crack_1.txt",
+      "place": "front"
+    },
+    {
+      "fx": "beam",
+      "params": "ep03/shots/357/fx_crack_2.txt",
+      "place": "front"
+    },
+    {
+      "fx": "beam",
+      "params": "ep03/shots/357/fx_crack_3.txt",
+      "place": "front"
+    },
+    {
+      "fx": "beam",
+      "params": "ep03/shots/357/fx_crack_4.txt",
+      "place": "front"
+    },
+    {
+      "fx": "beam",
+      "params": "ep03/shots/357/fx_crack_5.txt",
+      "place": "front"
+    },
+    {
+      "fx": "beam",
+      "params": "ep03/shots/357/fx_crack_6.txt",
+      "place": "front"
+    },
+    {
+      "fx": "beam",
+      "params": "ep03/shots/357/fx_crack_7.txt",
+      "place": "front"
+    },
+    {
+      "fx": "beam",
+      "params": "ep03/shots/357/fx_crack_8.txt",
+      "place": "front"
+    }
+  ],
+  "contacts": []
+}

@@ -1,0 +1,4 @@
+# Soft readable red-warm key & cool rim for pipe ledge shot 355
+spot(name="st_355_ledge_warm_key", at=(-0.4, 0.8, 32.6), target=(-0.2, -2.6, 30.9), angle=48, inner=30, color=(1.0, 0.72, 0.56), intensity=95)
+spot(name="st_355_ledge_red_bounce", at=(0.5, 2.2, 31.8), target=(0.3, -2.5, 30.8), angle=50, inner=32, color=(1.0, 0.18, 0.12), intensity=150)
+spot(name="st_355_ledge_cool_rim", at=(-2.6, -0.4, 33.4), target=(-0.5, -2.7, 31.1), angle=46, inner=26, color=(0.50, 0.70, 1.0), intensity=90)

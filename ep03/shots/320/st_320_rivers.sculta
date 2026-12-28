@@ -1,0 +1,3 @@
+light(name="st_320_river_r", at=(-0.15, 0.25, 2.05), color=(1.0, 0.34, 0.14), intensity=3.5)
+light(name="st_320_river_g", at=(-1.55, -0.05, 1.95), color=(1.0, 0.74, 0.26), intensity=2.1)
+light(name="st_320_rim", at=(-1.65, -2.55, 1.90), color=(0.45, 0.72, 1.0), intensity=2.6)

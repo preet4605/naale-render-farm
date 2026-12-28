@@ -1,0 +1,4 @@
+# Kang entrance rim light + subtle cool face lift
+spot(name="st_308_rim_back", at=(0.0, 6.8, 3.8), target=(0.0, 3.2, 1.8), angle=48, inner=26, color=(0.30, 0.72, 1.0), intensity=2900)
+spot(name="st_308_rim_l", at=(-3.4, 5.4, 3.4), target=(0.0, 3.2, 1.6), angle=46, inner=24, color=(0.25, 0.65, 1.0), intensity=1800)
+spot(name="st_308_key_soft", at=(-1.2, -1.5, 2.6), target=(0.0, 3.2, 2.1), angle=50, inner=30, color=(0.82, 0.88, 1.0), intensity=260)

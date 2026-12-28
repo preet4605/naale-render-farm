@@ -1,0 +1,13 @@
+# Flowing river of gold light with twisted black smoky veins
+p0 0.2 6.4 9.5
+p1 0.1 5.4 6.8
+p2 0.05 4.2 4.1
+p3 0.0 3.2 1.75
+width 0.8
+on 1.0
+fill 1.0
+speed 9.0
+color 1.0 0.72 0.22
+vein 1.0
+sparks 0.9
+seed 2.0

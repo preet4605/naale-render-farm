@@ -1,0 +1,2 @@
+light(name="st_322_kang_rim", at=(1.6, 2.5, 2.6), color=(0.50, 0.76, 1.0), intensity=3.8)
+light(name="st_322_team_fill", at=(-3.6, -1.6, 2.2), color=(1.0, 0.80, 0.58), intensity=2.8)

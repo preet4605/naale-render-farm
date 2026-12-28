@@ -33,6 +33,7 @@ from shotlib import (
     dof_at,
     focus_at,
     frame_tag,
+    ghost_alpha_at,
     load_shot,
     resolve_project_path,
     sample_times,
@@ -104,6 +105,18 @@ def _run_sculta(
             cands[-1].replace(out_png)
         else:
             raise ShotError(f"sculta did not write expected output: {out_png}")
+
+
+def _ghost_rgb(rgb, alpha, color, t):
+    # load_png_lin already supplies un-premultiplied, linear RGB.
+    h, w = rgb.shape[:2]
+    lum = rgb @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+    a = alpha[..., 0]
+    edge = np.clip(a - cv2.GaussianBlur(a, (0, 0), 3.0 * w / 540), 0, 1)
+    y = np.arange(h, dtype=np.float32)[:, None]
+    bands = 0.88 + 0.12 * np.sin(2 * np.pi * (y / h * 160 - t * 0.5))
+    intensity = (0.18 + 1.6 * lum + 2.2 * edge) * bands
+    return intensity[..., None] * np.asarray(color, dtype=np.float32)
 
 
 def render_moment(
@@ -187,8 +200,18 @@ def render_moment(
             seen_sculta = True
             continue
         place = ly.get("place", "front" if seen_sculta else "back")
-        matte_a = get_matte(ly["matte"]) if ly.get("matte") else None
-        if "fx" in ly:
+        if "ghost" in ly:
+            opacity = ghost_alpha_at(ly, t)
+            if opacity == 0:
+                continue
+            scene = write_frame_scene(shot, cam_unrolled, work_dir, ghost_id=ly["ghost"])
+            png = scene.with_suffix(".png")
+            _run_sculta(scene, png, w, h, frame_offset, work_dir, optics_path=optics_path)
+            rgb, a = load_png_lin(png)
+            rgb_lin, alpha, is_premul = _ghost_rgb(rgb, a, ly["color"], t), a * opacity, False
+        elif "fx" in ly:
+            if ("from" in ly and t < ly["from"]) or ("to" in ly and t >= ly["to"]):
+                continue
             p_path = resolve_project_path(ly["params"], shot_dir)
             rgb_lin, alpha, is_premul = render_fx_frame(
                 ly["fx"], t, w, h, cam_unrolled, p_path, work_dir
@@ -200,6 +223,7 @@ def render_moment(
         else:
             raise ShotError(f"unknown layer entry: {ly!r}")
 
+        matte_a = get_matte(ly["matte"]) if ly.get("matte") else None
         if place == "back":
             back_layers.append((rgb_lin, alpha, is_premul, matte_a))
         else:

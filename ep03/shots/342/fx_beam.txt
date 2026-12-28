@@ -1,0 +1,9 @@
+# Shot 342 Kang steady beam from right palm emitter to dome
+from 4.0187 0.2211 1.7627
+to -1.7500 -0.7500 0.7200
+on 0.9
+width 0.11
+head 1.0
+splash 0.9
+seed 2.0
+color 0.35 0.72 1.0

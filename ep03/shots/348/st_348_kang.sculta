@@ -1,0 +1,5 @@
+# Shot 348 low dutch Kang key, rim, palm glow, and soft foreground Scott rim
+spot(name="st_348_key", at=(-0.75, -0.35, 2.05), target=(0.45, 1.60, 1.54), angle=48, inner=26, color=(0.94, 0.88, 0.82), intensity=25)
+spot(name="st_348_rim", at=(1.95, 3.25, 2.75), target=(0.45, 1.60, 1.56), angle=48, inner=26, color=(0.24, 0.70, 1.0), intensity=220)
+spot(name="st_348_palm", at=(0.15, 0.88, 1.48), target=(0.45, 1.60, 1.52), angle=50, inner=24, color=(0.20, 0.72, 1.0), intensity=32)
+spot(name="st_348_scott", at=(0.55, 1.05, 1.95), target=(-0.48, 0.25, 1.32), angle=50, inner=26, color=(0.28, 0.68, 1.0), intensity=80)
