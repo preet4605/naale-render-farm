@@ -112,9 +112,9 @@ jobs:
           python3 ep03/pipeline/render_shot.py 309 490 491 1080 1920 smoke
           python3 ep03/pipeline/render_shot.py 330 2125 2126 1080 1920 smoke
           python3 ep03/pipeline/render_shot.py 336 2400 2401 1080 1920 smoke
-          PYTHONPATH=ep03/pipeline python3 - <<'PY'
+          python3 - <<'PY'
           from pathlib import Path
-          from shard import valid_full_frame
+          from ep03.pipeline.shard import valid_full_frame
           for frame in (490, 2125, 2400):
               path = Path(f"smoke/frame_{frame:04d}.png")
               if not valid_full_frame(path):
@@ -137,7 +137,7 @@ jobs:
   render:
     needs: build
     runs-on: ubuntu-24.04
-    timeout-minutes: 240
+    timeout-minutes: 360
     strategy:
       fail-fast: false
       max-parallel: 20
@@ -195,6 +195,7 @@ jobs:
           path: prior
 
       - name: Render shard
+        timeout-minutes: 335
         env:
           SHARD: ${{ matrix.shard }}
           W: ${{ inputs.width }}
