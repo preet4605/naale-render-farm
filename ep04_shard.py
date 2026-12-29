@@ -16,34 +16,42 @@ out = Path(os.environ.get("OUT", root / "out" / "frames")).resolve()
 out.mkdir(parents=True, exist_ok=True)
 sculta = str(Path(os.environ.get("SCULTA", "bin/sculta")).resolve())
 plan = json.loads(Path(os.environ.get("PLAN", scenes / "farm.json")).read_text())
+CHUNK = 1 if plan["check"] else 8
 jobs = []
 for s, a, b in json.loads((scenes / "shots.json").read_text()):
     if plan["shots"] == "all" or s in plan["shots"]:
         picks = [a + (b - a) * k // 20 for k in (3, 10, 18)] if plan["check"] else range(a, b)
-        jobs += [(s, f - a, f) for f in picks if start <= f < end]
+        picks = [f for f in picks if start <= f < end]
+        jobs += [(s, a, picks[i:i + CHUNK]) for i in range(0, len(picks), CHUNK)]
 jobs = jobs[shard::total]
 
 
 def one(job):
-    shot, local, film = job
-    dest = out / f"frame_{film:04d}.png"
-    if dest.is_file() and dest.stat().st_size > 1024:
-        return True
-    made = out / f"tmp_{film:04d}_{local:04d}.png"
-    cmd = [sculta, "render", "--scene", "--lit", "--no-strict", "--engine", "raster"]
-    if os.name == "nt":
-        cmd += ["--renderer", "cpu"]
-    cmd += ["--aa", "2", "--width", str(w), "--height", str(h), "--frames", f"{local}..{local}",
-            "--fps", "24", "--out", str(out / f"tmp_{film:04d}.png"), f"{shot}.sculta"]
-    for _ in range(2):
+    """Render a run of neighbouring frames in one process, then retry whatever is missing."""
+    shot, a, films = job
+    dest = lambda f: out / f"frame_{f:04d}.png"
+    p = None
+    for _ in range(3):
+        todo = [f for f in films if not (dest(f).is_file() and dest(f).stat().st_size > 1024)]
+        if not todo:
+            return True
+        lo, hi = todo[0] - a, todo[-1] - a
+        cmd = [sculta, "render", "--scene", "--lit", "--no-strict", "--engine", "raster"]
+        if os.name == "nt":
+            cmd += ["--renderer", "cpu"]
+        cmd += ["--aa", "2", "--width", str(w), "--height", str(h), "--frames", f"{lo}..{hi}",
+                "--fps", "24", "--out", str(out / f"tmp_{shot}.png"), f"{shot}.sculta"]
         t = time.time()
         p = subprocess.run(cmd, cwd=scenes, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
-        if made.is_file() and made.stat().st_size > 1024:
-            made.replace(dest)
-            print(f"{shot} frame {film} {time.time() - t:.1f}s", flush=True)
-            return True
-    print(f"FAILED {shot} frame {film}\n{p.stdout[-1500:]}", flush=True)
-    return False
+        for f in range(todo[0], todo[-1] + 1):
+            made = out / f"tmp_{shot}_{f - a:04d}.png"
+            if made.is_file() and made.stat().st_size > 1024:
+                made.replace(dest(f))
+        print(f"{shot} frames {todo[0]}..{todo[-1]} {time.time() - t:.1f}s", flush=True)
+    missing = [f for f in films if not dest(f).is_file()]
+    if missing:
+        print(f"FAILED {shot} {missing}\n{p.stdout[-1500:]}", flush=True)
+    return not missing
 
 
 with ThreadPoolExecutor(workers) as ex:

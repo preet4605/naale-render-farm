@@ -620,10 +620,10 @@ skin(part="p4_shield_tear_shard_05",skinning="dqs",method="distance",max_influen
 
 mat_def("s18_core", color=(1.0, 0.98, 0.94), emissive=(1.0, 0.95, 0.86), emissive_strength=28.0)
 mat_def("s18_tail", color=(1.0, 0.90, 0.72), emissive=(1.0, 0.82, 0.56), emissive_strength=14.0)
-s18_meteor = sphere(0.32) | move(-5.5,10.0,14.5) | mat("s18_core")
+s18_meteor = sphere(0.32) | move(-3.8,10.0,14.5) | mat("s18_core")
 key(node="s18_meteor",t=0.15,pos=(0,0,0))
 key(node="s18_meteor",t=2.8,pos=(8.5, -1.0, -14.3))
-s18_tail = cylinder(radius=0.11, height=7.0) | rot(0,-31,0) | move(-8.2,10.3,16.5) | mat("s18_tail")
+s18_tail = cylinder(radius=0.11, height=7.0) | rot(0,-31,0) | move(-5.9,10.3,18.0) | mat("s18_tail")
 key(node="s18_tail",t=0.15,pos=(0,0,0))
 key(node="s18_tail",t=2.8,pos=(8.5, -1.0, -14.3))
 

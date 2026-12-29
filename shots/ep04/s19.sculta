@@ -228,4 +228,4 @@ post(exposure=1.12,tonemap="aces",bloom=.14,vignette=.2,grain=0,ao=0.2,ao_radius
 camera(eye=(0.15,-2.2,1.15),target=(0.05,4.0,0.72),fov=42,near=0.05,far=220)
 key(node="camera",t=0,pos=(0,0,0),fov=42,ease="cubic_in_out")
 key(node="camera",t=0.25,pos=(0,0,0),fov=42,ease="cubic_in_out")
-key(node="camera",t=4.792,pos=(-0.10,3.6,-0.32),fov=34,ease="cubic_in_out")
+key(node="camera",t=4.792,pos=(-0.10,1.7,-0.2),fov=39,ease="cubic_in_out")
