@@ -1,5 +1,5 @@
 units("m")
-include "helios_duet_v2.sculta"
+include "arena_ep4.sculta"
 
 mat_def("p4_pod_mat_hull", color=(0.610,0.630,0.660), metallic=0.52, roughness=0.44)
 mat_def("p4_pod_mat_hull_panel", color=(0.505,0.525,0.555), metallic=0.56, roughness=0.48)

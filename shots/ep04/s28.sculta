@@ -1,5 +1,5 @@
 units("m")
-include "helios_duet_v2.sculta"
+include "arena_ep4.sculta"
 
 include "tony_honest_sad.sculta"
 key(node="ts_b_pelvis",t=0.000,pos=(0.0000,0.0000,0.0000),rot=(0.000,0.000,6.000),ease="linear")

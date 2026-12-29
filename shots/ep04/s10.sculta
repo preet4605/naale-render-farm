@@ -1,5 +1,5 @@
 units("m")
-include "helios_duet_v2.sculta"
+include "arena_ep4.sculta"
 
 include "hulk_fear.sculta"
 key(node="rh_b_pelvis",t=0.000,pos=(0.5500,0.0000,-0.9200),rot=(-88.000,0.000,90.000),ease="linear")

@@ -4,7 +4,7 @@
 shots/ep04/shots.json: [name, start, end) rows. shots/ep04/farm.json: {"shots": [...] or "all", "check": bool}
 (check = 3 frames per shot). Frames are named by film frame. Finished frames are skipped.
 """
-import json, os, shutil, subprocess, sys, time
+import json, os, re, shutil, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -25,6 +25,42 @@ for s, a, b in json.loads((scenes / "shots.json").read_text()):
         jobs += [(s, a, picks[i:i + CHUNK]) for i in range(0, len(picks), CHUNK)]
 jobs = jobs[shard::total]
 
+FX = os.environ.get("EP04FX") or str(root / "ep04fx/target/release/ep02fx")
+
+
+def camera_table(shot):
+    """Camera of every frame, read from the scene (offset keys, linear)."""
+    txt = (scenes / f"{shot}.sculta").read_text(encoding="utf-8")
+    v = lambda s: [float(x) for x in s.split(",")]
+    m = re.search(r"^camera\(eye=\(([^)]*)\),target=\(([^)]*)\),fov=([\d.]+)", txt, re.M)
+    e, g = v(m[1]), v(m[2])
+    ks = [(float(a), v(b) + [float(c)]) for a, b, c in re.findall(r'key\(node="camera",t=([\d.]+),pos=\(([^)]*)\),fov=([\d.]+)', txt)]
+    rows = []
+    for f in range(260):
+        q = f / 24; i = max(0, max((k for k in range(len(ks)) if ks[k][0] <= q), default=0)); j = min(i + 1, len(ks) - 1)
+        u = min(max((q - ks[i][0]) / max(ks[j][0] - ks[i][0], 1e-6), 0), 1); p = [a + (b - a) * u for a, b in zip(ks[i][1], ks[j][1])]
+        rows.append(" ".join(f"{x:.5f}" for x in (f, *(a + b for a, b in zip(e, p)), *(a + b for a, b in zip(g, p)), p[3], 0)))
+    return "\n".join(rows) + "\n"
+
+
+def backdrop(shot, lo, hi):
+    """Paint the crowd effect behind the transparent scene frames lo..hi."""
+    lines = (scenes / f"{shot}.fx").read_text().split("\n"); k = 1 if "res 1" in lines else 2
+    base = out / f"bg_{shot}_{lo}"; cam, par = base.with_suffix(".cam"), base.with_suffix(".par")
+    cam.write_text(camera_table(shot)); par.write_text("\n".join(l for l in lines if not l.startswith("res")))
+    bw, bh = w // k, h // k
+    a = subprocess.Popen([FX, "arena", str(lo), str(hi), str(bw), str(bh), str(cam), str(par)], stdout=subprocess.PIPE)
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{bw}x{bh}", "-framerate", "24", "-i", "-",
+                        "-framerate", "24", "-start_number", str(lo), "-i", str(out / f"tmp_{shot}_%04d.png"),
+                        "-filter_complex", f"[0]format=gbrp,scale={w}:{h}:flags=bicubic[b];[1]format=gbrap[c];[b][c]overlay=format=gbrp,format=rgb24",
+                        "-frames:v", str(hi - lo + 1), "-start_number", str(lo), str(out / f"cmp_{shot}_%04d.png")], stdin=a.stdout)
+    a.stdout.close(); bad = a.wait() or r.returncode
+    for f in range(lo, hi + 1):
+        c = out / f"cmp_{shot}_{f:04d}.png"; m = out / f"tmp_{shot}_{f:04d}.png"
+        if bad: c.unlink(missing_ok=True); m.unlink(missing_ok=True)
+        elif c.is_file(): c.replace(m)
+    cam.unlink(); par.unlink()
+
 
 def one(job):
     """Render a run of neighbouring frames in one process, then retry whatever is missing."""
@@ -41,8 +77,13 @@ def one(job):
             cmd += ["--renderer", "cpu"]
         cmd += ["--aa", "2", "--width", str(w), "--height", str(h), "--frames", f"{lo}..{hi}",
                 "--fps", "24", "--out", str(out / f"tmp_{shot}.png"), f"{shot}.sculta"]
+        fx = (scenes / f"{shot}.fx").is_file()
+        if fx:
+            cmd.insert(5, "--transparent")
         t = time.time()
         p = subprocess.run(cmd, cwd=scenes, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
+        if fx and all((out / f"tmp_{shot}_{f:04d}.png").is_file() for f in range(lo, hi + 1)):
+            backdrop(shot, lo, hi)
         for f in range(todo[0], todo[-1] + 1):
             made = out / f"tmp_{shot}_{f - a:04d}.png"
             if made.is_file() and made.stat().st_size > 1024:
@@ -64,9 +105,11 @@ def one(job):
 
 
 PACK = os.name != "nt" and not plan["check"]
-if PACK and not shutil.which("ffmpeg"):
+if os.name != "nt" and not shutil.which("ffmpeg"):
     subprocess.run("sudo apt-get -qq update; sudo apt-get -qq install -y --no-install-recommends ffmpeg", shell=True, stdout=subprocess.DEVNULL)
-    PACK = bool(shutil.which("ffmpeg"))
+    PACK = PACK and bool(shutil.which("ffmpeg"))
+if not Path(FX).is_file():
+    subprocess.run(["cargo", "build", "--release", "--quiet", "--manifest-path", str(root / "ep04fx/Cargo.toml"), "--target-dir", str(root / "ep04fx/target")], check=True)
 with ThreadPoolExecutor(workers) as ex:
     ok = list(ex.map(one, jobs))
 print("shard complete" if all(ok) else "SHARD HAS MISSING FRAMES", flush=True)   # still upload what is finished

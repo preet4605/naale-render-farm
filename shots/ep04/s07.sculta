@@ -1,5 +1,5 @@
 units("m")
-include "helios_duet_v2.sculta"
+include "arena_ep4.sculta"
 
 include "crimson_trex.sculta"
 key(node="ct_b_pelvis",t=0.000,pos=(0.0000,5.0800,-0.7400),rot=(14.000,0.000,0.000),ease="linear")
