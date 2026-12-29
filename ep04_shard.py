@@ -75,9 +75,14 @@ def blurred(shot, f, film):
     import cv2, numpy as np
     k, shutter = blur_of(shot, f); fps = round(24 * k / shutter); m = round(k / shutter); dest = out / f"frame_{film:04d}.png"
     if dest.is_file() and dest.stat().st_size > 1024: return
-    tmp = out / f"mb_{shot}_{f}.png"; fx = scenes / f"{shot}.fx"
+    tmp = out / f"mb_{shot}_{f}.png"; fx = scenes / f"{shot}.fx"; file = f"{shot}.sculta"
+    if fps > 240:          # the renderer allows 240 moments a second: play the scene four times slower instead
+        fps = round(fps / 4); file = f"_slow_{shot}_{f}.sculta"
+        (scenes / file).write_text(re.sub(r"(,t=)([\d.]+)", lambda q: f"{q[1]}{float(q[2]) * 4:.5f}", (scenes / f"{shot}.sculta").read_text(encoding="utf-8")), encoding="utf-8")
     cmd = [sculta, "render", "--scene", "--lit", "--no-strict"] + (["--transparent"] if fx.is_file() else []) + ["--engine", "raster"] + (["--renderer", "cpu"] if os.name == "nt" else [])
-    subprocess.run(cmd + ["--aa", "2", "--width", str(w), "--height", str(h), "--frames", f"{f * m}..{f * m + k - 1}", "--fps", str(fps), "--out", str(tmp), f"{shot}.sculta"], cwd=scenes, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    p = subprocess.run(cmd + ["--aa", "2", "--width", str(w), "--height", str(h), "--frames", f"{f * m}..{f * m + k - 1}", "--fps", str(fps), "--out", str(tmp), file], cwd=scenes, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    if file[0] == "_": (scenes / file).unlink()
+    if p.returncode: print("blur", shot, f, p.stdout.decode(errors="replace")[-600:], flush=True)
     acc = 0; n = 0; lut = ((np.arange(256) / 255) ** 2.2).astype("float32")
     lines = fx.read_text().split("\n") if fx.is_file() else []; r = 1 if "res 1" in lines else 2; bw, bh = w // r, h // r
     par = tmp.with_suffix(".par"); par.write_text("\n".join(l for l in lines if not l.startswith("res")))
