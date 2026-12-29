@@ -83,7 +83,7 @@ def one(job):
     for _ in range(3):
         todo = [f for f in films if not (dest(f).is_file() and dest(f).stat().st_size > 1024)]
         if not todo:
-            return True
+            break
         lo, hi = todo[0] - a, todo[-1] - a
         cmd = [sculta, "render", "--scene", "--lit", "--no-strict", "--engine", "raster"]
         if os.name == "nt":
