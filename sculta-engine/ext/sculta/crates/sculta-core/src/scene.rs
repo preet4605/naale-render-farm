@@ -371,7 +371,7 @@ impl Scene {
             fs_import_root: None,
             fs_import_roots: None,
             max_faces_per_part: 200_000,
-            max_statements: 4_096,
+            max_statements: 32_768,
             assets: BTreeMap::new(),
             query_notes: Vec::new(),
             eval_warnings: Vec::new(),

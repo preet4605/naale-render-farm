@@ -166,6 +166,10 @@ def main(argv: list[str]) -> int:
     if samples <= 0:
         die(f"SAMPLES must be > 0, got {samples}")
 
+    # A shot folder with shots.json holds a whole film: ep04_shard.py renders its film frames start..end.
+    if SHOT_RE.fullmatch(shot) and (Path("shots") / shot / "shots.json").is_file():
+        return subprocess.run([sys.executable, "ep04_shard.py", str(shard), str(total), str(width), str(height), str(start), str(end)]).returncode
+
     frames = [f for f in range(start, end) if (f - start) % total == shard]
     if not frames:
         return 0

@@ -19,7 +19,7 @@ pub use sculta_anim::rig::{JointLimit, VertexSkin};
 
 use crate::anim::{quat_to_euler_xyz_deg, AnimProp, SceneAnim};
 
-const MAX_BONES: usize = 128;
+const MAX_BONES: usize = 1024;
 
 /// Scene-level skeleton and skinning bindings exported to glTF 2.0 `skins`.
 #[derive(Debug, Clone, PartialEq, Default)]

@@ -4,7 +4,7 @@ use std::fs;
 use std::path::{Component, Path, PathBuf};
 
 const MAX_INCLUDE_DEPTH: usize = 8;
-const MAX_EXPANDED_BYTES: usize = 2 * 1024 * 1024;
+const MAX_EXPANDED_BYTES: usize = 16 * 1024 * 1024;
 
 fn ierr(msg: impl AsRef<str>) -> String {
     let clean = msg.as_ref().replace('\n', " ").replace('\r', " ");
