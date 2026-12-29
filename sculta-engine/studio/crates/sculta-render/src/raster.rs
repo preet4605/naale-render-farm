@@ -721,7 +721,7 @@ impl GBuffer {
     }
 }
 
-const SUN_SHADOW_SIZE: usize = 1024;
+const SUN_SHADOW_SIZE: usize = 8192;
 const SPOT_SHADOW_SIZE: usize = 1024;
 const POINT_SHADOW_SIZE: usize = 512;
 

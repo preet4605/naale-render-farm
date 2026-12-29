@@ -18,11 +18,17 @@ sculta = str(Path(os.environ.get("SCULTA", "bin/sculta")).resolve())
 plan = json.loads(Path(os.environ.get("PLAN", scenes / "farm.json")).read_text())
 CHUNK = 1 if plan["check"] else 8
 jobs = []
-for s, a, b in json.loads((scenes / "shots.json").read_text()):
+ins = scenes / "inserts.json"          # rows: name, first film frame, end, film frame of its local frame 0; they replace the main shots there
+ins = json.loads(ins.read_text()) if ins.is_file() else []
+covered = {f for _, a, b, _ in ins for f in range(a, b)}
+for s, a, b, z in [r + [r[1]] for r in json.loads((scenes / "shots.json").read_text())] + ins:
     if plan["shots"] == "all" or s in plan["shots"]:
         picks = [a + (b - a) * k // 20 for k in (3, 10, 18)] if plan["check"] else range(a, b)
-        picks = [f for f in picks if start <= f < end]
-        jobs += [(s, a, picks[i:i + CHUNK]) for i in range(0, len(picks), CHUNK)]
+        picks = [f for f in picks if start <= f < end and (s[0] == "x" or f not in covered)]
+        while picks:            # runs of neighbouring frames only
+            k = 1
+            while k < min(CHUNK, len(picks)) and picks[k] == picks[0] + k: k += 1
+            jobs.append((s, z, picks[:k])); picks = picks[k:]
 jobs = jobs[shard::total]
 
 FX = os.environ.get("EP04FX") or str(root / "ep04fx/target/release/ep02fx")
