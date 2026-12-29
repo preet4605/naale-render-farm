@@ -23,6 +23,7 @@ pub struct Ep3Village {
     pub ignite_wave: f32,
     pub snuff_wave: f32,
     pub dawn: f32,
+    pub ruk_slab: bool,
 }
 
 impl Default for Ep3Village {
@@ -34,6 +35,7 @@ impl Default for Ep3Village {
             ignite_wave: 1.0,
             snuff_wave: 0.0,
             dawn: 0.0,
+            ruk_slab: false,
         }
     }
 }
@@ -229,6 +231,14 @@ pub fn map_village(st: &St, p: V) -> (f32, u8, i16) {
         }
     }
 
+    // 1b. Optional dry raised stone threshold slab across the lane center (top at y=-0.12).
+    if st.ep3_village.ruk_slab && p.0 < -8.2 && p.0 > -11.1 && az < 1.8 && p.1 < 0.25 {
+        let d_slab = rbx(p - v(-9.68, -0.16, 0.0), v(0.95, 0.04, 1.32), 0.02);
+        if d_slab < b.0 {
+            b = (d_slab, STONE, -12);
+        }
+    }
+
     // 2. Flanking Karnataka village row houses (repeating every 5.2 m from x=-4.5 to -36.0).
     if p.0 < -3.8 && p.0 > -36.8 && p.1 > -0.6 && p.1 < 4.9 {
         let side_dist = 2.42 - az;
@@ -341,6 +351,9 @@ pub fn material_village(st: &St, p: V, n: V, m: u8, g: i16) -> Mat {
 /// Adds 6 representative warm 1900 K kerosene lantern lights down the flooded lane,
 /// scaled by `ignite_wave` and `snuff_wave`.
 pub fn add_lane_lights(st: &mut St) {
+    if st.ep3_village.snuff_wave >= 0.999 {
+        return;
+    }
     let warm_1900k = v(1.0, 0.48, 0.13);
     for (i, &lx) in LANTERN_XS.iter().enumerate() {
         let lit = lantern_lit(st, i as i16);
@@ -386,6 +399,7 @@ pub fn test_state() -> St {
         ignite_wave: 1.0,
         snuff_wave: 0.0,
         dawn: 0.0,
+        ruk_slab: false,
     };
     st.amb = v(0.012, 0.018, 0.030);
     st.exposure = 1.08;

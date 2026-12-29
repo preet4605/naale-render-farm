@@ -89,11 +89,11 @@ SHOTS: tuple[Shot, ...] = (
     Shot("B17", 1014, 1116, 49.0, 6),   # Sub-spans in SHOT_SUBSPANS (1014..1116)
     Shot("B18_19", 1116, 1260, 68.0, 3),  # Sub-spans in SHOT_SUBSPANS (1116..1260)
     Shot("N3", 1260, 1368, 3.5, 24),    # Call screen morph (v1 shard 14: ~2.9s/f)
-    Shot("B20", 1368, 1410, 10.0, 12),  # 5400K sunlit solo Dada
-    Shot("B24", 1410, 1452, 11.5, 12),  # Hurt smile + ripple + lift lantern
-    Shot("B25", 1452, 1512, 16.5, 12),  # Unknown caller
-    Shot("B26", 1512, 1572, 14.5, 12),  # "Don't let them dap."
-    Shot("B27", 1572, 1812, 14.0, 12),  # Amber eyes, RUK, freeze, walk-off
+    Shot("B20", 1368, 1410, 42.0, 4),   # 5400K sunlit Dada + 16-baraati dawn crowd
+    Shot("B24", 1410, 1452, 42.0, 4),   # Hurt smile + ripple + lift lantern + dawn crowd
+    Shot("B25", 1452, 1512, 44.0, 4),   # Unknown caller + dawn crowd
+    Shot("B26", 1512, 1572, 44.0, 4),   # "Don't let them dap." + dawn crowd
+    Shot("B27", 1572, 1812, 46.0, 4),   # Amber eyes, RUK, freeze, walk-off + dawn crowd
 )
 
 # Single deterministic sub-span table shared by frame_cost() and

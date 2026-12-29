@@ -1207,91 +1207,61 @@ fn shot_b13(mut s: St, fr: i32) -> St {
 }
 
 // =========================================================================
-// Shot 13: B14 (852..906, 35.500-37.750 s) — Kindergarten Photo Insert + Live Phone Into Pocket
+// Shot 13: B14 (852..906, 35.500-37.750 s) — Aarav Calling Dada Beside Photo & Empty Chair
 // =========================================================================
 fn shot_b14(mut s: St, fr: i32) -> St {
-    if fr < 882 {
-        // Private 4:3 kindergarten photo insert in Part 1 family home beside EMPTY chair on right.
-        s.house2 = 0.0;
-        s.win = false;
-        s.peg = false;
-        s.chair = true;
-        s.table = true;
-        s.mat_on = false;
-        s.clock_on = false;
-        s.rain = 0.0;
-        s.inside = true;
-        s.amb = v(0.018, 0.015, 0.014);
-        s.exposure = 1.10;
+    s.house2 = 0.0;
+    s.win = false;
+    s.peg = false;
+    s.chair = true;
+    s.table = true;
+    s.mat_on = false;
+    s.clock_on = false;
+    s.rain = 0.0;
+    s.inside = true;
+    s.amb = v(0.018, 0.015, 0.014);
+    s.exposure = 1.00;
 
-        s.ep3_props.active = true;
-        s.ep3_props.photo_frame = Some((
-            v(1.42, 0.696, -0.95),
-            v(-1.0, 0.02, 0.0).norm(),
-            UP,
-            0.34,
-        ));
-        s.ep3_props.card = None;
-        s.ep3_props.pocket_photo = None;
-        s.ep3_props.call_screen = None;
-        s.ep3_props.threads.clear();
+    s.ep3_props.active = true;
+    s.ep3_props.photo_frame = Some((
+        v(1.42, 0.696, -0.95),
+        v(-1.0, 0.02, 0.0).norm(),
+        UP,
+        0.34,
+    ));
+    s.ep3_props.card = None;
+    s.ep3_props.pocket_photo = None;
+    s.ep3_props.threads.clear();
 
-        // Slightly wider so the entire wood frame sits uncropped (~60% width) with empty chair on right.
-        cam(&mut s, v(-0.14, 0.76, -0.82), v(1.42, 0.66, -0.84), 40.0);
-        // Warm glare-free lantern spill illuminating photo frame & empty chair on right.
-        pt(&mut s, v(0.86, 1.04, -1.28), WARM_1900K * 0.92, 14., 0.0008);
-        pt(&mut s, v(0.72, 1.16, -0.18), v(0.92, 0.84, 0.72) * 0.56, 12., 0.0);
-        pt(&mut s, v(1.92, 1.28, -0.62), RIM_B * 0.24, 14., 0.0);
-        motes(&mut s, v(1.15, 0.85, -0.75), v(0.85, 0.55, 0.65), 18, WARM_1900K * 0.38);
-        shake(&mut s, 0.005, 315.);
-    } else {
-        // Cut back to Dada outside girl's house slipping live 3D speaker phone into shirt pocket.
-        s.inside = false;
-        s.strip = true;
-        s.rain = 0.26;
-        s.amb = v(0.012, 0.016, 0.024);
-        let mut p = stand_base(Who::Dada, -2.78, 1.55, v(-0.84, 0.0, 0.54).norm());
-        let right = p.side;
-        let fwd = UP.cross(right).norm();
-        let tuck = fss(884, 902, fr);
-        p.hands[0] = h(
-            mixv(
-                p.chest + right * 0.20 + fwd * 0.22 - UP * 0.06,
-                p.chest + right * 0.11 + fwd * 0.11 - UP * 0.10,
-                tuck,
-            ),
-            (fwd * 0.45 + UP * 0.55 - right * 0.25).norm(),
-            (-right * 0.65 + fwd * 0.35).norm(),
-            [0.45, 0.85, 0.90, 0.95, 1.0],
-            0.03,
-            0.80,
-        );
-        p.epole = [
-            (right * 0.92 - UP * 0.35 - fwd * 0.25).norm(),
-            (-right * 0.92 - UP * 0.35 - fwd * 0.25).norm(),
-        ];
-        // Live 3D handset in Dada's right hand until pocketed after f904.
-        if fr < 905 {
-            let ph_p = p.hands[0].pos + fwd * 0.025 + UP * 0.025;
-            let ph_n = (fwd * 0.82 - right * 0.45 + UP * 0.18).norm();
-            s.phone = Some((ph_p, ph_n, UP));
-            s.screen = 1.0 - fss(898, 905, fr);
-        } else {
-            s.phone = None;
-            s.screen = 0.0;
-        }
-        p.hf = v(-0.84, -0.06, 0.54).norm();
-        p.gaze = p.hf;
-        p.open = 0.86;
-        breathe(&mut p, fr, 0.4);
-        dada(&mut s, &p);
-        s.lantern = Some(v(-2.42, 0.98, 1.48));
-        s.lit = flick(s.t);
-        // Camera placed OUTSIDE on the porch (x < -2.45, zero wall occlusion!).
-        cam(&mut s, v(-3.76, 1.48, 2.02), p.head + v(0.0, -0.08, 0.0), 38.0);
-        actor_lights(&mut s, p.head, v(-0.84, 0.0, 0.54).norm(), -1.0, WARM_1900K * 1.15, RIM_B * 0.45, SKY_FILL * 0.58, 0.0010);
-        shake(&mut s, 0.008, 316.);
-    }
+    let u = fss(852, 905, fr);
+    let mut a = stand_base(Who::Aarav, 1.40, -1.42, v(-0.92, 0.0, 0.38).norm());
+    let right = a.side;
+    let fwd = UP.cross(right).norm();
+    // Gently shift head from the ringing phone toward the empty chair as he speaks.
+    let look_chair = fss(862, 896, fr);
+    a.hf = mixv(v(-0.88, -0.18, 0.44), v(-0.66, -0.08, 0.75), look_chair).norm();
+    a.gaze = a.hf;
+    a.brow = -0.30;
+    a.open = 0.88 * auto_blink(fr, 78., 12.);
+    a.mouth = wave_mouth("B14", s.t);
+    // Hold ringing phone visibly in right hand (screen clear toward camera via hold_phone_back!).
+    let cam_pos = mixv(v(-1.35, 1.12, -0.78), v(-1.25, 1.10, -0.80), u);
+    let ph_hand = a.chest + right * 0.14 + fwd * 0.24 - UP * 0.08;
+    let (phone_o, pn, pu) = hand_phone_pose(ph_hand, cam_pos - ph_hand, UP);
+    hold_phone_back(&mut a.hands[0], phone_o, pn, pu);
+    a.epole[0] = (right * 0.85 - UP * 0.42 - fwd * 0.25).norm();
+    breathe(&mut a, fr, 0.3);
+    body(&mut s, &a);
+    s.ep3_props.call_morph = 0.0;
+    s.ep3_props.call_ring = 1.0;
+    s.ep3_props.call_screen = Some((phone_o, pn, pu));
+
+    cam(&mut s, cam_pos, v(1.42, 0.80, -0.92), 54.0);
+    pt(&mut s, v(0.32, 1.56, -1.42), WARM_1900K * 0.52, 16., 0.0008);
+    pt(&mut s, v(0.68, 1.18, -0.22), v(0.94, 0.86, 0.74) * 0.48, 12., 0.0);
+    pt(&mut s, v(1.92, 1.48, -0.58), RIM_B * 0.30, 14., 0.0);
+    motes(&mut s, v(1.25, 0.95, -0.95), v(0.85, 0.65, 0.75), 18, WARM_1900K * 0.36);
+    shake(&mut s, 0.005, 315.);
     s
 }
 
@@ -1532,15 +1502,16 @@ mod tests {
 
     #[test]
     fn b14_private_photo_and_live_phone() {
-        let s_ph = shot_b14(ep3_base(864), 864);
-        assert!(s_ph.ep3_props.photo_frame.is_some());
-        assert!(s_ph.chair);
-
-        let s_hand = shot_b14(ep3_base(890), 890);
-        assert!(s_hand.phone.is_some());
-
-        let s_pkt = shot_b14(ep3_base(905), 905);
-        assert!(s_pkt.phone.is_none());
+        for fr in [864, 900] {
+            let s = shot_b14(ep3_base(fr), fr);
+            assert!(s.heads.iter().any(|h| h.who == Who::Aarav));
+            assert!(s.ep3_props.photo_frame.is_some());
+            assert!(s.chair);
+            assert!(s.ep3_props.call_screen.is_some());
+            assert!(s.ep3_props.call_ring > 0.5);
+            assert!(s.ep3_props.call_morph < 0.1);
+            assert!(s.heads.iter().all(|h| h.who != Who::Dada));
+        }
     }
 
     #[test]

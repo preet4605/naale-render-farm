@@ -235,6 +235,62 @@ pub fn march_lane(st: &mut St, fr: i32) {
     enclose_lane(&mut lane.list);
 }
 
+/// Dawn procession following Dada down `-X` through B20–B27 (`1368..1812`).
+/// Freezes all 16 baraatis, strides, leans, and head motion solid at `freeze_at` (e.g. `1668`).
+/// All lanterns remain snuffed (`lantern_lit = 0.0`).
+pub fn follow_lane_dawn(st: &mut St, fr: i32, freeze_at: i32) {
+    use std::f32::consts::{FRAC_PI_2, PI};
+    let eff = fr.min(freeze_at);
+    let lane = &mut st.ep3_baraati;
+    lane.active = true;
+    lane.list = populate_lane(16);
+    lane.pivot_t = 1.0;
+    let span = (freeze_at - 1368).max(1) as f32;
+    let prog_at = |e: f32| ((e - 1368.0) / span).clamp(0.0, 1.0);
+    let front_at = |e: f32| mix(-5.70, -8.50, prog_at(e));
+    let front_x = front_at(eff as f32);
+    for (i, b) in lane.list.iter_mut().enumerate() {
+        let row = (i / 4) as f32;
+        let outer = i % 4 >= 2;
+        let side = if i % 2 == 0 { -1. } else { 1. };
+        b.scale *= 0.91;
+        b.tucked = true;
+        b.yaw = -FRAC_PI_2;
+        b.head_lead = 0.0;
+        let stagger = if outer { -0.055 } else { 0.055 };
+        let spread = (if outer { 1.32 } else { 0.56 }) + 0.05 * (row % 2.);
+        let x = front_x + row * 0.72 + stagger;
+        b.pos = v(x, -0.18, side * spread);
+        let steps = (eff - 1368) as f32 / 11.0;
+        let phase = PI * steps;
+        b.swing = phase.sin();
+        b.lean = b.lean * 0.48 + 0.018 * phase.sin().powi(2);
+        b.arm_raise = (b.arm_raise - 0.28).max(0.0);
+        b.lantern_lit = 0.0;
+        b.prepare();
+        for j in 0..2 {
+            let sign = if j == 0 { -1. } else { 1. };
+            let cycle = (steps + j as f32).rem_euclid(2.);
+            let swing = sat(cycle - 1.);
+            let plant = steps - cycle;
+            let hold = |step: f32| {
+                let e = if step <= 0. {
+                    1368.0
+                } else {
+                    (1368.0 + (step + 0.5) * 11.0).min(freeze_at as f32)
+                };
+                front_at(e)
+            };
+            let stride_x = mix(hold(plant), hold(plant + 2.), ss(0., 1., swing)) - front_x;
+            let ankle = b.pos
+                + v(b.yaw.cos(), 0., -b.yaw.sin()) * (sign * 0.095 * b.scale)
+                + v(stride_x, 0.04 * b.scale + 0.061 * (PI * swing).sin().max(0.), 0.);
+            b.ankles[j] = to_local(b, ankle);
+        }
+    }
+    enclose_lane(&mut lane.list);
+}
+
 #[inline]
 fn head_turn(q: V, yaw: f32) -> V {
     if yaw.abs() < 1e-4 { return q; }
@@ -907,6 +963,64 @@ mod crowd_map_tests {
             for j in 0..64 {
                 compare(v(-26. * hash(j, 2, 3), 5. * hash(j, 4, 5) - 1.,
                     9. * hash(j, 6, 7) - 4.5));
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod dawn_follow_tests {
+    use super::*;
+
+    fn assert_vec_bits_eq(a: V, b: V) {
+        assert_eq!(a.0.to_bits(), b.0.to_bits());
+        assert_eq!(a.1.to_bits(), b.1.to_bits());
+        assert_eq!(a.2.to_bits(), b.2.to_bits());
+    }
+
+    #[test]
+    fn spawns_sixteen_snuffed_facing_neg_x_with_clear_aisle() {
+        let mut st = St::default();
+        follow_lane_dawn(&mut st, 1368, 1668);
+        assert!(st.ep3_baraati.active);
+        assert_eq!(st.ep3_baraati.list.len(), 16);
+        assert!(st.ep3_baraati.list[0].lane_box.is_some());
+        for (i, b) in st.ep3_baraati.list.iter().enumerate() {
+            assert_eq!(b.lantern_lit, 0.0);
+            assert!(b.yaw.sin() < -0.9999 && b.yaw.cos().abs() < 1e-4);
+            if i % 4 < 2 {
+                assert!(b.pos.2.abs() >= 0.55);
+            }
+        }
+    }
+
+    #[test]
+    fn advances_along_neg_x_then_freezes_bit_identical() {
+        let mut st = St::default();
+        follow_lane_dawn(&mut st, 1368, 1668);
+        let mut prev_front_x = [st.ep3_baraati.list[0].pos.0, st.ep3_baraati.list[1].pos.0];
+        for fr in 1369..=1667 {
+            follow_lane_dawn(&mut st, fr, 1668);
+            let cur = [st.ep3_baraati.list[0].pos.0, st.ep3_baraati.list[1].pos.0];
+            assert!(cur[0] < prev_front_x[0] && cur[1] < prev_front_x[1]);
+            prev_front_x = cur;
+        }
+        assert!((prev_front_x[0] - (-8.50 + 0.055)).abs() < 0.02);
+
+        follow_lane_dawn(&mut st, 1668, 1668);
+        let frozen = st.ep3_baraati.list.clone();
+        assert!(frozen[0].lane_box.is_some());
+        for fr in [1700, 1760, 1811] {
+            follow_lane_dawn(&mut st, fr, 1668);
+            assert_eq!(st.ep3_baraati.list.len(), frozen.len());
+            for (a, b) in frozen.iter().zip(st.ep3_baraati.list.iter()) {
+                assert_vec_bits_eq(a.pos, b.pos);
+                assert_eq!(a.yaw.to_bits(), b.yaw.to_bits());
+                assert_eq!(a.swing.to_bits(), b.swing.to_bits());
+                assert_eq!(a.lean.to_bits(), b.lean.to_bits());
+                assert_vec_bits_eq(a.ankles[0], b.ankles[0]);
+                assert_vec_bits_eq(a.ankles[1], b.ankles[1]);
+                assert_eq!(b.lantern_lit, 0.0);
             }
         }
     }

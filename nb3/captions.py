@@ -74,7 +74,7 @@ END_TITLE_IN = (73.50, 73.95)
 END_TITLE_OUT = (75.40, 75.50)
 END_TITLE_COLOR = (234, 226, 208)  # warm chalk ivory
 END_TITLE_SIZE = 82
-END_TITLE_Y = 500  # inside safe box [120, 288, 660, 960]
+END_TITLE_Y = 260  # upper dawn water clear above Dada's head in v3 crane-up ending
 
 ANIM_FRAMES = 4.0
 FADE_OUT_FRAMES = 3.0

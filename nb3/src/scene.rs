@@ -33,7 +33,7 @@ pub fn c(a:V,b:V,ra:f32,rb:f32)->Cap{let ba=b-a;Cap{a,b,ra,rb,ba,iv:1./ba.dot(ba
 pub const CHAIR_P:V=v(1.35,0.,-0.15);pub const TABLE_P:V=v(1.45,0.,-0.95);
 #[inline]
 fn chair_position(st: &St) -> V {
-    if st.ep3_props.photo_frame.is_some() && st.t >= 852. / 24. && st.t < 882. / 24. {
+    if st.ep3_props.photo_frame.is_some() && st.t >= 852. / 24. && st.t < 906. / 24. {
         v(1.64, 0., -0.39)
     } else {
         CHAIR_P
@@ -42,8 +42,8 @@ fn chair_position(st: &St) -> V {
 
 #[test]
 fn chair_moves_only_for_b14_photo_insert() {
-    for frame in 851..=882 {
-        let expected = if (852..882).contains(&frame) {
+    for frame in 851..=906 {
+        let expected = if (852..906).contains(&frame) {
             v(1.64, 0., -0.39)
         } else {
             CHAIR_P

@@ -45,6 +45,8 @@ pub struct Ep3Props {
     pub call_screen: Option<(V, V, V)>,
     /// `0.0` crisp `DADA` caller ID -> `1.0` unknown 10-digit number with green speaker icon.
     pub call_morph: f32,
+    /// `0..1`: incoming-call pulse/ripple and `CALLING` badge.
+    pub call_ring: f32,
     /// `0..1`: wet drowned fingers reaching through the 3 cm door gap toward the iron latch.
     pub wet_hands_door: f32,
 }
@@ -499,6 +501,7 @@ fn glyph_5x7(ch: char) -> [u8; 7] {
         'C' => [0b01110, 0b10001, 0b10000, 0b10000, 0b10000, 0b10001, 0b01110],
         'D' => [0b11110, 0b10001, 0b10001, 0b10001, 0b10001, 0b10001, 0b11110],
         'E' => [0b11111, 0b10000, 0b10000, 0b11110, 0b10000, 0b10000, 0b11111],
+        'G' => [0b01110, 0b10001, 0b10000, 0b10111, 0b10001, 0b10001, 0b01110],
         'I' => [0b01110, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100, 0b01110],
         'K' => [0b10001, 0b10010, 0b10100, 0b11000, 0b10100, 0b10010, 0b10001],
         'L' => [0b10000, 0b10000, 0b10000, 0b10000, 0b10000, 0b10000, 0b11111],
@@ -692,10 +695,12 @@ pub fn material_props(st: &St, ax: &Assets, p: V, _n: V, m: u8, g: i16) -> Mat {
 
                 // Caller ID text: DADA (< 0.5) -> +91 98••• •4210 (>= 0.5)
                 let morph = sat(ep.call_morph);
+                let ring = sat(ep.call_ring);
+                let pulse = if ring > 0.001 { 1.0 + 0.55 * (st.t * 18.0).sin().abs() * ring } else { 1.0 };
                 if morph < 0.5 {
                     let t_dada = draw_text_5x7(u, w, "DADA", 0.50, 0.30, 0.135, 0.092, 0.032);
-                    // Slightly larger, square-pixel SPEAKER label with airy kerning for crisp 540x960 read
-                    let t_sub = draw_text_5x7(u, w, "SPEAKER", 0.50, 0.405, 0.062, 0.040, 0.019);
+                    let sub_txt = if ring > 0.5 { "CALLING" } else { "SPEAKER" };
+                    let t_sub = draw_text_5x7(u, w, sub_txt, 0.50, 0.405, 0.062, 0.040, 0.019);
                     e += v(1.85, 1.95, 2.05) * t_dada;
                     e += v(0.62, 1.05, 0.74) * t_sub;
                 } else {
@@ -710,7 +715,8 @@ pub fn material_props(st: &St, ax: &Assets, p: V, _n: V, m: u8, g: i16) -> Mat {
                         0.042,
                         0.012,
                     );
-                    let t_sub = draw_text_5x7(u, w, "00:42", 0.50, 0.415, 0.052, 0.032, 0.016);
+                    let sub_txt = if ring > 0.5 { "CALLING" } else { "00:42" };
+                    let t_sub = draw_text_5x7(u, w, sub_txt, 0.50, 0.415, 0.052, 0.032, 0.016);
                     e += v(0.55, 0.68, 0.82) * t_lbl;
                     e += v(1.75, 1.92, 2.10) * t_num;
                     e += v(0.45, 0.85, 0.58) * t_sub;
@@ -726,8 +732,13 @@ pub fn material_props(st: &St, ax: &Assets, p: V, _n: V, m: u8, g: i16) -> Mat {
                 // Glowing green speaker badge (aspect-corrected circle at u=0.50, w=0.63)
                 let sd = (u - 0.50).hypot((w - 0.63) * asp);
                 let spk_bg = ss(0.165, 0.145, sd);
-                let spk_halo = ss(0.23, 0.15, sd) * 0.35;
+                let spk_halo = ss(0.23, 0.15, sd) * 0.35 * pulse;
                 e = mixv(e, v(0.14, 1.35, 0.42), spk_bg) + v(0.08, 0.65, 0.22) * spk_halo;
+                if ring > 0.001 {
+                    let rr = 0.165 + 0.095 * (st.t * 3.0).fract();
+                    let r_ring = ss(0.018, 0.004, (sd - rr).abs()) * (1.0 - (st.t * 3.0).fract()) * ring;
+                    e += v(0.25, 1.65, 0.65) * r_ring;
+                }
 
                 // Crisp white speaker-cone + sound-wave icon inside the green badge
                 let ix = u - 0.50;
@@ -1019,11 +1030,11 @@ mod tests {
     fn b14_photo_frame_boundaries() {
         let s851 = crate::shots::state(851);
         let s852 = crate::shots::state(852);
-        let s881 = crate::shots::state(881);
-        let s882 = crate::shots::state(882);
+        let s905 = crate::shots::state(905);
+        let s906 = crate::shots::state(906);
         assert!(s851.ep3_props.photo_frame.is_none());
         assert!(s852.ep3_props.photo_frame.is_some() && s852.ep3_props.pocket_photo.is_none());
-        assert!(s881.ep3_props.photo_frame.is_some() && s881.ep3_props.pocket_photo.is_none());
-        assert!(s882.ep3_props.photo_frame.is_none());
+        assert!(s905.ep3_props.photo_frame.is_some() && s905.ep3_props.pocket_photo.is_none());
+        assert!(s906.ep3_props.photo_frame.is_none());
     }
 }
