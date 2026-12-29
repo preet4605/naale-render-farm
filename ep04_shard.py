@@ -167,6 +167,11 @@ if os.name != "nt" and not shutil.which("ffmpeg"):
     PACK = PACK and bool(shutil.which("ffmpeg"))
 if BL and os.name != "nt":
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", "numpy", "opencv-python-headless"], check=True)
+    import importlib, site          # the user folder did not exist when Python started, so it is not searched yet
+    for d in {site.getusersitepackages()}: site.addsitedir(d)
+    importlib.invalidate_caches()
+if BL:
+    import cv2, numpy; print("blur ready, cv2", cv2.__version__, flush=True); cv2.setNumThreads(1)
 if not Path(FX).is_file():
     subprocess.run(["cargo", "build", "--release", "--quiet", "--manifest-path", str(root / "ep04fx/Cargo.toml"), "--target-dir", str(root / "ep04fx/target")], check=True)
 with ThreadPoolExecutor(workers) as ex:
