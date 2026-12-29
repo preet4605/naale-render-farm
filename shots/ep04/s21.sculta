@@ -765,13 +765,13 @@ key(node="ts_b_upperarm_r",t=2.708,rot=(3.101, 0.273, 6.758),ease="linear")
 
 area_light("s21_arc_l", at=(0.0, 1.72, 1.42), target=(0.0, 1.0, 1.42), color=(0.62, 0.90, 1.0), intensity=8.0, radius=0.18, spread=120)
 
-sun(dir=(0.3, 0.6, -0.74),color=(0.92, 0.95, 1),intensity=3.0)
+sun(dir=(-0.25, -0.8, -0.545),color=(0.95, 0.93, 0.95),intensity=4.2)
 fog(density=0.004,height_falloff=0.010,color=(0.52,0.33,0.24),start=12.0)
 sky(elevation=14,azimuth=200,turbidity=4,strength=0.35)
 area_light("k_key",at=(-1.21, -0.027, 2.65),target=(0, 2.0, 1.35),color=(0.88, 0.94, 1),intensity=25.0,radius=1.0,spread=110)
-area_light("k_fill",at=(1.767, 0.363, 1.55),target=(0, 2.0, 1.35),color=(0.88, 0.94, 1),intensity=5.5,radius=1.0,spread=110)
-area_light("k_rim",at=(0.789, 3.182, 2.35),target=(0, 2.0, 1.35),color=(1, 0.55, 0.3),intensity=24.0,radius=0.6,spread=100)
-post(exposure=1.12,tonemap="aces",bloom=.14,vignette=.2,grain=0,ao=0.2,ao_radius=0.03)
+area_light("k_fill",at=(1.767, 0.363, 1.55),target=(0, 2.0, 1.35),color=(0.88, 0.94, 1),intensity=3.4,radius=1.0,spread=110)
+area_light("k_rim",at=(0.789, 3.182, 2.35),target=(0, 2.0, 1.35),color=(1, 0.55, 0.3),intensity=42.0,radius=0.6,spread=100)
+post(exposure=1.12,tonemap="aces",bloom=.22,vignette=.3,grain=0,ao=0.2,ao_radius=0.03)
 
 camera(eye=(0.35, -1.6, 1.32),target=(0.0, 2.0, 1.28),fov=38,near=0.05,far=220)
 key(node="camera",t=0.000,pos=(0.00244, 0.00526, 0.00277),fov=38.000,ease="linear")

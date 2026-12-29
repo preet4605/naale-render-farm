@@ -211,13 +211,13 @@ s19_chunk4 = box(0.22,0.16,0.12) | rot(25,18,42) | move(-0.3,3.2,0.12) | mat("s1
 key(node="s19_chunk4",t=0.0,pos=(0,0,0))
 key(node="s19_chunk4",t=0.8,pos=(-1.6, -2.4, 0.73))
 
-sun(dir=(0.3, 0.6, -0.74),color=(0.92, 0.95, 1),intensity=3.0)
+sun(dir=(-0.25, -0.8, -0.545),color=(0.95, 0.93, 0.95),intensity=4.2)
 fog(density=0.004,height_falloff=0.010,color=(0.52,0.33,0.24),start=12.0)
 sky(elevation=14,azimuth=200,turbidity=4,strength=0.35)
 area_light("k_key",at=(-2.695, -0.575, 3.3),target=(0, 3.3, 0.7),color=(0.88, 0.94, 1),intensity=100.0,radius=2.0,spread=110)
-area_light("k_fill",at=(3.297, -0.211, 1.1),target=(0, 3.3, 0.7),color=(0.88, 0.94, 1),intensity=22.0,radius=2.0,spread=110)
-area_light("k_rim",at=(1.739, 5.548, 2.7),target=(0, 3.3, 0.7),color=(1, 0.55, 0.3),intensity=96.0,radius=1.2,spread=100)
-post(exposure=1.12,tonemap="aces",bloom=.14,vignette=.2,grain=0,ao=0.2,ao_radius=0.03)
+area_light("k_fill",at=(3.297, -0.211, 1.1),target=(0, 3.3, 0.7),color=(0.88, 0.94, 1),intensity=13.6,radius=2.0,spread=110)
+area_light("k_rim",at=(1.739, 5.548, 2.7),target=(0, 3.3, 0.7),color=(1, 0.55, 0.3),intensity=168.0,radius=1.2,spread=100)
+post(exposure=1.12,tonemap="aces",bloom=.22,vignette=.3,grain=0,ao=0.2,ao_radius=0.03)
 
 camera(eye=(0.15, -2.2, 1.15),target=(0.05, 4.0, 0.72),fov=42,near=0.05,far=220)
 key(node="camera",t=0.000,pos=(0.00418, 0.00904, 0.00477),fov=42.000,ease="linear")
