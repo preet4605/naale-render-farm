@@ -29,7 +29,14 @@ for s, a, b, z in [r + [r[1]] for r in json.loads((scenes / "shots.json").read_t
             k = 1
             while k < min(CHUNK, len(picks)) and picks[k] == picks[0] + k: k += 1
             jobs.append((s, z, picks[:k])); picks = picks[k:]
-jobs = jobs[shard::total]
+W = scenes / "weights.json"            # seconds per frame of each shot: every machine gets about the same amount of work
+W = json.loads(W.read_text()) if W.is_file() else {}
+cost = lambda j: 6 + W.get(j[0], 6) * len(j[2])
+load = [0.0] * total; mine = [[] for _ in range(total)]
+for j in sorted(jobs, key=lambda j: (-cost(j), j[2][0])):
+    k = load.index(min(load)); load[k] += cost(j); mine[k].append(j)
+jobs = mine[shard]
+print("planned seconds per machine", round(min(load)), "to", round(max(load)), flush=True)
 
 FX = os.environ.get("EP04FX") or str(root / "ep04fx/target/release/ep02fx")
 
