@@ -1,0 +1,8 @@
+units("m")
+mat_def("vt_amber_lo", alpha=.42, color=(0.36,0.17,0.05), metallic=0, roughness=1, base_color_tex="amber_col.jpg", normal_tex="amber_nrm.jpg", normal_scale=1, orm_tex="amber_orm.jpg", emissive_tex="amber_em.jpg", emissive=(1,0.92,0.85), emissive_strength=0.25, clearcoat=1, clearcoat_roughness=0.08)
+mat_def("vt_ambertex", alpha=.20, color=(1,0.62,0.30), metallic=0, roughness=1, base_color_tex="amber_col.jpg", normal_tex="amber_nrm.jpg", normal_scale=0.25, orm_tex="amber_orm.jpg", emissive_tex="amber_em.jpg", emissive=(1,0.92,0.85), emissive_strength=0.22, clearcoat=1, clearcoat_roughness=0.06)
+mat_def("vt_web", color=(1,0.85,0.6), metallic=0, roughness=0.2, emissive=(1,0.62,0.25), emissive_strength=1.1)
+# The amber panes of the two centre cells (see-through layer). vt_w_* is Wanda's with the hand-sized hole and its crack web at (2.85,z 2.1), vt_b_* is Bob's, whole (written by a build script, metres, Z up)
+vt_b_pane = extrude2d([(1.12,0),(1.12,3.4),(1.105,3.66),(1.06,3.917),(0.9849,4.166),(0.8817,4.405),(0.7515,4.631),(0.5959,4.84),(0.4172,5.029),(0.2176,5.197),(2.22e-16,5.34),(-0.2176,5.197),(-0.4172,5.029),(-0.5959,4.84),(-0.7515,4.631),(-0.8817,4.405),(-0.9849,4.166),(-1.06,3.917),(-1.105,3.66),(-1.12,3.4),(-1.12,0)],-0.05,0.05) | rot(90,0,0) | move(-2.6,12.02,.62) | uv_project(mode="triplanar", scale=0.55) | mat("vt_ambertex")
+_vt_b_rib = box(0.018,0.05,3.5)
+vt_b_rib = [_vt_b_rib | move(-3.16,11.97,2.4), _vt_b_rib | move(-2.04,11.97,2.4)] | uv_project(mode="triplanar", scale=0.3) | mat("vt_amber_lo")

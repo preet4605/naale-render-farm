@@ -1,0 +1,9 @@
+# Klaxon: red from the piers, the way out still cold and pale behind the door
+light(name="va_red0", at=(-8, 6, 6), color=(1.0, 0.05, 0.03), intensity=300)
+light(name="va_red1", at=(8, 36, 7), color=(1.0, 0.05, 0.03), intensity=420)
+light(name="va_red2", at=(-7, 54, 6), color=(1.0, 0.07, 0.03), intensity=240)
+spot(name="va_out", at=(0, 78, 9), target=(0, 56, 3), angle=24, inner=16, color=(0.70, 0.84, 1.0), intensity=2600)
+light(name="va_amber", at=(0, 22, 14), color=(1.0, 0.52, 0.16), intensity=420)
+light(name="va_fill", at=(1, -20, 5), color=(0.60, 0.68, 0.90), intensity=120)
+fog(density=0.0125, height_falloff=0.0, color=(0.085, 0.014, 0.012), start=12)
+post(exposure=1.05, tonemap="aces", bloom=0, vignette=0, grain=0, ao=0, ao_radius=1)

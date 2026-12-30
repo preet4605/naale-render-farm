@@ -1,0 +1,8 @@
+# SKIP INTRO as a thin card, 0.32 x 0.10 m, face -Y, origin at its middle. For the flick; the flat picture is skip_intro.png (written by a build script, metres, Z up)
+units("m")
+
+mat_def("sk_face", color=(0,0,0), metallic=0, roughness=0.3, emissive_tex="skip_col.jpg", emissive=(1,1,1), emissive_strength=0.9)
+mat_def("sk_rim", color=(0.85,0.87,0.9), metallic=0, roughness=0.3, emissive=(0.85,0.87,0.9), emissive_strength=0.35)
+
+sk_face = sheet([[(-0.158,-0.004,-0.0494),(0.158,-0.004,-0.0494)],[(-0.158,-0.004,0.0494),(0.158,-0.004,0.0494)]],t=0.001) | uv_project(mode="planar", axis=y, scale=3.1646, offset=(.5,.5)) | mat("sk_face")
+sk_body = extrude2d([(0.145,-0.0494),(0.149,-0.04876),(0.1526,-0.04692),(0.1555,-0.04404),(0.1574,-0.04042),(0.158,-0.0364),(0.158,0.0364),(0.1574,0.04042),(0.1555,0.04404),(0.1526,0.04692),(0.149,0.04876),(0.145,0.0494),(-0.145,0.0494),(-0.149,0.04876),(-0.1526,0.04692),(-0.1555,0.04404),(-0.1574,0.04042),(-0.158,0.0364),(-0.158,-0.0364),(-0.1574,-0.04042),(-0.1555,-0.04404),(-0.1526,-0.04692),(-0.149,-0.04876),(-0.145,-0.0494)],-0.003,0.003) | rot(90,0,0) | bevel(sharp,.001) | mat("sk_rim")

@@ -1,0 +1,6 @@
+# Every light pulled: only the last glow under the floor and a hint of cold from above
+spot(name="va_key", at=(-6, -6, 46), target=(0, 13, 0), angle=17, inner=8, color=(0.42, 0.58, 1.0), intensity=2600)
+light(name="va_fill", at=(1, -20, 5), color=(0.40, 0.50, 0.80), intensity=34)
+light(name="va_wanda", at=(2.6, 11, 3.4), color=(1.0, 0.06, 0.04), intensity=26)
+fog(density=0.0125, height_falloff=0.0, color=(0.008, 0.010, 0.020), start=12)
+post(exposure=1.05, tonemap="aces", bloom=0, vignette=0, grain=0, ao=0, ao_radius=1)

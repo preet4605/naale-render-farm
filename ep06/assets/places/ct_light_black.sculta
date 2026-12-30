@@ -1,0 +1,6 @@
+# No moon, no lamps: only the edge of things, from a sky with nothing in it
+spot(name="ct_rim", at=(96, 16, 104), target=(4, 50, 46), angle=36, inner=24, color=(0.46, 0.60, 0.92), intensity=46000)
+spot(name="ct_sky", at=(-30, 60, 70), target=(0, 0, 0), angle=34, inner=24, color=(0.44, 0.58, 0.86), intensity=36000)
+spot(name="ct_wall", at=(-10, -34, 34), target=(2, 24, 13), angle=30, inner=16, color=(0.42, 0.56, 0.86), intensity=15000)
+fog(density=0.012, height_falloff=0.0, color=(0.012, 0.019, 0.032), start=16)
+post(exposure=1.05, tonemap="aces", bloom=0, vignette=0, grain=0, ao=0, ao_radius=1)

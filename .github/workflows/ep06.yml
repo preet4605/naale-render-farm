@@ -1,0 +1,290 @@
+name: ep06
+run-name: "ep06 ${{ inputs.tag }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Unique run tag
+        required: true
+        type: string
+      shots:
+        description: Comma-separated shot numbers (e.g. 501,502,533)
+        required: true
+        type: string
+      width:
+        description: Frame width in pixels
+        required: false
+        default: "540"
+        type: string
+      height:
+        description: Frame height in pixels
+        required: false
+        default: "960"
+        type: string
+      samples:
+        description: Motion blur / render samples override (0 = per-shot default)
+        required: false
+        default: "0"
+        type: string
+
+      reuse_run:
+        description: Earlier run whose finished frames complete the film (empty = none)
+        required: false
+        default: ""
+        type: string
+      reuse_run2:
+        description: A second earlier run; its frames win over the first (empty = none)
+        required: false
+        default: ""
+        type: string
+      film_shots:
+        description: Shots to join when reuse_run is set (empty = same as shots)
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - name: Validate inputs
+        env:
+          SHOTS: ${{ inputs.shots }}
+          W: ${{ inputs.width }}
+          H: ${{ inputs.height }}
+          SAMPLES: ${{ inputs.samples }}
+        run: |
+          if [[ ! "$SHOTS" =~ ^[0-9]+(,[0-9]+)*$ ]]; then
+            echo "::error::Invalid shots list (expected comma-separated digits)"
+            exit 1
+          fi
+          if [[ ! "$W" =~ ^[0-9]+$ ]] || [[ "$W" -le 0 ]]; then
+            echo "::error::Invalid width (expected positive integer)"
+            exit 1
+          fi
+          if [[ ! "$H" =~ ^[0-9]+$ ]] || [[ "$H" -le 0 ]]; then
+            echo "::error::Invalid height (expected positive integer)"
+            exit 1
+          fi
+          if [[ ! "$SAMPLES" =~ ^[0-9]+$ ]]; then
+            echo "::error::Invalid samples (expected non-negative integer)"
+            exit 1
+          fi
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Prepare binaries and Python packages
+        run: |
+          chmod +x ep06/bin/sculta
+          python3 -m pip install --no-cache-dir \
+            numpy==2.2.6 \
+            opencv-python-headless==4.12.0.88 \
+            pillow==11.3.0 \
+            scipy==1.15.3
+
+      - name: Render shard (retry once on failure)
+        timeout-minutes: 335
+        env:
+          SHARD: ${{ matrix.shard }}
+          W: ${{ inputs.width }}
+          H: ${{ inputs.height }}
+          SHOTS: ${{ inputs.shots }}
+          SAMPLES: ${{ inputs.samples }}
+          SCULTA: ${{ github.workspace }}/ep06/bin/sculta
+          SCULTA_LIMIT_PROFILE: production
+        run: |
+          if [ "$SAMPLES" -gt 0 ]; then
+            export EP06_SAMPLES="$SAMPLES"
+          fi
+          mkdir -p out/frames
+          attempt=1
+          while [ "$attempt" -le 2 ]; do
+            t0=$(date +%s)
+            rc=0
+            pids=()
+            for half in 0 1; do
+              n=$((SHARD * 2 + half))
+              python3 ep06/pipeline/balance.py "$n" 40 "$W" "$H" --shots "$SHOTS" --seconds ep06/farm/seconds.json --outdir out/frames --timing-out "out/timing_${n}.json" &
+              pids+=($!)
+            done
+            for p in "${pids[@]}"; do wait "$p" || rc=$?; done
+            t1=$(date +%s)
+            echo $((t1 - t0)) > "out/timing_${SHARD}.txt"
+            if [ "$rc" -eq 0 ]; then
+              break
+            fi
+            echo "::warning::Shard ${SHARD} attempt ${attempt} failed (rc=${rc})"
+            attempt=$((attempt + 1))
+          done
+          if [ "$rc" -ne 0 ]; then
+            echo "::error::Shard ${SHARD} failed after 2 attempts (rc=${rc})"
+            exit "$rc"
+          fi
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: frames-${{ matrix.shard }}
+          path: |
+            out/frames/*.png
+            out/timing_*.txt
+            out/timing_*.json
+          if-no-files-found: ignore
+          retention-days: 3
+          compression-level: 0
+
+  film:
+    needs: render
+    if: ${{ !cancelled() && needs.render.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v8
+        if: ${{ inputs.reuse_run != '' }}
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: earlier
+          run-id: ${{ inputs.reuse_run }}
+          github-token: ${{ github.token }}
+
+      - uses: actions/download-artifact@v8
+        if: ${{ inputs.reuse_run2 != '' }}
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: earlier2
+          run-id: ${{ inputs.reuse_run2 }}
+          github-token: ${{ github.token }}
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: artifacts
+          run-id: ${{ github.run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Collect frames and timings in one folder
+        run: |
+          mkdir -p frames earlier earlier2
+          find earlier -type f -name 'frame_*.png' -exec mv -t frames {} +
+          find earlier2 -type f -name 'frame_*.png' -exec mv -t frames {} +
+          find artifacts -type f \( -name 'frame_*.png' -o -name 'timing_*.txt' -o -name 'timing_*.json' \) -exec mv -t frames {} +
+          ls frames | wc -l
+
+      - name: Install Pillow
+        run: python3 -m pip install --no-cache-dir pillow==11.3.0
+
+      - name: Verify frames and report seconds per frame
+        env:
+          SHOTS: ${{ inputs.film_shots || inputs.shots }}
+          W: ${{ inputs.width }}
+          H: ${{ inputs.height }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+          from pathlib import Path
+          from PIL import Image, ImageStat
+
+          shots_req = [int(x) for x in os.environ["SHOTS"].split(",") if x]
+          w = int(os.environ["W"])
+          h = int(os.environ["H"])
+          shotlist = {
+              int(e["shot"]): (int(e["start"]), int(e["end"]))
+              for e in json.loads(Path("ep06/shotlist.json").read_text(encoding="utf-8"))
+          }
+          ordered_shots = sorted(
+              [sn for sn in shots_req if sn in shotlist],
+              key=lambda sn: shotlist[sn][0],
+          )
+          missing_shots = [sn for sn in shots_req if sn not in shotlist]
+
+          frames_dir = Path("frames")
+          bad = [f"shot {sn}: not in shotlist.json" for sn in missing_shots]
+          for sn in ordered_shots:
+              s, e = shotlist[sn]
+              for f in range(s, e):
+                  p = frames_dir / f"frame_{f:04d}.png"
+                  if not p.is_file():
+                      bad.append(f"shot {sn} frame {f:04d}: missing")
+                      continue
+                  try:
+                      with Image.open(p) as im:
+                          if im.size != (w, h):
+                              bad.append(f"shot {sn} frame {f:04d}: size {im.size}, expected {(w, h)}")
+                              continue
+                          std = max(ImageStat.Stat(im.convert("RGB")).stddev)
+                          if std < 0.5 and sn not in (615, 660):
+                              bad.append(f"shot {sn} frame {f:04d}: flat/black (stddev={std:.3f})")
+                  except Exception as exc:
+                      bad.append(f"shot {sn} frame {f:04d}: unreadable ({exc})")
+          if bad:
+              print("Verification failed:")
+              for line in bad:
+                  print(" ", line)
+              sys.exit(1)
+
+          # Merge per-shard timing_*.json into a seconds.json update summary
+          agg: dict[str, list[float]] = {}
+          for tf in sorted(frames_dir.glob("timing_*.json")):
+              data = json.loads(tf.read_text(encoding="utf-8"))
+              for k, v in data.get("seconds_per_frame_by_shot", {}).items():
+                  agg.setdefault(k, []).append(float(v))
+          measured = {k: round(sum(vs) / len(vs), 2) for k, vs in sorted(agg.items())}
+          Path("out").mkdir(exist_ok=True)
+          Path("out/seconds_measured.json").write_text(json.dumps(measured, indent=2), encoding="utf-8")
+          print(f"Verified all frames for shots {ordered_shots} at {w}x{h}.")
+          print("Measured seconds/frame:", json.dumps(measured))
+          PY
+
+      - name: Join the frames to one silent picture track per run of shots
+        env:
+          SHOTS: ${{ inputs.film_shots || inputs.shots }}
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+          fi
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          want = sorted(int(x) for x in os.environ["SHOTS"].split(",") if x)
+          sl = {int(e["shot"]): (int(e["start"]), int(e["end"])) for e in json.loads(Path("ep06/shotlist.json").read_text())}
+          runs = []
+          for n in want:
+              s, e = sl[n]
+              if runs and runs[-1][1] == s:
+                  runs[-1][1] = e
+              else:
+                  runs.append([s, e])
+          for s, e in runs:
+              subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", "24", "-start_number", str(s),
+                              "-i", "frames/frame_%04d.png", "-frames:v", str(e - s), "-c:v", "libx264", "-preset", "slow",
+                              "-crf", "14", "-pix_fmt", "yuv420p", "-movflags", "+faststart", f"out/pic_{s:04d}_{e:04d}.mp4"], check=True)
+          PY
+          ls -lh out
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: film
+          path: out/
+          retention-days: 7
