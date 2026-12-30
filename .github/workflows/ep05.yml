@@ -28,6 +28,17 @@ on:
         default: "0"
         type: string
 
+      reuse_run:
+        description: Earlier run whose finished frames complete the film (empty = none)
+        required: false
+        default: ""
+        type: string
+      film_shots:
+        description: Shots to join when reuse_run is set (empty = same as shots)
+        required: false
+        default: ""
+        type: string
+
 permissions:
   contents: read
   actions: read
@@ -192,6 +203,15 @@ jobs:
           persist-credentials: false
 
       - uses: actions/download-artifact@v8
+        if: ${{ inputs.reuse_run != '' }}
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: earlier
+          run-id: ${{ inputs.reuse_run }}
+          github-token: ${{ github.token }}
+
+      - uses: actions/download-artifact@v8
         with:
           pattern: frames-*
           merge-multiple: true
@@ -201,7 +221,8 @@ jobs:
 
       - name: Collect frames and timings in one folder
         run: |
-          mkdir -p frames
+          mkdir -p frames earlier
+          find earlier -type f -name 'frame_*.png' -exec mv -t frames {} +
           find artifacts -type f \( -name 'frame_*.png' -o -name 'timing_*.txt' -o -name 'timing_*.json' \) -exec mv -t frames {} +
           ls frames | wc -l
 
@@ -210,7 +231,7 @@ jobs:
 
       - name: Verify frames and report seconds per frame
         env:
-          SHOTS: ${{ inputs.shots }}
+          SHOTS: ${{ inputs.film_shots || inputs.shots }}
           W: ${{ inputs.width }}
           H: ${{ inputs.height }}
         run: |
@@ -274,7 +295,7 @@ jobs:
 
       - name: Join the frames to one silent picture track per run of shots
         env:
-          SHOTS: ${{ inputs.shots }}
+          SHOTS: ${{ inputs.film_shots || inputs.shots }}
         run: |
           if ! command -v ffmpeg >/dev/null 2>&1; then
             sudo apt-get update -qq && sudo apt-get install -y ffmpeg

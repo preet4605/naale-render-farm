@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 import os
 import re
+from collections import Counter
 import shutil
 from pathlib import Path
 from typing import Any
@@ -522,14 +523,15 @@ def write_matte_scene(
         cidx, ch = char_match
         cprefix = character_prefix(ch)
         all_lines = _whole_statements(_expand_includes_text(work_dir / char_names[cidx], work_dir, set()))
+        names = Counter(w for l in all_lines for w in re.findall(r"[A-Za-z_]\w*", re.sub(r'"[^"]*"', "", l)))
         for line in all_lines:
             ls = line.strip()
             if not ls or ls.startswith("#"):
                 continue
             if re.match(r"[A-Za-z_]\w*\s*=", ls):  # every part of this file, also a held shield with its own prefix
                 cleaned = re.sub(r'\|\s*mat\((?:[^()]|\([^()]*\))*\)', '| mat("pipmatte")', ls)
-                if '| mat("pipmatte")' not in cleaned:
-                    cleaned += ' | mat("pipmatte")'
+                if '| mat("pipmatte")' not in cleaned and names[ls.split("=")[0].strip()] < 2:
+                    cleaned += ' | mat("pipmatte")'  # a name used again is a helper (curve, outline), not a part
                 matched_lines.append(cleaned)
             elif ls.startswith("bone(") and f"{cprefix}_" in ls:
                 matched_lines.append(ls)
