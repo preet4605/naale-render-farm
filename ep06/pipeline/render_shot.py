@@ -121,6 +121,16 @@ def _no_blur_lines(rgb):
     return (rgb * (1 + (gain - 1) * keep)[..., None]).astype(np.float32)
 
 
+def _close_gaps(rgb, alpha):
+    """lens blur leaves hairline gaps in the alpha: close them, and only there also fill the dark line in the colour"""
+    a = alpha[..., 0] if alpha.ndim == 3 else alpha
+    k = max(5, int(round(rgb.shape[1] / 540 * 7)) | 1); kern = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
+    full = cv2.morphologyEx(a.astype(np.float32), cv2.MORPH_CLOSE, kern)
+    gap = cv2.dilate(np.clip((full - a - 0.004) / 0.03, 0, 1), np.ones((3, 3), np.uint8))[..., None]
+    rgb = rgb * (1 - gap) + cv2.morphologyEx(rgb.astype(np.float32), cv2.MORPH_CLOSE, kern) * gap
+    return rgb.astype(np.float32), (full[..., None] if alpha.ndim == 3 else full).astype(np.float32)
+
+
 def _ghost_rgb(rgb, alpha, color, t):
     # load_png_lin already supplies un-premultiplied, linear RGB.
     h, w = rgb.shape[:2]
@@ -185,9 +195,8 @@ def render_moment(
         optics_path=optics_path,
     )
     sculta_rgb, sculta_alpha = load_png_lin(main_png)
-    if shot["shot"] in MACRO:
-        sculta_rgb = _no_blur_lines(sculta_rgb)
-        sculta_alpha = np.where(sculta_alpha > 0.3, 1.0, sculta_alpha).astype(np.float32)  # the lines are gaps in the alpha
+    if optics_path is not None:
+        sculta_rgb, sculta_alpha = _close_gaps(sculta_rgb, sculta_alpha)
 
     # Matte cache per sample so each fractional moment gets matching matte edges
     matte_cache: dict[str, Any] = {}

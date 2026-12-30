@@ -96,7 +96,7 @@ def tubes(path, up, W, prof, t, base, K=5, thick=.5):
 
 
 def hairline(a):
-    return np.interp(abs(a), [0, .3, .6, .85, 1.05, 1.25, 1.5, 1.8, 2.2, 2.6, 3.15], [1.796, 1.797, 1.794, 1.785, 1.768, 1.750, 1.748, 1.752, 1.700, 1.685, 1.680])
+    return np.interp(abs(a), [0, .3, .6, .85, 1.05, 1.25, 1.5, 1.8, 2.2, 2.6, 3.15], [1.789, 1.791, 1.791, 1.785, 1.768, 1.750, 1.748, 1.752, 1.700, 1.685, 1.680])
 
 
 def skin(p, f):
@@ -112,11 +112,11 @@ def skin(p, f):
     c = np.ones((N, N, 3))*np.array([.80, .605, .515])*tile
     def mix(m, col, k=1.): nonlocal c; m = np.clip(m*k, 0, 1)[..., None]; c = c*(1-m)+np.array(col)*m
     def mul(m, col): nonlocal c; c = c*(1-np.clip(m, 0, 1)[..., None]*(1-np.array(col)))
-    mul(ga(Z, 1.706, .013)*ga(ax, .047, .017)*front*.55, (.93, .70, .68)); mul(ga(Z, 1.706, .007)*ga(ax, 0, .012)*front*.35, (.95, .78, .76))
+    mul(ga(Z, 1.706, .013)*ga(ax, .047, .017)*front*.32, (.93, .74, .72)); mul(ga(Z, 1.706, .007)*ga(ax, 0, .012)*front*.35, (.95, .78, .76))
     mul(ga(Z, 1.690, .012)*ga(ax, .056, .010)*front*.10, (.86, .74, .70))                    # soft hollow under the cheekbone
     # eyes: smoky brown-red shadow, dark lash line, thin lower line
     ex = (ax-EYE[0])/.0148; top = EYE[1]+.0047*np.sqrt(np.clip(1-ex**2, 0, 1))+.0008*ex; bot = EYE[1]-.0046*np.sqrt(np.clip(1-ex**2, 0, 1))+.0008*ex
-    mul(np.exp(-np.maximum(0, abs(ex)-.8)**2/.10)*np.where(Z > EYE[1], np.exp(-(np.maximum(0, Z-top)/.0072)**2), np.exp(-(np.maximum(0, bot-Z)/.0035)**2)*.45)*front*.55, (.68, .43, .40))
+    mul(np.exp(-np.maximum(0, abs(ex)-.8)**2/.10)*np.where(Z > EYE[1], np.exp(-(np.maximum(0, Z-top)/.0072)**2), np.exp(-(np.maximum(0, bot-Z)/.0035)**2)*.45)*front*.55, (.80, .60, .56))
     mix(np.exp(-((Z-top)/.0007)**2)*(1-sm(.98, 1.15, abs(ex)))*front, (.30, .15, .13), .7); mix(np.exp(-((Z-bot)/.0009)**2)*(1-sm(.9, 1.1, abs(ex)))*front, (.22, .11, .10), .55)
     # brows: soft base plus single hairs
     bu = np.clip((ax-.0125)/.0350, 0, 1); bz = 1.7598+.0062*np.sin(math.pi*np.clip(bu*.86, 0, 1))-.0040*bu**2; bh = .0034*(1-.60*bu)*sm(0, .10, bu)
@@ -131,7 +131,8 @@ def skin(p, f):
     u = (ax-.0070)/.0029; v = (Z-1.7004+.16*(ax-.0070))/.0014; d = np.sqrt(u**2+v**2); mix((1-sm(.62, 1.12, d))*front, (.11, .030, .024), .95); mul(np.exp(-(np.maximum(0, d-1)/.55)**2)*front*.45, (.80, .55, .50))
     # skin below the hair
     ht = gaussian_filter(rng.normal(0, 1, (N, N)), (9, .8)); ht /= ht.std(); a = T; m = sm(-.002, .009, Z-hairline(a)-.0016*np.sin(a*40)-.0012*ht)*~((ax > .066) & (y > -.022) & (y < .05) & (Z < 1.775))
-    mix(m, (.235, .098, .056), .94)
+    hs = gaussian_filter(rng.normal(0, 1, (N, N)), (26, .9)); hs = np.clip(hs/hs.std()*.5+.5, 0, 1)[..., None]   # dark roots, strand by strand
+    mix(m, np.array([.150, .046, .022])+hs*np.array([.190, .070, .036]), .98)
     Image.fromarray((np.clip(c, 0, 1)*255).astype('uint8')).save(P/'skin.png'); shutil.copy2(SRC/'sn_skin_v5_nrm.png', P/'skin_nrm.png')
     return np.stack([th/(2*math.pi)+.5, (Z1-p[:, 2])/(Z1-Z0)], 1)
 
@@ -166,7 +167,7 @@ def hair_paths(p, n_locks=1050, S=36):
     def rad(v): e, i = T.query(v, k=8); w = 1/(e+.02)**3; return (r[i]*w).sum(-1)/w.sum(-1)
     N = 6000; k = np.arange(N)+.5; ph = np.arccos(1-2*k/N); th = math.pi*(1+5**.5)*k; D = np.stack([np.cos(th)*np.sin(ph), np.sin(th)*np.sin(ph), np.cos(ph)], 1); D += rng.normal(0, .012, D.shape); D /= np.linalg.norm(D, axis=1)[:, None]
     X = CEN+D*rad(D)[:, None]; a = np.arctan2(X[:, 0], -X[:, 1]+.012); k = X[:, 2] > hairline(a)-.001; X, D, a = X[k], D[k], a[k]
-    pr = np.where(X[:, 2] > 1.80, .9, .5)+.8*(X[:, 2]-hairline(a) < .010); i = np.sort(rng.choice(len(X), min(n_locks, len(X)), False, pr/pr.sum())); X, D, a = X[i], D[i], a[i]; M = len(X)
+    pr = np.where(X[:, 2] > 1.80, .9, .5)+.8*(X[:, 2]-hairline(a) < .010)+2.2*(abs(X[:, 0]) < .016)*(X[:, 1] < .03); i = np.sort(rng.choice(len(X), min(n_locks, len(X)), False, pr/pr.sum())); X, D, a = X[i], D[i], a[i]; M = len(X)
     s = np.where(X[:, 0] >= 0, 1., -1.); aa = abs(a); h = X[:, 2]-hairline(a); layer = np.clip(h/.055, 0, 1)            # hair from the top lies outside
     e = 1.22+(aa/math.pi)**.85*1.80+rng.normal(0, .05, M); e = np.clip(e, 1.16, 3.12); th = .004+.013*layer+rng.uniform(0, .004, M)
     R1 = np.stack([s*np.sin(e)*(.0800+th), .014-np.cos(e)*(.0960+th), 1.738+rng.normal(0, .003, M)], 1); d1 = R1-CEN; l1 = np.linalg.norm(d1, axis=1); d1 /= l1[:, None]
