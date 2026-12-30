@@ -56,6 +56,16 @@ def _load_episode_head() -> None:
         sys.modules["human_head"] = head
 
 
+def _forget_shared() -> None:
+    """Drop helper modules from asset folders: they share plain names (human_body, build, finish ...)."""
+    for k, m in list(sys.modules.items()):
+        f = str(getattr(m, "__file__", None) or "").replace("\\", "/")
+        if "/assets/" in f and "fx6" not in f and "." not in k and not k.startswith("ep06_"):
+            del sys.modules[k]
+    _load_episode_head.cache_clear()
+    _load_episode_head()
+
+
 def load_character_module(name: str) -> Any:
     if name in _CHAR_MODULES:
         return _CHAR_MODULES[name]
@@ -65,6 +75,9 @@ def load_character_module(name: str) -> Any:
     if spec is None or spec.loader is None:
         raise ShotError(f"failed to load character module spec: {mod_path}")
     mod = importlib.util.module_from_spec(spec)
+    _forget_shared()  # each character finds its own human_head, build ... whoever came before
+    if name == "franklin":
+        sys.modules.pop("human_head", None)
     spec.loader.exec_module(mod)
     if not hasattr(mod, "PREFIX") or not hasattr(mod, "build"):
         raise ShotError(f"character '{name}' must define PREFIX and build(controls)")

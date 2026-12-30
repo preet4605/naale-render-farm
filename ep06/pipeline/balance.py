@@ -168,6 +168,8 @@ def _load_shotlist_items(shots_arg: str | None) -> tuple[list[tuple[int, int]], 
 
     sl = sorted(load_shotlist(), key=lambda e: int(e["start"]))
     wanted = {int(x.strip()) for x in shots_arg.split(",") if x.strip()} if shots_arg else None
+    todo_path = Path(__file__).resolve().parents[1] / "farm/todo.json"  # only these frames, when the file is there
+    todo = set(json.loads(todo_path.read_text())) if todo_path.is_file() else None
     items: list[tuple[int, int]] = []
     starts: dict[int, int] = {}
     for entry in sl:
@@ -177,7 +179,8 @@ def _load_shotlist_items(shots_arg: str | None) -> tuple[list[tuple[int, int]], 
         s, e = int(entry["start"]), int(entry["end"])
         starts[sn] = s
         for f in range(s, e):
-            items.append((sn, f))
+            if todo is None or f in todo:
+                items.append((sn, f))
     return items, starts
 
 
@@ -214,11 +217,13 @@ def main(argv: list[str] | None = None) -> int:
         if sn not in loaded:
             loaded[sn] = load_shot(sn)
         out_path = args.outdir / f"frame_{f:04d}.png"
+        if out_path.is_file():
+            continue  # second attempt keeps finished frames
         try:
             dt = render_frame(loaded[sn], f, args.w, args.h, out_path, shot_start=starts[sn])
             shot_times.setdefault(sn, []).append(dt)
             print(f"shard {args.shard}/{args.count}: shot {sn} frame {f:04d} -> {out_path} ({dt:.2f}s)")
-        except (ShotError, ValueError) as exc:
+        except Exception as exc:  # one broken shot must not stop the others
             failed.append((sn, f))
             print(f"error: shot {sn} frame {f:04d}: {exc}", file=sys.stderr)
 
