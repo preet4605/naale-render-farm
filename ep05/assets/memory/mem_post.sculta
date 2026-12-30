@@ -1,1 +1,1 @@
-post(exposure=1.0,tonemap="aces",bloom=0,vignette=0,grain=0,ao=0.35,ao_radius=0.06)
+post(exposure=1.0,tonemap="aces",bloom=0,vignette=0,grain=0,ao=0)

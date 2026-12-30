@@ -107,6 +107,20 @@ def _run_sculta(
             raise ShotError(f"sculta did not write expected output: {out_png}")
 
 
+MACRO = (542, 543)  # extreme close-ups: the lens blur of the engine leaves faint dark lines between its depth steps
+
+
+def _no_blur_lines(rgb):
+    """Fill thin, faint dark lines; real dark detail (lashes, iris, seams) is stronger and stays."""
+    size = max(3, int(round(rgb.shape[1] / 540 * 5)) | 1)
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (size, size))
+    lum = np.maximum(rgb @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32), 1e-5)
+    full = cv2.morphologyEx(lum, cv2.MORPH_CLOSE, kernel)
+    gain = full / lum
+    keep = np.clip((1.75 - gain) / 0.35, 0, 1)  # 1 for faint lines, 0 for strong detail
+    return (rgb * (1 + (gain - 1) * keep)[..., None]).astype(np.float32)
+
+
 def _ghost_rgb(rgb, alpha, color, t):
     # load_png_lin already supplies un-premultiplied, linear RGB.
     h, w = rgb.shape[:2]
@@ -171,6 +185,9 @@ def render_moment(
         optics_path=optics_path,
     )
     sculta_rgb, sculta_alpha = load_png_lin(main_png)
+    if shot["shot"] in MACRO:
+        sculta_rgb = _no_blur_lines(sculta_rgb)
+        sculta_alpha = np.where(sculta_alpha > 0.3, 1.0, sculta_alpha).astype(np.float32)  # the lines are gaps in the alpha
 
     # Matte cache per sample so each fractional moment gets matching matte edges
     matte_cache: dict[str, Any] = {}
@@ -209,7 +226,8 @@ def render_moment(
             png = scene.with_suffix(".png")
             _run_sculta(scene, png, w, h, frame_offset, work_dir, optics_path=optics_path)
             rgb, a = load_png_lin(png)
-            rgb_lin, alpha, is_premul = _ghost_rgb(rgb, a, ly["color"], t), a * opacity, False
+            tinted = rgb * np.asarray(ly["color"], dtype=np.float32) if ly.get("mirror") else _ghost_rgb(rgb, a, ly["color"], t)
+            rgb_lin, alpha, is_premul = tinted, a * opacity, False
         elif "fx" in ly:
             if ("from" in ly and t < ly["from"]) or ("to" in ly and t >= ly["to"]):
                 continue

@@ -33,6 +33,11 @@ on:
         required: false
         default: ""
         type: string
+      reuse_run2:
+        description: A second earlier run; its frames win over the first (empty = none)
+        required: false
+        default: ""
+        type: string
       film_shots:
         description: Shots to join when reuse_run is set (empty = same as shots)
         required: false
@@ -212,6 +217,15 @@ jobs:
           github-token: ${{ github.token }}
 
       - uses: actions/download-artifact@v8
+        if: ${{ inputs.reuse_run2 != '' }}
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: earlier2
+          run-id: ${{ inputs.reuse_run2 }}
+          github-token: ${{ github.token }}
+
+      - uses: actions/download-artifact@v8
         with:
           pattern: frames-*
           merge-multiple: true
@@ -221,8 +235,9 @@ jobs:
 
       - name: Collect frames and timings in one folder
         run: |
-          mkdir -p frames earlier
+          mkdir -p frames earlier earlier2
           find earlier -type f -name 'frame_*.png' -exec mv -t frames {} +
+          find earlier2 -type f -name 'frame_*.png' -exec mv -t frames {} +
           find artifacts -type f \( -name 'frame_*.png' -o -name 'timing_*.txt' -o -name 'timing_*.json' \) -exec mv -t frames {} +
           ls frames | wc -l
 

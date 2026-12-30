@@ -233,6 +233,8 @@ def _ghost_layer(ly, label):
             raise ShotError(f"{label}: ghost alpha frames must increase")
         normalized.append({"f": key["f"], "v": v, "ease": ease})
     entry = {"ghost": cid, "place": place, "color": color, "alpha": normalized}
+    if ly.get("mirror"):
+        entry["mirror"] = True  # a reflection in glass: real colours, no hologram lines
     if "matte" in ly:
         if not isinstance(ly["matte"], str) or not ly["matte"]:
             raise ShotError(f"{label}: matte must be a nonempty prefix")
