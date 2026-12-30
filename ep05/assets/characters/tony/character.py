@@ -507,6 +507,12 @@ def build(controls: dict = None) -> str:
         b.part("helm_faceplate", "sheet([" + ",".join(fp_grid) + "],t=0.005) | smooth(angle=38)", "silver", "head")
         for s, h in SIDES:
             border = [rot_xyz(s * hw, cy + 28, z) for z, hw, cy, _, _ in fp_specs]
+            if plate < 1:  # the moving plate squeezes this line: too short steps cannot be drawn
+                kept = border[:1]
+                for q in border[1:]:
+                    if sum((u - v) ** 2 for u, v in zip(q, kept[-1])) > 64:
+                        kept.append(q)
+                border = kept if len(kept) > 1 else [border[0], border[-1]]
             b.line(f"fp_gap_{h}", [(x, y, z + hz0) for x, y, z in border], 2.0, "gunmetal", "head")
         top_pts = [rot_xyz(x, y, z) for x, y, z in ((-32, -66, 254), (0, -68, 256), (32, -66, 254))]
         b.line("fp_gap_top", [(x, y, z + hz0) for x, y, z in top_pts], 2.0, "gunmetal", "head")
