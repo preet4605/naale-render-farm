@@ -1,0 +1,3 @@
+units("m")
+mat_def("bk_wall",color=(0,0,0),roughness=1)
+bk_wall = box(20,0.1,20) | move(0,14,1.6) | mat("bk_wall")

@@ -28,7 +28,7 @@ def vec(v):
 def generate(entries,cam):
     for i,p in enumerate(entries):
         name = p['gen']
-        if name not in 'numbers shatter hologram scan lightning pulse chalk whitefire wrist air'.split():
+        if name not in 'numbers shatter hologram scan lightning pulse chalk whitefire wrist air title'.split():
             raise ValueError(f'Unknown fx5 generator {name!r}')
         f = cam['frame']
         if p.get('from',-1e8) <= f < p.get('to',1e8):
