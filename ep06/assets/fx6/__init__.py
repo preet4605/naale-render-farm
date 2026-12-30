@@ -60,9 +60,10 @@ def g_shards(e):
 def g_ring(e):
     """the scarlet wave: a wall of light circles standing round the centre"""
     c = e.at(); R = e.k('r', 3.); n = 72; gain = e.k('gain'); H = e.p.get('h', 7.); e.mat('r', e.p.get('color', RED), 9*gain); e.mat('q', e.p.get('color', RED), 3.2*gain, .4, 0, .55)
-    if R < .05: return
+    if R < .05 or gain <= 0: return
+    small = min(1., R/1.5)  # a young ring is thin and calm, or its line folds onto itself
     for j, z in enumerate(np.linspace(.12, H, e.p.get('bands', 7))):
-        lean = math.sin(math.pi*z/H)*R*.10+R*(1-.06*j*(j > 3)); P = [c+np.array([lean*math.cos(a), lean*math.sin(a), z-c[2]+.10*math.sin(a*9+e.f*.5+j)+.05*math.sin(a*23-e.f*.8)]) for a in np.linspace(0, 2*math.pi, n+1)]; e.tube(P, e.p.get('w', .05)*(1 if j == 0 else .35+.25*(j % 2)), 'r' if j % 2 == 0 else 'q', 5)
+        lean = math.sin(math.pi*z/H)*R*.10+R*(1-.06*j*(j > 3)); P = [c+np.array([lean*math.cos(a), lean*math.sin(a), z-c[2]+small*(.10*math.sin(a*9+e.f*.5+j)+.05*math.sin(a*23-e.f*.8))]) for a in np.linspace(0, 2*math.pi, n+1)]; e.tube(P, small*e.p.get('w', .05)*(1 if j == 0 else .35+.25*(j % 2)), 'r' if j % 2 == 0 else 'q', 5)
 def g_strands(e):
     """living threads of light from 'at' to 'to'"""
     a, b = e.at(), e.at('to'); c = e.p.get('color', RED); g = e.k('gain'); w = e.p.get('w', .012); A = e.p.get('amp', .12); e.mat('t', c, 6*g); L = np.linalg.norm(b-a)

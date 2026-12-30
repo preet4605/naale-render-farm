@@ -9,6 +9,18 @@ PREFIX = 'wa'; TEXTURES = []; STAGE_FILES = []; D = packchar.TMP/'wanda'; NAMES 
 def face(c): r = {k: float(c.get(k, 0)) for k in NAMES}; r['blink'] = max(r['blink'], float(c.get('blink_l', 0)), float(c.get('blink_r', 0))); return r
 def on_face(p, x, z, out=.0012): i = np.argmin((p[:, 0]-x)**2+(p[:, 2]-z)**2+(p[:, 1] > -.03)*9); return p[i]+np.array([0, -out, 0])
 def posed(M, r): B = M._B; w = M._controls_to_weights({'lips_press': .10, **r}, B['ix']); a = np.nonzero(w > 1e-6)[0]; return B['face_pos']+np.tensordot(w[a], B['face_deltas'][a], 1)
+def line(P, gap=.0030):
+    """tear path without folds: drop points inside the eye socket, too close together, or at a sharp corner"""
+    while len(P) > 2 and P[0][1] > P[1][1]+.004: P = P[1:]
+    Q = [P[0]]
+    for q in P[1:]:
+        if np.linalg.norm(q-Q[-1]) >= gap: Q.append(q)
+    k = 1
+    while k < len(Q)-1:
+        a, b = Q[k]-Q[k-1], Q[k+1]-Q[k]
+        if a@b < .5*np.linalg.norm(a)*np.linalg.norm(b): Q.pop(k); k = max(1, k-1)
+        else: k += 1
+    return Q
 V = lambda q: '('+','.join(f'{x:.5f}' for x in q)+')'
 def eyes(t, var, off, lx, ly):
     """turns each eyeball about its own centre"""
@@ -32,8 +44,8 @@ def build(controls=None):
     p = posed(W, r)
     if c.get('tear', 0) > .02:
         q = float(c['tear']); z = 1.7340-.052*q; t += 'mat_def("wx_tear",color=(.92,.95,1),roughness=.04,metallic=0,emissive=(.8,.9,1),emissive_strength=.04)\n'
-        P = [on_face(p, .031+.004*np.sin(i*.65), 1.7345-(1.7345-z)*i/12, .0013) for i in range(13)]
-        t += 'wx_tr = tube(['+','.join(map(V, P))+f'],r=.00085,segs=8){mv} | mat("wx_tear")\nwx_td = sphere(1,segs=10,rings=7) | scale(.0019,.0015,.0026) | move{V(P[-1])}{mv} | mat("wx_tear")\n'+''.join(f'skin(part="wx_{n}",bones=["wa_b_head"],{head}' for n in ('tr', 'td'))
+        P = [on_face(p, .031+.004*np.sin(i*.65), 1.7345-(1.7345-z)*i/12, .0013) for i in range(13)]; P = line(P); run = len(P) > 1
+        t += ('wx_tr = tube(['+','.join(map(V, P))+f'],r=.00085,segs=8){mv} | mat("wx_tear")\n' if run else '')+f'wx_td = sphere(1,segs=10,rings=7) | scale(.0019,.0015,.0026) | move{V(P[-1])}{mv} | mat("wx_tear")\n'+''.join(f'skin(part="wx_{n}",bones=["wa_b_head"],{head}' for n in (('tr', 'td') if run else ('td',)))
     if c.get('blood', 0) > .02:
         q = float(c['blood']); P = [on_face(p, -.0065-.0012*i/5, 1.7060-(.0060+.018*q)*i/5, .0011) for i in range(6)]; t += 'mat_def("wx_blood",color=(.16,.002,.003),roughness=.62,metallic=0)\nwx_bl = tube(['+','.join(map(V, P))+f'],r=.00115,segs=8){mv} | mat("wx_blood")\nskin(part="wx_bl",bones=["wa_b_head"],{head}'
     t, STAGE_FILES[:] = stage(D, t, 'wa', set(W.STATIC)|{'weave.png'}); return t
