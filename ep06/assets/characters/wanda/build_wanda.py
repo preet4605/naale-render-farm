@@ -54,6 +54,32 @@ def sculpt(p):
     return q
 
 
+EYEC = np.array([.0290, -.0709, 1.7456]); EYEK = 1.13
+def beauty(p):
+    """second sculpt (user, 2026-12-31: nose and face looked bad). Runs last on finished points, so every expression goes through it:
+    larger eyes, slim short nose, shorter middle face, softer cheeks and chin"""
+    q = np.array(p, float); y0 = q[:, 1].copy(); fr = sm(-.02, -.06, y0)
+    for s in (-1, 1):
+        c = EYEC*[s, 1, 1]; d = q-c; w = (1-sm(.0165, .034, np.hypot(d[:, 0], d[:, 2]*1.15)))*fr; q += d*((EYEK-1)*w)[:, None]*[1, .6, 1]
+    x, y, z = q.T.copy(); ax = abs(x)
+    band = sm(1.684, 1.694, z)*(1-sm(1.722, 1.752, z))*sm(-.060, -.092, y); q[:, 0] -= x*band*(.26*np.exp(-(ax/.017)**4))
+    tip = ga(z, 1.7035, .011)*ga(ax, 0, .014)*sm(-.088, -.100, y); q[:, 1] += .0032*tip; q[:, 2] += .0024*tip
+    q[:, 1] += .0010*ga(z, 1.728, .012)*ga(ax, 0, .010)*fr
+    q[:, 0] += np.sign(x)*(.0036*ga(z, 1.676, .020)*sm(.026, .050, ax)*sm(.03, -.01, y)+.0016*ga(z, 1.702, .012)*sm(.036, .052, ax)*sm(.0, -.03, y))
+    q[:, 1] -= .0026*ga(z, 1.690, .012)*ga(ax, .040, .013)*fr
+    lip = ga(z, 1.6735, .011)*(1-sm(.018, .030, ax))*sm(-.070, -.082, y); q[:, 1] -= .0012*lip
+    q[:, 2] += .135*np.clip(1.738-z, 0, .100)*sm(1.560, 1.625, z)
+    return q
+
+
+def relax(p, f, w, n=12):
+    """smooths the skin where w > 0"""
+    e = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]); e = np.concatenate([e, e[:, ::-1]]); e = e[w[e[:, 0]] > 0]; cnt = np.bincount(e[:, 0], minlength=len(p)); q = p.copy()
+    for _ in range(n):
+        a = np.stack([np.bincount(e[:, 0], q[e[:, 1], i], len(p)) for i in range(3)], 1)/np.maximum(cnt, 1)[:, None]; q += (a-q)*(w*.6*(cnt > 0))[:, None]
+    return q
+
+
 def tubes(path, up, W, prof, t, base, K=5, thick=.5):
     M, S = path.shape[:2]; tan = np.gradient(path, axis=1); tan /= np.maximum(np.linalg.norm(tan, axis=2, keepdims=True), 1e-9)
     up = up-(up*tan).sum(2, keepdims=True)*tan; up /= np.maximum(np.linalg.norm(up, axis=2, keepdims=True), 1e-9); side = np.cross(tan, up)
@@ -70,7 +96,7 @@ def tubes(path, up, W, prof, t, base, K=5, thick=.5):
 
 
 def hairline(a):
-    return np.interp(abs(a), [0, .3, .6, .85, 1.05, 1.25, 1.5, 1.8, 2.2, 2.6, 3.15], [1.803, 1.802, 1.796, 1.785, 1.768, 1.750, 1.748, 1.752, 1.700, 1.685, 1.680])
+    return np.interp(abs(a), [0, .3, .6, .85, 1.05, 1.25, 1.5, 1.8, 2.2, 2.6, 3.15], [1.796, 1.797, 1.794, 1.785, 1.768, 1.750, 1.748, 1.752, 1.700, 1.685, 1.680])
 
 
 def skin(p, f):
@@ -87,13 +113,13 @@ def skin(p, f):
     def mix(m, col, k=1.): nonlocal c; m = np.clip(m*k, 0, 1)[..., None]; c = c*(1-m)+np.array(col)*m
     def mul(m, col): nonlocal c; c = c*(1-np.clip(m, 0, 1)[..., None]*(1-np.array(col)))
     mul(ga(Z, 1.706, .013)*ga(ax, .047, .017)*front*.55, (.93, .70, .68)); mul(ga(Z, 1.706, .007)*ga(ax, 0, .012)*front*.35, (.95, .78, .76))
-    mul(ga(Z, 1.690, .012)*ga(ax, .056, .010)*front*.40, (.80, .68, .64))                    # soft hollow under the cheekbone
+    mul(ga(Z, 1.690, .012)*ga(ax, .056, .010)*front*.10, (.86, .74, .70))                    # soft hollow under the cheekbone
     # eyes: smoky brown-red shadow, dark lash line, thin lower line
     ex = (ax-EYE[0])/.0148; top = EYE[1]+.0047*np.sqrt(np.clip(1-ex**2, 0, 1))+.0008*ex; bot = EYE[1]-.0046*np.sqrt(np.clip(1-ex**2, 0, 1))+.0008*ex
-    mul(np.exp(-np.maximum(0, abs(ex)-.8)**2/.10)*np.where(Z > EYE[1], np.exp(-(np.maximum(0, Z-top)/.0072)**2), np.exp(-(np.maximum(0, bot-Z)/.0035)**2)*.6)*front*.85, (.62, .38, .36))
-    mix(np.exp(-((Z-top)/.0013)**2)*(1-sm(.98, 1.15, abs(ex)))*front, (.10, .055, .05), .95); mix(np.exp(-((Z-bot)/.0009)**2)*(1-sm(.9, 1.1, abs(ex)))*front, (.22, .11, .10), .55)
+    mul(np.exp(-np.maximum(0, abs(ex)-.8)**2/.10)*np.where(Z > EYE[1], np.exp(-(np.maximum(0, Z-top)/.0072)**2), np.exp(-(np.maximum(0, bot-Z)/.0035)**2)*.45)*front*.55, (.68, .43, .40))
+    mix(np.exp(-((Z-top)/.0007)**2)*(1-sm(.98, 1.15, abs(ex)))*front, (.30, .15, .13), .7); mix(np.exp(-((Z-bot)/.0009)**2)*(1-sm(.9, 1.1, abs(ex)))*front, (.22, .11, .10), .55)
     # brows: soft base plus single hairs
-    bu = np.clip((ax-.0125)/.0350, 0, 1); bz = 1.7598+.0062*np.sin(math.pi*np.clip(bu*.86, 0, 1))-.0040*bu**2; bh = .0029*(1-.62*bu)*sm(0, .10, bu)
+    bu = np.clip((ax-.0125)/.0350, 0, 1); bz = 1.7598+.0062*np.sin(math.pi*np.clip(bu*.86, 0, 1))-.0040*bu**2; bh = .0034*(1-.60*bu)*sm(0, .10, bu)
     inb = (ax > .0115)*(1-sm(.0465, .0485, ax))*front; mix(np.exp(-((Z-bz)/np.maximum(bh, 4e-4))**2)*inb, (.20, .105, .07), .85)
     hz = gaussian_filter(rng.random((N, N)), (1.0, 2.6)); hz = (hz-hz.mean())/hz.std(); mix(np.exp(-((Z-bz)/np.maximum(bh*1.1, 4e-4))**4)*inb*sm(.2, 1.2, hz), (.16, .08, .055), .7)
     # lips: deep rose, cupid's bow, darker seam, soft light on the lower lip
@@ -101,7 +127,8 @@ def skin(p, f):
     tl = np.where(Z > line, (Z-line)/np.maximum(hi, 1e-4), (line-Z)/np.maximum(lo, 1e-4)); lm = (1-sm(.86, 1.06, tl))*(1-sm(.96, 1.02, lu))*front
     lipc = np.array([.60, .30, .28])*(1-.13*(Z > line)[..., None])*(1+.16*ga(Z, 1.6675, .0033)*ga(ax, 0, .010))[..., None]*(1+.05*gaussian_filter(rng.normal(0, 1, (N, N)), (6, .8))/.12)[..., None]; c = c*(1-.90*lm[..., None])+lipc*.90*lm[..., None]
     mix(ga(Z, line, .0007)*(1-sm(.93, 1.0, lu))*front, (.20, .05, .05), .75)
-    for s in (0, 1): mul(ga(ax, .0066, .0028)*ga(Z, 1.6965, .0016)*front*.6, (.42, .25, .22))
+    # nostrils: a dark soft-edged hollow, tilted (outer end lower)
+    u = (ax-.0070)/.0029; v = (Z-1.7004+.16*(ax-.0070))/.0014; d = np.sqrt(u**2+v**2); mix((1-sm(.62, 1.12, d))*front, (.11, .030, .024), .95); mul(np.exp(-(np.maximum(0, d-1)/.55)**2)*front*.45, (.80, .55, .50))
     # skin below the hair
     ht = gaussian_filter(rng.normal(0, 1, (N, N)), (9, .8)); ht /= ht.std(); a = T; m = sm(-.002, .009, Z-hairline(a)-.0016*np.sin(a*40)-.0012*ht)*~((ax > .066) & (y > -.022) & (y < .05) & (Z < 1.775))
     mix(m, (.235, .098, .056), .94)
@@ -164,12 +191,13 @@ def build():
     d = dict(np.load(SRC/'face_shapes.npz')); p0 = d['face_pos'].astype(float); f = d['face_idx'].astype(int); names = [str(x) for x in d['shape_names']]; D = d['face_deltas'].astype(float)
     p = sculpt(p0+.10*D[names.index('jaw_open')]*0); x, y, z = p0.T
     ex = ga(abs(x), EYE[0], .022)*ga(z, EYE[1], .016)*sm(-.045, -.06, y); D = D*np.stack([1-.13*ga(abs(x), 0, .034)*ga(z, 1.6735, .022), np.ones(len(x)), 1+.22*ex], 1)[None]
+    ax = abs(p[:, 0]); pad = ga(ax, .0075, .0065)*ga(p[:, 2], 1.6950, .0042)*sm(-.074, -.082, p[:, 1]); p = relax(p, f, np.where(pad > .05, np.minimum(1, pad*1.5), 0), 40); p[:, 1] += .0013*ga(ax, .0075, .0050)*ga(p[:, 2], 1.6955, .0030)*sm(-.074, -.082, p[:, 1])     # the lumps under the nostrils
     uv = skin(p, f); inner = (abs(p0[:, 0]) < .0235) & (p0[:, 2] > 1.6625) & (p0[:, 2] < 1.694) & (p0[:, 1] > np.interp(abs(p0[:, 0]), [0, .01, .02, .0255], [-.0947, -.0935, -.0880, -.0797])+.0006) ; col = np.ones((len(p), 3)); col[inner] = [.30, .10, .10]
     la, lr, _ = lashes(p); d['face_pos'], d['face_deltas'], d['face_uv'], d['face_col'] = p.astype('f4'), D.astype('f4'), uv.astype('f4'), col.astype('f4')
     T = cKDTree(p); dd, k = T.query(_[:, :3], k=3); w = 1/(dd+1e-4); w /= w.sum(1, keepdims=True); keep = {k: v for k, v in d.items()}
     np.savez(P/'base.npz', **keep, lash_pos=la[0].astype('f4'), lash_nrm=la[1].astype('f4'), lash_idx=la[2], lash_col=la[4].astype('f4'), lash_root=lr, lash_k=k, lash_w=w.astype('f4'))
     for s, e in ((1, 'l'), (-1, 'r')):
-        q, fi, c = read(SRC/f'sn_eye_{e}.glb'); cc = np.array([s*.0290, -.0709, 1.7456]); q = cc+(q-cc)*[1.05, 1.02, 1.05]+[0, -.0004, -.0012]; write_glb(P/f'sn_eye_{e}.glb', q, recompute_normals(q.astype('f4'), fi), fi, color=c, roughness=.18)
+        q, fi, c = read(SRC/f'sn_eye_{e}.glb'); cc = np.array([s*.0290, -.0709, 1.7456]); q = cc+(q-cc)*[1.05*EYEK, 1.02*1.04, 1.05*EYEK]+[0, -.0004, -.0012]; write_glb(P/f'sn_eye_{e}.glb', q, recompute_normals(q.astype('f4'), fi), fi, color=c, roughness=.18)
     path, up, t, layer, u = hair_paths(p); M, S = path.shape[:2]; tone = rng.normal(0, 1, M); b = np.array([.250, .082, .042])*(1+.17*tone)[:, None]+np.array([.075, .038, .016])*(rng.random(M) < .22)[:, None]
     b = b*(.62+.38*layer)[:, None]; W = (.0078+.0052*layer)*rng.uniform(.75, 1.25, M); prof = (.30+.70*sm(0, .16, t))*(1-.80*sm(.80, 1, t))
     h = tubes(path, up, W, prof, t, b, 4, .42); nv = S*5; half = (M//2)*nv; low = h[2][:, 0] < half; [write_glb(P/f'hair{i}.glb', h[0][s], h[1][s], h[2][m]-o, uv=h[3][s], color=h[4][s]) for i, s, m, o in ((0, slice(0, half), low, 0), (1, slice(half, None), ~low, half))]; print('locks', M, 'triangles', len(h[2]))
@@ -181,18 +209,34 @@ def build():
     for x in ('lock_col.png', 'lock_nrm.png'): shutil.copy2(SRC/x, P/x)
 
 
+def grid(a, b):
+    i = np.arange((a-1)*(b-1)); i = i//(b-1)*b+i % (b-1); return np.concatenate([np.stack([i, i+1, i+b+1], 1), np.stack([i, i+b+1, i+b], 1)])
+
+
+def arch(upper, W=.0215, N=181):
+    """one closed row of teeth: faint lines between teeth instead of gaps"""
+    x = np.linspace(-W, W, N); e = np.array([0, .0043, .0077, .0112, .0146, .0180, .0230] if upper else [0, .0029, .0060, .0096, .0132, .0170, .0230]); ax = abs(x); n = np.clip(np.searchsorted(e, ax, side='right')-1, 0, 5); u = (ax-e[n])/(e[n+1]-e[n]); line_ = np.exp(-(np.minimum(u, 1-u)/.07)**2)
+    y0 = (-.0885 if upper else -.0858)+36*x**2; s = 1 if upper else -1; tip = (1.6738 if upper else 1.6795)+s*(.0009*line_+.0016*(ax/W)**2+np.array([0, .0004, .0001, .0006, .0008, .0010])[n]); root = tip+s*.0125
+    prof = [(1, .0012), (.6, .0002), (.25, 0), (.07, .0003), (0, .0011), (.05, .0021), (1, .0032)]
+    P = np.stack([np.stack([x, y0+d+.0003*line_, tip+(root-tip)*h], 1) for h, d in prof]); C = np.stack([np.stack([np.array([.80, .74, .64])*(1-.30*l)*(1-.10*(h > .8)) for l in line_]) for h, _d in prof])
+    P = P.reshape(-1, 3).astype('f4'); f = grid(len(prof), N); f = f if upper else f[:, ::-1]; nr = np.cross(P[f[:, 1]]-P[f[:, 0]], P[f[:, 2]]-P[f[:, 0]]); m = f[:, 0]//N < 2
+    if nr[m][:, 1].mean() > 0: f = f[:, ::-1]
+    return P, f.astype('u4'), np.concatenate([C.reshape(-1, 3), np.ones((len(P), 1))], 1).astype('f4')
+
+
 _B = None
 def make_head(out, controls=None):
     """controls 0..1: jaw_open mouth_wide mouth_round lips_press smile sad blink squint brow_worry brow_angry brow_up"""
     global _B
     if _B is None: _B = dict(np.load(P/'base.npz')); _B['ix'] = {str(n): i for i, n in enumerate(_B['shape_names'])}
-    B = _B; out = Path(out); out.mkdir(parents=True, exist_ok=True); w = _controls_to_weights({'lips_press': .10, **(controls or {})}, B['ix']); a = np.nonzero(w > 1e-6)[0]
-    p = B['face_pos']+np.tensordot(w[a], B['face_deltas'][a], 1); write_glb(out/'sn_face.glb', p, recompute_normals(p, B['face_idx']), B['face_idx'], uv=B['face_uv'], color=B['face_col'])
+    B = _B; out = Path(out); out.mkdir(parents=True, exist_ok=True); c = dict(controls or {}); c['lips_press'] = max(c.get('lips_press', 0), .45*max(0, 1-4*c.get('jaw_open', 0))*(1-c.get('smile', 0))*(1-c.get('mouth_wide', 0))); w = _controls_to_weights(c, B['ix']); a = np.nonzero(w > 1e-6)[0]
+    p = B['face_pos']+np.tensordot(w[a], B['face_deltas'][a], 1); f = beauty(p).astype('f4'); write_glb(out/'sn_face.glb', f, recompute_normals(f, B['face_idx']), B['face_idx'], uv=B['face_uv'], color=B['face_col'])
     j = B['ix']['jaw_open']
-    for n in ('upper_teeth', 'lower_teeth', 'tongue'):
-        q = (B[n+'_pos']+w[j]*B[n+'_deltas'][j])*np.array([.93, 1, 1], 'f4')+np.array([0, .0022, .0014], 'f4'); write_glb(out/f'sn_{n}.glb', q, recompute_normals(q, B[n+'_idx']), B[n+'_idx'], color=B[n+'_col']*(np.array([1.25, 1.35, 1.45, 1], 'f4') if n != 'tongue' else 1), roughness=.40)
-    q = B['cavity_pos']*np.array([.80, 1, 1], 'f4'); write_glb(out/'sn_mouth_cavity.glb', q, recompute_normals(q, B['cavity_idx']), B['cavity_idx'], color=B['cavity_col'], roughness=.95, base_color=(.04, .012, .012))
-    mv = ((p-B['face_pos'])[B['lash_k']]*B['lash_w'][..., None]).sum(1)[B['lash_root']]; write_glb(out/'sn_lash.glb', B['lash_pos']+mv, B['lash_nrm'], B['lash_idx'], color=B['lash_col'])
+    for n in ('upper_teeth', 'lower_teeth'):
+        q, fi, col = arch(n == 'upper_teeth'); _d, k = cKDTree(B[n+'_pos']).query(q); q = beauty(q+w[j]*B[n+'_deltas'][j][k].mean(0)).astype('f4'); write_glb(out/f'sn_{n}.glb', q, recompute_normals(q, fi), fi, color=col, roughness=.34)
+    n = 'tongue'; q = beauty(B[n+'_pos']+w[j]*B[n+'_deltas'][j]+np.array([0, .003, 0], 'f4')).astype('f4'); write_glb(out/f'sn_{n}.glb', q, recompute_normals(q, B[n+'_idx']), B[n+'_idx'], color=B[n+'_col'], roughness=.45)
+    X, Z = np.meshgrid(np.linspace(-.0275, .0275, 17), np.linspace(-1, 1, 9)); Z = 1.673+Z*.030*np.sqrt(np.maximum(.06, 1-(X/.0285)**2)); q = beauty(np.stack([X, -.066+10*X**2, Z], -1).reshape(-1, 3)).astype('f4'); fi = grid(9, 17); fi = np.concatenate([fi, fi[:, ::-1]]).astype('u4'); write_glb(out/'sn_mouth_cavity.glb', q, np.tile(np.array([0, -1, 0], 'f4'), (len(q), 1)), fi, color=np.tile(np.array([1, 1, 1, 1], 'f4'), (len(q), 1)), roughness=1., base_color=(.035, .008, .008))
+    mv = ((p-B['face_pos'])[B['lash_k']]*B['lash_w'][..., None]).sum(1)[B['lash_root']]; write_glb(out/'sn_lash.glb', beauty(B['lash_pos']+mv).astype('f4'), B['lash_nrm'], B['lash_idx'], color=B['lash_col'])
 
 
 PARTS = [('face', 'sn_face', ' | smooth(angle=76) | mat("wx_skin")'), ('hair0', 'hair0', ' | mat("wx_lock")'), ('hair1', 'hair1', ' | mat("wx_lock")'), ('crown', 'crown', ' | smooth(angle=60) | mat("wx_crown")'), ('lash', 'sn_lash', ' | mat("wx_lash")')]+[(k, 'sn_'+k, '') for k in ('eye_l', 'eye_r', 'upper_teeth', 'lower_teeth', 'tongue', 'mouth_cavity')]

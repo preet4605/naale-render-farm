@@ -43,9 +43,9 @@ def build(controls=None):
         for s, x in (('l', 1), ('r', -1)): t += f'wx_iris{s} = sphere(1,segs=14,rings=9) | scale(.0062,.0022,.0062) | move{V((x*W.EYE[0]+.0040*(2*float(c.get("look_x", .5))-1), -.0772, W.EYE[1]))}{mv} | mat("wx_eyeglow")\nskin(part="wx_iris{s}",bones=["wa_b_head"],{head}' if r['blink'] < .5 and g > .35 else ''
     p = posed(W, r)
     if c.get('tear', 0) > .02:
-        q = float(c['tear']); z = 1.7340-.052*q; t += 'mat_def("wx_tear",color=(.92,.95,1),roughness=.04,metallic=0,emissive=(.8,.9,1),emissive_strength=.04)\n'
-        P = [on_face(p, .031+.004*np.sin(i*.65), 1.7345-(1.7345-z)*i/12, .0013) for i in range(13)]; P = line(P); run = len(P) > 1
-        t += ('wx_tr = tube(['+','.join(map(V, P))+f'],r=.00085,segs=8){mv} | mat("wx_tear")\n' if run else '')+f'wx_td = sphere(1,segs=10,rings=7) | scale(.0019,.0015,.0026) | move{V(P[-1])}{mv} | mat("wx_tear")\n'+''.join(f'skin(part="wx_{n}",bones=["wa_b_head"],{head}' for n in (('tr', 'td') if run else ('td',)))
+        q = float(c['tear']); z = 1.7340-.052*q; t += 'mat_def("wx_tear",color=(1,.80,.70),roughness=.30,metallic=0)\n'
+        P = [on_face(p, .031+.0012*np.sin(i*.45), 1.7345-(1.7345-z)*i/12, .0013) for i in range(13)]; P = line(P); P = line(list(W.beauty(np.array(P)))); P = [P[0]]+[(P[i-1]+2*P[i]+P[i+1])/4 for i in range(1, len(P)-1)]+P[-1:]*(len(P) > 1); run = len(P) > 1
+        t += ('wx_tr = tube(['+','.join(map(V, P))+f'],r=.00042,segs=8){mv} | mat("wx_tear")\n' if run else '')+f'wx_td = sphere(1,segs=10,rings=7) | scale(.0014,.0011,.0020) | move{V(P[-1])}{mv} | mat("wx_tear")\n'+''.join(f'skin(part="wx_{n}",bones=["wa_b_head"],{head}' for n in (('tr', 'td') if run else ('td',)))
     if c.get('blood', 0) > .02:
-        q = float(c['blood']); P = [on_face(p, -.0065-.0012*i/5, 1.7060-(.0060+.018*q)*i/5, .0011) for i in range(6)]; t += 'mat_def("wx_blood",color=(.16,.002,.003),roughness=.62,metallic=0)\nwx_bl = tube(['+','.join(map(V, P))+f'],r=.00115,segs=8){mv} | mat("wx_blood")\nskin(part="wx_bl",bones=["wa_b_head"],{head}'
+        q = float(c['blood']); P = [on_face(p, -.0058-.0008*i/5, 1.6925-(.0026+.0052*q)*i/5, .0004) for i in range(6)]; P = line(list(W.beauty(np.array(P))), .0012); t += 'mat_def("wx_blood",color=(.50,.012,.010),roughness=.22,metallic=0)\nwx_bl = tube(['+','.join(map(V, P))+f'],r=.0013,segs=8){mv} | mat("wx_blood")\nskin(part="wx_bl",bones=["wa_b_head"],{head}'
     t, STAGE_FILES[:] = stage(D, t, 'wa', set(W.STATIC)|{'weave.png'}); return t
