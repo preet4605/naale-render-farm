@@ -1,0 +1,99 @@
+name: reel
+run-name: reel ${{ inputs.film }} ${{ inputs.tag }}
+# Renders reel/films/<film>/film.json on 20 machines. Pictures only: sound is never on this farm.
+on:
+  workflow_dispatch:
+    inputs:
+      tag: {description: Unique run tag, required: true, type: string}
+      film: {description: Folder name in reel/films, required: true, type: string}
+      frames: {description: Expected frame count, required: true, type: string}
+permissions:
+  contents: read
+concurrency:
+  group: reel-${{ inputs.film }}-${{ inputs.tag }}
+env:
+  FILM: ${{ inputs.film }}
+  FRAMES: ${{ inputs.frames }}
+defaults:
+  run:
+    shell: bash
+    working-directory: reel
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with: {sparse-checkout: reel, persist-credentials: false}
+      - name: Validate inputs
+        run: |
+          [[ "$FILM" =~ ^[a-z0-9_-]+$ && "$FRAMES" =~ ^[0-9]+$ ]]
+          test -s "films/$FILM/film.json"
+      - name: Build the engine once
+        run: cargo build --release --locked --offline -p reel
+        env: {RUSTFLAGS: '-C target-cpu=x86-64-v3'}
+      - name: Check the film
+        run: |
+          code=0; ./target/release/reel "films/$FILM/film.json" check || code=$?
+          test "$code" -eq 0 -o "$code" -eq 3
+      - uses: actions/upload-artifact@v7
+        with: {name: reel-bin, path: reel/target/release/reel, if-no-files-found: error, retention-days: 1}
+  render:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        part: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
+    steps:
+      - uses: actions/checkout@v7
+        with: {sparse-checkout: reel, persist-credentials: false}
+      - uses: actions/download-artifact@v7
+        with: {name: reel-bin, path: reel/target/release}
+      - name: Tools
+        run: |
+          chmod +x target/release/reel
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libfribidi0
+          python3 -m venv /tmp/v
+          /tmp/v/bin/pip install -q numpy pillow
+      - name: Render this part
+        run: /tmp/v/bin/python tools/film.py render "films/$FILM/film.json" --part "$PART/20"
+        env: {PART: '${{ matrix.part }}'}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: piece-${{ matrix.part }}
+          path: reel/films/${{ inputs.film }}/out/pieces/*.mp4
+          if-no-files-found: ignore
+          retention-days: 1
+          compression-level: 0
+  join:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with: {sparse-checkout: reel, persist-credentials: false}
+      - uses: actions/download-artifact@v7
+        with: {name: reel-bin, path: reel/target/release}
+      - uses: actions/download-artifact@v7
+        with: {pattern: piece-*, merge-multiple: true, path: 'reel/films/${{ inputs.film }}/out/pieces'}
+      - name: Tools
+        run: |
+          chmod +x target/release/reel
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libfribidi0
+          python3 -m venv /tmp/v
+          /tmp/v/bin/pip install -q numpy pillow
+      - name: Join and verify
+        run: |
+          mkdir -p film
+          /tmp/v/bin/python tools/film.py render "films/$FILM/film.json" --out film/silent.mp4 | tee film/look.txt
+          grep -q ', 0 to draw' film/look.txt
+          got=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 film/silent.mp4)
+          test "$got" = "$FRAMES"
+          ffmpeg -v error -y -i film/silent.mp4 -vf "select='not(mod(n,24))',scale=180:-2,tile=8x5" -fps_mode vfr -frames:v 1 film/sheet.png
+      - uses: actions/upload-artifact@v7
+        with: {name: film, path: reel/film, if-no-files-found: error, retention-days: 7, compression-level: 0}
