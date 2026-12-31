@@ -649,7 +649,7 @@ fn part1_clothes(o: &mut Out, q: &Person, g: &Fig, bent: bool) {
         shirt.push(c(el,cuff,0.055,0.054));
         o.shell(cuff,cuff+(wr-el).norm()*0.026,if (wr-el).norm().dot(side).abs()>0.9 { up } else { side },(0.057,0.057),1.,vec![],0.001,q.topm,31);
         skin.push(c(el,wr,0.036,0.024));
-        skin.push(c(kn,ft,0.045,0.030));
+        skin.push(c(mixv(kn,ft,0.56),ft,0.038,0.030));
         ends[i] = mixv(kn,ft,0.78);
         let out = side * if i == 0 { 1. } else { -1. };
         shirt.push(c(ch+out*0.076+up*0.04,g.sho[i],0.080,0.061));
@@ -985,7 +985,7 @@ pub fn shell(g: &Group, p: V, d0: f32) -> (f32, u8) {
             let wave = (std::f32::consts::PI*t).sin();
             let front = -w+bias*wave;
             let tuck = if g.disp == 32 { 1.-ss(0.028,0.105,h) } else { 0. };
-            let depth = 0.116-0.030*tuck+stride*(0.48*t+0.23*wave);
+            let depth = 0.116-0.030*tuck+stride*(0.56*t+0.34*wave);
             let r = mix(ra,rb,t)-0.026*tuck;
             let angle = u.atan2(front);
             let fold = 0.009*t*(angle*6.+0.3*t).sin();
