@@ -9,6 +9,7 @@ F = [f for r in R.split(',') for a, _, b in [r.partition('-')] for f in range(in
 def one(f):
     t = time.time(); acc = 0; s = J['sub'][str(f)]
     for j in range(s):
+        S = D/f'f_{f:04d}_{j}.sculta'; S.write_text(S.read_text(encoding='utf-8').replace('sphere(0.0000,', 'sphere(0.0010,'), encoding='utf-8')
         q = O/f'tmp_{f}_{j}.png'
         for a in range(2):
             r = subprocess.run([os.environ['SCULTA'], 'render', '--scene', '--lit', '--no-strict', '--engine', 'raster', '--aa', '2', '--width', str(w), '--height', str(h), f'f_{f:04d}_{j}.sculta', '-o', str(q)], cwd=D, capture_output=True, text=True)

@@ -36,6 +36,7 @@ jobs:
           mkdir -p work && for t in ep07/film/*.tar.gz; do tar -xzf $t -C work; done
           python3 ep07/film/shard.py "$N" 20 "$W" "$H" "$R"
       - uses: actions/upload-artifact@v7
+        if: always()
         with:
           name: frames-${{ matrix.shard }}
           path: out/frame_*.png
