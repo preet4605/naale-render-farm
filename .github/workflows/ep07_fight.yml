@@ -1,0 +1,62 @@
+name: ep07_fight
+run-name: "ep07 fight ${{ inputs.tag }}"
+on:
+  workflow_dispatch:
+    inputs:
+      tag: {description: Unique run tag, required: true, type: string}
+      width: {default: "432", type: string}
+      height: {default: "768", type: string}
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Render
+        env:
+          W: ${{ inputs.width }}
+          H: ${{ inputs.height }}
+          N: ${{ matrix.shard }}
+          SCULTA: ${{ github.workspace }}/ep06/bin/sculta
+          SCULTA_LIMIT_PROFILE: production
+        run: |
+          chmod +x ep06/bin/sculta
+          python3 -m pip install --no-cache-dir numpy==2.2.6 opencv-python-headless==4.12.0.88
+          mkdir -p work && tar -xzf ep07/fight/scenes.tar.gz -C work && cp ep07/fight/*.glb work/
+          for c in hulk spider wolverine peggy; do cp ep06/assets/characters/$c/$c.glb work/; done
+          python3 ep07/fight/shard.py $((N * 2)) 40 "$W" "$H" & a=$!
+          python3 ep07/fight/shard.py $((N * 2 + 1)) 40 "$W" "$H" & b=$!
+          rc=0; wait $a || rc=1; wait $b || rc=1; exit $rc
+      - uses: actions/upload-artifact@v7
+        with:
+          name: frames-${{ matrix.shard }}
+          path: out/frame_*.png
+          retention-days: 3
+          compression-level: 0
+  film:
+    needs: render
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: frames
+      - run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          ls frames | wc -l
+          ffmpeg -v error -y -framerate 24 -i frames/frame_%04d.png -c:v libx264 -preset slow -crf 15 -pix_fmt yuv420p -movflags +faststart film.mp4
+      - uses: actions/upload-artifact@v7
+        with:
+          name: film
+          path: film.mp4
+          retention-days: 7
