@@ -94,6 +94,6 @@ jobs:
           grep -q ', 0 to draw' film/look.txt
           got=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 film/silent.mp4)
           test "$got" = "$FRAMES"
-          ffmpeg -v error -y -i film/silent.mp4 -vf "select='not(mod(n,24))',scale=180:-2,tile=8x5" -fps_mode vfr -frames:v 1 film/sheet.png
+          ffmpeg -v error -y -i film/silent.mp4 -vf "select='not(mod(n,24))',scale=180:-2,tile=8x7" -fps_mode vfr -frames:v 1 film/sheet.png
       - uses: actions/upload-artifact@v7
         with: {name: film, path: reel/film, if-no-files-found: error, retention-days: 7, compression-level: 0}

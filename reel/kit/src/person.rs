@@ -378,13 +378,13 @@ pub fn cover_mouth(g: &Fig, hd: &Head, z: &Size, fl: f32) -> [Hand; 2] {
 
 /// What the face does. All 0..1 unless noted.
 #[derive(Clone, Copy, Debug)]
-pub struct Mood { pub open: f32, pub brow: f32, pub smile: f32, pub mouth: f32, pub jaw: f32, pub tear: f32 }
+pub struct Mood { pub open: f32, pub brow: f32, pub smile: f32, pub mouth: f32, pub jaw: f32, pub tear: f32, pub amber: f32 }
 pub const FEELS: [&str; 14] = ["calm", "happy", "laugh", "sad", "cry", "angry", "scared", "shock", "smirk", "tired", "sleep", "focus", "evil", "disgust"];
 pub fn feel(name: &str) -> Mood {
-    let m = |open, brow, smile, mouth, jaw, tear| Mood { open, brow, smile, mouth, jaw, tear };
+    let m = |open, brow, smile, mouth, jaw, tear| Mood { open, brow, smile, mouth, jaw, tear, amber: 0. };
     match name { "happy" => m(0.86, 0.25, 0.85, 0.05, 0., 0.), "laugh" => m(0.42, 0.35, 1.05, 0.75, 0., 0.), "sad" => m(0.72, 0.75, -0.55, 0., 0., 0.), "cry" => m(0.36, 0.95, -0.75, 0.35, 0., 1.), "angry" => m(0.80, -0.95, -0.40, 0.05, 0., 0.), "scared" => m(1.18, 0.95, -0.25, 0.30, 0., 0.), "shock" => m(1.24, 0.85, 0., 1.0, 0., 0.), "smirk" => m(0.74, -0.15, 0.50, 0., 0., 0.), "tired" => m(0.46, 0.35, -0.15, 0., 0., 0.), "sleep" => m(0., 0.1, 0.05, 0., 0., 0.), "focus" => m(0.76, -0.45, -0.05, 0., 0., 0.), "evil" => m(0.70, -0.85, 0.95, 0.15, 0., 0.), "disgust" => m(0.60, -0.50, -0.60, 0.10, 0., 0.), _ => m(0.90, 0.05, 0.34, 0., 0., 0.) }
 }
-impl Mood { pub fn mix(a: Mood, b: Mood, t: f32) -> Mood { Mood { open: mix(a.open, b.open, t), brow: mix(a.brow, b.brow, t), smile: mix(a.smile, b.smile, t), mouth: mix(a.mouth, b.mouth, t), jaw: mix(a.jaw, b.jaw, t), tear: mix(a.tear, b.tear, t) } } }
+impl Mood { pub fn mix(a: Mood, b: Mood, t: f32) -> Mood { Mood { open: mix(a.open, b.open, t), brow: mix(a.brow, b.brow, t), smile: mix(a.smile, b.smile, t), mouth: mix(a.mouth, b.mouth, t), jaw: mix(a.jaw, b.jaw, t), tear: mix(a.tear, b.tear, t), amber: mix(a.amber, b.amber, t) } } }
 
 pub fn head_of(q: &Person, z: &Size, g: &Fig, m: &Mood) -> Head {
     let f = g.hf.norm();
@@ -393,7 +393,7 @@ pub fn head_of(q: &Person, z: &Size, g: &Fig, m: &Mood) -> Head {
     let gz = g.gaze.norm();
     let ca = gz.dot(f);
     let gz = if ca < 0.86 { let e = (gz - f * ca).norm(); f * 0.86 + e * 0.51 } else { gz };
-    Head { pos: g.head, r, u, f, s: z.hs, neck: g.neck, nr: z.nr, open: m.open, gaze: v(gz.dot(r), gz.dot(u), gz.dot(f)), brow: m.brow, mouth: if q.part1 { m.mouth.max(m.jaw) } else { m.mouth }, jaw: m.jaw, smile: m.smile, tear: m.tear, d: q.face.clone() }
+    Head { pos: g.head, r, u, f, s: z.hs, neck: g.neck, nr: z.nr, open: m.open, gaze: v(gz.dot(r), gz.dot(u), gz.dot(f)), brow: m.brow, mouth: if q.part1 { m.mouth.max(m.jaw) } else { m.mouth }, jaw: m.jaw, smile: m.smile, tear: m.tear, amber: m.amber, d: q.face.clone() }
 }
 
 /// Everything a body adds to the scene.
@@ -630,16 +630,17 @@ fn part1_clothes(o: &mut Out, q: &Person, g: &Fig, bent: bool) {
     let (p, ch) = (g.pelvis, g.chest);
     let cross = |pt: V, w: f32, r: f32| c(pt-side*w, pt+side*w, r, r);
     let n = ch+up*0.10;
-    let mut shirt = vec![cross(p+up*0.03,0.05,0.124),cross(p+up*0.02,0.055,0.118*0.8),
-        cross((p+ch)*0.5,0.05,0.108*0.8),cross(ch,0.075,0.118*0.8),cross(ch+up*0.085,0.13,0.066),
+    let mut shirt = vec![cross(p+up*0.02,0.072,0.102),
+        cross(ch,0.080,0.098),cross(ch+up*0.085,0.13,0.066),
         c(n,mixv(n,g.neck,0.35),0.072,0.062)];
-    let a = ch-side*0.115;
-    o.g(vec![c(a+up*0.135+fwd*0.01,a+up*0.03+fwd*0.105,0.030,0.036),
-        c(a+up*0.03+fwd*0.105,a-up*0.26+fwd*0.105+side*0.01,0.036,0.042),
-        c(a+up*0.135+fwd*0.01,a-fwd*0.105,0.030,0.036),
-        c(a-fwd*0.105,a-up*0.20-fwd*0.110,0.036,0.040)],0.03,q.botm,4);
-    let mut legs = vec![];
+    // Continuous ribs keep the shirt straight between cross sections.
+    for sg in [-1.,0.,1.] {
+        let mid = (p+ch)*0.5+side*(sg*0.068);
+        shirt.push(c(p+side*(sg*0.072),mid,0.100,0.096));
+        shirt.push(c(mid,ch+side*(sg*0.080),0.098,0.099));
+    }
     let mut skin = vec![];
+    let torso_only = shirt.clone();
     let mut ends = g.feet;
     for i in 0..2 {
         let (el,wr,kn,ft) = (g.el[i],g.hands[i].pos,g.knee[i],g.feet[i]);
@@ -649,17 +650,22 @@ fn part1_clothes(o: &mut Out, q: &Person, g: &Fig, bent: bool) {
         o.shell(cuff,cuff+(wr-el).norm()*0.026,if (wr-el).norm().dot(side).abs()>0.9 { up } else { side },(0.057,0.057),1.,vec![],0.001,q.topm,31);
         skin.push(c(el,wr,0.036,0.024));
         skin.push(c(kn,ft,0.045,0.030));
-        legs.push(c(g.hip[i],kn,0.105,0.098));
-        legs.push(c(kn,mixv(kn,ft,0.80),0.098,0.092));
         ends[i] = mixv(kn,ft,0.78);
-        let dir = (kn-g.hip[i]).norm();
-        let hem = g.hip[i]+dir*0.09+up*0.032;
-        shirt.push(c(g.hip[i]+up*0.065,hem,0.109,0.112));
+        let out = side * if i == 0 { 1. } else { -1. };
+        shirt.push(c(ch+out*0.076+up*0.04,g.sho[i],0.080,0.061));
+        shirt.push(c(mixv(g.sho[i],el,0.35),ch+out*0.085-up*0.05,0.058,0.075));
     }
-    let [k0,k1] = g.knee;
-    let [f0,f1] = ends;
-    legs.extend([c(k0,k1,0.092,0.092), c(f0,f1,0.088,0.088), c((k0+k1)*0.5,(f0+f1)*0.5,0.09,0.09)]);
-    o.g(legs,0.06,q.botm,4);
+    let knee = (g.knee[0]+g.knee[1])*0.5;
+    let hem = (ends[0]+ends[1])*0.5;
+    let waist = p-up*0.015;
+    if bent {
+        o.shell(p,knee,side,(0.20,0.20),1.,vec![],0.001,q.botm,33);
+    }
+    let start = if bent { knee } else { waist };
+    // Store the knee span for stride-dependent depth and forward bias.
+    o.shell(start,hem,side,(0.19,0.2052),1.,vec![c(g.knee[0],g.knee[1],0.001,0.001)],0.001,q.botm,if bent { 34 } else { 32 });
+    // Conform the towel to the torso without catching passing sleeves.
+    o.shell(ch,ch+up*0.20,side,(0.24,0.24),1.,torso_only,0.05,q.botm,35);
     o.g(skin,0.018,q.skin,1);
     o.shell(p,ch,side,(0.23,0.23),1.,shirt,0.05,q.topm,if bent { 30 } else { 29 });
 }
@@ -972,13 +978,46 @@ pub fn shell(g: &Group, p: V, d0: f32) -> (f32, u8) {
     let (ra, rb) = (axis.ra, axis.rb);
     let (d, m) = match g.disp {
         31 => ((v(u,w,0.).len()-mix(ra,rb,t)).max(-h).max(h-len),g.mat),
-        29 | 30 => {
-            let fold = (u*83.+(h*23.).sin()).sin()*ss(0.30,0.10,h);
-            let mut d = d0-0.003*fold;
-            if h < 0.22 {
-                let edge = if g.disp == 29 { -0.116-h } else { (w-0.185).min(0.16-h) };
-                d = smax(d-0.003*ss(-0.016,-0.012,edge),edge,0.003);
+        32 | 34 => {
+            let span = &g.caps[2];
+            let stride = span.ba.dot(z).abs().min(0.55);
+            let bias = ((span.a+span.b)*0.5-axis.a).dot(z).clamp(-0.09,0.09);
+            let wave = (std::f32::consts::PI*t).sin();
+            let front = -w+bias*wave;
+            let tuck = if g.disp == 32 { 1.-ss(0.028,0.105,h) } else { 0. };
+            let depth = 0.116-0.030*tuck+stride*(0.48*t+0.23*wave);
+            let r = mix(ra,rb,t)-0.026*tuck;
+            let angle = u.atan2(front);
+            let fold = 0.009*t*(angle*6.+0.3*t).sin();
+            let seam = 0.008*ss(0.02,0.09,front)*ss(-0.009,0.009,u-mix(0.13,-0.13,t));
+            let radial = v(u,front*r/depth,0.).len()-r-fold-seam;
+            let mut d = radial.max(h-len).max(-h);
+            if g.disp == 32 {
+                d = d.min(v(radial,h-0.018,0.).len()-0.012);
+            } else {
+                d = d.min(v(u,front*1.48,h.min(0.)*1.9).len()-ra).max(h-len);
             }
+            (d*0.48,g.mat)
+        }
+        33 => {
+            let end = (-h).max(h-len).max(0.);
+            ((v(u,w*1.85,end*1.8).len()-ra)*0.52,g.mat)
+        }
+        35 => {
+            let across = u+0.115;
+            let edge = (across.abs()-0.0475).max(w.abs()-0.155);
+            let bottom = -h-if w>0. { 0.28 } else { 0.22 };
+            let ripple = 0.002*(across*260.).cos();
+            let d = smax(d0-0.016-ripple,edge,0.005).max(bottom).max(-d0-0.006);
+            (d*0.70,g.mat)
+        }
+        29 | 30 => {
+            let fold = (u*62.+0.35*(h*16.).sin()).cos()*ss(0.34,0.06,h);
+            let edge = if g.disp == 29 { -0.055-h } else { -0.045-h };
+            let body_d = d0-0.016*ss(0.09,-0.02,h)-0.004*fold-0.003*ss(-0.014,-0.010,edge);
+            let hem_d = smax(body_d,edge,0.003);
+            let torso_mask = ss(0.185,0.145,u.abs());
+            let d = mix(body_d,hem_d,torso_mask);
             (d*0.78,g.mat)
         }
         // pleated skirt

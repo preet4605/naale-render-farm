@@ -251,7 +251,14 @@ pub fn dada_face(h: &crate::face::Head, q: V, m: u8) -> Mat {
             let pu = ss(0.24, 0.19, an);
             let stx = 0.6 + 0.8 * noise(v(an * 9., (e.1 - h.gaze.1).atan2(e.0 - h.gaze.0) * 9., 1.));
             let a = mixv(v(0.62, 0.55, 0.48), v(0.125, 0.055, 0.020) * stx, ir);
-            Mat::plain(a * (1. - 0.7 * lim) * (1. - 0.97 * pu) * 0.9, 0.045, 0.045)
+            let mut r = Mat::plain(a * (1. - 0.7 * lim) * (1. - 0.97 * pu) * 0.9, 0.045, 0.045);
+            if h.amber > 0. {
+                // Naale Baa part 2: amber iris with a dark pupil.
+                let c = mixv(v(0.05, 0.045, 0.04), v(0.10, 0.055, 0.012), ss(0.95, 0.75, an));
+                r.a = mixv(r.a, c, h.amber);
+                r.e = mixv(v(0.10, 0.045, 0.008), v(1.7, 0.80, 0.16), ss(0.62, 0.25, an)) * (1. - pu * 0.97) * 0.8 * h.amber;
+            }
+            r
         }
         _ => {
             let mut r = dada_skin(q);

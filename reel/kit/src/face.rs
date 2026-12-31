@@ -44,7 +44,7 @@ pub fn hairdo(i: usize) -> Do { [Do::Bald, Do::Buzz, Do::Short, Do::Neat, Do::Cu
 #[derive(Clone)]
 pub struct Def { pub part1: bool, pub s: Shape, pub wrinkle: f32, pub gaunt: f32, pub hair: Do, pub beard_full: f32, pub brow_bushy: f32, pub hair_rough: f32, pub beard: f32, pub tache: f32, pub glasses: bool, pub fangs: f32, pub skin: V, pub hairc: V, pub iris: V, pub white: V, pub glow: f32, pub lip: V, pub rot: f32, pub nose: f32, pub old: f32 }
 #[derive(Clone)]
-pub struct Head { pub pos: V, pub r: V, pub u: V, pub f: V, pub s: f32, pub neck: V, pub nr: f32, pub open: f32, pub gaze: V, pub brow: f32, pub mouth: f32, pub jaw: f32, pub smile: f32, pub tear: f32, pub d: std::sync::Arc<Def> }
+pub struct Head { pub pos: V, pub r: V, pub u: V, pub f: V, pub s: f32, pub neck: V, pub nr: f32, pub open: f32, pub gaze: V, pub brow: f32, pub mouth: f32, pub jaw: f32, pub smile: f32, pub tear: f32, /** Glowing amber eyes, 0..1 (dada_part1). */ pub amber: f32, pub d: std::sync::Arc<Def> }
 
 /// Face for an age (years) and `man` 0..1.
 pub fn shape(age: f32, man: f32) -> Shape {

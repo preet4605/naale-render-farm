@@ -37,7 +37,7 @@ impl Path {
 pub struct Beat1 { t: f32, what: String, to: To, dur: f32 }
 pub struct Held { pen:Option<Pen>, hand: usize, thing: Thing, how: u8, from: f32, till: f32 }
 pub struct Actor {
-    stop: Option<f32>, drain: Option<Key<f32>>,
+    stop: Option<f32>, drain: Option<Key<f32>>, amber: Option<Key<f32>>,
     tremble: [Option<Key<f32>>;2],
     pub who: usize, at: Key<V>, face: To, turn: Option<Key<f32>>, path: Option<Path>, pose: Vec<Beat1>, feel: Vec<Beat1>, look: Vec<Beat1>, arm: [Vec<Beat1>; 2], talk: Vec<(f32, f32)>, cue: Option<usize>, hold: Vec<Held>, seat: Option<f32>, up: Key<f32>, scale: Key<f32>, mouth: Key<f32>, jaw: Key<f32>, smile: Option<Key<f32>>, show: (f32, f32), blink: bool, seed: i32, face_deg: Option<f32>, energy: f32, acts: Vec<Act>, gait: usize, still: bool,
 }
@@ -276,7 +276,7 @@ fn lights(n: &N, nm: &Names) -> Vec<LightDef> {
     }).collect()
 }
 fn actor(n: &N, nm: &Names, ms: &mut Mats, cues: &[(String, Vec<f32>)], seed: i32) -> Actor {
-    n.only(&["who", "at", "face", "turn", "walk", "pose", "feel", "look", "right", "left", "talk", "cue", "hold", "seat", "up", "scale", "mouth", "jaw", "smile", "show", "blink", "energy", "do", "gait", "still", "stop", "drain"]);
+    n.only(&["who", "at", "face", "turn", "walk", "pose", "feel", "look", "right", "left", "talk", "cue", "hold", "seat", "up", "scale", "mouth", "jaw", "smile", "show", "blink", "energy", "do", "gait", "still", "stop", "drain", "amber"]);
     let who = nm.who(&n.get("who"));
     let person = matches!(nm.cast[who].kind, Kind::Person(_));
     let path = { let w = n.get("walk"); if w.none() { None } else {
@@ -316,7 +316,7 @@ fn actor(n: &N, nm: &Names, ms: &mut Mats, cues: &[(String, Vec<f32>)], seed: i3
     let (face, deg) = match fq.j { J::Num(d) => (To::Nothing, Some(*d as f32)), J::Null => (To::Nothing, None), _ => (nm.to(&fq), None) };
     let at = { let a = n.get("at"); if a.none() { Key::still(path.as_ref().map(|p| p.pts[0]).unwrap_or(v(0., 0., 0.))) } else { if path.is_some() { a.bad("use either \"at\" or \"walk\", not both") } keys(&a, |x| x.v3()) } };
     Actor {
-        stop: n.has("stop").then(|| n.f("stop",0.)), drain: n.has("drain").then(|| kf(n,"drain",0.)),
+        stop: n.has("stop").then(|| n.f("stop",0.)), drain: n.has("drain").then(|| kf(n,"drain",0.)), amber: n.has("amber").then(|| kf(n,"amber",0.)),
         tremble: ["right","left"].map(|side| {
             let h=n.get(side);
             if !h.is_obj(){return None}
@@ -801,7 +801,7 @@ impl Film {
                     if let Some(x) = heads.iter_mut().find(|x| x.0 == a.who) { x.1 = h }
                 }
                 Kind::Person(q) => {
-                    if q.part1 { mood.smile = a.smile.as_ref().map_or(0., |x| sat(x.at(t))); }
+                    if q.part1 { mood.smile = a.smile.as_ref().map_or(0., |x| sat(x.at(t))); mood.amber = a.amber.as_ref().map_or(0., |x| sat(x.at(t))); }
                     let on = { let mut on = 0f32; for (x, y) in &a.talk { on = on.max(ss(*x - 0.1, x + 0.2, real) * ss(y + 0.25, y - 0.05, real)) } if a.cue.is_some() { on = on.max(sat(talk * 1.6)) } on };
                     let bd = self.body(s, a, q, t, look, on);
                     let (z, p, mut ov) = (bd.z, bd.p, bd.ov);
