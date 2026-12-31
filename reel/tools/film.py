@@ -11,12 +11,21 @@
   python3 tools/film.py look   VIDEO.mp4 FILM  flicker, jumps, black and burnt-out frames in a finished video
   python3 tools/film.py cues   SOUND.wav FPS OUT.json   loudness per frame, for talking mouths
 
-FILM is the path of a film.json. Pictures and videos go to `out/` beside it. Options: --out PATH, --part 1/3 (share a render
-between machines: run every part, then one last plain `render`)."""
+FILM is the path of a film.json. Pictures and videos go to `out/` beside it. Options: --out PATH, --part 1/3 (share a render between machines: run every part, then one last plain `render`),
+--only ID|NUM|START-END[,...], --dry, --plan N:OUT.json."""
 import hashlib, json, math, os, subprocess, sys, time, wave
 from functools import lru_cache
-import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+
+np = None
+Image = ImageDraw = ImageFont = None
+
+
+def need_image():
+    global np, Image, ImageDraw, ImageFont
+    if np is not None: return
+    import numpy as _np
+    from PIL import Image as _Image, ImageDraw as _ImageDraw, ImageFont as _ImageFont
+    np, Image, ImageDraw, ImageFont = _np, _Image, _ImageDraw, _ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIN = os.environ.get("REEL") or os.path.join(ROOT, "target", "release", "reel" + (".exe" if os.name == "nt" else ""))
@@ -36,9 +45,9 @@ def reel(*a, **k):
     return subprocess.run([BIN, *map(str, a)], **k)
 
 
-def load(path):
+def load(path, make_pictures=True):
     if not os.path.exists(path): die(f"no such film: {path}")
-    pictures(path)
+    if make_pictures: pictures(path)
     r = reel(path, "info", stdout=subprocess.PIPE)
     if r.returncode: sys.exit(r.returncode)
     q = json.loads(r.stdout)
@@ -56,6 +65,7 @@ def ink(c):
 
 @lru_cache(None)
 def font(face, size, text_is_hindi=False):
+    need_image()
     return ImageFont.truetype(os.path.join(FONTS, FACE["hindi" if text_is_hindi else face]), max(6, int(size)))
 
 
@@ -65,6 +75,7 @@ def hindi(s): return any("\u0900" <= ch <= "\u097f" for ch in s)
 @lru_cache(4096)
 def word_picture(s, face, size, color, glow, k):
     """One word with outline and shadow, as (premultiplied colour, coverage), plus its advance and the offset of its baseline."""
+    need_image()
     f = font(face, size, hindi(s))
     solid = glow in ("#000000", "#ffffff")
     edge = max(1, round((9 if solid else 5) * k * size / (74 * k)))
@@ -102,6 +113,7 @@ def paste(img, rgb, al, x, y, op=1.0):
 
 def zoom(rgb, al, s):
     if abs(s - 1) < 0.004: return rgb, al
+    need_image()
     h, w = al.shape[:2]
     n = (max(1, int(w * s)), max(1, int(h * s)))
     q = np.concatenate([rgb, al * 255], 2).clip(0, 255).astype(np.uint8)
@@ -199,6 +211,7 @@ def draw_text(img, raw, t):
 
 @lru_cache(64)
 def picture_file(p, w):
+    need_image()
     im = Image.open(p).convert("RGBA")
     im = im.resize((max(1, w), max(1, round(im.height * w / im.width))), Image.LANCZOS)
     q = np.asarray(im, np.float32)
@@ -208,6 +221,7 @@ def picture_file(p, w):
 
 def draw_over(img, o, t, dr):
     """Flat graphics for explainers. Positions 0..1 of the picture, sizes in parts of its shorter side."""
+    need_image()
     H, W = img.shape[:2]
     m = min(W, H)
     t0, t1 = o["t"]
@@ -267,6 +281,7 @@ def dress(raw, w, h, t, f, dr):
     """Adds overlays, titles and captions to one frame of bytes."""
     on = active(f, t, t + 1e-6)
     if not any(on.values()): return raw
+    need_image()
     img = np.frombuffer(raw, np.uint8).reshape(h, w, 3).astype(np.float32)
     for o in on["overlay"]: draw_over(img, o, t, dr)
     for c in on["titles"]: draw_text(img, json.dumps({"y": 0.24, "style": "big", "anim": "all", **c}), t)
@@ -286,6 +301,7 @@ def pictures(path):
         src = d.get("from")
         sig = json.dumps(d, sort_keys=True) + (str(os.path.getmtime(os.path.join(dr, src))) if src else "")
         if os.path.exists(dst) and os.path.exists(tag) and open(tag, encoding="utf-8").read() == sig: continue
+        need_image()
         w, h = d.get("size", [512, 256])
         if src: im = Image.open(os.path.join(dr, src)).convert("L").resize((w, h), Image.LANCZOS)
         else:
@@ -344,6 +360,7 @@ def small(q, short):
 
 
 def grid(pics, labels, cols, path):
+    need_image()
     w, h = pics[0].size
     rows = (len(pics) + cols - 1) // cols
     W = Image.new("RGB", (cols * (w + 6) + 6, rows * (h + 28) + 6), (18, 18, 20))
@@ -358,6 +375,7 @@ def grid(pics, labels, cols, path):
 
 
 def one(q, fr, size=None):
+    need_image()
     w, h = size or q["size"]
     return Image.frombytes("RGB", (w, h), next(iter(frames(q, fr, fr + 1, 1, size)))[1])
 
@@ -365,13 +383,40 @@ def one(q, fr, size=None):
 X264 = ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-vf", "scale=in_range=pc:out_range=tv:out_color_matrix=bt709", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
 
 
-def film(q, out, size=None, step=1, quality=("-crf", "18", "-preset", "medium", "-maxrate", "12M", "-bufsize", "24M"), part=None):
+def parse_only(spec, q):
+    """Parses comma-separated shot ids, 1-based shot indices, or start-end frame ranges (exclusive end)."""
+    out = []
+    shots = q["shots"]
+    by_id = {s[2]: (s[0], min(s[1], q["frames"])) for s in shots}
+    for raw in spec.split(","):
+        tok = raw.strip()
+        if not tok: die(f"--only: empty token in {spec!r}")
+        if tok in by_id:
+            out.append(by_id[tok])
+        elif tok.isdigit():
+            idx = int(tok)
+            if not (1 <= idx <= len(shots)): die(f"--only: shot number out of range: {tok} (1..{len(shots)})")
+            s = shots[idx - 1]
+            out.append((s[0], min(s[1], q["frames"])))
+        elif "-" in tok:
+            parts = tok.split("-")
+            if len(parts) != 2 or not (parts[0].isdigit() and parts[1].isdigit()):
+                die(f"--only: invalid frame range: {tok}")
+            a, b = int(parts[0]), int(parts[1])
+            if a >= b or a >= q["frames"]: die(f"--only: frame range out of bounds: {tok} (0..{q['frames']})")
+            out.append((a, min(b, q["frames"])))
+        else:
+            die(f"--only: unknown shot or invalid range: {tok}")
+    return out
+
+
+def film(q, out, size=None, step=1, quality=("-crf", "18", "-preset", "medium", "-maxrate", "12M", "-bufsize", "24M"), part=None, only=None, dry=False, list_parts=None):
     """Renders pieces of at most two seconds, cut at the shots, keyed by all that shapes them. Only what changed is drawn again."""
     f = q["film"]
     w, h = size or q["size"]
     fps = q["fps"] / step
     work = os.path.join(q["dir"], "out", "pieces")
-    os.makedirs(work, exist_ok=True)
+    if not dry and not list_parts: os.makedirs(work, exist_ok=True)
     common = {k: v for k, v in f.items() if k in ("size", "render", "fps", "look", "materials", "models", "sharp", "fast", "images", "caption_style")}
     eng = hashlib.sha256(open(BIN, "rb").read()).hexdigest()
     cue = {k: hashlib.sha256(open(os.path.join(q["dir"], v), "rb").read()).hexdigest() for k, v in f.get("cues", {}).items()}
@@ -387,15 +432,39 @@ def film(q, out, size=None, step=1, quality=("-crf", "18", "-preset", "medium", 
         for s in range(a0, b, n):
             e = min(b, s + n)
             key = hashlib.sha256(json.dumps([eng, common, shot, a, who, pl, cue, w, h, step, quality, s, e, active(f, s / q["fps"], e / q["fps"])], sort_keys=True).encode()).hexdigest()[:20]
-            todo.append((s, e, os.path.join(work, key + ".mp4")))
+            todo.append((s, e, os.path.join(work, key + ".mp4"), shot.get("id", str(i + 1))))
     last = f["shots"] and q["shots"][-1][1]
-    if q["frames"] > last: todo.append((last, q["frames"], os.path.join(work, hashlib.sha256(json.dumps([eng, f, w, h, step, quality], sort_keys=True).encode()).hexdigest()[:20] + ".mp4")))
-    miss = [t for t in todo if not os.path.exists(t[2])]
-    if part: i, m = map(int, part.split("/")); miss = [t for j, t in enumerate(todo) if j % m == i - 1 and t in miss]
-    total = sum(len(range(s, e, step)) for s, e, _ in miss)
+    if q["frames"] > last: todo.append((last, q["frames"], os.path.join(work, hashlib.sha256(json.dumps([eng, f, w, h, step, quality], sort_keys=True).encode()).hexdigest()[:20] + ".mp4"), "tail"))
+    miss_all = [(j, t) for j, t in enumerate(todo) if not os.path.exists(t[2])]
+    if only:
+        ranges = parse_only(only, q)
+        miss_all = [(j, t) for j, t in miss_all if any(t[0] < ob and t[1] > oa for oa, ob in ranges)]
+    if list_parts:
+        if ":" not in list_parts: die("--plan expects N:OUT.json")
+        m_str, out_path = list_parts.split(":", 1)
+        try: m = int(m_str)
+        except ValueError: die(f"--plan: invalid shard count {m_str!r}")
+        if m < 1: die(f"--plan: shard count must be >= 1, got {m}")
+        parts = sorted({(j % m) + 1 for j, _ in miss_all})
+        parent = os.path.dirname(os.path.abspath(out_path))
+        if parent: os.makedirs(parent, exist_ok=True)
+        with open(out_path, "w", encoding="utf-8") as o:
+            json.dump({"total": len(todo), "miss": len(miss_all), "parts": parts}, o)
+        print(f"{len(todo)} pieces, {len(miss_all)} to draw across {len(parts)} parts -> {out_path}", flush=True)
+        return False
+    if part:
+        i, m = map(int, part.split("/"))
+        miss = [t for j, t in miss_all if j % m == i - 1]
+    else:
+        miss = [t for _, t in miss_all]
+    total = sum(len(range(s, e, step)) for s, e, _, _ in miss)
     print(f"{len(todo)} pieces, {len(miss)} to draw ({total} frames at {w}x{h})", flush=True)
+    if dry:
+        for s, e, p, sid in miss:
+            print(f"  piece {s:04d}-{e:04d}  shot={sid}  file={os.path.basename(p)}")
+        return False
     t0, done = time.time(), 0
-    for s, e, p in miss:
+    for s, e, p, _ in miss:
         tmp = p + f".{os.getpid()}.tmp.mp4"
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", f"{fps:g}", "-i", "-", *X264, *quality, "-video_track_timescale", "90000", tmp], stdin=subprocess.PIPE)
         for _, raw in frames(q, s, e, step, size): ff.stdin.write(raw); done += 1
@@ -404,9 +473,16 @@ def film(q, out, size=None, step=1, quality=("-crf", "18", "-preset", "medium", 
         os.replace(tmp, p)
         d = (time.time() - t0) / max(1, done)
         print(f"  frame {e}/{q['frames']}  {d:.2f} s a frame, about {d * (total - done) / 60:.1f} min left", flush=True)
-    if part: return print("part done; run every part, then `render` once more without --part")
+    if part:
+        print("part done; run every part, then `render` once more without --part")
+        return False
+    if only:
+        rem = sum(1 for _, _, p, _ in todo if not os.path.exists(p))
+        if rem:
+            print(f"only done; {rem} pieces still missing (skipping concat)", flush=True)
+            return False
     lst = os.path.join(work, f"list{os.getpid()}.txt")
-    with open(lst, "w") as o: o.writelines(f"file '{os.path.basename(p)}'\n" for _, _, p in todo)
+    with open(lst, "w") as o: o.writelines(f"file '{os.path.basename(p)}'\n" for _, _, p, _ in todo)
     length = q["frames"] / q["fps"]
     au = f.get("audio") or []
     au = [{"file": au}] if isinstance(au, str) else au
@@ -419,10 +495,12 @@ def film(q, out, size=None, step=1, quality=("-crf", "18", "-preset", "medium", 
     subprocess.run(cmd + ["-c:v", "copy", "-movflags", "+faststart", out], check=True)
     os.remove(lst)
     print(out)
+    return True
 
 
 def look(video, q=None):
     """Jumps, flicker, black and burnt-out frames. Compares every frame with its neighbours inside a shot."""
+    need_image()
     pr = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-count_packets", "-show_entries", "stream=width,height,nb_read_packets,r_frame_rate", "-of", "json", video], stdout=subprocess.PIPE, check=True)
     s = json.loads(pr.stdout)["streams"][0]
     a, b = s["r_frame_rate"].split("/")
@@ -454,6 +532,7 @@ def look(video, q=None):
 
 
 def cues(src, fps, out):
+    need_image()
     wv = wave.open(src)
     if wv.getsampwidth() != 2: die("needs a 16-bit WAV")
     x = np.frombuffer(wv.readframes(wv.getnframes()), np.int16).astype(np.float32).reshape(-1, wv.getnchannels()).mean(1)
@@ -490,19 +569,28 @@ def doctor():
 
 
 def main():
-    a = sys.argv[1:]
-    if a[:1] == ["doctor"]: return doctor()
-    opt = {}
-    while "--out" in a or "--part" in a:
-        for k in ("--out", "--part"):
-            if k in a: i = a.index(k); opt[k] = a[i + 1]; del a[i:i + 2]
+    raw_a = sys.argv[1:]
+    if raw_a[:1] == ["doctor"]: return doctor()
+    a, opt, dry, i = [], {}, False, 0
+    while i < len(raw_a):
+        tok = raw_a[i]
+        if tok in ("--out", "--part", "--only", "--plan"):
+            if i + 1 >= len(raw_a): die(f"{tok} needs a value")
+            opt[tok] = raw_a[i + 1]
+            i += 2
+        elif tok == "--dry":
+            dry = True
+            i += 1
+        else:
+            a.append(tok)
+            i += 1
     if len(a) < 2: sys.exit(__doc__)
     cmd, path = a[0], a[1]
     if cmd == "cues": return cues(path, float(a[2]), a[3])
     if cmd == "look": return look(path, load(a[2]) if len(a) > 2 else None)
-    q = load(path)
+    q = load(path, make_pictures=not (dry or "--plan" in opt))
     od = os.path.join(q["dir"], "out")
-    os.makedirs(od, exist_ok=True)
+    if not dry and "--plan" not in opt: os.makedirs(od, exist_ok=True)
     name = os.path.basename(q["dir"])
     out = opt.get("--out")
     if cmd == "check": sys.exit(reel(path, "check").returncode)
@@ -531,8 +619,8 @@ def main():
         look(out, q)
     elif cmd == "render":
         out = out or os.path.join(od, name + ".mp4")
-        film(q, out, part=opt.get("--part"))
-        if "--part" not in opt: look(out, q)
+        wrote = film(q, out, part=opt.get("--part"), only=opt.get("--only"), dry=dry, list_parts=opt.get("--plan"))
+        if wrote: look(out, q)
     else: sys.exit(__doc__)
 
 
