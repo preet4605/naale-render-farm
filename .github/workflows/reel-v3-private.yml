@@ -197,6 +197,11 @@ jobs:
           grep -q ', 0 to draw' film/look.txt
           got=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 film/silent.mp4)
           test "$got" = "$FRAMES"
+          # keep the delivered file between 100 and 300 MB; the cached pieces stay untouched
+          ffmpeg -v error -y -i film/silent.mp4 -an -c:v libx264 -preset medium -crf 18 -maxrate 20M -bufsize 40M -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -movflags +faststart film/capped.mp4
+          mv film/capped.mp4 film/silent.mp4
+          got=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 film/silent.mp4)
+          test "$got" = "$FRAMES"
           ffmpeg -v error -y -i film/silent.mp4 -vf "select='not(mod(n,24))',scale=180:-2,tile=8x7" -fps_mode vfr -frames:v 1 film/sheet.png
       - name: Lock the film and the pieces
         run: |
