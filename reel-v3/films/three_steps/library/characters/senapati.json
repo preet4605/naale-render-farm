@@ -1,0 +1,2446 @@
+{
+  "age": 74,
+  "sex": "m",
+  "height": 3.3,
+  "build": 0.6,
+  "arms": 1.15,
+  "head": 1.24,
+  "neck": 0.58,
+  "skin": "#4a4b48",
+  "hair": "bald #302d29",
+  "lips": "#2b2827",
+  "wrinkles": 1,
+  "gaunt": 1,
+  "face": {
+    "eyes": 0.86,
+    "cheeks": 0.6,
+    "jaw": 1.12,
+    "long": 1.08,
+    "pupil": 0.7
+  },
+  "glow_eyes": "#d0300a",
+  "top": "bodysuit #4a4b48",
+  "bottom": "tight #4a4b48",
+  "shoes": "bare",
+  "wear": [
+    "ribs #4a4b48",
+    "torn_wrap #5A1614"
+  ],
+  "costume": [
+    {
+      "name": "chest cuirass 0",
+      "on": "chest",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.07,
+        0.69
+      ],
+      "around": [
+        -99,
+        -3
+      ],
+      "thick": 0.018,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "cut": [
+        {
+          "shape": "egg",
+          "at": [
+            0.52,
+            0.47,
+            0.92
+          ],
+          "size": [
+            0.46,
+            0.24,
+            0.26
+          ],
+          "soft": 0.008
+        }
+      ],
+      "neck_vee": 0.047,
+      "vee": 0.046,
+      "inset": 0.019,
+      "rivets": 14,
+      "lines": [
+        "down 0.1429",
+        "down 0.2857",
+        "down 0.4286",
+        "down 0.5714",
+        "down 0.7143",
+        "down 0.8571"
+      ],
+      "grooves": 1
+    },
+    {
+      "name": "chest collar 0",
+      "on": "chest",
+      "mat": {
+        "kind": "metal",
+        "color": "#6B5330",
+        "rough": 0.52,
+        "shine": 0.12,
+        "bump": 0.25
+      },
+      "span": [
+        0.075,
+        0.125
+      ],
+      "around": [
+        -99,
+        -3
+      ],
+      "thick": 0.009,
+      "rim": 0,
+      "gap": 0.027,
+      "overlap": true,
+      "neck_vee": 0.047,
+      "vee": 0.047
+    },
+    {
+      "name": "chest cuirass 1",
+      "on": "chest",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.07,
+        0.69
+      ],
+      "around": [
+        3,
+        99
+      ],
+      "thick": 0.018,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "cut": [],
+      "neck_vee": 0.047,
+      "vee": 0.046,
+      "inset": 0.019,
+      "rivets": 14,
+      "lines": [
+        "down 0.1429",
+        "down 0.2857",
+        "down 0.4286",
+        "down 0.5714",
+        "down 0.7143",
+        "down 0.8571"
+      ],
+      "grooves": 1
+    },
+    {
+      "name": "chest collar 1",
+      "on": "chest",
+      "mat": {
+        "kind": "metal",
+        "color": "#6B5330",
+        "rough": 0.52,
+        "shine": 0.12,
+        "bump": 0.25
+      },
+      "span": [
+        0.075,
+        0.125
+      ],
+      "around": [
+        3,
+        99
+      ],
+      "thick": 0.009,
+      "rim": 0,
+      "gap": 0.027,
+      "overlap": true,
+      "neck_vee": 0.047,
+      "vee": 0.047
+    },
+    {
+      "name": "chest lace 0 -1",
+      "on": "chest",
+      "mat": "leather #2e1a12",
+      "shape": "tube",
+      "path": [
+        [
+          -0.1,
+          0.21,
+          1.14
+        ],
+        [
+          0.1,
+          0.33,
+          1.14
+        ]
+      ],
+      "radius": [
+        0.02,
+        0.02
+      ]
+    },
+    {
+      "name": "chest lace 0 1",
+      "on": "chest",
+      "mat": "leather #2e1a12",
+      "shape": "tube",
+      "path": [
+        [
+          0.1,
+          0.21,
+          1.14
+        ],
+        [
+          -0.1,
+          0.33,
+          1.14
+        ]
+      ],
+      "radius": [
+        0.02,
+        0.02
+      ]
+    },
+    {
+      "name": "chest lace 1 -1",
+      "on": "chest",
+      "mat": "leather #2e1a12",
+      "shape": "tube",
+      "path": [
+        [
+          -0.1,
+          0.33499999999999996,
+          1.14
+        ],
+        [
+          0.1,
+          0.455,
+          1.14
+        ]
+      ],
+      "radius": [
+        0.02,
+        0.02
+      ]
+    },
+    {
+      "name": "chest lace 1 1",
+      "on": "chest",
+      "mat": "leather #2e1a12",
+      "shape": "tube",
+      "path": [
+        [
+          0.1,
+          0.33499999999999996,
+          1.14
+        ],
+        [
+          -0.1,
+          0.455,
+          1.14
+        ]
+      ],
+      "radius": [
+        0.02,
+        0.02
+      ]
+    },
+    {
+      "name": "chest lace 2 -1",
+      "on": "chest",
+      "mat": "leather #2e1a12",
+      "shape": "tube",
+      "path": [
+        [
+          -0.1,
+          0.45999999999999996,
+          1.14
+        ],
+        [
+          0.1,
+          0.5800000000000001,
+          1.14
+        ]
+      ],
+      "radius": [
+        0.02,
+        0.02
+      ]
+    },
+    {
+      "name": "chest lace 2 1",
+      "on": "chest",
+      "mat": "leather #2e1a12",
+      "shape": "tube",
+      "path": [
+        [
+          0.1,
+          0.45999999999999996,
+          1.14
+        ],
+        [
+          -0.1,
+          0.5800000000000001,
+          1.14
+        ]
+      ],
+      "radius": [
+        0.02,
+        0.02
+      ]
+    },
+    {
+      "name": "chest row 0",
+      "on": "chest",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.67,
+        0.85
+      ],
+      "around": [
+        -96,
+        96
+      ],
+      "thick": 0.018,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "lines": [
+        "down 0.0625",
+        "down 0.1250",
+        "down 0.1875",
+        "down 0.2500",
+        "down 0.3125",
+        "down 0.3750",
+        "down 0.4375",
+        "down 0.5000",
+        "down 0.5625",
+        "down 0.6250",
+        "down 0.6875",
+        "down 0.7500",
+        "down 0.8125",
+        "down 0.8750",
+        "down 0.9375"
+      ],
+      "rivets": 20,
+      "flare": 1.045,
+      "vee": 0.017,
+      "neck_vee": 0.014
+    },
+    {
+      "name": "chest row 1",
+      "on": "chest",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.84,
+        1.02
+      ],
+      "around": [
+        -96,
+        96
+      ],
+      "thick": 0.018,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "lines": [
+        "down 0.0625",
+        "down 0.1250",
+        "down 0.1875",
+        "down 0.2500",
+        "down 0.3125",
+        "down 0.3750",
+        "down 0.4375",
+        "down 0.5000",
+        "down 0.5625",
+        "down 0.6250",
+        "down 0.6875",
+        "down 0.7500",
+        "down 0.8125",
+        "down 0.8750",
+        "down 0.9375"
+      ],
+      "rivets": 20,
+      "flare": 1.045,
+      "vee": 0.017,
+      "neck_vee": 0.014
+    },
+    {
+      "name": "chest row 2",
+      "on": "belly",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0,
+        0.34
+      ],
+      "around": [
+        -96,
+        96
+      ],
+      "thick": 0.018,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "lines": [
+        "down 0.0625",
+        "down 0.1250",
+        "down 0.1875",
+        "down 0.2500",
+        "down 0.3125",
+        "down 0.3750",
+        "down 0.4375",
+        "down 0.5000",
+        "down 0.5625",
+        "down 0.6250",
+        "down 0.6875",
+        "down 0.7500",
+        "down 0.8125",
+        "down 0.8750",
+        "down 0.9375"
+      ],
+      "rivets": 20,
+      "flare": 1.045,
+      "vee": 0.017,
+      "neck_vee": 0.014
+    },
+    {
+      "name": "chest row 3",
+      "on": "belly",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.32,
+        0.67
+      ],
+      "around": [
+        -96,
+        96
+      ],
+      "thick": 0.018,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "lines": [
+        "down 0.0625",
+        "down 0.1250",
+        "down 0.1875",
+        "down 0.2500",
+        "down 0.3125",
+        "down 0.3750",
+        "down 0.4375",
+        "down 0.5000",
+        "down 0.5625",
+        "down 0.6250",
+        "down 0.6875",
+        "down 0.7500",
+        "down 0.8125",
+        "down 0.8750",
+        "down 0.9375"
+      ],
+      "rivets": 20,
+      "flare": 1.045,
+      "vee": 0.017,
+      "neck_vee": 0.014
+    },
+    {
+      "name": "chest row 4",
+      "on": "belly",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.65,
+        1.01
+      ],
+      "around": [
+        -96,
+        96
+      ],
+      "thick": 0.018,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "lines": [
+        "down 0.0625",
+        "down 0.1250",
+        "down 0.1875",
+        "down 0.2500",
+        "down 0.3125",
+        "down 0.3750",
+        "down 0.4375",
+        "down 0.5000",
+        "down 0.5625",
+        "down 0.6250",
+        "down 0.6875",
+        "down 0.7500",
+        "down 0.8125",
+        "down 0.8750",
+        "down 0.9375"
+      ],
+      "rivets": 20,
+      "flare": 1.045,
+      "vee": 0.017,
+      "neck_vee": 0.014
+    },
+    {
+      "name": "chest gorget",
+      "on": "neck",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.05,
+        1.12
+      ],
+      "around": [
+        -180,
+        180
+      ],
+      "thick": 0.018,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "scale": 1.45,
+      "flare": 1.7,
+      "lines": [
+        "down 0.0714",
+        "down 0.1429",
+        "down 0.2143",
+        "down 0.2857",
+        "down 0.3571",
+        "down 0.4286",
+        "down 0.5000",
+        "down 0.5714",
+        "down 0.6429",
+        "down 0.7143",
+        "down 0.7857",
+        "down 0.8571",
+        "down 0.9286"
+      ]
+    },
+    {
+      "name": "chest mantle",
+      "on": "chest",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        -0.12,
+        0.12
+      ],
+      "around": [
+        -110,
+        110
+      ],
+      "thick": 0.018,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "lines": [
+        "down 0.1000",
+        "down 0.2000",
+        "down 0.3000",
+        "down 0.4000",
+        "down 0.5000",
+        "down 0.6000",
+        "down 0.7000",
+        "down 0.8000",
+        "down 0.9000"
+      ],
+      "rivets": 12
+    },
+    {
+      "name": "chest girdle",
+      "on": "belly",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        -0.17,
+        0.2
+      ],
+      "around": [
+        -97,
+        97
+      ],
+      "thick": 0.018,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "scale": 1.06,
+      "lines": [
+        "down 0.0625",
+        "down 0.1250",
+        "down 0.1875",
+        "down 0.2500",
+        "down 0.3125",
+        "down 0.3750",
+        "down 0.4375",
+        "down 0.5000",
+        "down 0.5625",
+        "down 0.6250",
+        "down 0.6875",
+        "down 0.7500",
+        "down 0.8125",
+        "down 0.8750",
+        "down 0.9375"
+      ],
+      "rivets": 18
+    },
+    {
+      "name": "back spine",
+      "on": "chest",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.05,
+        1
+      ],
+      "around": [
+        96,
+        264
+      ],
+      "thick": 0.018,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "lines": [
+        "down 0.0833",
+        "down 0.1667",
+        "down 0.2500",
+        "down 0.3333",
+        "down 0.4167",
+        "down 0.5000",
+        "down 0.5833",
+        "down 0.6667",
+        "down 0.7500",
+        "down 0.8333",
+        "down 0.9167"
+      ],
+      "grooves": 4,
+      "rivets": 20
+    },
+    {
+      "name": "back waist",
+      "on": "belly",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0,
+        1
+      ],
+      "around": [
+        96,
+        264
+      ],
+      "thick": 0.018,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "lines": [
+        "down 0.0714",
+        "down 0.1429",
+        "down 0.2143",
+        "down 0.2857",
+        "down 0.3571",
+        "down 0.4286",
+        "down 0.5000",
+        "down 0.5714",
+        "down 0.6429",
+        "down 0.7143",
+        "down 0.7857",
+        "down 0.8571",
+        "down 0.9286"
+      ],
+      "grooves": 2,
+      "rivets": 18
+    },
+    {
+      "name": "L_shoulder dome",
+      "on": "upperarm",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "side": "left",
+      "shape": "egg",
+      "at": [
+        0.23,
+        0.045,
+        0
+      ],
+      "size": [
+        2.9,
+        0.5,
+        3
+      ],
+      "keep": [
+        {
+          "shape": "box",
+          "at": [
+            0.25,
+            -0.15,
+            0
+          ],
+          "size": [
+            6,
+            0.68,
+            6
+          ]
+        }
+      ],
+      "cut": [
+        {
+          "shape": "box",
+          "at": [
+            1.36,
+            0.2,
+            1
+          ],
+          "size": [
+            1.4,
+            0.33,
+            1.6
+          ],
+          "turn": [
+            0,
+            18,
+            24
+          ]
+        },
+        {
+          "shape": "wedge",
+          "at": [
+            0.63,
+            0.06,
+            1.22
+          ],
+          "size": [
+            0.15,
+            0.45,
+            1.2
+          ],
+          "turn": [
+            0,
+            0,
+            18
+          ]
+        }
+      ],
+      "overlap": true
+    },
+    {
+      "name": "L_shoulder tier 0",
+      "on": "upperarm",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.15,
+        0.267
+      ],
+      "around": [
+        -48,
+        214
+      ],
+      "thick": 0.018,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "side": "left",
+      "scale": 1.41,
+      "lines": [
+        "down 0.1000",
+        "down 0.2000",
+        "down 0.3000",
+        "down 0.4000",
+        "down 0.5000",
+        "down 0.6000",
+        "down 0.7000",
+        "down 0.8000",
+        "down 0.9000"
+      ],
+      "rivets": 12,
+      "cut": [
+        {
+          "shape": "box",
+          "at": [
+            1.36,
+            0.2,
+            1
+          ],
+          "size": [
+            1.4,
+            0.33,
+            1.6
+          ],
+          "turn": [
+            0,
+            18,
+            24
+          ]
+        },
+        {
+          "shape": "wedge",
+          "at": [
+            0.63,
+            0.06,
+            1.22
+          ],
+          "size": [
+            0.15,
+            0.45,
+            1.2
+          ],
+          "turn": [
+            0,
+            0,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "name": "L_shoulder tier 1",
+      "on": "upperarm",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.255,
+        0.372
+      ],
+      "around": [
+        -48,
+        214
+      ],
+      "thick": 0.018,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "side": "left",
+      "scale": 1.315,
+      "lines": [
+        "down 0.1000",
+        "down 0.2000",
+        "down 0.3000",
+        "down 0.4000",
+        "down 0.5000",
+        "down 0.6000",
+        "down 0.7000",
+        "down 0.8000",
+        "down 0.9000"
+      ],
+      "rivets": 12,
+      "cut": []
+    },
+    {
+      "name": "L_shoulder tier 2",
+      "on": "upperarm",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.36,
+        0.477
+      ],
+      "around": [
+        -48,
+        214
+      ],
+      "thick": 0.018,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "side": "left",
+      "scale": 1.22,
+      "lines": [
+        "down 0.1000",
+        "down 0.2000",
+        "down 0.3000",
+        "down 0.4000",
+        "down 0.5000",
+        "down 0.6000",
+        "down 0.7000",
+        "down 0.8000",
+        "down 0.9000"
+      ],
+      "rivets": 12,
+      "cut": []
+    },
+    {
+      "name": "L_shoulder rim",
+      "on": "upperarm",
+      "mat": {
+        "kind": "metal",
+        "color": "#6B5330",
+        "rough": 0.52,
+        "shine": 0.12,
+        "bump": 0.25
+      },
+      "span": [
+        0.425,
+        0.465
+      ],
+      "around": [
+        -48,
+        214
+      ],
+      "thick": 0.011,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "side": "left",
+      "scale": 1.24
+    },
+    {
+      "name": "L_arm sleeve",
+      "on": "upperarm",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.49,
+        0.89
+      ],
+      "around": [
+        -180,
+        180
+      ],
+      "thick": 0.018,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "side": "left",
+      "lines": [
+        "down 0.0833",
+        "down 0.1667",
+        "down 0.2500",
+        "down 0.3333",
+        "down 0.4167",
+        "down 0.5000",
+        "down 0.5833",
+        "down 0.6667",
+        "down 0.7500",
+        "down 0.8333",
+        "down 0.9167"
+      ],
+      "grooves": 2,
+      "rivets": 16
+    },
+    {
+      "name": "L_arm vambrace",
+      "on": "forearm",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.075,
+        0.94
+      ],
+      "around": [
+        -130,
+        170
+      ],
+      "thick": 0.018,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "side": "left",
+      "lines": [
+        "down 0.1250",
+        "down 0.2500",
+        "down 0.3750",
+        "down 0.5000",
+        "down 0.6250",
+        "down 0.7500",
+        "down 0.8750"
+      ],
+      "inset": 0.016,
+      "rivets": 12,
+      "neck_vee": -0.03
+    },
+    {
+      "name": "L_arm binding 0",
+      "on": "forearm",
+      "mat": {
+        "kind": "metal",
+        "color": "#6B5330",
+        "rough": 0.52,
+        "shine": 0.12,
+        "bump": 0.25
+      },
+      "span": [
+        0.115,
+        0.17
+      ],
+      "around": [
+        -180,
+        180
+      ],
+      "thick": 0.009,
+      "rim": 0.009,
+      "gap": 0.03,
+      "overlap": true,
+      "side": "left"
+    },
+    {
+      "name": "L_arm binding 1",
+      "on": "forearm",
+      "mat": {
+        "kind": "metal",
+        "color": "#6B5330",
+        "rough": 0.52,
+        "shine": 0.12,
+        "bump": 0.25
+      },
+      "span": [
+        0.85,
+        0.905
+      ],
+      "around": [
+        -180,
+        180
+      ],
+      "thick": 0.009,
+      "rim": 0.009,
+      "gap": 0.03,
+      "overlap": true,
+      "side": "left"
+    },
+    {
+      "name": "R_shoulder dome",
+      "on": "upperarm",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "side": "right",
+      "shape": "egg",
+      "at": [
+        0.23,
+        0.045,
+        0
+      ],
+      "size": [
+        2.9,
+        0.5,
+        3
+      ],
+      "keep": [
+        {
+          "shape": "box",
+          "at": [
+            0.25,
+            -0.15,
+            0
+          ],
+          "size": [
+            6,
+            0.68,
+            6
+          ]
+        }
+      ],
+      "cut": [],
+      "overlap": true
+    },
+    {
+      "name": "R_shoulder tier 0",
+      "on": "upperarm",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.15,
+        0.267
+      ],
+      "around": [
+        -48,
+        214
+      ],
+      "thick": 0.018,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "side": "right",
+      "scale": 1.41,
+      "lines": [
+        "down 0.1000",
+        "down 0.2000",
+        "down 0.3000",
+        "down 0.4000",
+        "down 0.5000",
+        "down 0.6000",
+        "down 0.7000",
+        "down 0.8000",
+        "down 0.9000"
+      ],
+      "rivets": 12,
+      "cut": []
+    },
+    {
+      "name": "R_shoulder tier 1",
+      "on": "upperarm",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.255,
+        0.372
+      ],
+      "around": [
+        -48,
+        214
+      ],
+      "thick": 0.018,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "side": "right",
+      "scale": 1.315,
+      "lines": [
+        "down 0.1000",
+        "down 0.2000",
+        "down 0.3000",
+        "down 0.4000",
+        "down 0.5000",
+        "down 0.6000",
+        "down 0.7000",
+        "down 0.8000",
+        "down 0.9000"
+      ],
+      "rivets": 12,
+      "cut": []
+    },
+    {
+      "name": "R_shoulder tier 2",
+      "on": "upperarm",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.36,
+        0.477
+      ],
+      "around": [
+        -48,
+        214
+      ],
+      "thick": 0.018,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "side": "right",
+      "scale": 1.22,
+      "lines": [
+        "down 0.1000",
+        "down 0.2000",
+        "down 0.3000",
+        "down 0.4000",
+        "down 0.5000",
+        "down 0.6000",
+        "down 0.7000",
+        "down 0.8000",
+        "down 0.9000"
+      ],
+      "rivets": 12,
+      "cut": []
+    },
+    {
+      "name": "R_shoulder rim",
+      "on": "upperarm",
+      "mat": {
+        "kind": "metal",
+        "color": "#6B5330",
+        "rough": 0.52,
+        "shine": 0.12,
+        "bump": 0.25
+      },
+      "span": [
+        0.425,
+        0.465
+      ],
+      "around": [
+        -48,
+        214
+      ],
+      "thick": 0.011,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "side": "right",
+      "scale": 1.24
+    },
+    {
+      "name": "R_arm sleeve",
+      "on": "upperarm",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.49,
+        0.89
+      ],
+      "around": [
+        -180,
+        180
+      ],
+      "thick": 0.018,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "side": "right",
+      "lines": [
+        "down 0.0833",
+        "down 0.1667",
+        "down 0.2500",
+        "down 0.3333",
+        "down 0.4167",
+        "down 0.5000",
+        "down 0.5833",
+        "down 0.6667",
+        "down 0.7500",
+        "down 0.8333",
+        "down 0.9167"
+      ],
+      "grooves": 2,
+      "rivets": 16
+    },
+    {
+      "name": "R_arm vambrace",
+      "on": "forearm",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.075,
+        0.94
+      ],
+      "around": [
+        -130,
+        170
+      ],
+      "thick": 0.018,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "side": "right",
+      "lines": [
+        "down 0.1250",
+        "down 0.2500",
+        "down 0.3750",
+        "down 0.5000",
+        "down 0.6250",
+        "down 0.7500",
+        "down 0.8750"
+      ],
+      "inset": 0.016,
+      "rivets": 12,
+      "neck_vee": -0.03
+    },
+    {
+      "name": "R_arm binding 0",
+      "on": "forearm",
+      "mat": {
+        "kind": "metal",
+        "color": "#6B5330",
+        "rough": 0.52,
+        "shine": 0.12,
+        "bump": 0.25
+      },
+      "span": [
+        0.115,
+        0.17
+      ],
+      "around": [
+        -180,
+        180
+      ],
+      "thick": 0.009,
+      "rim": 0.009,
+      "gap": 0.03,
+      "overlap": true,
+      "side": "right"
+    },
+    {
+      "name": "R_arm binding 1",
+      "on": "forearm",
+      "mat": {
+        "kind": "metal",
+        "color": "#6B5330",
+        "rough": 0.52,
+        "shine": 0.12,
+        "bump": 0.25
+      },
+      "span": [
+        0.85,
+        0.905
+      ],
+      "around": [
+        -180,
+        180
+      ],
+      "thick": 0.009,
+      "rim": 0.009,
+      "gap": 0.03,
+      "overlap": true,
+      "side": "right"
+    },
+    {
+      "name": "L_shoulder sash",
+      "on": "upperarm",
+      "mat": "cloth #5A1614",
+      "span": [
+        0.42,
+        0.56
+      ],
+      "around": [
+        -180,
+        180
+      ],
+      "thick": 0.018,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "side": "left",
+      "scale": 1.3,
+      "vee": 0.043
+    },
+    {
+      "name": "L_shoulder torn end 0",
+      "on": "upperarm",
+      "mat": "cloth #5A1614",
+      "shape": "tube",
+      "path": [
+        [
+          1.25,
+          0.44,
+          -0.0
+        ],
+        [
+          1.41,
+          0.63,
+          -0.0
+        ],
+        [
+          1.45,
+          0.85,
+          -0.0
+        ]
+      ],
+      "radius": [
+        0.24,
+        0.034
+      ],
+      "side": "left",
+      "overlap": true
+    },
+    {
+      "name": "L_shoulder torn end 1",
+      "on": "upperarm",
+      "mat": "cloth #5A1614",
+      "shape": "tube",
+      "path": [
+        [
+          1.25,
+          0.44,
+          -0.35
+        ],
+        [
+          1.41,
+          0.63,
+          -0.4
+        ],
+        [
+          1.45,
+          0.94,
+          -0.54
+        ]
+      ],
+      "radius": [
+        0.24,
+        0.034
+      ],
+      "side": "left",
+      "overlap": true
+    },
+    {
+      "name": "L_shoulder torn end 2",
+      "on": "upperarm",
+      "mat": "cloth #5A1614",
+      "shape": "tube",
+      "path": [
+        [
+          1.25,
+          0.44,
+          -0.7
+        ],
+        [
+          1.41,
+          0.63,
+          -0.8
+        ],
+        [
+          1.45,
+          1.03,
+          -1.08
+        ]
+      ],
+      "radius": [
+        0.24,
+        0.034
+      ],
+      "side": "left",
+      "overlap": true
+    },
+    {
+      "name": "helmet brow",
+      "on": "head",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.21,
+        0.385
+      ],
+      "around": [
+        -180,
+        180
+      ],
+      "thick": 0.013,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "scale": 1.07,
+      "rivets": 14
+    },
+    {
+      "name": "helmet circlet",
+      "on": "head",
+      "mat": {
+        "kind": "metal",
+        "color": "#6B5330",
+        "rough": 0.52,
+        "shine": 0.12,
+        "bump": 0.25
+      },
+      "span": [
+        0.35,
+        0.39
+      ],
+      "around": [
+        -180,
+        180
+      ],
+      "thick": 0.008,
+      "rim": 0,
+      "gap": 0.009,
+      "overlap": true,
+      "scale": 1.17
+    },
+    {
+      "name": "helmet crown",
+      "on": "head",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "shape": "lathe",
+      "at": [
+        0,
+        0.255,
+        -0.08
+      ],
+      "profile": [
+        [
+          1.3,
+          0
+        ],
+        [
+          1.23,
+          -0.07
+        ],
+        [
+          0.85,
+          -0.16
+        ],
+        [
+          0.27,
+          -0.32
+        ],
+        [
+          0.18,
+          -0.38
+        ]
+      ],
+      "overlap": true
+    },
+    {
+      "name": "helmet broken crest",
+      "on": "head",
+      "mat": {
+        "kind": "metal",
+        "color": "#6B5330",
+        "rough": 0.52,
+        "shine": 0.12,
+        "bump": 0.25
+      },
+      "shape": "flat",
+      "at": [
+        0,
+        0.255,
+        -0.08
+      ],
+      "points": [
+        [
+          -0.16,
+          -0.35
+        ],
+        [
+          -0.18,
+          -0.54
+        ],
+        [
+          0,
+          -0.45
+        ],
+        [
+          0.13,
+          -0.51
+        ],
+        [
+          0.21,
+          -0.35
+        ]
+      ],
+      "thick": 0.038,
+      "overlap": true
+    },
+    {
+      "name": "helmet mail",
+      "on": "head",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.34,
+        1.42
+      ],
+      "around": [
+        50,
+        310
+      ],
+      "thick": 0.009,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "lines": [
+        "down 0.0476",
+        "down 0.0952",
+        "down 0.1429",
+        "down 0.1905",
+        "down 0.2381",
+        "down 0.2857",
+        "down 0.3333",
+        "down 0.3810",
+        "down 0.4286",
+        "down 0.4762",
+        "down 0.5238",
+        "down 0.5714",
+        "down 0.6190",
+        "down 0.6667",
+        "down 0.7143",
+        "down 0.7619",
+        "down 0.8095",
+        "down 0.8571",
+        "down 0.9048",
+        "down 0.9524"
+      ],
+      "grooves": 13,
+      "scale": 1.1,
+      "flare": 1.5
+    },
+    {
+      "name": "helmet hinge",
+      "on": "head",
+      "mat": {
+        "kind": "metal",
+        "color": "#6B5330",
+        "rough": 0.52,
+        "shine": 0.12,
+        "bump": 0.25
+      },
+      "shape": "cylinder",
+      "at": [
+        1.15,
+        0.45,
+        -0.05
+      ],
+      "size": [
+        0.46,
+        0.16,
+        0.46
+      ],
+      "aim": "out",
+      "mirror": true
+    },
+    {
+      "name": "skirt belt",
+      "on": "hips",
+      "mat": "leather #281815",
+      "span": [
+        -0.14,
+        0.26
+      ],
+      "around": [
+        -180,
+        180
+      ],
+      "thick": 0.018,
+      "rim": 0.009,
+      "gap": 0.038,
+      "overlap": true,
+      "scale": 1.09,
+      "lines": [
+        "down 0.0500",
+        "down 0.1000",
+        "down 0.1500",
+        "down 0.2000",
+        "down 0.2500",
+        "down 0.3000",
+        "down 0.3500",
+        "down 0.4000",
+        "down 0.4500",
+        "down 0.5000",
+        "down 0.5500",
+        "down 0.6000",
+        "down 0.6500",
+        "down 0.7000",
+        "down 0.7500",
+        "down 0.8000",
+        "down 0.8500",
+        "down 0.9000",
+        "down 0.9500"
+      ],
+      "rivets": 22
+    },
+    {
+      "name": "skirt binding",
+      "on": "hips",
+      "mat": {
+        "kind": "metal",
+        "color": "#6B5330",
+        "rough": 0.52,
+        "shine": 0.12,
+        "bump": 0.25
+      },
+      "span": [
+        -0.13,
+        -0.036
+      ],
+      "around": [
+        -180,
+        180
+      ],
+      "thick": 0.012,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "scale": 1.13
+    },
+    {
+      "name": "skirt clasp",
+      "on": "hips",
+      "mat": {
+        "kind": "metal",
+        "color": "#6B5330",
+        "rough": 0.52,
+        "shine": 0.12,
+        "bump": 0.25
+      },
+      "shape": "bevel",
+      "at": [
+        0,
+        0.055,
+        1.22
+      ],
+      "size": [
+        0.44,
+        0.39,
+        0.23
+      ],
+      "bevel": 0.019
+    },
+    {
+      "name": "skirt strip 0",
+      "on": "hips",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.22,
+        1.9
+      ],
+      "around": [
+        -179.0,
+        -156.0
+      ],
+      "thick": 0.014,
+      "rim": 0.009,
+      "gap": 0.022,
+      "overlap": true,
+      "scale": 1.02,
+      "flare": 1.04,
+      "lines": [
+        "down 0.3333",
+        "down 0.6667"
+      ],
+      "grooves": 3,
+      "rivets": 4,
+      "vee": 0.018
+    },
+    {
+      "name": "skirt strip 1",
+      "on": "hips",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.22,
+        2.425
+      ],
+      "around": [
+        -153.28571428571428,
+        -130.28571428571428
+      ],
+      "thick": 0.014,
+      "rim": 0.009,
+      "gap": 0.022,
+      "overlap": true,
+      "scale": 1.02,
+      "flare": 1.04,
+      "lines": [
+        "down 0.3333",
+        "down 0.6667"
+      ],
+      "grooves": 3,
+      "rivets": 4,
+      "vee": 0.018
+    },
+    {
+      "name": "skirt strip 2",
+      "on": "hips",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.22,
+        2.32
+      ],
+      "around": [
+        -127.57142857142856,
+        -104.57142857142856
+      ],
+      "thick": 0.014,
+      "rim": 0.009,
+      "gap": 0.022,
+      "overlap": true,
+      "scale": 1.02,
+      "flare": 1.04,
+      "lines": [
+        "down 0.3333",
+        "down 0.6667"
+      ],
+      "grooves": 3,
+      "rivets": 4,
+      "vee": 0.018
+    },
+    {
+      "name": "skirt strip 3",
+      "on": "hips",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.22,
+        2.215
+      ],
+      "around": [
+        -101.85714285714286,
+        -78.85714285714286
+      ],
+      "thick": 0.014,
+      "rim": 0.009,
+      "gap": 0.022,
+      "overlap": true,
+      "scale": 1.02,
+      "flare": 1.04,
+      "lines": [
+        "down 0.3333",
+        "down 0.6667"
+      ],
+      "grooves": 3,
+      "rivets": 4,
+      "vee": 0.018
+    },
+    {
+      "name": "skirt strip 4",
+      "on": "hips",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.22,
+        2.11
+      ],
+      "around": [
+        -76.14285714285714,
+        -53.14285714285714
+      ],
+      "thick": 0.014,
+      "rim": 0.009,
+      "gap": 0.022,
+      "overlap": true,
+      "scale": 1.02,
+      "flare": 1.04,
+      "lines": [
+        "down 0.3333",
+        "down 0.6667"
+      ],
+      "grooves": 3,
+      "rivets": 4,
+      "vee": 0.018
+    },
+    {
+      "name": "skirt strip 5",
+      "on": "hips",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.22,
+        2.005
+      ],
+      "around": [
+        -50.428571428571416,
+        -27.428571428571416
+      ],
+      "thick": 0.014,
+      "rim": 0.009,
+      "gap": 0.022,
+      "overlap": true,
+      "scale": 1.02,
+      "flare": 1.04,
+      "lines": [
+        "down 0.3333",
+        "down 0.6667"
+      ],
+      "grooves": 3,
+      "rivets": 4,
+      "vee": 0.018
+    },
+    {
+      "name": "skirt strip 6",
+      "on": "hips",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.22,
+        1.9
+      ],
+      "around": [
+        -24.714285714285722,
+        -1.7142857142857224
+      ],
+      "thick": 0.014,
+      "rim": 0.009,
+      "gap": 0.022,
+      "overlap": true,
+      "scale": 1.02,
+      "flare": 1.04,
+      "lines": [
+        "down 0.3333",
+        "down 0.6667"
+      ],
+      "grooves": 3,
+      "rivets": 4,
+      "vee": 0.018
+    },
+    {
+      "name": "skirt strip 7",
+      "on": "hips",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.22,
+        2.425
+      ],
+      "around": [
+        1.0,
+        24.0
+      ],
+      "thick": 0.014,
+      "rim": 0.009,
+      "gap": 0.022,
+      "overlap": true,
+      "scale": 1.02,
+      "flare": 1.04,
+      "lines": [
+        "down 0.3333",
+        "down 0.6667"
+      ],
+      "grooves": 3,
+      "rivets": 4,
+      "vee": 0.018
+    },
+    {
+      "name": "skirt strip 8",
+      "on": "hips",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.22,
+        2.32
+      ],
+      "around": [
+        26.714285714285722,
+        49.71428571428572
+      ],
+      "thick": 0.014,
+      "rim": 0.009,
+      "gap": 0.022,
+      "overlap": true,
+      "scale": 1.02,
+      "flare": 1.04,
+      "lines": [
+        "down 0.3333",
+        "down 0.6667"
+      ],
+      "grooves": 3,
+      "rivets": 4,
+      "vee": 0.018
+    },
+    {
+      "name": "skirt strip 9",
+      "on": "hips",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.22,
+        2.215
+      ],
+      "around": [
+        52.428571428571416,
+        75.42857142857142
+      ],
+      "thick": 0.014,
+      "rim": 0.009,
+      "gap": 0.022,
+      "overlap": true,
+      "scale": 1.02,
+      "flare": 1.04,
+      "lines": [
+        "down 0.3333",
+        "down 0.6667"
+      ],
+      "grooves": 3,
+      "rivets": 4,
+      "vee": 0.018
+    },
+    {
+      "name": "skirt strip 10",
+      "on": "hips",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.22,
+        2.11
+      ],
+      "around": [
+        78.14285714285717,
+        101.14285714285717
+      ],
+      "thick": 0.014,
+      "rim": 0.009,
+      "gap": 0.022,
+      "overlap": true,
+      "scale": 1.02,
+      "flare": 1.04,
+      "lines": [
+        "down 0.3333",
+        "down 0.6667"
+      ],
+      "grooves": 3,
+      "rivets": 4,
+      "vee": 0.018
+    },
+    {
+      "name": "skirt strip 11",
+      "on": "hips",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.22,
+        2.005
+      ],
+      "around": [
+        103.85714285714283,
+        126.85714285714283
+      ],
+      "thick": 0.014,
+      "rim": 0.009,
+      "gap": 0.022,
+      "overlap": true,
+      "scale": 1.02,
+      "flare": 1.04,
+      "lines": [
+        "down 0.3333",
+        "down 0.6667"
+      ],
+      "grooves": 3,
+      "rivets": 4,
+      "vee": 0.018
+    },
+    {
+      "name": "skirt strip 12",
+      "on": "hips",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.22,
+        1.9
+      ],
+      "around": [
+        129.57142857142856,
+        152.57142857142856
+      ],
+      "thick": 0.014,
+      "rim": 0.009,
+      "gap": 0.022,
+      "overlap": true,
+      "scale": 1.02,
+      "flare": 1.04,
+      "lines": [
+        "down 0.3333",
+        "down 0.6667"
+      ],
+      "grooves": 3,
+      "rivets": 4,
+      "vee": 0.018
+    },
+    {
+      "name": "skirt strip 13",
+      "on": "hips",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.22,
+        2.425
+      ],
+      "around": [
+        155.28571428571428,
+        178.28571428571428
+      ],
+      "thick": 0.014,
+      "rim": 0.009,
+      "gap": 0.022,
+      "overlap": true,
+      "scale": 1.02,
+      "flare": 1.04,
+      "lines": [
+        "down 0.3333",
+        "down 0.6667"
+      ],
+      "grooves": 3,
+      "rivets": 4,
+      "vee": 0.018
+    },
+    {
+      "name": "legs thigh",
+      "on": "thigh",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.36,
+        0.85
+      ],
+      "around": [
+        -90,
+        160
+      ],
+      "thick": 0.018,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "mirror": true,
+      "lines": [
+        "down 0.1111",
+        "down 0.2222",
+        "down 0.3333",
+        "down 0.4444",
+        "down 0.5556",
+        "down 0.6667",
+        "down 0.7778",
+        "down 0.8889"
+      ],
+      "grooves": 2,
+      "rivets": 12
+    },
+    {
+      "name": "legs knee",
+      "on": "shin",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "shape": "egg",
+      "at": [
+        0,
+        0.015,
+        0.91
+      ],
+      "size": [
+        1.7,
+        0.28,
+        0.95
+      ],
+      "overlap": true,
+      "mirror": true
+    },
+    {
+      "name": "legs shin",
+      "on": "shin",
+      "mat": {
+        "kind": "metal",
+        "color": "#15171A",
+        "color2": "#222328",
+        "rough": 0.72,
+        "shine": 0.05,
+        "bump": 0.5,
+        "scale": 2
+      },
+      "span": [
+        0.1,
+        0.89
+      ],
+      "around": [
+        -120,
+        120
+      ],
+      "thick": 0.018,
+      "rim": 0.009,
+      "gap": 0.009,
+      "overlap": true,
+      "mirror": true,
+      "lines": [
+        "down 0.1429",
+        "down 0.2857",
+        "down 0.4286",
+        "down 0.5714",
+        "down 0.7143",
+        "down 0.8571"
+      ],
+      "rivets": 12,
+      "neck_vee": -0.035
+    },
+    {
+      "name": "legs ankle",
+      "on": "shin",
+      "mat": {
+        "kind": "metal",
+        "color": "#6B5330",
+        "rough": 0.52,
+        "shine": 0.12,
+        "bump": 0.25
+      },
+      "span": [
+        0.84,
+        0.91
+      ],
+      "around": [
+        -180,
+        180
+      ],
+      "thick": 0.018,
+      "rim": 0.009,
+      "gap": 0.028,
+      "overlap": true,
+      "mirror": true
+    }
+  ],
+  "rot": 0.45
+}

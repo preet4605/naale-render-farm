@@ -1,0 +1,12 @@
+{
+  "age": 75,
+  "sex": "m",
+  "top": "shirt #f3ead3 #bca784",
+  "bottom": "wrap #584b36 checks",
+  "shoes": "sandals",
+  "wear": ["shirt_collar"],
+  "loose": 0.85,
+  "white_thumb": true,
+  "feet_full": 1,
+  "model": "dada_part1"
+}

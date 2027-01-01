@@ -1,0 +1,40 @@
+// Kavach: an original armoured hero. Deep blue steel plates, saffron trim, a spear-leaf emblem.
+// Use it in any film with:  "cast": { "name": { "use": "kavach" } }
+{ "age":31, "sex":"m", "skin":"wheat", "hair":"short black", "height":1.82, "build":0.25,
+  "top":"bodysuit #171b26", "bottom":"tight #171b26", "shoes":"boots #14161c",
+  "costume":[
+    // ---- chest and back
+    { "name":"breastplate", "on":"chest", "shape":"plate", "span":[0.10,0.90], "around":[-104,104], "thick":0.016, "scale":1.03, "vee":0.045, "neck_vee":0.030, "rim":0.014, "lines":["down 0.5"], "rivets":6, "mat":"metal #2b4a78" },
+    { "name":"backplate", "on":"chest", "shape":"plate", "span":[0.10,0.90], "around":[112,248], "thick":0.014, "rim":0.012, "lines":["down 0.5","across 0.45"], "mat":"metal #223b62" },
+    { "name":"emblem", "on":"chest", "shape":"flat", "at":[0,0.40,1.0], "out":0.030, "points":[[0,-0.17],[0.30,-0.02],[0.07,0.03],[0,0.20],[-0.07,0.03],[-0.30,-0.02]], "thick":0.012, "mat":"metal #e59a22" },
+    { "name":"collar", "on":"chest", "shape":"plate", "span":[-0.06,0.14], "around":[-180,180], "scale":1.02, "flare":1.22, "thick":0.012, "rim":0.008, "mat":"metal #b0762c" },
+    // ---- belly: three small plates that slide over each other
+    { "name":"lame 1", "on":"belly", "shape":"plate", "span":[0.02,0.36], "around":[-64,64], "vee":0.018, "thick":0.011, "scale":1.0, "rim":0.008, "overlap":true, "mat":"metal #2b4a78" },
+    { "name":"lame 2", "on":"belly", "shape":"plate", "span":[0.33,0.68], "around":[-58,58], "vee":0.018, "thick":0.011, "scale":0.98, "rim":0.008, "overlap":true, "mat":"metal #2b4a78" },
+    { "name":"lame 3", "on":"belly", "shape":"plate", "span":[0.65,1.00], "around":[-52,52], "vee":0.018, "thick":0.011, "scale":0.96, "rim":0.008, "overlap":true, "mat":"metal #2b4a78" },
+    { "name":"back lame 1", "on":"belly", "shape":"plate", "span":[0.00,0.52], "around":[118,242], "thick":0.011, "flare":1.03, "rim":0.008, "overlap":true, "mat":"metal #223b62" },
+    { "name":"back lame 2", "on":"belly", "shape":"plate", "span":[0.48,1.00], "around":[118,242], "thick":0.011, "rim":0.008, "overlap":true, "mat":"metal #223b62" },
+    // ---- hips
+    { "name":"belt", "on":"hips", "shape":"plate", "span":[0.00,0.36], "around":[-180,180], "thick":0.018, "scale":1.02, "lines":["across 0.5"], "rivets":10, "mat":"leather #6e4520" },
+    { "name":"buckle", "on":"hips", "shape":"bevel", "at":[0,0.18,1.0], "out":0.026, "size":[0.55,0.34,0.20], "bevel":0.012, "inset":0.008, "mat":"metal #e59a22" },
+    { "name":"hip guard", "on":"hips", "shape":"plate", "span":[0.34,1.20], "around":[48,132], "thick":0.012, "scale":1.10, "flare":1.16, "vee":0.035, "rim":0.010, "overlap":true, "mirror":true, "mat":"metal #223b62" },
+    { "name":"sash", "on":"hips", "shape":"plate", "span":[0.30,1.90], "around":[-26,26], "thick":0.007, "scale":1.16, "flare":1.10, "soft":true, "mat":"cloth #d9801c" },
+    // ---- shoulders and arms
+    { "name":"shoulder dome", "on":"upperarm", "shape":"egg", "at":[0.30,0.05,0], "size":[2.9,0.58,2.9], "keep":[{ "shape":"box", "at":[0.3,-0.17,0], "size":[6,0.80,6], "round":0 }], "overlap":true, "mirror":true, "mat":"metal #2b4a78" },
+    { "name":"shoulder lame", "on":"upperarm", "shape":"plate", "span":[0.24,0.44], "around":[-30,210], "thick":0.012, "scale":1.22, "flare":0.92, "vee":-0.012, "rim":0.010, "overlap":true, "mirror":true, "mat":"metal #b0762c" },
+    { "name":"arm band", "on":"upperarm", "shape":"plate", "span":[0.52,0.84], "thick":0.008, "grooves":2, "mirror":true, "mat":"metal #223b62" },
+    { "name":"bracer", "on":"forearm", "shape":"plate", "span":[0.14,0.94], "thick":0.012, "scale":1.10, "flare":0.82, "rim":0.012, "lines":["across 0.28"], "mirror":true, "mat":"metal #2b4a78" },
+    { "name":"bracer light", "on":"forearm", "shape":"tube", "path":[[1.55,0.30,0],[1.48,0.55,0],[1.30,0.78,0]], "radius":[0.16,0.10], "mirror":true, "mat":{"kind":"glow","color":"#ffc35a","glow":2} },
+    { "name":"elbow spur", "on":"forearm", "shape":"spike", "at":[0.3,0.10,-1.35], "size":[0.55,0.30,0.55], "aim":[0.1,0.5,-1], "overlap":true, "mirror":true, "mat":"metal #b0762c" },
+    { "name":"hand plate", "on":"hand", "shape":"bevel", "at":[0.85,0.36,0], "size":[0.55,0.46,1.6], "bevel":0.006, "mirror":true, "mat":"metal #223b62" },
+    // ---- legs
+    { "name":"thigh plate", "on":"thigh", "shape":"plate", "span":[0.20,0.82], "around":[-62,148], "thick":0.014, "scale":1.04, "rim":0.012, "lines":["down 0.45"], "mirror":true, "mat":"metal #2b4a78" },
+    { "name":"knee cop", "on":"shin", "shape":"egg", "at":[0,0.015,1.0], "out":0.012, "size":[1.35,0.24,0.75], "overlap":true, "mirror":true, "mat":"metal #b0762c" },
+    { "name":"greave", "on":"shin", "shape":"plate", "span":[0.10,0.56], "around":[-118,118], "neck_vee":-0.06, "vee":-0.03, "thick":0.010, "gap":0.001, "scale":0.98, "rim":0.012, "lines":["down 0.5"], "mirror":true, "mat":"metal #223b62" },
+    { "name":"boot trim", "on":"shin", "shape":"plate", "span":[0.64,0.71], "thick":0.008, "mirror":true, "mat":"metal #b0762c" },
+    { "name":"boot cap", "on":"foot", "shape":"bevel", "at":[0,0.68,0.62], "size":[2.0,0.55,1.0], "bevel":0.018, "mirror":true, "mat":"metal #2b4a78" },
+    // ---- head: an open brow band and ear guards (full helmets come with step 4)
+    { "name":"brow band", "on":"head", "shape":"plate", "span":[0.25,0.32], "thick":0.006, "gap":0.001, "mat":"metal #2b4a78" },
+    { "name":"brow jewel", "on":"head", "shape":"bevel", "at":[0,0.285,1.0], "out":0.010, "size":[0.30,0.09,0.12], "bevel":0.006, "mat":"metal #e59a22" },
+    { "name":"ear guard", "on":"head", "shape":"cylinder", "at":[0.98,0.52,-0.12], "size":[0.40,0.20,0.40], "aim":"out", "round":0.008, "mirror":true, "mat":"metal #2b4a78" }
+  ] }
