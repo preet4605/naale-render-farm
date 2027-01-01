@@ -1,0 +1,213 @@
+name: reel-v3-private
+run-name: reel-v3-private ${{ inputs.film }} ${{ inputs.tag }}
+# Same as reel-v3.yml, but captions and spoken words come from the secret REEL_WORDS,
+# and every picture that leaves a machine is locked with the secret REEL_KEY (see reel-v3/private/).
+# Renders reel-v3/films/<film>/film.json on up to 20 machines (only shards with uncached pieces). Pictures only: sound is never on this farm.
+on:
+  workflow_dispatch:
+    inputs:
+      tag: {description: Unique run tag, required: true, type: string}
+      film: {description: Folder name in reel-v3/films, required: true, type: string}
+      frames: {description: Expected frame count, required: true, type: string}
+      only: {description: Optional comma-separated shot ids, numbers, or start-end frame ranges, required: false, default: '', type: string}
+      force_rebuild: {description: Rebuild reel binary even if cached, required: false, default: false, type: boolean}
+      speed: {description: 'full, fast, faster or turbo', required: false, default: 'full', type: string}
+permissions:
+  contents: read
+concurrency:
+  group: reel-v3-private-${{ inputs.film }}-${{ inputs.tag }}
+env:
+  FILM: ${{ inputs.film }}
+  FRAMES: ${{ inputs.frames }}
+  ONLY: ${{ inputs.only }}
+  SPEED: ${{ inputs.speed }}
+defaults:
+  run:
+    shell: bash
+    working-directory: reel-v3
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      has_work: ${{ steps.plan.outputs.has_work }}
+      parts: ${{ steps.plan.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v7
+        with: {sparse-checkout: reel-v3, persist-credentials: false}
+      - name: Add the words
+        run: python3 private/words.py merge "films/$FILM/film.json" "$FILM"
+        env: {REEL_WORDS: '${{ secrets.REEL_WORDS }}'}
+      - name: Validate inputs
+        run: |
+          [[ "$FILM" =~ ^[a-z0-9_-]+$ && "$FRAMES" =~ ^[0-9]+$ ]]
+          [[ "$SPEED" =~ ^(full|fast|faster|turbo)$ ]]
+          test -s "films/$FILM/film.json"
+      - name: Cache reel binary
+        id: bin-cache
+        if: ${{ !inputs.force_rebuild }}
+        uses: actions/cache@v6
+        with:
+          path: reel-v3/target/release/reel
+          key: reel-v3-bin-${{ hashFiles('reel-v3/Cargo.toml', 'reel-v3/Cargo.lock', 'reel-v3/core/**', 'reel-v3/kit/**') }}
+      - name: Build the engine once
+        run: |
+          if [ ! -x target/release/reel ]; then
+            cargo build --release --locked --offline -p reel
+          else
+            echo "Using cached target/release/reel"
+          fi
+        env: {RUSTFLAGS: '-C target-cpu=x86-64-v3'}
+      - name: Check the film
+        run: |
+          chmod +x target/release/reel
+          code=0; ./target/release/reel "films/$FILM/film.json" check > /tmp/check.txt 2>&1 || code=$?
+          echo "check exit $code"
+          test "$code" -eq 0 -o "$code" -eq 3
+      - uses: actions/upload-artifact@v7
+        with: {name: reel-bin, path: reel-v3/target/release/reel, if-no-files-found: error, retention-days: 1}
+      - name: Restore piece cache
+        uses: actions/cache/restore@v6
+        with:
+          path: reel-v3/locked/pieces.enc
+          key: reel-v3-locked-${{ inputs.film }}-plan-${{ github.run_id }}
+          restore-keys: |
+            reel-v3-locked-${{ inputs.film }}-
+      - name: Unlock cached pieces
+        run: |
+          mkdir -p "films/$FILM/out/pieces" locked
+          if [ -s locked/pieces.enc ]; then bash private/box.sh open locked/pieces.enc "films/$FILM/out/pieces"; fi
+        env: {REEL_KEY: '${{ secrets.REEL_KEY }}'}
+      - name: Plan missing shards
+        id: plan
+        run: |
+          args=()
+          if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
+          python3 tools/film.py render "films/$FILM/film.json" --plan 20:/tmp/plan.json --speed "$SPEED" "${args[@]}"
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          p = json.load(open('/tmp/plan.json'))
+          print(f"has_work={'true' if p['parts'] else 'false'}")
+          print(f"parts={json.dumps(p['parts'])}")
+          PY
+  render:
+    needs: build
+    if: needs.build.outputs.has_work == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        part: ${{ fromJson(needs.build.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v7
+        with: {sparse-checkout: reel-v3, persist-credentials: false}
+      - name: Add the words
+        run: python3 private/words.py merge "films/$FILM/film.json" "$FILM"
+        env: {REEL_WORDS: '${{ secrets.REEL_WORDS }}'}
+      - uses: actions/download-artifact@v7
+        with: {name: reel-bin, path: reel-v3/target/release}
+      - name: Restore piece cache
+        uses: actions/cache/restore@v6
+        with:
+          path: reel-v3/locked/pieces.enc
+          key: reel-v3-locked-${{ inputs.film }}-r-${{ github.run_id }}-${{ matrix.part }}
+          restore-keys: |
+            reel-v3-locked-${{ inputs.film }}-
+      - name: Unlock cached pieces
+        run: |
+          mkdir -p "films/$FILM/out/pieces" locked
+          if [ -s locked/pieces.enc ]; then bash private/box.sh open locked/pieces.enc "films/$FILM/out/pieces"; fi
+        env: {REEL_KEY: '${{ secrets.REEL_KEY }}'}
+      - name: Tools
+        timeout-minutes: 3
+        run: |
+          chmod +x target/release/reel
+          APT_OPTS=(-o Acquire::Retries=3 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15)
+          sudo apt-get "${APT_OPTS[@]}" update -qq
+          sudo apt-get "${APT_OPTS[@]}" install -y -qq --no-install-recommends ffmpeg libfribidi0
+          python3 -m venv /tmp/v
+          /tmp/v/bin/pip install -q --timeout 20 --retries 3 numpy pillow || /tmp/v/bin/pip install -q --timeout 20 --retries 3 numpy pillow
+      - name: Render this part
+        run: |
+          touch /tmp/start
+          args=(--part "$PART/20")
+          if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
+          /tmp/v/bin/python tools/film.py render "films/$FILM/film.json" --speed "$SPEED" "${args[@]}" 2>/tmp/err.txt | grep --line-buffered -E '^ *frame |pieces,|part done' || { echo "failed; safe part of the error:"; grep -vE '"' /tmp/err.txt | tail -20; exit 1; }
+        env: {PART: '${{ matrix.part }}'}
+      - name: Lock the pieces
+        run: |
+          mkdir -p send new
+          find "films/$FILM/out/pieces" -name '*.mp4' -newer /tmp/start -exec cp {} new/ \;
+          bash private/box.sh lock "send/piece-$PART.enc" new
+        env: {PART: '${{ matrix.part }}', REEL_KEY: '${{ secrets.REEL_KEY }}'}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: piece-${{ matrix.part }}
+          path: reel-v3/send/*.enc
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+  join:
+    needs: [build, render]
+    if: ${{ !cancelled() && needs.build.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with: {sparse-checkout: reel-v3, persist-credentials: false}
+      - name: Add the words
+        run: python3 private/words.py merge "films/$FILM/film.json" "$FILM"
+        env: {REEL_WORDS: '${{ secrets.REEL_WORDS }}'}
+      - uses: actions/download-artifact@v7
+        with: {name: reel-bin, path: reel-v3/target/release}
+      - name: Restore piece cache
+        uses: actions/cache/restore@v6
+        with:
+          path: reel-v3/locked/pieces.enc
+          key: reel-v3-locked-${{ inputs.film }}-j-${{ github.run_id }}
+          restore-keys: |
+            reel-v3-locked-${{ inputs.film }}-
+      - name: Unlock cached pieces
+        run: |
+          mkdir -p "films/$FILM/out/pieces" locked
+          if [ -s locked/pieces.enc ]; then bash private/box.sh open locked/pieces.enc "films/$FILM/out/pieces"; fi
+        env: {REEL_KEY: '${{ secrets.REEL_KEY }}'}
+      - uses: actions/download-artifact@v7
+        if: needs.render.result == 'success'
+        with: {pattern: piece-*, merge-multiple: true, path: reel-v3/got}
+      - name: Tools
+        timeout-minutes: 3
+        run: |
+          chmod +x target/release/reel
+          APT_OPTS=(-o Acquire::Retries=3 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15)
+          sudo apt-get "${APT_OPTS[@]}" update -qq
+          sudo apt-get "${APT_OPTS[@]}" install -y -qq --no-install-recommends ffmpeg libfribidi0
+          python3 -m venv /tmp/v
+          /tmp/v/bin/pip install -q --timeout 20 --retries 3 numpy pillow || /tmp/v/bin/pip install -q --timeout 20 --retries 3 numpy pillow
+      - name: Unlock new pieces
+        if: needs.render.result == 'success'
+        run: for x in got/*.enc; do bash private/box.sh open "$x" "films/$FILM/out/pieces"; done
+        env: {REEL_KEY: '${{ secrets.REEL_KEY }}'}
+      - name: Join and verify
+        run: |
+          mkdir -p film
+          /tmp/v/bin/python tools/film.py render "films/$FILM/film.json" --speed "$SPEED" --out film/silent.mp4 > film/look.txt 2>/tmp/err.txt || { echo "failed; safe part of the error:"; grep -vE '"' /tmp/err.txt | tail -20; exit 1; }
+          grep -q ', 0 to draw' film/look.txt
+          got=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 film/silent.mp4)
+          test "$got" = "$FRAMES"
+          ffmpeg -v error -y -i film/silent.mp4 -vf "select='not(mod(n,24))',scale=180:-2,tile=8x7" -fps_mode vfr -frames:v 1 film/sheet.png
+      - name: Lock the film and the pieces
+        run: |
+          mkdir -p send; rm -f locked/pieces.enc
+          bash private/box.sh lock send/film.enc film
+          bash private/box.sh lock locked/pieces.enc "films/$FILM/out/pieces"
+        env: {REEL_KEY: '${{ secrets.REEL_KEY }}'}
+      - name: Save piece cache
+        uses: actions/cache/save@v6
+        with:
+          path: reel-v3/locked/pieces.enc
+          key: reel-v3-locked-${{ inputs.film }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v7
+        with: {name: film, path: reel-v3/send/film.enc, if-no-files-found: error, retention-days: 7, compression-level: 0}

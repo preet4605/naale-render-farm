@@ -17,7 +17,7 @@ pub fn bottom(i: usize) -> Bottom { use Bottom::*; [Trousers, Loose, Shorts, Ski
 pub enum Shoe { Bare, Shoes, Boots, Sandals }
 pub const SHOES: [&str; 4] = ["bare", "shoes", "boots", "sandals"];
 pub fn shoe(i: usize) -> Shoe { [Shoe::Bare, Shoe::Shoes, Shoe::Boots, Shoe::Sandals][i] }
-pub const EXTRAS: [&str; 18] = ["shawl", "scarf", "cape", "cap", "turban", "hood", "backpack", "belt", "horns", "helmet", "tie", "ribbon", "placket", "crown", "pauldrons","ribs","torn_wrap","shirt_collar"];
+pub const EXTRAS: [&str; 19] = ["shawl", "scarf", "cape", "cap", "turban", "hood", "backpack", "belt", "horns", "helmet", "tie", "ribbon", "placket", "crown", "pauldrons","ribs","torn_wrap","shirt_collar","shirt_straight"];
 
 #[derive(Clone)]
 pub struct Person { pub growth:f32, pub hand_long:f32, pub hand_thin:f32, pub part1:bool, pub feet_full:f32,
@@ -717,9 +717,17 @@ fn part1_clothes(o: &mut Out, q: &Person, g: &Fig, bent: bool) {
     let (p, ch) = (g.pelvis, g.chest);
     let cross = |pt: V, w: f32, r: f32| c(pt-side*w, pt+side*w, r, r);
     let n = ch+up*0.10;
-    let mut shirt = vec![cross(p+up*0.03,0.05,0.124),cross(p+up*0.02,0.055,0.118*0.8),
-        cross((p+ch)*0.5,0.05,0.108*0.8),cross(ch,0.075,0.118*0.8),cross(ch+up*0.085,0.13,0.066),
-        c(n,mixv(n,g.neck,0.35),0.072,0.062)];
+    let straight = q.has("shirt_straight").is_some();
+    let mut shirt = if straight {
+        vec![cross(p+up*0.03,0.055,0.124),cross(p+up*0.02,0.064,0.100),
+            cross(mixv(p,ch,0.25),0.059,0.100),cross((p+ch)*0.5,0.057,0.094),
+            cross(mixv(p,ch,0.75),0.076,0.095),cross(ch,0.075,0.090)]
+    } else {
+        vec![cross(p+up*0.03,0.05,0.124),cross(p+up*0.02,0.055,0.118*0.8),
+            cross((p+ch)*0.5,0.05,0.108*0.8),cross(ch,0.075,0.118*0.8)]
+    };
+    shirt.extend([cross(ch+up*0.085,0.13,0.066),
+        c(n,mixv(n,g.neck,0.35),0.072,0.062)]);
     let a = ch-side*0.115;
     o.g(vec![c(a+up*0.135+fwd*0.01,a+up*0.03+fwd*0.105,0.030,0.036),
         c(a+up*0.03+fwd*0.105,a-up*0.26+fwd*0.105+side*0.01,0.036,0.042),
@@ -959,6 +967,7 @@ fn extras(o: &mut Out, q: &Person, z: &Size, g: &Fig, hd: &Head, t: f32, drift: 
                     o.g((0..3).map(|j| { let e = mixv(g.sho[i], g.el[i], 0.18 + 0.16 * j as f32); let ax_ = (g.el[i] - g.sho[i]).norm(); c(e, e + ax_ * (0.012 * k), (0.055 - 0.004 * j as f32) * k * w, (0.052 - 0.004 * j as f32) * k * w) }).collect(), 0.001, m, 0);
                 }
             }
+            "shirt_straight" => {},
             "shirt_collar" => shirt_collar(o, q, z, g, base),
             "placket" => {
                 // standing open collar, front seam, buttons, torn hem
