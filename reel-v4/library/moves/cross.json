@@ -1,0 +1,15 @@
+{
+ "about": "straight punch with the back (right) hand",
+ "kind": "strike",
+ "stance": "guard",
+ "limb": "right_hand",
+ "part": "face",
+ "power": 0.6,
+ "keys": [
+  {"t": -0.3, "name": "wind", "pelvis": [0, 0.9, -0.05], "twist": -0.62, "right": {"at": [-0.05, -0.06, 0.28]}},
+  {"t": -0.12, "name": "strike", "pelvis": [0, 0.89, 0.01], "twist": 0.0, "lean": 0.14, "right": {"at": [-0.2, 0.0, 0.62], "fingers": [0, 0, 1], "palm": [0, -1, 0], "curl": 1.25}},
+  {"t": 0, "name": "contact", "pelvis": [0, 0.88, 0.07], "twist": 0.55, "lean": 0.22, "head": [0.1, 0.22, 0], "heel": [0.6, 0], "right": {"at": [-0.28, 0.03, 0.97], "fingers": [0, 0, 1], "palm": [0, -1, 0], "curl": 1.25}, "left": {"at": [-0.14, 0.06, 0.34]}},
+  {"t": 0.12, "name": "follow", "pelvis": [0, 0.88, 0.07], "twist": 0.55, "lean": 0.22, "heel": [0.6, 0], "right": {"at": [-0.28, 0.0, 0.92], "fingers": [0, 0, 1], "palm": [0, -1, 0], "curl": 1.25}, "left": {"at": [-0.14, 0.06, 0.34]}},
+  {"t": 0.46, "name": "recover"}
+ ]
+}

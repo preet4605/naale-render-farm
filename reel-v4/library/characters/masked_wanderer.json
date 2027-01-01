@@ -1,0 +1,9 @@
+// Example: a masked, robed figure. Film use:  "cast": { "m": { "use": "masked_wanderer" } }
+{ "sex":"m", "age":40, "height":1.84, "build":0.1, "skin":"brown", "hair":"covered", "top":"robe #2b2530", "bottom":"loose #1c1a22", "shoes":"boots #241a14",
+  "costume":[
+    { "name":"hood", "on":"head", "shape":"hood", "mat":"cloth #3a3040" },
+    { "name":"mask", "on":"head", "shape":"mask", "cover":"face", "mat":"metal #c9c2b0" },
+    { "name":"rope belt", "on":"hips", "shape":"plate", "span":[0.05,0.22], "thick":0.016, "scale":1.10, "mat":"cloth #a08050" },
+    { "name":"clasp", "on":"chest", "shape":"bevel", "at":[0,0.18,1.0], "out":0.016, "size":[0.22,0.10,0.14], "bevel":0.008, "mat":"metal #b0762c" },
+    { "name":"wrist wrap", "on":"forearm", "shape":"plate", "span":[0.62,0.96], "thick":0.012, "grooves":3, "mirror":true, "mat":"cloth #8a7a66" }
+  ] }

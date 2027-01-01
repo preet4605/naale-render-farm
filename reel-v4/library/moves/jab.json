@@ -1,0 +1,14 @@
+{
+ "about": "straight punch with the front (left) hand",
+ "kind": "strike",
+ "stance": "guard",
+ "limb": "left_hand",
+ "part": "face",
+ "power": 0.35,
+ "keys": [
+  {"t": -0.2, "name": "wind", "pelvis": [0, 0.92, -0.02], "twist": -0.22, "left": {"at": [-0.08, -0.05, 0.42]}},
+  {"t": 0, "name": "contact", "pelvis": [0, 0.9, 0.06], "twist": -0.62, "lean": 0.16, "head": [0.12, 0.2, 0], "left": {"at": [-0.28, 0.02, 0.97], "fingers": [0, 0, 1], "palm": [0, -1, 0], "curl": 1.25}},
+  {"t": 0.1, "name": "follow", "pelvis": [0, 0.9, 0.06], "twist": -0.58, "lean": 0.16, "left": {"at": [-0.28, 0.0, 0.92], "fingers": [0, 0, 1], "palm": [0, -1, 0], "curl": 1.25}},
+  {"t": 0.36, "name": "recover"}
+ ]
+}

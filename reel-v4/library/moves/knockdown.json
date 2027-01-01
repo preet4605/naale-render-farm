@@ -1,0 +1,16 @@
+{
+ "about": "knocked off their feet onto their back, and stays there",
+ "kind": "fall",
+ "stance": "stand",
+ "stays": true,
+ "land": 0.58,
+ "keys": [
+  {"t": -0.14, "name": "open", "right": {"at": [0.55, -0.55, 0.15]}, "left": {"at": [0.55, -0.55, 0.15]}},
+  {"t": 0, "name": "contact", "lean": -0.22},
+  {"t": 0.08, "name": "off", "lean": -0.34, "root": [0, 0.06, -0.06], "feet": [[0.12, 0.07, 0.04], [0.16, 0.07, -0.02]]},
+  {"t": 0.18, "name": "flail", "pelvis": [0, 0.9, -0.05], "lean": -0.5, "head": [0.3, 0, 0], "lay": 0.18, "feet": [[0.14, 0.14, 0.16], [0.2, 0.06, -0.02]], "root": [0, 0.08, -0.18], "right": {"at": [0.5, 0.3, 0.25], "fingers": [0.4, 0.8, 0.2], "palm": [0, 0.2, 1], "elbow": [1, 0, 0], "curl": 0.1, "spread": 0.12}, "left": {"at": [0.5, 0.4, 0.2], "fingers": [0.4, 0.8, 0.2], "palm": [0, 0.2, 1], "elbow": [1, 0, 0], "curl": 0.1, "spread": 0.12}},
+  {"t": 0.4, "name": "fall", "base": "lie", "lay": 0.68, "lift": 0.3, "head": [0.2, 0, 0], "feet": [[0.14, 0.22, 0.2], [0.18, 0.14, 0.1]], "root": [0, 0, -0.4], "right": {"at": [0.5, 0.3, 0.25], "fingers": [0.4, 0.8, 0.2], "palm": [0, 0.2, 1], "elbow": [1, 0, 0], "curl": 0.1, "spread": 0.12}, "left": {"at": [0.5, 0.4, 0.2], "fingers": [0.4, 0.8, 0.2], "palm": [0, 0.2, 1], "elbow": [1, 0, 0], "curl": 0.1, "spread": 0.12}},
+  {"t": 0.58, "name": "down", "base": "lie", "root": [0, 0, -0.52], "right": {"at": [0.45, -0.75, 0.1]}, "left": {"at": [0.5, -0.65, 0.15]}},
+  {"t": 0.9, "name": "lies", "base": "lie", "root": [0, 0, -0.54], "right": {"at": [0.42, -0.8, 0.08]}, "left": {"at": [0.46, -0.72, 0.12]}}
+ ]
+}

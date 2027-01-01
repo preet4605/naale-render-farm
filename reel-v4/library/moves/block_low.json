@@ -1,0 +1,11 @@
+{
+ "about": "forearm across the belly and hips",
+ "kind": "guard",
+ "stance": "guard",
+ "keys": [
+  {"t": -0.16, "name": "wind", "pelvis": [0, 0.9, 0], "right": {"at": [-0.62, -0.46, 0.42], "fingers": [-1, 0.1, 0.1], "palm": [0, -1, 0], "elbow": [0.6, -0.4, -0.5], "curl": 1.25}, "left": {"at": [-0.55, -0.36, 0.52], "fingers": [-1, 0.1, 0.1], "palm": [0, -1, 0], "elbow": [0.6, -0.4, -0.5], "curl": 1.25}},
+  {"t": 0, "name": "contact", "pelvis": [0, 0.86, -0.04], "lean": 0.24, "right": {"at": [-0.62, -0.46, 0.42], "fingers": [-1, 0.1, 0.1], "palm": [0, -1, 0], "elbow": [0.6, -0.4, -0.5], "curl": 1.25}, "left": {"at": [-0.55, -0.36, 0.52], "fingers": [-1, 0.1, 0.1], "palm": [0, -1, 0], "elbow": [0.6, -0.4, -0.5], "curl": 1.25}},
+  {"t": 0.3, "name": "follow", "pelvis": [0, 0.87, -0.03], "lean": 0.22, "right": {"at": [-0.62, -0.46, 0.42], "fingers": [-1, 0.1, 0.1], "palm": [0, -1, 0], "elbow": [0.6, -0.4, -0.5], "curl": 1.25}, "left": {"at": [-0.55, -0.36, 0.52], "fingers": [-1, 0.1, 0.1], "palm": [0, -1, 0], "elbow": [0.6, -0.4, -0.5], "curl": 1.25}},
+  {"t": 0.62, "name": "recover"}
+ ]
+}

@@ -1,0 +1,14 @@
+// Example: a robot. Film use:  "cast": { "r": { "use": "tin_robot" } }
+{ "sex":"m", "age":30, "height":1.74, "build":0.15, "skin":"grey", "hair":"bald", "top":"bodysuit #23262b", "bottom":"tight #23262b", "shoes":"boots #3a3d44",
+  "costume":[
+    { "name":"head shell", "on":"head", "shape":"helmet", "eyes":"round", "mouth":"grille", "mat":"metal #b8bcc2", "trim":"metal #c8642c", "visor":{"kind":"glow","color":"#7fe0ff","glow":2.0} },
+    { "name":"chest case", "on":"chest", "shape":"plate", "span":[0.06,0.94], "thick":0.022, "scale":1.08, "rim":0.014, "rivets":10, "mat":"metal #9aa0a8" },
+    { "name":"chest lamp", "on":"chest", "shape":"bevel", "at":[0,0.40,1.0], "out":0.045, "size":[0.24,0.12,0.14], "bevel":0.006, "mat":{"kind":"glow","color":"#7fe0ff","glow":1.6} },
+    { "name":"waist ring", "on":"belly", "shape":"plate", "span":[0.30,0.62], "thick":0.012, "grooves":2, "mat":"metal #5a5f68" },
+    { "name":"hip case", "on":"hips", "shape":"plate", "span":[0.06,0.55], "thick":0.018, "scale":1.08, "rim":0.010, "mat":"metal #9aa0a8" },
+    { "name":"shoulder ball", "on":"upperarm", "shape":"ball", "at":[0.2,0.04,0], "size":[1.9,0.34,1.9], "overlap":true, "mirror":true, "mat":"metal #c8642c" },
+    { "name":"upper sleeve", "on":"upperarm", "shape":"plate", "span":[0.30,0.80], "thick":0.012, "scale":1.12, "mirror":true, "mat":"metal #9aa0a8" },
+    { "name":"fore sleeve", "on":"forearm", "shape":"plate", "span":[0.18,0.92], "thick":0.014, "scale":1.14, "flare":1.10, "rim":0.010, "mirror":true, "mat":"metal #b8bcc2" },
+    { "name":"thigh case", "on":"thigh", "shape":"plate", "span":[0.18,0.80], "thick":0.014, "scale":1.06, "mirror":true, "mat":"metal #9aa0a8" },
+    { "name":"shin case", "on":"shin", "shape":"plate", "span":[0.14,0.86], "thick":0.016, "scale":1.08, "flare":1.08, "rim":0.010, "mirror":true, "mat":"metal #b8bcc2" }
+  ] }

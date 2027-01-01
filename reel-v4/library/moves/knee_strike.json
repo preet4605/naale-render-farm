@@ -1,0 +1,14 @@
+{
+ "about": "knee driven up into the body while both hands pull them in",
+ "kind": "strike",
+ "stance": "guard",
+ "limb": "right_knee",
+ "part": "belly",
+ "power": 0.65,
+ "keys": [
+  {"t": -0.34, "name": "wind", "pelvis": [0, 0.94, -0.02], "lean": 0.18, "right": {"at": [-0.3, 0.14, 0.74], "fingers": [0, 0.2, 1], "palm": [-1, 0, 0]}, "left": {"at": [-0.3, 0.14, 0.74], "fingers": [0, 0.2, 1], "palm": [-1, 0, 0]}},
+  {"t": 0, "name": "contact", "pelvis": [0, 0.97, 0.08], "lean": -0.14, "twist": 0.1, "feet": [[0.05, 0.42, 0.08], [0.12, 0, 0.1]], "knees": [[0.05, 0.2, 1], [0.12, 0, 1]], "right": {"at": [-0.32, -0.06, 0.6], "fingers": [0, -0.2, 1], "palm": [-1, 0, 0]}, "left": {"at": [-0.32, -0.06, 0.6], "fingers": [0, -0.2, 1], "palm": [-1, 0, 0]}},
+  {"t": 0.12, "name": "follow", "pelvis": [0, 0.97, 0.08], "lean": -0.14, "feet": [[0.05, 0.4, 0.08], [0.12, 0, 0.1]], "knees": [[0.05, 0.2, 1], [0.12, 0, 1]], "right": {"at": [-0.32, -0.1, 0.55]}, "left": {"at": [-0.32, -0.1, 0.55]}},
+  {"t": 0.5, "name": "recover"}
+ ]
+}

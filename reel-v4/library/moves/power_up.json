@@ -1,0 +1,11 @@
+{
+ "about": "gather, then burst: fists clenched at the sides, chest out, head up, and hold",
+ "kind": "guard",
+ "stance": "stand",
+ "stays": true,
+ "keys": [
+  {"t": -0.42, "name": "gather", "pelvis": [0, 0.84, -0.03], "lean": 0.30, "curve": 0.3, "head": [-0.3, 0, 0], "feet": [[0.18, 0, 0.03], [0.18, 0, -0.03]], "right": {"at": [-0.15, -0.5, 0.45], "curl": 0.95}, "left": {"at": [-0.15, -0.5, 0.45], "curl": 0.95}},
+  {"t": 0.06, "name": "burst", "pelvis": [0, 0.86, 0], "lean": -0.16, "curve": -0.2, "head": [0.22, 0, 0], "feet": [[0.23, 0, 0.06], [0.23, 0, -0.06]], "right": {"at": [0.52, -0.7, 0.06], "curl": 0.95}, "left": {"at": [0.52, -0.7, 0.06], "curl": 0.95}},
+  {"t": 0.6, "name": "held", "pelvis": [0, 0.86, 0], "lean": -0.10, "curve": -0.14, "head": [0.12, 0, 0], "feet": [[0.23, 0, 0.06], [0.23, 0, -0.06]], "right": {"at": [0.48, -0.74, 0.08], "curl": 0.95}, "left": {"at": [0.48, -0.74, 0.08], "curl": 0.95}}
+ ]
+}
