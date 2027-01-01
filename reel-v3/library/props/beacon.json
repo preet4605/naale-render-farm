@@ -1,0 +1,7 @@
+// A street beacon: a prop file. In a film: "things": [ { "use":"beacon", "at":[1.6,0,-1.5] } ]
+{ "parts":[
+  { "kind":"cylinder", "size":[0.5,0.12,0.5], "mat":"concrete" },
+  { "kind":"cylinder", "at":[0,0.12,0], "size":[0.14,1.0,0.14], "mat":"metal charcoal" },
+  { "kind":"ball", "at":[0,1.12,0], "size":0.22, "mat":{"kind":"glow","color":"#8fd0ff","glow":3} },
+  { "kind":"ring", "at":[0,1.14,0], "size":[0.34,0.04,0.34], "mat":"metal #b0762c" }
+] }
