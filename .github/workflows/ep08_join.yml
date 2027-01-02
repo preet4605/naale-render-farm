@@ -1,0 +1,37 @@
+name: ep08_join
+run-name: "ep08 join ${{ inputs.tag }}"
+on:
+  workflow_dispatch:
+    inputs:
+      tag: {description: Unique run tag, required: true, type: string}
+      runs: {description: "run ids, oldest first; a later run wins", required: true, type: string}
+      crf: {default: "15", type: string}
+permissions:
+  contents: read
+  actions: read
+jobs:
+  join:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUNS: ${{ inputs.runs }}
+      CRF: ${{ inputs.crf }}
+    steps:
+      - run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          mkdir -p all
+          for r in $RUNS; do
+            [[ "$r" =~ ^[0-9]+$ ]] || exit 2
+            rm -rf one && mkdir one
+            gh run download "$r" -R "$GITHUB_REPOSITORY" -p 'frames-*' -D one
+            find one -name 'frame_*.png' -exec mv -f -t all {} +
+          done
+          ls all | wc -l
+          ls all | sed 's/[^0-9]//g' | awk '{n=$1+0; if (NR==1) s=n; else if (n!=p+1) {print s"-"p; s=n}; p=n} END {print s"-"p}'
+          ffmpeg -v error -y -framerate 24 -pattern_type glob -i 'all/frame_*.png' -c:v libx264 -preset slow -crf "$CRF" -pix_fmt yuv420p -movflags +faststart film.mp4
+      - uses: actions/upload-artifact@v7
+        with:
+          name: film
+          path: film.mp4
+          retention-days: 7

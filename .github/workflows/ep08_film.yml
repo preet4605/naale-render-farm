@@ -38,7 +38,7 @@ jobs:
         with:
           name: frames-${{ matrix.shard }}
           path: out/frame_*.png
-          retention-days: 3
+          retention-days: 14
           compression-level: 0
   film:
     needs: render
