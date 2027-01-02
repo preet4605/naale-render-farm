@@ -1,0 +1,135 @@
+{
+  "sex": "f",
+  "age": 35,
+  "height": 1.76,
+  "build": -0.82,
+  "arms": 1.24,
+  "neck": 1.12,
+  "fingers": 1.48,
+  "hand_long": 1.22,
+  "hand_thin": 0.72,
+  "claws": true,
+  "shoes": "bare",
+  "skin": "#5D666E",
+  "rot": 0.72,
+  "gaunt": 1.0,
+  "wrinkles": 0.9,
+  "lips": "#262026",
+  "fangs": 0.25,
+  "glow_eyes": "#F0E29C",
+  "eye_light": 0.75,
+  "face": {
+    "cheeks": -0.85,
+    "cheekbones": 1.45,
+    "jaw": 0.76,
+    "long": 1.1,
+    "wide": 0.92,
+    "brow": 1.45,
+    "brows": 0.45,
+    "brow_tilt": 0.22,
+    "eyes": 1.26,
+    "pupil": 0.48,
+    "eye_tilt": -0.15,
+    "nose_width": 0.78,
+    "chin": 1.2,
+    "lines": {
+      "eyes": 1.5,
+      "mouth": 1.3,
+      "forehead": 0.9
+    }
+  },
+  "hair": {
+    "style": "locks",
+    "color": "#050507",
+    "length": 0.58,
+    "count": 96,
+    "thick": 0.42,
+    "curl": 0.14,
+    "fringe": 0.34,
+    "part": 0.05,
+    "lift": 0.04
+  },
+  "top": "sari #4F1820 #7D6236 #341016 cloth",
+  "wear": [
+    "torn_wrap #3A141A"
+  ],
+  "costume": [
+    {
+      "name": "collar",
+      "on": "chest",
+      "shape": "egg",
+      "overlap": true,
+      "mat": "cloth #341016",
+      "at": [
+        0,
+        -0.025,
+        0
+      ],
+      "size": [
+        1.62,
+        0.43,
+        1.85
+      ]
+    },
+    {
+      "name": "kumkum",
+      "on": "head",
+      "shape": "egg",
+      "at": [
+        0,
+        0.375,
+        1
+      ],
+      "size": [
+        0.19,
+        0.077,
+        0.14
+      ],
+      "overlap": true,
+      "mat": "plain #6B0E12",
+      "out": 0.003
+    },
+    {
+      "name": "bangle0",
+      "on": "forearm",
+      "shape": "plate",
+      "side": "right",
+      "span": [
+        0.78,
+        0.82
+      ],
+      "thick": 0.004,
+      "scale": 1.08,
+      "overlap": true,
+      "mat": "metal #7D6236"
+    },
+    {
+      "name": "bangle1",
+      "on": "forearm",
+      "shape": "plate",
+      "side": "right",
+      "span": [
+        0.8350000000000001,
+        0.875
+      ],
+      "thick": 0.004,
+      "scale": 1.08,
+      "overlap": true,
+      "mat": "plain #5C1418"
+    },
+    {
+      "name": "bangle2",
+      "on": "forearm",
+      "shape": "plate",
+      "side": "right",
+      "span": [
+        0.89,
+        0.9299999999999999
+      ],
+      "thick": 0.004,
+      "scale": 1.08,
+      "overlap": true,
+      "mat": "metal #7D6236"
+    }
+  ]
+}

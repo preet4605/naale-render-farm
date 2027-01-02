@@ -739,8 +739,13 @@ fn part1_clothes(o: &mut Out, q: &Person, g: &Fig, bent: bool) {
     for i in 0..2 {
         let (el,wr,kn,ft) = (g.el[i],g.hands[i].pos,g.knee[i],g.feet[i]);
         let cuff = mixv(el,wr,0.45);
-        shirt.push(c(g.sho[i],el,0.060,0.056));
-        shirt.push(c(el,cuff,0.055,0.054));
+        if straight {
+            shirt.push(c(g.sho[i], mixv(g.sho[i], el, 0.22), 0.060, 0.056));
+            o.g(vec![c(g.sho[i], el, 0.060, 0.056), c(el, cuff, 0.055, 0.054)], 0.018, q.topm, 3);
+        } else {
+            shirt.push(c(g.sho[i],el,0.060,0.056));
+            shirt.push(c(el,cuff,0.055,0.054));
+        }
         o.shell(cuff,cuff+(wr-el).norm()*0.026,if (wr-el).norm().dot(side).abs()>0.9 { up } else { side },(0.057,0.057),1.,vec![],0.001,q.topm,31);
         skin.push(c(el,wr,0.036,0.024));
         skin.push(c(kn,ft,0.045,0.030));
@@ -785,6 +790,12 @@ fn part1_clothes(o: &mut Out, q: &Person, g: &Fig, bent: bool) {
     }
     o.g(legs,0.06,q.botm,4);
     o.g(skin,0.018,q.skin,1);
+    if !bent {
+        // the shirt tail drapes over whatever the thighs do under it
+        let low = mix(0.098, 0.065, w) + 0.012;
+        for i in 0..2 { shirt.push(c(g.hip[i], g.knee[i], 0.117, low)) }
+        shirt.push(c(k0, k1, mix(0.092, 0.075, w) + 0.012, mix(0.092, 0.075, w) + 0.012));
+    }
     o.shell(p,ch,side,(0.23,0.23),1.,shirt,0.05,q.topm,if bent { 30 } else { 29 });
 }
 

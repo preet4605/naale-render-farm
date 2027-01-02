@@ -603,7 +603,7 @@ pub fn frame<W: World>(world: &W, mem: &mut Mem, w: usize, h: usize) -> Vec<u8> 
         }
     });
     tick("grade");
-    if want && !flat {
+    if want && (!flat || world.draw_ortho()) {
         let (z, id): (Vec<f32>, Vec<u32>) = buf.iter().map(|b| (b.z, b.id)).unzip();
         world.draw(&mut out, &Screen { w, h, cam: st.cam, f, r, u, th, z: &z, id: &id, n: &normals });
         tick("draw");

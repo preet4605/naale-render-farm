@@ -10,6 +10,7 @@ use reelcore::{m::*, scene::*};
 pub struct Edge { pub groups: (usize, usize), pub heads: (usize, usize), pub solids: (usize, usize), pub col: V, /// toward the light
     pub from: V, pub sharp: f32, pub other: f32 }
 pub struct Stage<'a> {
+    pub ghosts: Vec<crate::ghost::Mask>, pub clean: Vec<u8>, pub background: bool,
     pub ashes:Vec<(usize,usize,usize,u8,u8,f32)>,
     pub drains: Vec<([usize; 3], [usize; 3], f32)>,
     /// Rim light along the outlines of people.
@@ -216,7 +217,10 @@ impl Stage<'_> {
                 r.sss = 0.;
                 let cl = ss(0.13, 0.03, (e - (gz + v(-0.24, 0.28, 0.)).norm()).len());
                 r.e = v(1.5, 1.42, 1.3) * (cl * 0.85 * self.f.exposure.recip().min(1.4));
-                if d.glow > 0. { r.e += d.iris * (d.glow * ss(ri * 1.5, ri * 0.4, an)) }
+                if d.glow > 0. {
+                    let k = if d.rot > 0. { 0.72 * ir * (1. - 0.96 * pu) } else { ss(ri * 1.5, ri * 0.4, an) };
+                    r.e += d.iris * (d.glow * k);
+                }
             }
             face::HAIR if d.toy != 0 => { r.a = d.hairc * mix(0.85, 1.2, noise(v(q.0 * 90., q.1 * 30., q.2 * 60.))); r.ro = 0.36; r.sp = 0.045; r.sss = 0.05 }
             face::HAIR => { let n = noise(v(q.0 * 260., q.1 * 34., q.2 * 90.)); r.a = d.hairc * mix(0.55, 1.35, n); r.ro = 0.70; r.sp = 0.016; r.sss = 0.1 }
@@ -280,8 +284,9 @@ impl Stage<'_> {
 }
 impl World for Stage<'_> {
     fn fr(&self) -> &Frame { &self.f }
-    fn drawing(&self) -> bool { !self.paint.is_empty() || self.blur.is_some() || self.manga > 0 || self.through.is_some() }
-    fn draw(&self, img: &mut [u8], s: &Screen) { if let Some(b) = &self.blur { b.draw(img, s, &self.held) } if self.manga > 0 { let near = self.paint.iter().find(|p| p.n >= -1 && p.n <= p.stop + p.release).map(|p| p.point); self.manga(img, s, near) } else { crate::draw::draw(&self.paint, img, s) } if let Some(t) = &self.through { t.draw(img, s.w, s.h) } }
+    fn draw_ortho(&self) -> bool { !self.clean.is_empty() }
+    fn drawing(&self) -> bool { !self.background && (!self.ghosts.is_empty() || !self.paint.is_empty() || self.blur.is_some() || self.manga > 0 || self.through.is_some()) }
+    fn draw(&self, img: &mut [u8], s: &Screen) { if !self.clean.is_empty() { crate::ghost::blend(img,&self.clean,s,&self.ghosts,self.f.t,self.f.ortho); if self.f.ortho>0. { return } } if let Some(b) = &self.blur { b.draw(img, s, &self.held) } if self.manga > 0 { let near = self.paint.iter().find(|p| p.n >= -1 && p.n <= p.stop + p.release).map(|p| p.point); self.manga(img, s, near) } else { crate::draw::draw(&self.paint, img, s) } if let Some(t) = &self.through { t.draw(img, s.w, s.h) } }
     fn same_as(&self) -> Option<u64> { self.same }
     #[inline(always)] fn groups(&self) -> &[Group] { &self.groups }
     #[inline(always)] fn is_shell(&self, g: &Group) -> bool { person::is_shell(g) }

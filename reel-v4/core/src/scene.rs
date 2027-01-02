@@ -137,6 +137,7 @@ pub trait World: Sync {
     fn gobo(&self, _l: &Light, _p: V) -> f32 { 1. }
     /// Drawing on the finished picture (lines, flecks, drawn looks). `drawing` true asks for `Screen::n` to be filled.
     fn drawing(&self) -> bool { false }
+    fn draw_ortho(&self) -> bool { false }
     fn draw(&self, _img: &mut [u8], _s: &Screen) {}
     /// Two pictures with the same number here have the same shapes, lights and camera, so the traced one is used again.
     fn same_as(&self) -> Option<u64> { None }

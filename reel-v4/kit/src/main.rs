@@ -55,6 +55,7 @@ fn words() {
     p("face keys", &["eyes", "jaw", "mouth", "cheeks", "ears", "wide", "long", "teeth", "pupil", "forehead", "brow", "brows", "brow_height", "brow_tilt", "eye_gap", "eye_tilt", "lids", "nose_width", "nose_length", "nose_tip", "nose_bridge", "cheekbones", "chin", "chin_out", "lips", "ear_out", "lines"]);
     p("eases", &json::EASES);
 }
+mod ghost;
 fn main() {
     let a: Vec<String> = std::env::args().collect();
     if a.get(1).map(|s| s.as_str()) == Some("words") { return words() }
@@ -90,7 +91,14 @@ fn main() {
             let mut mem = Mem::new();
             let mut o = std::io::stdout().lock();
             for fr in (s..e).step_by(st as usize) {
-                let stage = f.stage(fr);
+                let mut stage = f.stage(fr);
+                if !stage.ghosts.is_empty() {
+                    let mut clean = f.clean_stage(fr);
+                    clean.f.lights.clone_from(&stage.f.lights);
+                    let (w,h) = small.unwrap_or(f.render);
+                    stage.same = None;
+                    stage.clean = render::frame(&clean, &mut mem, w, h);
+                }
                 let b = match small { Some((w, h)) => render::frame(&stage, &mut mem, w, h), None => scale::resize(&render::frame(&stage, &mut mem, f.render.0, f.render.1), f.render.0, f.render.1, f.size.0, f.size.1, f.sharp) };
                 if o.write_all(&b).is_err() { return }
             }

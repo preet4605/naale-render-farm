@@ -37,6 +37,7 @@ impl Path {
 pub struct Beat1 { t: f32, what: String, to: To, dur: f32 }
 pub struct Held { label: String, blade:Option<f32>, pen:Option<Pen>, hand: usize, thing: Thing, how: u8, from: f32, till: f32 }
 pub struct Actor {
+    ghost: Option<crate::ghost::Ghost>,
     shed:Vec<(f32,String)>, growth:Option<Key<f32>>, ash:Option<Key<f32>>,
     stop: Option<f32>, drain: Option<Key<f32>>, amber: Option<Key<f32>>,
     tremble: [Option<Key<f32>>;2],
@@ -238,7 +239,7 @@ fn person(n: &N, ms: &mut Mats, natural: bool, build: &crate::art::Build) -> Per
 
     let sk = if aarav { ms.add(ms.aarav("skin")) } else if part1 { ms.add(ms.dada("skin")) } else { let mut q = ms.def(if rot > 0. { "wet" } else if animal { "fur" } else { "skin" }, Some(skin), if rot > 0. { Some(skin * 0.4) } else { None }); if rot > 0. { q.sss = 0.3; q.ro = 0.6 } ms.add(q) };
     let nail = { let mut q = ms.def("plain", Some(if rot > 0. { skin * 0.35 } else { v((skin.0 * 1.25).min(0.8), skin.1 * 1.08, skin.2 * 1.10) }), None); q.ro = 0.28; q.sp = 0.045; q.sss = 0.4; ms.add(q) };
-    let hm = { let mut q = ms.def("hair", Some(hairc), None); if rot > 0. { q.ro = 0.28 } ms.add(q) };
+    let hm = { let mut q = ms.def("hair", Some(hairc), None); if rot > 0. { q.ro = 0.42; q.sp = 0.015; } ms.add(q) };
     let part = |n: &N, k: &str, dk: &str, dc: &str| -> (String, Vec<String>) { let q = n.get(k); if q.none() { (dk.into(), vec![dc.into()]) } else { let mut w = q.str().split_whitespace(); (w.next().unwrap_or(dk).into(), w.map(|x| x.to_string()).collect()) } };
     let cloth = |ms: &mut Mats, q: &N, kind: &str, w: &[String], i: usize, d: &str| -> Def { let c_ = w.get(i).cloned().unwrap_or(d.into()); if let Some(m) = w.get(i).and_then(|x| ms.names.iter().find(|q| q.0 == *x)) { return ms.d[m.1 as usize].clone() } let kd = w.iter().find(|x| KINDS.contains(&x.as_str())).cloned(); let c2 = color_word(&c_).or_else(|| if KINDS.contains(&c_.as_str()) { w.iter().find_map(|x| color_word(x)).or(color_word(d)) } else { None }).unwrap_or_else(|| q.bad(&format!("\"{c_}\" is no colour. Write it as \"shirt blue\" or \"suit charcoal white\""))); ms.def(kd.as_deref().unwrap_or(kind), Some(c2), None) };
     let (tn, tw) = part(n, "top", if man > 0.5 { "shirt" } else { "kurta" }, if man > 0.5 { "blue" } else { "teal" });
@@ -409,7 +410,7 @@ fn lights(n: &N, nm: &Names) -> Vec<LightDef> {
     }).collect()
 }
 fn actor(n: &N, nm: &Names, ms: &mut Mats, cues: &[(String, Vec<f32>)], seed: i32) -> Actor {
-    n.only(&["who", "at", "face", "turn", "walk", "pose", "feel", "look", "right", "left", "talk", "cue", "hold", "seat", "up", "scale", "mouth", "jaw", "show", "blink", "energy", "do", "gait", "still", "led", "gripped", "glance", "lids", "lift", "blow", "become", "stop", "drain", "amber", "smile","shed","finger_grow","ash"]);
+    n.only(&["who", "at", "face", "turn", "walk", "pose", "feel", "look", "right", "left", "talk", "cue", "hold", "seat", "up", "scale", "mouth", "jaw", "show", "blink", "energy", "do", "gait", "still", "led", "gripped", "glance", "lids", "lift", "blow", "become", "stop", "drain", "amber", "smile","shed","finger_grow","ash","ghost"]);
     let who = nm.who(&n.get("who"));
     let person = matches!(nm.cast[who].kind, Kind::Person(_));
     let path = { let w = n.get("walk"); if w.none() { None } else {
@@ -472,7 +473,7 @@ fn actor(n: &N, nm: &Names, ms: &mut Mats, cues: &[(String, Vec<f32>)], seed: i3
         key
     });
     Actor {
-        moves: vec![], shed,growth:control("finger_grow",1.,2.4),ash:control("ash",0.,1.),
+        ghost: crate::ghost::Ghost::read(n), moves: vec![], shed,growth:control("finger_grow",1.,2.4),ash:control("ash",0.,1.),
         stop: n.has("stop").then(|| n.f("stop",0.)), drain: n.has("drain").then(|| kf(n,"drain",0.)), amber: n.has("amber").then(|| kf(n,"amber",0.)),
         tremble: ["right","left"].map(|side| {
             let h=n.get(side);
@@ -1039,7 +1040,9 @@ impl Film {
         if s.mblur > 0. && fr > s.f0 { st.blur = Some(Box::new(crate::mblur::Blur::between(&st, &self.frame_at(fr - 1), s.mblur))) }
         st
     }
-    fn frame_at(&self, fr: i32) -> Stage<'_> {
+    fn frame_at(&self, fr: i32) -> Stage<'_> { self.assemble(fr,false) }
+    pub fn clean_stage(&self, fr:i32) -> Stage<'_> { self.assemble(fr,true) }
+    fn assemble(&self, fr:i32, background:bool) -> Stage<'_> {
         let si = self.shot_at(fr);
         let s = &self.shots[si];
         let pl = &self.places[s.place];
@@ -1049,7 +1052,7 @@ impl Film {
         let mut t = raw * s.slow;
         if let Some(z) = s.freeze { t = t.min(z) }
         let gt = s.f0 as f32 / self.fps + t; // running time for wind, water and flames
-        let mut st = Stage { ashes: vec![], drains: vec![], f: Frame { t: gt, fr, steps: 300, tmax: pl.far, lazy: self.lazy, amb: pl.sky.amb, hemi: pl.sky.hemi, ..Frame::default() }, groups: pl.still.groups.clone(), heads: vec![], solids: pl.still.solids.clone(), mats: &self.mats, art: self.art, set_end: usize::MAX, parts: vec![], held: vec![], blur: None, manga: s.manga, through: None, sky: pl.sky.clone(), fog: pl.fog, fogh: pl.fogh, wet: pl.wet, sea: pl.sea, lit_sky: 0., short: vec![], sits: vec![], middles: vec![], figs: vec![], aura: None, rims: vec![], edges: vec![], scars: vec![], skins: vec![], clay: None, paint: vec![], same: None, drain: s.drain, dusty: s.dusty, print: s.print.map(|(at, n, size, coat, cm)| { let n = n.norm(); let up = (UP - n * n.1).norm(); (at, n, up, size, coat, cm) }) };
+        let mut st = Stage { ghosts:vec![], clean:vec![], background, ashes: vec![], drains: vec![], f: Frame { t: gt, fr, steps: 300, tmax: pl.far, lazy: self.lazy, amb: pl.sky.amb, hemi: pl.sky.hemi, ..Frame::default() }, groups: pl.still.groups.clone(), heads: vec![], solids: pl.still.solids.clone(), mats: &self.mats, art: self.art, set_end: usize::MAX, parts: vec![], held: vec![], blur: None, manga: s.manga, through: None, sky: pl.sky.clone(), fog: pl.fog, fogh: pl.fogh, wet: pl.wet, sea: pl.sea, lit_sky: 0., short: vec![], sits: vec![], middles: vec![], figs: vec![], aura: None, rims: vec![], edges: vec![], scars: vec![], skins: vec![], clay: None, paint: vec![], same: None, drain: s.drain, dusty: s.dusty, print: s.print.map(|(at, n, size, coat, cm)| { let n = n.norm(); let up = (UP - n * n.1).norm(); (at, n, up, size, coat, cm) }) };
         st.sky.fogc = pl.fogc;
         // fast drafts: fewer edge samples, more sharing between neighbouring pixels
         // "lean": the same picture for less work. Turbo (speed 3) adds it to any film.
@@ -1102,6 +1105,8 @@ impl Film {
         for a in &live {
             // through someone's eyes: their own body isn't drawn
             if FRAMES[s.cam.frame] == "pov" && s.cam.from.is_none() && s.cam.on.last() == Some(&a.who) { continue }
+            if background && a.ghost.is_some() { continue }
+            let held_start = [st.groups.len(),0,st.solids.len()];
             starts.push((a.who, out.groups.len(), out.heads.len(), out.solids.len()));
             let drain = a.drain.as_ref().map(|k| sat(k.at(t)));
             let real = a.stop.map_or(t, |s| t.min(s));
@@ -1310,8 +1315,22 @@ impl Film {
                     if let Some(x) = heads.iter_mut().find(|x| x.0 == a.who) { x.1 = g.head }
                 }
             }
+            if let Some(effect) = &a.ghost {
+                let (_,base,forward,_) = *feet.iter().find(|x|x.0==a.who).unwrap();
+                let head = heads.iter().find(|x|x.0==a.who).unwrap().1;
+                let (origin,side,top) = st.figs.last().filter(|x|x.0==a.who).map_or(
+                    (base,UP.cross(forward),head.1+0.1),
+                    |(_,g,z)| (v(g.o.0,g.feet[0].1.min(g.feet[1].1)-z.ank,g.o.2),g.side,g.head.1+0.12*z.hs));
+                let mut mask = effect.sample(raw,origin,side,top-origin.1,(held_start,[st.groups.len(),0,st.solids.len()]));
+                let (_,b,h,p) = *starts.last().unwrap();
+                mask.body=([b,h,p],[out.groups.len(),out.heads.len(),out.solids.len()]);
+                st.ghosts.push(mask);
+            }
         }
         // Held objects and scenery precede body geometry in the stage.
+        for mask in &mut st.ghosts {
+            for edge in [&mut mask.body.0,&mut mask.body.1] { edge[0]+=st.groups.len(); edge[2]+=st.solids.len(); }
+        }
         for (lo, hi, _) in &mut st.drains {
             for edge in [lo, hi] { edge[0] += st.groups.len(); edge[2] += st.solids.len(); }
         }
@@ -1385,7 +1404,7 @@ impl Film {
         }
         // while everything stands still only the small shake changes, so a traced picture is used again
         if let Some((i, h, _, n)) = hits.iter().find(|x| x.3 >= 1. && x.3 <= x.1.stop() as f32) {
-            if hits.len() == 1 && s.cam.shake + st.f.dof * 0. >= 0. { st.same = Some(((si as u64) << 24) ^ ((*i as u64) << 16) ^ ((h.c as u64) << 2) ^ ((*n as u64) % 2)) }
+            if !background && hits.len() == 1 && s.cam.shake + st.f.dof * 0. >= 0. { st.same = Some(((si as u64) << 24) ^ ((*i as u64) << 16) ^ ((h.c as u64) << 2) ^ ((*n as u64) % 2)) }
         }
         if let Some((a, b, head, feet_at, k)) = lit { if k > 0. {
             st.aura = Some((gbase + a, gbase + b, head, v(1.25, 0.74, 0.24) * k));
