@@ -1,0 +1,128 @@
+name: compress-artifact
+run-name: compress-artifact ${{ inputs.tag }} (from ${{ inputs.run_id }})
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Source workflow run ID containing the film artifact
+        required: true
+        type: string
+      tag:
+        description: Unique run tag
+        required: true
+        type: string
+      frames:
+        description: Expected exact frame count
+        required: true
+        type: string
+      crf:
+        description: libx264 CRF value
+        required: false
+        default: '19'
+        type: string
+      maxrate:
+        description: libx264 VBV maxrate
+        required: false
+        default: '5M'
+        type: string
+      bufsize:
+        description: libx264 VBV bufsize
+        required: false
+        default: '10M'
+        type: string
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: compress-artifact-${{ inputs.tag }}
+defaults:
+  run:
+    shell: bash
+jobs:
+  pack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      RUN_ID: ${{ inputs.run_id }}
+      FRAMES: ${{ inputs.frames }}
+      CRF: ${{ inputs.crf }}
+      MAXRATE: ${{ inputs.maxrate }}
+      BUFSIZE: ${{ inputs.bufsize }}
+    steps:
+      - name: Validate inputs
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          [[ "$FRAMES" =~ ^[0-9]+$ ]]
+          [[ "$CRF" =~ ^[0-9]+(\.[0-9]+)?$ ]]
+          [[ "$MAXRATE" =~ ^[0-9]+[kKmM]?$ ]]
+          [[ "$BUFSIZE" =~ ^[0-9]+[kKmM]?$ ]]
+
+      - name: Install ffmpeg
+        timeout-minutes: 3
+        run: |
+          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 install -y -qq ffmpeg
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+
+      - name: Download source film artifact
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p in_film out_film/check
+          gh run download "$RUN_ID" -R "${{ github.repository }}" -n film -D in_film
+          ls -lh in_film/
+
+      - name: Compress silent.mp4 (dark-scene-safe x264)
+        timeout-minutes: 10
+        run: |
+          ffmpeg -v error -y -i in_film/silent.mp4 \
+            -c:v libx264 -preset slow \
+            -crf "$CRF" -maxrate "$MAXRATE" -bufsize "$BUFSIZE" \
+            -x264-params "aq-mode=3" \
+            -pix_fmt yuv420p \
+            -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv \
+            -movflags +faststart \
+            out_film/silent.mp4
+          ls -lh in_film/silent.mp4 out_film/silent.mp4
+
+      - name: Verify frame count, size and extract spot-check frames
+        timeout-minutes: 2
+        run: |
+          INFO=$(ffprobe -v error -select_streams v:0 -count_packets \
+            -show_entries stream=width,height,r_frame_rate,nb_read_packets,bit_rate \
+            -of default=noprint_wrappers=1 out_film/silent.mp4)
+          echo "$INFO"
+          W=$(echo "$INFO" | awk -F= '/^width=/{print $2}')
+          H=$(echo "$INFO" | awk -F= '/^height=/{print $2}')
+          N=$(echo "$INFO" | awk -F= '/^nb_read_packets=/{print $2}')
+          echo "Parsed: ${W}x${H}, ${N} packets (expected ${FRAMES})"
+          test "$W" = "1080"
+          test "$H" = "1920"
+          test "$N" = "$FRAMES"
+
+          if [ -s in_film/sheet.png ]; then
+            cp in_film/sheet.png out_film/sheet.png
+          fi
+
+          ffmpeg -v error -y -ss 1.2 -i out_film/silent.mp4 -frames:v 1 out_film/check/f1_hook.png
+          ffmpeg -v error -y -ss 7.5 -i out_film/silent.mp4 -frames:v 1 out_film/check/f2_lane.png
+          ffmpeg -v error -y -ss 17.0 -i out_film/silent.mp4 -frames:v 1 out_film/check/f3_cot.png
+          ffmpeg -v error -y -ss 34.2 -i out_film/silent.mp4 -frames:v 1 out_film/check/f4_maut.png
+          ffmpeg -v error -y -ss 42.3 -i out_film/silent.mp4 -frames:v 1 out_film/check/f5_drop1.png
+          ffmpeg -v error -y -ss 72.92 -i out_film/silent.mp4 -frames:v 1 out_film/check/f6_end.png
+
+          for f in f1_hook.png f2_lane.png f3_cot.png f4_maut.png f5_drop1.png f6_end.png; do
+            test -s "out_film/check/$f"
+          done
+          ls -lh out_film/ out_film/check/
+
+      - name: Upload film-small artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: film-small
+          path: out_film
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
