@@ -39,7 +39,7 @@ class Painter:
         im = cv2.cvtColor(cv2.imread(str(o), cv2.IMREAD_UNCHANGED), cv2.COLOR_BGRA2RGBA).astype('f4')/255; [p.unlink(missing_ok=True) for p in (q, o, s.d/f'{name}.json')]; return im
     def paint(s, J, out, w, subs=None, quick=False):
         h = w*16//9; t0 = time.time(); f = J['f']; n = f'f{f}_{os.getpid()}'; eye, tgt, fov = V(*J['eye']), V(*J['tgt']), J['fov']; B = J['base'][:subs] if subs else J['base']; acc = 0
-        opt = dict(version=1, dof=dict(focus_m=J['focus'], fstop=J['fstop'], max_radius_px=J['blur']*w/540, blades=6)) if J.get('focus') else None; jit = ((-.125, -.375), (.375, -.125), (-.375, .125), (.125, .375))
+        opt = dict(version=1, dof=dict(focus_m=J['focus'], fstop=J['fstop'], max_radius_px=min(J['blur']*w/540, 22), blades=6)) if J.get('focus') else None; jit = ((-.125, -.375), (.375, -.125), (-.375, .125), (.125, .375))
         for i, b in enumerate(B):
             e, g = V(*b['eye']), V(*b['tgt']); g = nudge(e, g, fov, h, *(jit[i % 4] if len(B) > 1 else (0, 0))); im = s.run(f'{n}b{i}', s.text(b['text']), w, h, e, g, fov, opt); a = im[..., 3:]
             if opt: k = int(J['blur']*w/540)*2+5; a = cv2.morphologyEx(cv2.copyMakeBorder(a, k, k, k, k, cv2.BORDER_REPLICATE), cv2.MORPH_CLOSE, np.ones((k, k), 'u1'))[k:-k, k:-k, None]; a[:k] = np.maximum(a[:k], a[k]); a[-k:] = np.maximum(a[-k:], a[-k-1]); a[:, :k] = np.maximum(a[:, :k], a[:, k:k+1]); a[:, -k:] = np.maximum(a[:, -k:], a[:, -k-1:-k])
