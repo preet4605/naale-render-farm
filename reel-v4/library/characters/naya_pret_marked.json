@@ -1,0 +1,40 @@
+{
+  "base": "naya_pret",
+  "glow_eyes": "#FF1408",
+  "costume": [
+    {
+      "name": "thumbprint",
+      "on": "head",
+      "shape": "egg",
+      "overlap": true,
+      "at": [
+        0,
+        0.338,
+        1
+      ],
+      "size": [
+        0.25,
+        0.103,
+        0.092
+      ],
+      "turn": [
+        -12,
+        0,
+        0
+      ],
+      "mat": {
+        "kind": "plain",
+        "color": "#F0F3F8",
+        "rough": 0.92,
+        "glow": 0.35,
+        "pattern": {
+          "kind": "lines",
+          "color": "#B8C2CE",
+          "size": 0.006,
+          "width": 0.35
+        }
+      },
+      "out": 0.005
+    }
+  ]
+}

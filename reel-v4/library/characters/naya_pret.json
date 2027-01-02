@@ -1,0 +1,57 @@
+{
+  "sex": "m",
+  "age": 48,
+  "height": 2.15,
+  "build": -0.82,
+  "arms": 1.28,
+  "neck": 1.15,
+  "fingers": 1.55,
+  "hand_long": 1.25,
+  "hand_thin": 0.72,
+  "claws": true,
+  "shoes": "bare",
+  "skin": "#4C525A",
+  "rot": 0.85,
+  "gaunt": 1.0,
+  "wrinkles": 1.2,
+  "fangs": 0.45,
+  "lips": "#1D1B20",
+  "glow_eyes": "#FF1408",
+  "eye_light": 0.9,
+  "face": {
+    "forehead": 1.14,
+    "brow": 1.75,
+    "brows": 0.25,
+    "cheeks": -0.95,
+    "cheekbones": 1.5,
+    "jaw": 0.76,
+    "long": 1.12,
+    "wide": 0.94,
+    "eyes": 1.18,
+    "pupil": 0.46,
+    "nose_width": 0.72,
+    "chin": 1.15,
+    "lines": {
+      "eyes": 1.6,
+      "forehead": 1.4,
+      "mouth": 1.5
+    }
+  },
+  "hair": {
+    "style": "locks",
+    "color": "#050507",
+    "length": 0.34,
+    "count": 56,
+    "thick": 0.36,
+    "curl": 0.16,
+    "fringe": 0.08,
+    "part": 0.0,
+    "lift": 0.04
+  },
+  "top": "rags #1F2024",
+  "bottom": "wrap #1A1B1F",
+  "wear": [
+    "ribs #5A5F66",
+    "torn_wrap #1C1D21"
+  ]
+}
