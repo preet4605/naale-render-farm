@@ -52,7 +52,7 @@ class Painter:
         a = J.get('air')
         if a and not quick:
             q = s.run(n+'a', s.text(J['a']), w//3, h//3, eye, tgt, fov, dict(version=1, fog=dict(min=[-13, -27, 0], max=[13, 21, 27], density=a['density'], albedo=a['color'], g=.3, steps=32)), post=OFF); q = s2l(q[..., :3])*q[..., 3:]; q = cv2.GaussianBlur(q, (0, 0), .8*w/540); rgb = rgb+np.clip(cv2.resize(q, (w, h), interpolation=cv2.INTER_CUBIC), 0, None)*a.get('gain', 1.)
-        for o in J.get('over', ()): rgb = dict(motes=motes, burst=burst, trail=trail, glow=glow, flat=flat, mono=mono, wave=wave)[o[0]](*o[1:])(rgb, w, h, eye, tgt, fov)
+        for o in J.get('over', ()): rgb = dict(motes=motes, burst=burst, trail=trail, glow=glow, flat=flat, mono=mono, wave=wave, conquest=conquest)[o[0]](*o[1:])(rgb, w, h, eye, tgt, fov)
         cv2.imwrite(str(out), film(rgb, seed=f, **J.get('grade', {}))[..., ::-1]); print(f'{f} {t1:.0f}+{time.time()-t0-t1:.0f}s', flush=True)
 
 
@@ -99,6 +99,22 @@ def trail(P, col, width=.05, gain=1.):
 def glow(at, size, col, gain=1.):
     def f(rgb, w, h, eye, tgt, fov): c = project([at], w, h, eye, tgt, fov)[0]; k = size/(2*np.tan(np.radians(fov)/2))/c[2]; y, x = np.mgrid[0:h, 0:w].astype('f4'); r = np.hypot(x-c[0], y-c[1])/h; return rgb+np.exp(-(r/k)**2)[..., None]*np.array(col, 'f4')*gain
     return f
+def conquest(radius, sky):
+    """Ground intersection in metres. Cap grazing rays at the distant skyline."""
+    def apply(rgb,w,h,eye,tgt,fov):
+        ray = rays(w,h,eye,tgt,fov)
+        distance = (eye[2]-5)/np.maximum(-ray[...,2],1e-5)
+        x = eye[0]+distance*ray[...,0]
+        y = eye[1]+distance*ray[...,1]
+        r = np.hypot(x,y-288)
+        edge = np.minimum(r,470)+np.clip((ray[...,2]+.115)*180,0,120)
+        delta = radius-edge
+        amount = np.maximum(sky,np.clip(.5+delta/18,0,1))[...,None]
+        red,green,blue = rgb.transpose(2,0,1)
+        cold = np.stack((red*.63,green*.65+blue*.15,blue*.52+green*1.21),2)
+        rim = np.exp(-(delta/6)**2)[...,None]
+        return (rgb*(1-amount)+cold*amount+rim*np.array([.12,.57,1.])).astype('f4')
+    return apply
 def flat(col, k=1.):
     def f(rgb, *a): return (rgb*(1-k)+np.array(col, 'f4')*k).astype('f4')
     return f
