@@ -1,0 +1,2 @@
+// A creature file. Use it with:  "cast": { "w": { "use":"ash_wolf" } }
+{ "kind":"wolf", "size":1.1, "fur":"fur #3a3d42", "belly":"fur #6b6d70", "glow_eyes":"#ffb030" }

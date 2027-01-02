@@ -1,0 +1,13 @@
+{
+ "about": "wide swing of whatever the right hand holds",
+ "kind": "swing",
+ "stance": "guard",
+ "limb": "right_hand",
+ "power": 0.6,
+ "keys": [
+  {"t": -0.34, "name": "wind", "twist": -0.55, "right": {"at": [0.34, 0.46, 0.06], "fingers": [0.3, 1, -0.2], "palm": [-1, 0, 0], "elbow": [1, 0, -0.5], "curl": 1.25}},
+  {"t": 0, "name": "contact", "twist": 0.15, "lean": 0.18, "pelvis": [0, 0.9, 0.06], "right": {"at": [-0.16, 0.04, 0.9], "fingers": [0, 0, 1], "palm": [-1, 0, 0], "curl": 1.25}},
+  {"t": 0.14, "name": "follow", "twist": 0.7, "lean": 0.28, "right": {"at": [-0.62, -0.42, 0.4], "fingers": [-0.6, -0.6, 0.4], "palm": [-1, 0, 0], "curl": 1.25}},
+  {"t": 0.6, "name": "recover"}
+ ]
+}

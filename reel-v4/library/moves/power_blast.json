@@ -1,0 +1,11 @@
+{
+ "about": "arms crossed, then flung wide: the wave leaves the body",
+ "kind": "guard",
+ "stance": "stand",
+ "keys": [
+  {"t": -0.32, "name": "cross", "pelvis": [0, 0.84, 0], "lean": 0.28, "curve": 0.3, "head": [-0.25, 0, 0], "feet": [[0.18, 0, 0.08], [0.18, 0, -0.08]], "right": {"at": [-0.38, -0.12, 0.52], "curl": 0.9}, "left": {"at": [-0.38, -0.2, 0.52], "curl": 0.9}},
+  {"t": 0, "name": "burst", "pelvis": [0, 0.86, 0], "lean": -0.16, "curve": -0.2, "head": [0.15, 0, 0], "feet": [[0.24, 0, 0.1], [0.24, 0, -0.1]], "right": {"at": [0.94, 0.05, 0.08], "curl": 0.1, "spread": 0.12}, "left": {"at": [0.94, 0.05, 0.08], "curl": 0.1, "spread": 0.12}},
+  {"t": 0.42, "name": "held", "pelvis": [0, 0.86, 0], "lean": -0.12, "curve": -0.15, "head": [0.1, 0, 0], "feet": [[0.24, 0, 0.1], [0.24, 0, -0.1]], "right": {"at": [0.9, -0.05, 0.1], "curl": 0.2, "spread": 0.1}, "left": {"at": [0.9, -0.05, 0.1], "curl": 0.2, "spread": 0.1}},
+  {"t": 1.0, "name": "recover"}
+ ]
+}

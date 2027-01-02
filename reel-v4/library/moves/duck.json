@@ -1,0 +1,11 @@
+{
+ "about": "drop under a high blow",
+ "kind": "dodge",
+ "stance": "guard",
+ "keys": [
+  {"t": -0.22, "name": "wind"},
+  {"t": 0, "name": "contact", "pelvis": [0, 0.60, -0.22], "lean": 0.24, "curve": 0.2, "head": [-0.2, 0, 0], "root": [0, 0, -0.12]},
+  {"t": 0.22, "name": "follow", "pelvis": [0, 0.62, -0.20], "lean": 0.22, "curve": 0.2, "head": [-0.2, 0, 0], "root": [0, 0, -0.12]},
+  {"t": 0.58, "name": "recover", "root": [0, 0, -0.12]}
+ ]
+}

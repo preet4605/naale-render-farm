@@ -1,0 +1,10 @@
+// The same armour on a much bigger man, with red steel: a file that starts from another and changes a few things.
+{ "base":"kavach", "height":1.98, "build":1.1, "beard":0.7, "skin":"brown",
+  "costume":[
+    { "name":"breastplate", "mat":"metal #7a2a24" },
+    { "name":"lame 1", "mat":"metal #7a2a24" }, { "name":"lame 2", "mat":"metal #7a2a24" }, { "name":"lame 3", "mat":"metal #7a2a24" },
+    { "name":"shoulder dome", "mat":"metal #7a2a24", "size":[2.9,0.52,2.9] },
+    { "name":"bracer", "mat":"metal #7a2a24" },
+    { "name":"back lame 1", "mat":"metal #611f1b" }, { "name":"back lame 2", "mat":"metal #611f1b" },
+    { "name":"sash", "remove":true }
+  ] }

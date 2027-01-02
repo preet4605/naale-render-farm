@@ -1,0 +1,6 @@
+// Kavach with the full helmet on: the brow band and ear guards come off, a visored helmet goes on.
+{ "base":"kavach",
+  "costume":[
+    { "name":"brow band", "remove":true }, { "name":"brow jewel", "remove":true }, { "name":"ear guard", "remove":true },
+    { "name":"helmet", "on":"head", "shape":"helmet", "eyes":"band", "mouth":"plate", "crest":0.012, "mat":"metal #2b4a78", "trim":"metal #b0762c", "plate":"metal #223b62", "visor":{"kind":"glow","color":"#ffc35a","glow":2.2} }
+  ] }

@@ -1,0 +1,7 @@
+// Example: an elderly person. Film use:  "cast": { "g": { "use": "grandfather" } }
+{ "sex":"m", "age":72, "height":1.66, "build":-0.15, "skin":"light", "hair":"short #d8d8d4", "moustache":1, "beard":1, "glasses":true, "top":"kurta #d9cfb8", "bottom":"loose #efe9da", "shoes":"sandals #4a3526",
+  "face":{ "lines":1, "cheeks":-0.3, "brow":0.7 },
+  "costume":[
+    { "name":"waistcoat", "on":"chest", "shape":"plate", "span":[0.06,0.98], "around":[22,338], "thick":0.009, "mat":"cloth #5a3a28" },
+    { "name":"pocket watch", "on":"belly", "shape":"ball", "at":[0.4,0.25,1.0], "out":0.012, "size":[0.12,0.07,0.08], "mat":"metal #c9a227" }
+  ] }

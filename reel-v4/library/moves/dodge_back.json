@@ -1,0 +1,11 @@
+{
+ "about": "lean away so the blow goes past",
+ "kind": "dodge",
+ "stance": "guard",
+ "keys": [
+  {"t": -0.24, "name": "wind"},
+  {"t": 0, "name": "contact", "pelvis": [0, 0.9, -0.16], "lean": -0.5, "curve": -0.06, "head": [-0.2, 0, 0], "root": [0, 0, -0.08]},
+  {"t": 0.24, "name": "follow", "pelvis": [0, 0.9, -0.16], "lean": -0.46, "head": [-0.2, 0, 0], "root": [0, 0, -0.08]},
+  {"t": 0.62, "name": "recover", "root": [0, 0, -0.08]}
+ ]
+}

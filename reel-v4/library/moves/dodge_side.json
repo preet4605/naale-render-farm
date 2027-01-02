@@ -1,0 +1,11 @@
+{
+ "about": "slip the head and body to one side",
+ "kind": "dodge",
+ "stance": "guard",
+ "keys": [
+  {"t": -0.22, "name": "wind"},
+  {"t": 0, "name": "contact", "pelvis": [0.24, 0.84, 0], "tilt": 0.52, "lean": 0.18, "head": [0.1, 0, 0.22], "feet": [[0.3, 0, -0.22], [0.1, 0, 0.22]], "root": [0.07, 0, 0]},
+  {"t": 0.24, "name": "follow", "pelvis": [0.22, 0.85, 0], "tilt": 0.46, "lean": 0.18, "root": [0.07, 0, 0]},
+  {"t": 0.62, "name": "recover", "root": [0.07, 0, 0]}
+ ]
+}

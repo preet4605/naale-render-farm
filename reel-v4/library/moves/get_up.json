@@ -1,0 +1,11 @@
+{
+ "about": "sit up, get a knee under, stand",
+ "kind": "fall",
+ "stance": "stand",
+ "keys": [
+  {"t": 0, "name": "lying", "base": "lie"},
+  {"t": 0.55, "name": "sit", "base": "floor"},
+  {"t": 1.05, "name": "kneel", "base": "kneel", "lean": 0.35, "right": {"at": [0.05, -0.8, 0.35]}, "left": {"at": [0.0, -0.55, 0.5]}},
+  {"t": 1.6, "name": "stand", "base": "guard"}
+ ]
+}

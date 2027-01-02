@@ -1,0 +1,16 @@
+{
+ "about": "grabs their clothes, loads the hips and hurls them back",
+ "kind": "throw",
+ "stance": "guard",
+ "part": "chest",
+ "power": 0.9,
+ "grab": [-0.56, -0.1],
+ "keys": [
+  {"t": -0.72, "name": "reach", "pelvis": [0, 0.9, 0.04], "lean": 0.2, "right": {"at": [-0.3, 0.02, 0.84], "fingers": [0, 0.15, 1], "palm": [-1, 0, 0], "curl": 0.7}, "left": {"at": [-0.3, 0.02, 0.84], "fingers": [0, 0.15, 1], "palm": [-1, 0, 0], "curl": 0.7}},
+  {"t": -0.48, "name": "grab", "pelvis": [0, 0.84, 0.06], "lean": 0.24, "right": {"at": [-0.3, 0.02, 0.84], "fingers": [0, 0.15, 1], "palm": [-1, 0, 0], "curl": 0.7}, "left": {"at": [-0.3, 0.02, 0.84], "fingers": [0, 0.15, 1], "palm": [-1, 0, 0], "curl": 0.7}},
+  {"t": -0.22, "name": "load", "pelvis": [0, 0.8, -0.06], "lean": -0.06, "twist": -0.45, "right": {"at": [-0.34, 0.04, 0.56]}, "left": {"at": [-0.34, 0.1, 0.52]}},
+  {"t": 0, "name": "release", "pelvis": [0, 0.9, 0.14], "lean": 0.34, "twist": 0.3, "heel": [0.6, 0], "right": {"at": [-0.2, 0.16, 0.94], "fingers": [0, 0.2, 1], "palm": [0, -1, 0], "curl": 0.1, "spread": 0.12}, "left": {"at": [-0.2, 0.16, 0.94], "fingers": [0, 0.2, 1], "palm": [0, -1, 0], "curl": 0.1, "spread": 0.12}},
+  {"t": 0.26, "name": "follow", "pelvis": [0, 0.9, 0.14], "lean": 0.34, "twist": 0.3, "right": {"at": [-0.2, 0.0, 0.9]}, "left": {"at": [-0.2, 0.0, 0.9]}},
+  {"t": 0.66, "name": "recover"}
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "about": "pushed back a little by a blow on the guard (added by itself)",
+ "kind": "slide",
+ "stance": "guard",
+ "keys": [
+  {"t": 0, "name": "contact"},
+  {"t": 0.16, "name": "slide", "root": [0, 0, -0.07]},
+  {"t": 0.5, "name": "recover", "root": [0, 0, -0.07]}
+ ]
+}
