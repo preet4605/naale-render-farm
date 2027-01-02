@@ -52,7 +52,7 @@ class Painter:
         a = J.get('air')
         if a and not quick:
             q = s.run(n+'a', s.text(J['a']), w//3, h//3, eye, tgt, fov, dict(version=1, fog=dict(min=[-13, -27, 0], max=[13, 21, 27], density=a['density'], albedo=a['color'], g=.3, steps=32)), post=OFF); q = s2l(q[..., :3])*q[..., 3:]; q = cv2.GaussianBlur(q, (0, 0), .8*w/540); rgb = rgb+np.clip(cv2.resize(q, (w, h), interpolation=cv2.INTER_CUBIC), 0, None)*a.get('gain', 1.)
-        for o in J.get('over', ()): rgb = dict(motes=motes, burst=burst, trail=trail, glow=glow)[o[0]](*o[1:])(rgb, w, h, eye, tgt, fov)
+        for o in J.get('over', ()): rgb = dict(motes=motes, burst=burst, trail=trail, glow=glow, flat=flat, mono=mono, wave=wave)[o[0]](*o[1:])(rgb, w, h, eye, tgt, fov)
         cv2.imwrite(str(out), film(rgb, seed=f, **J.get('grade', {}))[..., ::-1]); print(f'{f} {t1:.0f}+{time.time()-t0-t1:.0f}s', flush=True)
 
 
@@ -98,6 +98,19 @@ def trail(P, col, width=.05, gain=1.):
     return f
 def glow(at, size, col, gain=1.):
     def f(rgb, w, h, eye, tgt, fov): c = project([at], w, h, eye, tgt, fov)[0]; k = size/(2*np.tan(np.radians(fov)/2))/c[2]; y, x = np.mgrid[0:h, 0:w].astype('f4'); r = np.hypot(x-c[0], y-c[1])/h; return rgb+np.exp(-(r/k)**2)[..., None]*np.array(col, 'f4')*gain
+    return f
+def flat(col, k=1.):
+    def f(rgb, *a): return (rgb*(1-k)+np.array(col, 'f4')*k).astype('f4')
+    return f
+def mono(k=1., keep=1.45):
+    """colour drains out of everything that is not gold or skin"""
+    def f(rgb, *a):
+        l = (rgb@np.array([.2126, .7152, .0722], 'f4'))[..., None]; warm = np.clip((rgb[..., :1]/np.maximum(rgb[..., 2:], 1e-4)-keep)/.5, 0, 1)*np.clip(rgb.max(2, keepdims=True)*12, 0, 1); g = l*np.array([.86, .97, 1.16], 'f4'); q = k*(1-warm); return (rgb*(1-q)+g*q).astype('f4')
+    return f
+def wave(at, r, amp=.03, width=.25, col=(.5, .7, 1), lit=.25):
+    """a ring of bent air on the floor round a place, r metres wide"""
+    def f(rgb, w, h, eye, tgt, fov):
+        F, R, U = axes(eye, tgt); y, x = np.mgrid[0:h, 0:w].astype('f4'); th = np.tan(np.radians(fov)/2); c = project([at], w, h, eye, tgt, fov)[0]; e = V(*eye)-V(*at); el = max(.22, abs(e[2])/np.linalg.norm(e)); q = r/th/c[2]; u, v = (x-c[0])/h*2, (y-c[1])/h*2/el; d = np.hypot(u, v*np.where(v < 0, .55, 1))+1e-5; k = np.exp(-((d-q)/(width/th/c[2]))**2); s = (amp*h*k/d).astype('f4'); o = cv2.remap(rgb.astype('f4'), (x-u*s).astype('f4'), (y-v*el*s).astype('f4'), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); return (o*(1+k[..., None]*.5)+k[..., None]*np.array(col, 'f4')*lit).astype('f4')
     return f
 def film(c, exposure=1., contrast=1.12, pivot=.18, sat=1.06, shadow=(-.004, .001, .010), high=(.018, .006, -.012), bloom=.20, thr=.55, halo=.05, vignette=.30, grain=.012, seed=0, fringe=.0012):
     h, w = c.shape[:2]; s = w/540; c = np.clip(c*exposure, 0, None).astype('f4'); lw = np.array([.2126, .7152, .0722], 'f4'); G = lambda x, k: cv2.resize(cv2.GaussianBlur(cv2.resize(x, (w//2, h//2), interpolation=cv2.INTER_AREA), (0, 0), max(k*s/2, .6)), (w, h), interpolation=cv2.INTER_LINEAR)
